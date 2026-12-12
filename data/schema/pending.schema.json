@@ -319,6 +319,7 @@
           "items": {
             "$ref": "#/$defs/Reason"
           },
+          "maxItems": 3,
           "title": "Reasons",
           "type": "array"
         }

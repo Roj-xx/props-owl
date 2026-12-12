@@ -80,6 +80,9 @@ export interface Prop {
   last10: number[];
   sample: number;
   confidence: "high" | "medium" | "low";
+  /**
+   * @maxItems 3
+   */
   reasons: Reason[];
 }
 export interface NormalDist {

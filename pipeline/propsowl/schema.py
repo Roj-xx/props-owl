@@ -3,7 +3,7 @@
 from datetime import datetime, timezone
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, AwareDatetime, BaseModel, Field
+from pydantic import AfterValidator, AwareDatetime, BaseModel, ConfigDict, Field
 
 from propsowl import config
 
@@ -15,7 +15,11 @@ Sport = Literal["nba", "football", "dota2", "mlbb"]
 Confidence = Literal["high", "medium", "low"]
 
 
-class Reason(BaseModel):
+class Contract(BaseModel):
+    model_config = ConfigDict(validate_assignment=True)
+
+
+class Reason(Contract):
     code: Literal[
         "form_last10", "home_advantage", "rating_edge", "market_value",
         "opp_defense", "minutes", "recent_avg",
@@ -23,7 +27,7 @@ class Reason(BaseModel):
     params: dict[str, str | int | float]
 
 
-class Pick(BaseModel):
+class Pick(Contract):
     id: str  # f"{sport}-{event_id}-{market}"
     sport: Sport
     league: str
@@ -44,18 +48,18 @@ class Pick(BaseModel):
     reasons: list[Reason] = Field(max_length=config.MAX_REASONS)
 
 
-class NormalDist(BaseModel):
+class NormalDist(Contract):
     kind: Literal["normal"]
     mean: float
     sd: float
 
 
-class PoissonDist(BaseModel):
+class PoissonDist(Contract):
     kind: Literal["poisson"]
     lam: float
 
 
-class Prop(BaseModel):
+class Prop(Contract):
     id: str  # f"{sport}-{event_id}-{player_slug}-{stat}"
     sport: Sport
     event_id: str
@@ -72,10 +76,10 @@ class Prop(BaseModel):
     last10: list[float] = Field(max_length=config.LAST_GAMES)  # oldest -> newest
     sample: int
     confidence: Confidence
-    reasons: list[Reason]
+    reasons: list[Reason] = Field(max_length=config.MAX_REASONS)
 
 
-class SportMeta(BaseModel):
+class SportMeta(Contract):
     odds_updated_at: UtcDatetime | None
     stats_updated_at: UtcDatetime | None
     next_odds_at: UtcDatetime | None
@@ -83,7 +87,7 @@ class SportMeta(BaseModel):
     status: Literal["ok", "skipped_budget", "skipped_no_games", "error"]
 
 
-class Meta(BaseModel):
+class Meta(Contract):
     generated_at: UtcDatetime
     timezone: Literal["Asia/Manila"]
     sports: dict[Sport, SportMeta]
@@ -91,7 +95,7 @@ class Meta(BaseModel):
     odds_credits_used_this_run: int
 
 
-class RecordItem(BaseModel):
+class RecordItem(Contract):
     pick_id: str
     kind: Literal["pick", "prop"]
     sport: Sport
@@ -102,7 +106,7 @@ class RecordItem(BaseModel):
     profit_100: float | None
 
 
-class RecordSummary(BaseModel):
+class RecordSummary(Contract):
     picks: int
     won: int
     lost: int
@@ -111,30 +115,30 @@ class RecordSummary(BaseModel):
     profit_100: float
 
 
-class RecordFile(BaseModel):
+class RecordFile(Contract):
     summary_30d: RecordSummary
     items: list[RecordItem]
 
 
-class PicksFile(BaseModel):
+class PicksFile(Contract):
     picks: list[Pick]
 
 
-class PropsFile(BaseModel):
+class PropsFile(Contract):
     props: list[Prop]
     props_of_day: list[str]  # prop ids
 
 
-class PendingFile(BaseModel):  # data/pending.json
+class PendingFile(Contract):  # data/pending.json
     picks: list[Pick]
     props: list[Prop]
 
 
-class HistoryLine(BaseModel):  # one per line in data/history.jsonl
+class HistoryLine(Contract):  # one per line in data/history.jsonl
     item: RecordItem
     frozen: Pick | Prop
 
 
-class EloFile(BaseModel):  # data/elo.json
+class EloFile(Contract):  # data/elo.json
     ratings: dict[Sport, dict[str, float]]
     processed: list[str]

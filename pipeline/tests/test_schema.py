@@ -1,4 +1,5 @@
 import json
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -50,3 +51,15 @@ def test_schema_files_current():
         for p in (ROOT / "data" / "schema").glob("*.schema.json")
     }
     assert committed == built
+
+
+def test_assignment_is_validated():
+    prop = schema.Prop(**PROP, dist={"kind": "poisson", "lam": 2.0})
+    with pytest.raises(ValidationError):
+        prop.starts_at = datetime(2026, 12, 13, 16, 30)
+
+
+def test_prop_reasons_capped():
+    reason = {"code": "minutes", "params": {}}
+    with pytest.raises(ValidationError):
+        schema.Prop(**{**PROP, "reasons": [reason] * 4}, dist={"kind": "poisson", "lam": 2.0})
