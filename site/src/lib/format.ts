@@ -17,5 +17,6 @@ export const peso = (n: number): string => pesos.format(n);
 export function parseDecimal(raw: string): number | null {
   const text = raw.trim().replace(',', '.');
   const n = Number(text);
-  return text && Number.isFinite(n) ? n : null;
+  // Number() also reads "0x10" and "0b11", which nobody means as odds or pesos.
+  return /^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i.test(text) && Number.isFinite(n) ? n : null;
 }

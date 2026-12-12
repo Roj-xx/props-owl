@@ -2,10 +2,26 @@ import type { Leg } from './odds';
 
 const KEY = 'propsowl.slip.v1';
 
+// Storage is user-editable, and an older build may have written another shape.
+function isLeg(value: unknown): value is Leg {
+  const l = value as Record<string, unknown> | null;
+  const within = (v: unknown, ok: (n: number) => boolean) => v === null || (typeof v === 'number' && Number.isFinite(v) && ok(v));
+  return (
+    typeof l?.id === 'string' &&
+    typeof l.label === 'string' &&
+    typeof l.eventId === 'string' &&
+    within(l.odds, (n) => n > 1) &&
+    within(l.prob, (n) => n >= 0 && n <= 1) &&
+    (l.oddsAt == null || typeof l.oddsAt === 'string')
+  );
+}
+
 export function loadSlip(): Leg[] {
   try {
     const legs: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]');
-    return Array.isArray(legs) && legs.every((l) => typeof l?.id === 'string') ? (legs as Leg[]) : [];
+    if (!Array.isArray(legs)) return [];
+    const seen = new Set<string>();
+    return legs.filter(isLeg).filter((l) => !seen.has(l.id) && !!seen.add(l.id));
   } catch {
     return [];
   }

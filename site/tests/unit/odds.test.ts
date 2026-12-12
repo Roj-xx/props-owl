@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { parseDecimal } from '../../src/lib/format';
 import { computeSlip, parseOdds, parseStake, type BetType, type Leg, type SlipResult } from '../../src/lib/odds';
 
 const legs = (odds: (number | null)[], probs: (number | null)[] = [], events: string[] = []): Leg[] =>
@@ -20,6 +21,14 @@ describe('parseOdds / parseStake', () => {
     expect(parseStake('-5')).toEqual(error('too_low'));
     expect(parseStake('0')).toEqual(error('too_low'));
     expect(parseStake('1000001')).toEqual(error('too_high'));
+  });
+
+  it('rejects hex, binary and octal', () => {
+    for (const raw of ['0x10', '0b11', '0o17', 'Infinity']) {
+      expect(parseDecimal(raw), raw).toBeNull();
+      expect(parseOdds(raw), raw).toEqual({ ok: false, error: 'invalid' });
+      expect(parseStake(raw), raw).toEqual({ ok: false, error: 'invalid' });
+    }
   });
 
   it('reads grouped commas in a stake as thousands, but not in odds', () => {

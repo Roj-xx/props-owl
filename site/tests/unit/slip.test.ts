@@ -28,6 +28,27 @@ describe('slip', () => {
     }
   });
 
+  it('drops bad legs and repeated ids, keeping the rest', () => {
+    const good = { ...leg('a'), odds: 1.5, prob: 0, oddsAt: '2026-12-13T13:07:00Z' };
+    const also = { ...leg('b'), prob: 1, oddsAt: null };
+    const bad = [
+      null,
+      { ...leg('c'), id: 1 },
+      { ...leg('d'), label: null },
+      { ...leg('e'), eventId: undefined },
+      { ...leg('f'), odds: 1 },
+      { ...leg('g'), odds: '2' },
+      { ...leg('h'), prob: 1.01 },
+      { ...leg('i'), prob: -0.1 },
+      { ...leg('j'), prob: undefined },
+      { ...leg('k'), oddsAt: 5 },
+    ];
+    store.set(KEY, JSON.stringify([good, ...bad, { ...good, odds: 3 }, also]).replace('"prob":1.01', '"prob":1e999'));
+    expect(loadSlip()).toEqual([good, also]);
+    store.set(KEY, '[{"id":"x","label":"x","eventId":"e","odds":1e999,"prob":null}]');
+    expect(loadSlip()).toEqual([]);
+  });
+
   it('keeps one of a leg added twice and reports the count', () => {
     addLeg(leg('a'));
     addLeg(leg('a'));
