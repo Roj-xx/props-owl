@@ -26,7 +26,7 @@ test('Donate opens a dialog with the QR', async ({ page }) => {
   const img = page.locator('dialog[open] img');
   await expect(img).toBeVisible();
   await expect(img).toHaveAttribute('alt', /donation/);
-  expect(await img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   await page.keyboard.press('Escape');
   await expect(page.locator('dialog[open]')).toHaveCount(0);
 });

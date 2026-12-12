@@ -5,7 +5,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
 <dialog id="donate" closedby="any" aria-labelledby="donate-title">
-  <h2 id="donate-title">{t(lang, 'donate.title')}</h2>
+  <h1 id="donate-title">{t(lang, 'donate.title')}</h1>
   <img src="/donate-qr.png" alt={t(lang, 'donate.alt')} width="320" height="320" loading="lazy" />
   <form method="dialog"><button class="btn" autofocus>{t(lang, 'donate.close')}</button></form>
 </dialog>

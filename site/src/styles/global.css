@@ -58,6 +58,7 @@ a { color: var(--c-accent); }
 .badge[hidden] { display: none; }
 
 dialog { width: min(22rem, calc(100vw - 2 * var(--s-4))); padding: var(--s-4); background: var(--c-surface); color: var(--c-text); border: 1px solid var(--c-line); border-radius: var(--r-md); text-align: center; }
+dialog h1 { font-size: var(--fs-lg); }
 dialog img { display: block; width: 100%; height: auto; margin-bottom: var(--s-3); }
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { background: rgb(0 0 0 / .6); overflow: hidden; overscroll-behavior: contain; }
