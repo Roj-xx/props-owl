@@ -1,0 +1,10 @@
+---
+import { t, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const sports = ['all', 'nba', 'football', 'dota2', 'mlbb'];
+---
+<div class="chips" role="group" aria-label={t(lang, 'chips.label')}>
+  {sports.map((s) => <button type="button" class="btn" data-sport-button={s} aria-pressed={s === 'all' ? 'true' : 'false'}>{t(lang, `sport.${s}`)}</button>)}
+</div>

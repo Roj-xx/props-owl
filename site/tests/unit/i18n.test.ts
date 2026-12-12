@@ -41,21 +41,16 @@ describe('i18n', () => {
     }
   });
 
-  it('shows the market edge as a percentage', () => {
-    expect(reasonText('en', { code: 'market_value', params: { edge: 0.09 } })).toContain('9%');
-    expect(reasonText('en', { code: 'market_value', params: { edge_pct: 9 } })).toContain('9%');
-  });
-
-  // Param shapes from the plan's Task 7, which differ from the sample data.
-  it('names the team when the job sends one', () => {
-    const planned: Reason[] = [
+  it('fills each reason from the params the job sends', () => {
+    const reasons: Reason[] = [
       { code: 'form_last10', params: { team: 'Celtics', wins: 8, n: 10 } },
       { code: 'home_advantage', params: { team: 'Celtics' } },
       { code: 'rating_edge', params: { team: 'Celtics', diff: 112 } },
+      { code: 'market_value', params: { edge_pct: 9 } },
     ];
     for (const lang of ['en', 'tl'] as const) {
-      for (const r of planned) {
-        expect(reasonText(lang, r)).toContain('Celtics');
+      for (const r of reasons) {
+        expect(reasonText(lang, r)).toContain(String(r.params.team ?? '9%'));
         expect(reasonText(lang, r)).not.toMatch(/\{|reason\./);
       }
     }

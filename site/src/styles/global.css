@@ -63,6 +63,43 @@ dialog img { display: block; width: 100%; height: auto; margin-bottom: var(--s-3
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { background: rgb(0 0 0 / .6); overflow: hidden; overscroll-behavior: contain; }
 
+.banner { margin: 0 0 var(--s-3); padding: var(--s-2) var(--s-3); color: var(--c-muted); font-size: var(--fs-xs); border: 1px solid var(--c-line); border-radius: var(--r-sm); }
+.banner.stale { background: var(--c-surface); color: var(--c-lost); border-left: 4px solid var(--c-lost); font-size: var(--fs-sm); font-weight: 600; }
+
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); margin-bottom: var(--s-3); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-4); }
+.chips .btn { border-radius: var(--r-sm); padding-inline: var(--s-3); }
+.btn[aria-pressed="true"] { background: var(--c-surface); border-width: 2px; }
+.seg .btn:not([aria-pressed="true"]), .chips .btn:not([aria-pressed="true"]) { color: var(--c-muted); border-color: var(--c-line); }
+/* An author display value would otherwise beat the hidden attribute. */
+[hidden] { display: none !important; }
+
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+.pick { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+.pick :is(h2, p, ul) { margin: 0; }
+.spread { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-1) var(--s-3); }
+.muted { color: var(--c-muted); font-size: var(--fs-sm); }
+.meta-line { color: var(--c-muted); font-size: var(--fs-xs); }
+.conf { padding: 2px var(--s-2); color: var(--c-accent); border: 1px solid currentColor; border-radius: var(--r-sm); font-size: var(--fs-xs); }
+.match-link { display: flex; align-items: center; min-height: 44px; color: var(--c-text); font-size: var(--fs-sm); }
+.pick .selection { min-width: 0; font-size: var(--fs-xl); }
+.pct { margin-left: auto; font: 700 var(--fs-2xl)/1.15 var(--font-head); }
+.tag { color: var(--c-accent); font-weight: 600; }
+.reasons { padding-left: var(--s-4); color: var(--c-muted); font-size: var(--fs-sm); }
+
+.rows { margin: 0; padding: 0; list-style: none; }
+.prop-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 44px; padding-block: var(--s-2); color: var(--c-text); font-size: var(--fs-sm); text-decoration: none; border-bottom: 1px solid var(--c-line); }
+.prop-row > :first-child { min-width: 0; }
+.prop-row strong { flex: none; margin-left: auto; font-weight: 600; }
+
+.empty { padding-block: var(--s-6); color: var(--c-muted); text-align: center; }
+
+/* Both labels share one cell, so the button keeps its size while they swap. */
+.add { display: grid; place-items: center; width: 100%; }
+.add span { grid-area: 1 / 1; }
+.add .add-done, .add.added .add-label { visibility: hidden; opacity: 0; }
+.add.added .add-done { visibility: visible; opacity: 1; }
+
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { background: var(--c-surface); }
   .tabbar a:hover { color: var(--c-text); }

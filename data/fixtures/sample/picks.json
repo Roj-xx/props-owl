@@ -22,19 +22,20 @@
         {
           "code": "rating_edge",
           "params": {
+            "team": "Boston Celtics",
             "diff": 112
           }
         },
         {
           "code": "home_advantage",
           "params": {
-            "points": 60
+            "team": "Boston Celtics"
           }
         },
         {
           "code": "market_value",
           "params": {
-            "edge": 0.09
+            "edge_pct": 9
           }
         }
       ]
@@ -59,9 +60,9 @@
       "value": false,
       "reasons": [
         {
-          "code": "form_last10",
+          "code": "recent_avg",
           "params": {
-            "avg_total": 231.4
+            "avg": 231.4
           }
         }
       ]
@@ -88,7 +89,9 @@
         {
           "code": "form_last10",
           "params": {
-            "games_with_btts": 7
+            "team": "Arsenal",
+            "wins": 7,
+            "n": 10
           }
         }
       ]
@@ -115,6 +118,7 @@
         {
           "code": "rating_edge",
           "params": {
+            "team": "Blacklist International",
             "diff": 35
           }
         }
@@ -142,7 +146,9 @@
         {
           "code": "form_last10",
           "params": {
-            "wins": 7
+            "team": "Team Spirit",
+            "wins": 7,
+            "n": 10
           }
         }
       ]

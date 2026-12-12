@@ -21,3 +21,25 @@ const tabs = ['picks', 'builder', 'guides', 'record'] as const;
     ))}
   </ul>
 </nav>
+
+<script>
+  import { loadSlip } from '../lib/slip';
+
+  const badge = document.querySelector<HTMLElement>('[data-slip-count]')!;
+  function show(count: number) {
+    badge.textContent = String(count);
+    badge.hidden = count === 0;
+  }
+  const refresh = () => show(loadSlip().length);
+  refresh();
+  window.addEventListener('pageshow', refresh);
+  window.addEventListener('storage', refresh);
+  window.addEventListener('slip:change', (event) => {
+    const { count } = (event as CustomEvent<{ count: number }>).detail;
+    const grew = count > Number(badge.textContent);
+    show(count);
+    if (grew && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      badge.animate({ transform: ['scale(1)', 'scale(1.2)', 'scale(1)'] }, { duration: 300, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    }
+  });
+</script>

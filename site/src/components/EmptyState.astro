@@ -1,0 +1,10 @@
+---
+import Owl from './Owl.astro';
+
+interface Props { text: string; hidden?: boolean }
+const { text, hidden = false } = Astro.props;
+---
+<div class="empty" hidden={hidden}>
+  <Owl size={64} />
+  <p class="num">{text}</p>
+</div>

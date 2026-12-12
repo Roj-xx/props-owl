@@ -12,6 +12,10 @@
     animation-delay: calc(min(var(--i, 0), 5) * 40ms);
   }
 
+  /* Cards that filters hide and show again must not enter a second time. */
+  .settled .card { animation: none; }
+  .add span { transition: opacity var(--dur-fast) var(--ease-out), visibility var(--dur-fast); }
+
   .btn { transition: transform var(--dur-fast) var(--ease-out); }
   .btn:active { transform: scale(0.97); }
 

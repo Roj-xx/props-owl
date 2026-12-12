@@ -34,7 +34,7 @@ test('Donate opens a dialog with the QR', async ({ page }) => {
 test('Tab reaches every tab with visible focus', async ({ page }) => {
   await page.goto('/');
   const seen = new Set<string>();
-  for (let i = 0; i < 20 && seen.size < 4; i++) {
+  for (let i = 0; i < 60 && seen.size < 4; i++) {
     await page.keyboard.press('Tab');
     const focused = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement;
@@ -101,6 +101,7 @@ test('fonts load and digits are tabular', async ({ page }) => {
 
 test('tap targets are at least 44px and nothing overflows at 320px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // a moving card measures as 43.99997px
   for (const route of ['/', '/tl/']) {
     await page.goto(route);
     for (const el of await page.locator('a:visible, button:visible').all()) {

@@ -1,0 +1,42 @@
+---
+import { formatPHT } from '../lib/format';
+import { freshness } from '../lib/freshness';
+import { t, type Lang } from '../lib/i18n';
+import type { Meta } from '../types/contract';
+
+interface Props { lang: Lang; meta: Meta }
+const { lang, meta } = Astro.props;
+const { oddsAt, statsAt, nextAt } = freshness(meta, new Date(meta.generated_at));
+const time = (iso: string | null) => (iso ? formatPHT(iso, lang, 'time') : '—');
+---
+<p class="banner num" data-lang={lang}>{t(lang, 'banner.live', { odds: time(oddsAt), stats: time(statsAt), next: time(nextAt) })}</p>
+<script type="application/json" id="meta" set:html={JSON.stringify(meta).replace(/</g, '\\u003c')} />
+
+<script>
+  import { formatPHT } from '../lib/format';
+  import { freshness } from '../lib/freshness';
+  import { t, type Lang } from '../lib/i18n';
+  import type { Meta } from '../types/contract';
+
+  const banner = document.querySelector<HTMLElement>('.banner')!;
+  const meta: Meta = JSON.parse(document.getElementById('meta')!.textContent!);
+  const lang = banner.dataset.lang as Lang;
+  const time = (iso: string | null) => (iso ? formatPHT(iso, lang, 'time') : '—');
+
+  function render() {
+    const { state, oddsAt, statsAt, nextAt, hoursSince } = freshness(meta, new Date());
+    const n = Math.floor(hoursSince);
+    banner.classList.toggle('stale', state === 'stale');
+    banner.textContent =
+      state === 'stale'
+        ? t(lang, n === 1 ? 'banner.stale_one' : 'banner.stale', { n })
+        : t(lang, 'banner.live', { odds: time(oddsAt), stats: time(statsAt), next: time(nextAt) });
+  }
+  render();
+  // A tab left open overnight must still turn red when the visitor comes back to it.
+  document.addEventListener('visibilitychange', render);
+
+  if (Date.now() - Date.parse(meta.generated_at) < 30 * 60_000) {
+    document.querySelector('.site-header .owl')?.setAttribute('data-state', 'blink');
+  }
+</script>

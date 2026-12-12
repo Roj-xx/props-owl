@@ -2,20 +2,19 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { SITE_NAME } from '../config';
 import { t, type Lang } from '../lib/i18n';
-import type { Meta } from '../types/contract';
+import { loadData } from '../lib/data';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/motion.css';
 import DonateDialog from './DonateDialog.astro';
 import Footer from './Footer.astro';
+import FreshnessBanner from './FreshnessBanner.astro';
 import Owl from './Owl.astro';
 import TabBar from './TabBar.astro';
 
 interface Props {
   lang: Lang;
   title: string;
-  /** Job metadata for the freshness banner (Task 12). */
-  meta?: Meta;
 }
 const { lang, title } = Astro.props;
 
@@ -54,7 +53,7 @@ const active = section === 'builder' || section === 'guides' || section === 'rec
       <a class="brand" href={getRelativeLocaleUrl(lang, '')}><Owl />{SITE_NAME}</a>
       <a class="lang" href={alt} hreflang={other} lang={other} data-set-lang={other}>{t(lang, 'lang.other')}</a>
     </header>
-    <div class="wrap"><slot name="banner" /></div>
+    <div class="wrap"><FreshnessBanner lang={lang} meta={loadData().meta} /></div>
     <main class="wrap"><slot /></main>
     <Footer lang={lang} />
     <TabBar lang={lang} active={active} />
