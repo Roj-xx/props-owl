@@ -9,3 +9,5 @@ Spec: `docs/2026-12-13-betting-assistant-design.md` · Plan: `docs/superpowers/p
     uv run --project pipeline pytest -q
     npm --prefix site run test:unit
     npm --prefix site run test:e2e
+
+Graph: `graphify query|explain|path`, `graphify update .` to rebuild.
