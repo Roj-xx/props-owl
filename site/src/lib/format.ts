@@ -1,0 +1,21 @@
+import type { Lang } from './i18n';
+
+const locales: Record<Lang, string> = { en: 'en-US', tl: 'fil-PH' };
+const day: Intl.DateTimeFormatOptions = { weekday: 'short', month: 'short', day: 'numeric' };
+const time: Intl.DateTimeFormatOptions = { hour: 'numeric', minute: '2-digit', hour12: true };
+const styles = { day, time, datetime: { ...day, ...time } };
+const pesos = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' });
+
+export function formatPHT(iso: string, lang: Lang, style: 'datetime' | 'time' | 'day'): string {
+  const text = new Intl.DateTimeFormat(locales[lang], { ...styles[style], timeZone: 'Asia/Manila' }).format(new Date(iso));
+  // ICU puts a narrow no-break space before AM/PM, and which versions do differs between Node and browsers.
+  return text.replace(/ /g, ' ');
+}
+
+export const peso = (n: number): string => pesos.format(n);
+
+export function parseDecimal(raw: string): number | null {
+  const text = raw.trim().replace(',', '.');
+  const n = Number(text);
+  return text && Number.isFinite(n) ? n : null;
+}
