@@ -22,6 +22,15 @@ describe('parseOdds / parseStake', () => {
     expect(parseStake('1000001')).toEqual(error('too_high'));
   });
 
+  it('reads grouped commas in a stake as thousands, but not in odds', () => {
+    expect(parseStake('1,000')).toEqual({ ok: true, value: 1000 });
+    expect(parseStake(' 12,345.50 ')).toEqual({ ok: true, value: 12345.5 });
+    expect(parseStake('1,000,000')).toEqual({ ok: true, value: 1000000 });
+    expect(parseStake('1,5')).toEqual({ ok: true, value: 1.5 });
+    expect(parseStake('1,0000')).toEqual({ ok: true, value: 1 });
+    expect(parseOdds('1,850')).toEqual({ ok: true, value: 1.85 });
+  });
+
   it('accepts the range edges and a comma', () => {
     expect(parseOdds('1000')).toEqual({ ok: true, value: 1000 });
     expect(parseOdds(' 1,85 ')).toEqual({ ok: true, value: 1.85 });

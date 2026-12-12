@@ -33,7 +33,9 @@ function parseAbove(raw: string, floor: number, max: number): Parsed {
   return { ok: true, value };
 }
 export const parseOdds = (raw: string): Parsed => parseAbove(raw, 1, 1000);
-export const parseStake = (raw: string): Parsed => parseAbove(raw, 0, 1_000_000);
+// "1,000" is a thousand pesos; any other comma is a decimal separator.
+export const parseStake = (raw: string): Parsed =>
+  parseAbove(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(raw.trim()) ? raw.replaceAll(',', '') : raw, 0, 1_000_000);
 
 // `sizes`: how many legs each bet of the type combines, given n legs.
 const rules: Record<BetType, { need: number; exact?: boolean; minWins?: number; sizes: (n: number) => number[] }> = {
