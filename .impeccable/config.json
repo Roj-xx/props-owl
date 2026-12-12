@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "graphify-out/graph.html"
+        ],
+        "createdAt": "2026-12-12T20:30:29.021Z",
+        "reason": "agent: third-party graphify-generated graph viewer, not PropsOwl UI"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "graphify-out/graph.html"
+        ],
+        "createdAt": "2026-12-12T20:30:29.160Z",
+        "reason": "agent: third-party graphify-generated graph viewer, not PropsOwl UI"
+      }
+    ]
+  }
+}

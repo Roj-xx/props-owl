@@ -9,3 +9,4 @@ __pycache__/
 .pytest_cache/
 graphify-out/cache/
 .superpowers/
+graphify-out/graph.html
