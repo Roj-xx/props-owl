@@ -1,0 +1,68 @@
+@font-face { font-family: 'Public Sans'; font-weight: 400; font-display: swap; src: url('/fonts/public-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Public Sans'; font-weight: 600; font-display: swap; src: url('/fonts/public-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 700; font-display: swap; src: url('/fonts/schibsted-grotesk-latin-700-normal.woff2') format('woff2'); }
+
+/* Arial resized to each web font's measured width and line metrics, so the swap does not shift layout. */
+@font-face { font-family: 'Public Sans Fallback'; font-weight: 400; src: local('Arial'); size-adjust: 102.4%; ascent-override: 92.8%; descent-override: 22%; line-gap-override: 0%; }
+@font-face { font-family: 'Public Sans Fallback'; font-weight: 600; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 97.6%; ascent-override: 97.3%; descent-override: 23.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Schibsted Grotesk Fallback'; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 100.2%; ascent-override: 97.5%; descent-override: 25.7%; line-gap-override: 0%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-bottom: var(--tabbar-h); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding-bottom: var(--tabbar-h);
+  background: var(--c-bg);
+  color: var(--c-text);
+  font: 400 var(--fs-md)/1.45 var(--font-ui);
+  font-synthesis: none;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3 { font-family: var(--font-head); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+h1 { font-size: var(--fs-xl); }
+h2 { font-size: var(--fs-lg); }
+a { color: var(--c-accent); }
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.wrap { max-width: 40rem; margin-inline: auto; padding-inline: var(--s-4); }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding-block: var(--s-2); }
+.brand, .lang, .tap { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.brand { gap: var(--s-2); color: var(--c-text); font: 700 var(--fs-lg) var(--font-head); text-decoration: none; }
+.lang { font-size: var(--fs-sm); }
+
+.card { padding: var(--s-4); background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-md); }
+.btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4);
+  background: transparent;
+  color: var(--c-accent);
+  border: 1px solid var(--c-accent);
+  border-radius: var(--r-md);
+  font: 600 var(--fs-sm) var(--font-ui);
+  cursor: pointer;
+}
+
+.site-footer { padding-block: var(--s-6) var(--s-5); color: var(--c-muted); font-size: var(--fs-sm); text-align: center; }
+.site-footer p { margin: 0 0 var(--s-2); }
+
+.tabbar { position: fixed; inset: auto 0 0 0; z-index: 1; padding-bottom: env(safe-area-inset-bottom); background: var(--c-surface); border-top: 1px solid var(--c-line); }
+.tabbar ul { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 40rem; margin: 0 auto; padding: 0; list-style: none; }
+.tabbar a { position: relative; display: flex; align-items: center; justify-content: center; height: 55px; color: var(--c-muted); font-size: var(--fs-sm); text-decoration: none; }
+.tabbar a:focus-visible { outline-offset: -4px; }
+.tabbar a[aria-current="page"] { color: var(--c-accent); font-weight: 600; }
+.badge { position: absolute; top: 4px; right: 12%; min-width: 1.25rem; padding-inline: var(--s-1); border-radius: var(--r-pill); background: var(--c-accent-fill); color: var(--c-on-accent); font-size: var(--fs-xs); font-weight: 600; text-align: center; }
+.badge[hidden] { display: none; }
+
+dialog { width: min(22rem, calc(100vw - 2 * var(--s-4))); padding: var(--s-4); background: var(--c-surface); color: var(--c-text); border: 1px solid var(--c-line); border-radius: var(--r-md); text-align: center; }
+dialog img { display: block; width: 100%; height: auto; margin-bottom: var(--s-3); }
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop { background: rgb(0 0 0 / .6); overflow: hidden; overscroll-behavior: contain; }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--c-surface); }
+  .tabbar a:hover { color: var(--c-text); }
+}

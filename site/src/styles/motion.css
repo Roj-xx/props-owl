@@ -1,0 +1,27 @@
+/* All motion lives inside this query: reduced motion means none at all. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: var(--dur-fast);
+    animation-timing-function: var(--ease-out);
+  }
+
+  /* Stagger with style="--i: n" on each card; capped at the 6th. */
+  .card {
+    animation: card-enter var(--dur-base) var(--ease-out) both;
+    animation-delay: calc(min(var(--i, 0), 5) * 40ms);
+  }
+
+  .btn { transition: transform var(--dur-fast) var(--ease-out); }
+  .btn:active { transform: scale(0.97); }
+
+  .owl[data-state="blink"] :is(.owl-eyes, .owl-pupils) {
+    transform-origin: center 15px;
+    animation: owl-blink 160ms var(--ease-in-out);
+  }
+  .owl[data-state="glance"] .owl-pupils { animation: owl-glance var(--dur-slow) var(--ease-in-out); }
+
+  @keyframes card-enter { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes owl-blink { 50% { transform: scaleY(0.1); } }
+  @keyframes owl-glance { 50% { transform: translate(1.5px, 1px); } }
+}

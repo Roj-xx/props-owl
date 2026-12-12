@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light dark;
+
+  --c-bg: #FAF7F0;
+  --c-surface: #FFFFFF;
+  --c-line: #E6E0D3;
+  --c-text: #18202F;
+  --c-muted: #586274;
+  --c-accent: #8F5B00;
+  --c-accent-fill: #F0A92E;
+  --c-on-accent: #18202F;
+  --c-won: #1C7A4A;
+  --c-lost: #B42F28;
+
+  --font-ui: 'Public Sans', 'Public Sans Fallback', sans-serif;
+  --font-head: 'Schibsted Grotesk', 'Schibsted Grotesk Fallback', sans-serif;
+  --fs-xs: .75rem;
+  --fs-sm: .875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-pill: 999px;
+  --tabbar-h: calc(56px + env(safe-area-inset-bottom));
+
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-slow: 300ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #0E1626;
+    --c-surface: #17223A;
+    --c-line: #26324D;
+    --c-text: #EEF1F6;
+    --c-muted: #9CA8BE;
+    --c-accent: #F5B83D;
+    --c-accent-fill: #F5B83D;
+    --c-on-accent: #0E1626;
+    --c-won: #4CC38A;
+    --c-lost: #F27A72;
+  }
+}

@@ -1,0 +1,112 @@
+import { expect, test } from '@playwright/test';
+
+const ROUTES = ['/', '/builder/', '/guides/', '/record/', '/tl/', '/tl/builder/', '/tl/guides/', '/tl/record/'];
+
+test('every route renders the shell with its tab marked', async ({ page }) => {
+  for (const route of ROUTES) {
+    const res = await page.goto(route);
+    expect(res?.status(), route).toBe(200);
+    await expect(page.locator('nav a[aria-current="page"]'), route).toHaveAttribute('href', route);
+    await expect(page.locator('footer'), route).toContainText('0000-TEST');
+  }
+});
+
+test('footer carries the responsible-play lines', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.locator('footer');
+  await expect(footer).toContainText('21+ only');
+  await expect(footer).toContainText('Picks are not guarantees');
+  await expect(footer).toContainText('PAGCOR 24/7 helpline');
+  await expect(footer).toContainText('0000-TEST');
+});
+
+test('Donate opens a dialog with the QR', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Donate' }).click();
+  const img = page.locator('dialog[open] img');
+  await expect(img).toBeVisible();
+  await expect(img).toHaveAttribute('alt', /donation/);
+  expect(await img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+});
+
+test('Tab reaches every tab with visible focus', async ({ page }) => {
+  await page.goto('/');
+  const seen = new Set<string>();
+  for (let i = 0; i < 20 && seen.size < 4; i++) {
+    await page.keyboard.press('Tab');
+    const focused = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement;
+      return { href: el.closest('nav') ? el.getAttribute('href') : null, outline: getComputedStyle(el).outlineStyle };
+    });
+    if (focused.href) {
+      expect(focused.outline, focused.href).not.toBe('none');
+      seen.add(focused.href);
+    }
+  }
+  expect([...seen].sort()).toEqual(['/', '/builder/', '/guides/', '/record/']);
+});
+
+test('cards animate in by default', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.card').first()).toHaveCSS('animation-name', 'card-enter');
+});
+
+test('reduced motion means no running animations', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.card').first()).toHaveCSS('animation-name', 'none');
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+test('language toggle mirrors the route and is remembered', async ({ page }) => {
+  await page.goto('/builder/');
+  await page.getByRole('link', { name: 'Taglish' }).click();
+  await expect(page).toHaveURL('/tl/builder/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tl');
+  expect(await page.evaluate(() => localStorage.getItem('propsowl.lang'))).toBe('tl');
+
+  await page.goto('/record/?a=1#x');
+  await expect(page).toHaveURL('/tl/record/?a=1#x');
+
+  await page.getByRole('link', { name: 'English' }).click();
+  await expect(page).toHaveURL('/record/');
+  await page.goto('/tl/guides/');
+  await expect(page).toHaveURL('/guides/');
+});
+
+test('fonts load and digits are tabular', async ({ page }) => {
+  await page.goto('/');
+  const widths = await page.evaluate(async () => {
+    const out: Record<string, number[]> = {};
+    for (const [weight, family] of [[400, 'Public Sans'], [600, 'Public Sans'], [700, 'Schibsted Grotesk']] as const) {
+      const loaded = await document.fonts.load(`${weight} 40px "${family}"`);
+      if (!loaded.length) throw new Error(`${family} ${weight} did not load`);
+      out[`${family} ${weight}`] = ['1111', '8888'].map((s) => {
+        const el = document.body.appendChild(document.createElement('span'));
+        el.className = 'num';
+        el.style.font = `${weight} 40px "${family}"`;
+        el.style.fontVariantNumeric = 'tabular-nums';
+        el.textContent = s;
+        const w = el.getBoundingClientRect().width;
+        el.remove();
+        return w;
+      });
+    }
+    return out;
+  });
+  for (const [font, [ones, eights]] of Object.entries(widths)) expect(ones, font).toBeCloseTo(eights!, 1);
+});
+
+test('tap targets are at least 44px and nothing overflows at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const route of ['/', '/tl/']) {
+    await page.goto(route);
+    for (const el of await page.locator('a:visible, button:visible').all()) {
+      const box = (await el.boundingBox())!;
+      expect(Math.min(box.width, box.height), await el.innerText()).toBeGreaterThanOrEqual(44);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});

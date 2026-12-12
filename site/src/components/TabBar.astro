@@ -1,0 +1,23 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  active: 'picks' | 'builder' | 'guides' | 'record';
+}
+const { lang, active } = Astro.props;
+const tabs = ['picks', 'builder', 'guides', 'record'] as const;
+---
+<nav class="tabbar" aria-label={t(lang, 'nav.label')}>
+  <ul>
+    {tabs.map((tab) => (
+      <li>
+        <a href={getRelativeLocaleUrl(lang, tab === 'picks' ? '' : tab)} aria-current={tab === active ? 'page' : undefined}>
+          {t(lang, `nav.${tab}`)}
+          {tab === 'builder' && <span class="badge num" data-slip-count hidden></span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

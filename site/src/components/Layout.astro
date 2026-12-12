@@ -1,0 +1,64 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { SITE_NAME } from '../config';
+import { t, type Lang } from '../lib/i18n';
+import type { Meta } from '../types/contract';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/motion.css';
+import DonateDialog from './DonateDialog.astro';
+import Footer from './Footer.astro';
+import Owl from './Owl.astro';
+import TabBar from './TabBar.astro';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  /** Job metadata for the freshness banner (Task 12). */
+  meta?: Meta;
+}
+const { lang, title } = Astro.props;
+
+const route = Astro.url.pathname.replace(/^\/tl(?=\/|$)/, '').replace(/^\/|\/$/g, '');
+const other: Lang = lang === 'en' ? 'tl' : 'en';
+const alt = getRelativeLocaleUrl(other, route);
+const section = route.split('/')[0];
+const active = section === 'builder' || section === 'guides' || section === 'record' ? section : 'picks';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Runs before paint: send the visitor to their stored language, and remember a new choice. -->
+    <script is:inline define:vars={{ lang, alt }}>
+      let stored;
+      try { stored = localStorage.getItem('propsowl.lang'); } catch {}
+      if ((stored === 'en' || stored === 'tl') && stored !== lang) {
+        location.replace(alt + location.search + location.hash);
+      }
+      for (const type of ['click', 'auxclick']) {
+        document.addEventListener(type, (event) => {
+          const link = event.target.closest?.('a[data-set-lang]');
+          if (link) try { localStorage.setItem('propsowl.lang', link.dataset.setLang); } catch {}
+        });
+      }
+    </script>
+    <title>{title} · {SITE_NAME}</title>
+    <meta name="description" content={t(lang, 'meta.description')} />
+    <link rel="icon" href="/owl.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href={getRelativeLocaleUrl(lang, '')}><Owl />{SITE_NAME}</a>
+      <a class="lang" href={alt} hreflang={other} lang={other} data-set-lang={other}>{t(lang, 'lang.other')}</a>
+    </header>
+    <div class="wrap"><slot name="banner" /></div>
+    <main class="wrap"><slot /></main>
+    <Footer lang={lang} />
+    <TabBar lang={lang} active={active} />
+    <DonateDialog lang={lang} />
+  </body>
+</html>

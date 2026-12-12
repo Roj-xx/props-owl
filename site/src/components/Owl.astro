@@ -1,0 +1,18 @@
+---
+// Decorative: every use sits next to text that says the same thing.
+interface Props {
+  state?: 'idle' | 'blink' | 'glance';
+  size?: number;
+}
+const { state = 'idle', size = 24 } = Astro.props;
+---
+<svg class="owl" data-state={state} width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+  <path fill="currentColor" d="M6 12V5l5.2 3.4Q16 6.6 20.8 8.4L26 5v7q2 6 0 11-4 6-10 6T6 23q-2-5 0-11Z"/>
+  <g class="owl-eyes" fill="var(--c-accent-fill)">
+    <circle cx="11.5" cy="15" r="4.5"/><circle cx="20.5" cy="15" r="4.5"/>
+  </g>
+  <g class="owl-pupils" fill="var(--c-bg)">
+    <circle cx="11.5" cy="15" r="2"/><circle cx="20.5" cy="15" r="2"/>
+  </g>
+  <path fill="var(--c-accent-fill)" d="M14.5 19.5h3L16 22.5Z"/>
+</svg>

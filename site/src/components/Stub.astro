@@ -1,0 +1,16 @@
+---
+// Placeholder page body until the page's own task replaces it.
+import { t, type Lang } from '../lib/i18n';
+import Layout from './Layout.astro';
+
+interface Props {
+  lang: Lang;
+  page: 'picks' | 'builder' | 'guides' | 'record';
+}
+const { lang, page } = Astro.props;
+const title = t(lang, `nav.${page}`);
+---
+<Layout lang={lang} title={title}>
+  <h1>{title}</h1>
+  <p class="card">{t(lang, 'stub.soon')}</p>
+</Layout>
