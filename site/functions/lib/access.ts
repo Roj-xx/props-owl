@@ -6,7 +6,9 @@ const json = (b64url: string) => JSON.parse(new TextDecoder().decode(bytes(b64ur
 
 export async function verifyAccess(request: Request, env: Env): Promise<boolean> {
   try {
-    const { ACCESS_TEAM_DOMAIN: team, ACCESS_AUD: audience } = env;
+    const { ACCESS_AUD: audience } = env;
+    // Cloudflare's own examples write the team domain with its scheme.
+    const team = env.ACCESS_TEAM_DOMAIN?.replace(/^https:\/\/|\/$/g, '');
     const token = request.headers.get('Cf-Access-Jwt-Assertion');
     if (!token || !team || !audience) return false;
     const [head, body, signature] = token.split('.');

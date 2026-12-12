@@ -108,6 +108,8 @@ describe('GET /admin/api/stats', () => {
   it('uses the server token upstream and counts sampled events', async () => {
     await get();
     for (const { init } of calls) expect((init.headers as Record<string, string>).Authorization).toBe('Bearer test-token');
+    // The body is raw SQL, so it must not claim to be JSON.
+    expect((sent(SQL)[0].headers as Record<string, string>)['Content-Type']).toBe('text/plain');
     const query = sent(SQL)[0].body as string;
     expect(query).toContain('SUM(_sample_interval)');
     expect(query).toContain('propsowl_events');

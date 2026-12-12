@@ -27,6 +27,10 @@ describe('verifyAccess', () => {
     expect(await check(await ours.token({ aud: 'test-aud' }))).toBe(true);
   });
 
+  it('accepts a team domain pasted with its scheme', async () => {
+    expect(await check(await ours.token(), { ...ACCESS_ENV, ACCESS_TEAM_DOMAIN: `https://${ACCESS_ENV.ACCESS_TEAM_DOMAIN}/` })).toBe(true);
+  });
+
   it.each<[string, () => Promise<string | null>]>([
     ['no header', async () => null],
     ['not a JWT', async () => 'nonsense'],

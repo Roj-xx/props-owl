@@ -36,10 +36,10 @@ const rumQuery = (site: boolean) => {
   }`;
 };
 
-async function upstream(env: Env, url: string, body: string): Promise<any> {
+async function upstream(env: Env, url: string, body: string, type = 'application/json'): Promise<any> {
   const response = await fetch(url, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${env.CF_API_TOKEN}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${env.CF_API_TOKEN}`, 'Content-Type': type },
     body,
   });
   if (!response.ok) throw new Error(`${url} answered ${response.status}`);
@@ -90,7 +90,7 @@ async function collect(env: Env, days: number) {
     // Column order is set by functions/api/e.ts: blob1 = event, blob3 = bet type.
     upstream(env, `${API}/accounts/${env.CF_ACCOUNT_ID}/analytics_engine/sql`,
       `SELECT blob1 AS event, blob3 AS bet_type, SUM(_sample_interval) AS n FROM propsowl_events ` +
-      `WHERE timestamp > NOW() - INTERVAL '${days}' DAY GROUP BY event, bet_type FORMAT JSON`),
+      `WHERE timestamp > NOW() - INTERVAL '${days}' DAY GROUP BY event, bet_type FORMAT JSON`, 'text/plain'),
   ]);
 
   const daily = new Map(Array.from({ length: days }, (_, i) => {
