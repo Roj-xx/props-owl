@@ -19,14 +19,16 @@ interface Props {
   /** Sent once when the page loads. */
   event?: EventName;
   sport?: Sport;
+  /** The owner's page: English only (no /tl/ mirror, so no redirect), noindex, not counted in Web Analytics. */
+  admin?: boolean;
 }
-const { lang, title, event, sport } = Astro.props;
+const { lang, title, event, sport, admin } = Astro.props;
 
 const route = Astro.url.pathname.replace(/^\/tl(?=\/|$)/, '').replace(/^\/|\/$/g, '');
 const other: Lang = lang === 'en' ? 'tl' : 'en';
 const alt = getRelativeLocaleUrl(other, route);
 const section = route.split('/')[0];
-const active = section === 'builder' || section === 'guides' || section === 'record' ? section : 'picks';
+const active = admin ? undefined : section === 'builder' || section === 'guides' || section === 'record' ? section : 'picks';
 ---
 <!doctype html>
 <html lang={lang}>
@@ -34,12 +36,13 @@ const active = section === 'builder' || section === 'guides' || section === 'rec
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    {admin && <meta name="robots" content="noindex" />}
     <!-- Runs before paint: send the visitor to their stored language, and remember a new choice. -->
-    <script is:inline define:vars={{ lang, alt }}>
+    <script is:inline define:vars={{ lang, alt: admin ? null : alt }}>
       let stored;
       try { stored = localStorage.getItem('propsowl.lang'); } catch {}
       // A 404 served at the mirrored address would otherwise reload itself for ever.
-      if ((stored === 'en' || stored === 'tl') && stored !== lang && alt !== location.pathname) {
+      if ((stored === 'en' || stored === 'tl') && stored !== lang && alt && alt !== location.pathname) {
         location.replace(alt + location.search + location.hash);
       }
       document.addEventListener('click', (event) => {
@@ -55,7 +58,7 @@ const active = section === 'builder' || section === 'guides' || section === 'rec
   <body data-event={event} data-track-sport={sport}>
     <header class="site-header wrap">
       <a class="brand" href={getRelativeLocaleUrl(lang, '')}><Owl />{SITE_NAME}</a>
-      <a class="lang" href={alt} hreflang={other} lang={other} data-set-lang={other}>{t(lang, 'lang.other')}</a>
+      {!admin && <a class="lang" href={alt} hreflang={other} lang={other} data-set-lang={other}>{t(lang, 'lang.other')}</a>}
     </header>
     <div class="wrap"><FreshnessBanner lang={lang} meta={loadData().meta} /></div>
     <main class="wrap"><slot /></main>
@@ -71,6 +74,6 @@ const active = section === 'builder' || section === 'guides' || section === 'rec
         if ((click.target as Element).closest('a[data-set-lang]')) track('lang_toggle');
       });
     </script>
-    {CF_BEACON_TOKEN && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}></script>}
+    {CF_BEACON_TOKEN && !admin && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}></script>}
   </body>
 </html>

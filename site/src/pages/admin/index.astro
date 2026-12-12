@@ -1,0 +1,225 @@
+---
+import Layout from '../../components/Layout.astro';
+import { loadData } from '../../lib/data';
+import { formatPHT } from '../../lib/format';
+import { t } from '../../lib/i18n';
+
+// Owner-only: Cloudflare Access guards /admin*. The page is static and holds no analytics itself.
+const { meta } = loadData();
+const when = (iso: string | null) => (iso ? formatPHT(iso, 'en', 'datetime') : '—');
+const tiles = [['visitors', 'Visits'], ['pageviews', 'Page views'], ['ph', 'Philippines'], ['mobile', 'Mobile']];
+---
+<Layout lang="en" title="Analytics" admin>
+  <div class="admin stack">
+    <h1>Analytics</h1>
+    <div class="seg" role="group" aria-label="Range">
+      <button type="button" class="btn" data-range="30d" aria-pressed="true">30 days</button>
+      <button type="button" class="btn" data-range="90d" aria-pressed="false">90 days</button>
+    </div>
+    <p class="meta-line" data-period aria-live="polite">Loading…</p>
+    <p class="lost" role="alert" data-error hidden>Analytics unavailable, try again later.</p>
+
+    <div class="stack" data-stats>
+      <dl class="tiles">
+        {tiles.map(([key, label]) => (
+          <div class="card"><dt class="muted">{label}</dt><dd class="big num" data-tile={key}>—</dd></div>
+        ))}
+      </dl>
+      <p class="meta-line">Visits, not unique people: Cloudflare counts without cookies. Days are Manila time.</p>
+
+      <section class="card">
+        <h2>Daily page views</h2>
+        <figure class="chart">
+          <div class="plot" role="img" data-plot></div>
+          <figcaption class="spread meta-line num"><span data-from></span><span data-peak></span><span data-to></span></figcaption>
+        </figure>
+        <details>
+          <summary class="tap">Show as table</summary>
+          <table class="num">
+            <thead><tr><th scope="col">Date</th><th scope="col">Visits</th><th scope="col">Page views</th></tr></thead>
+            <tbody data-daily></tbody>
+          </table>
+        </details>
+      </section>
+
+      <div class="lists">
+        <section class="card"><h2>Top pages</h2><ol class="rows num" data-list="pages"></ol></section>
+        <section class="card"><h2>Top referrers</h2><ol class="rows num" data-list="referrers"></ol></section>
+        <section class="card">
+          <h2>Builder use</h2>
+          <ul class="rows num">
+            <li class="prop-row"><span>Picks added</span><strong data-event="add_to_builder">—</strong></li>
+            <li class="prop-row"><span>Bet type changes</span><strong data-event="bet_type">—</strong></li>
+            <li class="prop-row"><span>Most chosen type</span><strong data-top-bet>—</strong></li>
+          </ul>
+        </section>
+        <section class="card">
+          <h2>Donations</h2>
+          <ul class="rows num"><li class="prop-row"><span>Donate clicks</span><strong data-event="donate_click">—</strong></li></ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="card" data-health>
+      <h2>Data health</h2>
+      <table class="num">
+        <thead><tr><th scope="col">Sport</th><th scope="col">Odds (PHT)</th><th scope="col">Stats (PHT)</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          {Object.entries(meta.sports).map(([sport, s]) => (
+            <tr><th scope="row">{t('en', `sport.${sport}`)}</th><td>{when(s.odds_updated_at)}</td><td>{when(s.stats_updated_at)}</td><td>{s.status.replaceAll('_', ' ')}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="muted">Odds credits remaining: <strong class="num">{meta.odds_credits_remaining ?? 'unknown'}</strong> (as of {when(meta.generated_at)} PHT)</p>
+    </section>
+
+    <div class="seg">
+      <button type="button" class="btn" data-csv disabled>Export CSV</button>
+      <button type="button" class="btn" data-print>Print summary</button>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { t } from '../../lib/i18n';
+
+  type Stats = {
+    range: string;
+    visitors_daily: { date: string; visitors: number; pageviews: number }[];
+    totals: { visitors: number; pageviews: number };
+    share_ph: number;
+    share_mobile: number;
+    top_pages: { path: string; views: number }[];
+    top_referrers: { host: string; visits: number }[];
+    events: Record<string, number>;
+    top_bet_type: string | null;
+  };
+
+  const $ = <T extends Element = HTMLElement>(selector: string) => document.querySelector<T & HTMLElement>(selector)!;
+  const num = (n: number) => n.toLocaleString('en');
+  const pct = (n: number) => `${Math.round(n * 100)}%`;
+  // textContent only: paths and referrer hosts are whatever visitors sent.
+  function el(tag: string, text = '', className = '') {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    node.className = className;
+    return node;
+  }
+
+  let shown: Stats | undefined;
+  let latest = 0;
+
+  function ranked(name: string, rows: [string, number][]) {
+    $(`[data-list="${name}"]`).replaceChildren(
+      ...(rows.length
+        ? rows.map(([label, n]) => {
+            const item = el('li', '', 'prop-row');
+            item.append(el('span', label), el('strong', num(n)));
+            return item;
+          })
+        : [el('li', 'None yet', 'muted')]),
+    );
+  }
+
+  function render(s: Stats) {
+    const days = s.visitors_daily;
+    const peak = Math.max(1, ...days.map((d) => d.pageviews));
+    $('[data-tile="visitors"]').textContent = num(s.totals.visitors);
+    $('[data-tile="pageviews"]').textContent = num(s.totals.pageviews);
+    $('[data-tile="ph"]').textContent = pct(s.share_ph);
+    $('[data-tile="mobile"]').textContent = pct(s.share_mobile);
+    $('[data-period]').textContent = `Last ${days.length} days`;
+    $('[data-from]').textContent = days[0].date;
+    $('[data-to]').textContent = days[days.length - 1].date;
+    $('[data-peak]').textContent = `Peak ${num(Math.max(...days.map((d) => d.pageviews)))}`;
+    $('[data-plot]').setAttribute('aria-label', `Page views per day, last ${days.length} days. The table below lists each day.`);
+    $('[data-plot]').replaceChildren(
+      ...days.map((d) => {
+        const col = el('div', '', 'col');
+        col.title = `${d.date}: ${num(d.pageviews)} page views, ${num(d.visitors)} visits`;
+        const bar = el('div', '', 'bar over');
+        bar.style.height = `${(d.pageviews / peak) * 100}%`;
+        col.append(bar);
+        return col;
+      }),
+    );
+    $('[data-daily]').replaceChildren(
+      ...days.map((d) => {
+        const row = el('tr');
+        row.append(el('td', d.date), el('td', num(d.visitors)), el('td', num(d.pageviews)));
+        return row;
+      }),
+    );
+    ranked('pages', s.top_pages.map((p) => [p.path, p.views]));
+    ranked('referrers', s.top_referrers.map((r) => [r.host, r.visits]));
+    for (const node of document.querySelectorAll<HTMLElement>('[data-event]')) {
+      if (node.dataset.event! in s.events) node.textContent = num(s.events[node.dataset.event!]);
+    }
+    $('[data-top-bet]').textContent = s.top_bet_type ? t('en', `bet.${s.top_bet_type}`) : 'None yet';
+  }
+
+  async function load(range: string) {
+    const request = ++latest;
+    for (const button of document.querySelectorAll<HTMLElement>('[data-range]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.range === range));
+    }
+    let stats: Stats | undefined;
+    try {
+      const response = await fetch(`/admin/api/stats?range=${range}`);
+      if (response.ok) stats = await response.json();
+    } catch {
+      // Offline, or an expired Access session redirecting to its login page.
+    }
+    // A slower answer for the other range must not overwrite this one.
+    if (request !== latest) return;
+    shown = stats;
+    if (stats) render(stats);
+    else $('[data-period]').textContent = '';
+    $('[data-stats]').hidden = !stats;
+    $('[data-error]').hidden = !!stats;
+    $<HTMLButtonElement>('[data-csv]').disabled = !stats;
+  }
+
+  for (const button of document.querySelectorAll<HTMLElement>('[data-range]')) {
+    button.addEventListener('click', () => load(button.dataset.range!));
+  }
+  $('[data-print]').addEventListener('click', () => print());
+  $('[data-csv]').addEventListener('click', () => {
+    if (!shown) return;
+    const csv = ['date,visitors,pageviews', ...shown.visitors_daily.map((d) => `${d.date},${d.visitors},${d.pageviews}`)].join('\n');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([csv + '\n'], { type: 'text/csv' }));
+    link.download = `propsowl-${shown.range}.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+  load('30d');
+</script>
+
+<style is:global>
+  /* Global because the script builds rows and bars, which scoped styles would miss. */
+  .admin :is(h1, h2) { margin: 0 0 var(--s-2); }
+  .admin .seg { margin: 0; }
+  .admin .btn:disabled { opacity: 0.5; cursor: default; }
+  .admin .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin: 0; }
+  .admin .tiles dd { margin: 0; }
+  .admin .lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .admin .plot { gap: 1px; }
+  .admin .bar { border-radius: 2px 2px 0 0; }
+  .admin table { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); text-align: left; overflow-wrap: normal; }
+  .admin :is(th, td) { padding: var(--s-1) var(--s-2) var(--s-1) 0; border-bottom: 1px solid var(--c-line); vertical-align: top; }
+
+  @media print {
+    @page { margin: 10mm; }
+    /* Paper is white: without this, dark mode prints pale text. */
+    :root:has(.admin) { --c-bg: #fff; --c-surface: #fff; --c-line: #ccc; --c-text: #000; --c-muted: #444; --c-accent: #000; --c-lost: #000; }
+    body { padding: 0; font-size: 11px; }
+    .site-header, .banner, .site-footer, .tabbar, dialog, .admin :is(.seg, details) { display: none !important; }
+    .admin.stack, .admin .stack { gap: var(--s-2); }
+    .admin .card { padding: var(--s-2); break-inside: avoid; }
+    .admin .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .admin .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+    .admin .plot { height: 5rem; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .admin .prop-row { min-height: 0; padding-block: 1px; font-size: 11px; }
+  }
+</style>

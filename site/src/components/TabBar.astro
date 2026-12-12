@@ -4,7 +4,7 @@ import { t, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
-  active: 'picks' | 'builder' | 'guides' | 'record';
+  active?: 'picks' | 'builder' | 'guides' | 'record';
 }
 const { lang, active } = Astro.props;
 const tabs = ['picks', 'builder', 'guides', 'record'] as const;
