@@ -128,3 +128,16 @@ test('opening the language toggle in a new tab does not change the stored langua
   await page.getByRole('link', { name: 'Taglish' }).click({ button: 'middle' });
   expect(await page.evaluate(() => localStorage.getItem('propsowl.lang'))).toBeNull();
 });
+
+test('a tab left open turns stale by itself, and the change is announced', async ({ page }) => {
+  // The sample data is generated at 15:07Z with the next refresh due at 16:07Z.
+  await page.clock.install({ time: new Date('2026-12-13T15:10:00Z') });
+  await page.goto('/');
+  const banner = page.locator('.banner');
+  await expect(banner).toHaveAttribute('aria-live', 'polite');
+  await expect(banner).not.toHaveClass(/stale/);
+  await page.clock.setSystemTime(new Date('2026-12-13T18:00:00Z'));
+  await page.clock.runFor(60_000); // no reload, no visibilitychange
+  await expect(banner).toHaveClass(/stale/);
+  await expect(banner).toContainText('Outdated');
+});

@@ -9,7 +9,7 @@ const { lang, meta } = Astro.props;
 const { oddsAt, statsAt, nextAt } = freshness(meta, new Date(meta.generated_at));
 const time = (iso: string | null) => (iso ? formatPHT(iso, lang, 'time') : '—');
 ---
-<p class="banner num" data-lang={lang}>{t(lang, 'banner.live', { odds: time(oddsAt), stats: time(statsAt), next: time(nextAt) })}</p>
+<p class="banner num" data-lang={lang} aria-live="polite">{t(lang, 'banner.live', { odds: time(oddsAt), stats: time(statsAt), next: time(nextAt) })}</p>
 <script type="application/json" id="meta" set:html={JSON.stringify(meta).replace(/</g, '\\u003c')} />
 
 <script>
@@ -27,14 +27,17 @@ const time = (iso: string | null) => (iso ? formatPHT(iso, lang, 'time') : '—'
     const { state, oddsAt, statsAt, nextAt, hoursSince } = freshness(meta, new Date());
     const n = Math.floor(hoursSince);
     banner.classList.toggle('stale', state === 'stale');
-    banner.textContent =
+    const text =
       state === 'stale'
         ? t(lang, n === 1 ? 'banner.stale_one' : 'banner.stale', { n })
         : t(lang, 'banner.live', { odds: time(oddsAt), stats: time(statsAt), next: time(nextAt) });
+    // Rewriting the same words would have a screen reader repeat them every minute.
+    if (banner.textContent !== text) banner.textContent = text;
   }
   render();
   // A tab left open overnight must still turn red when the visitor comes back to it.
   document.addEventListener('visibilitychange', render);
+  setInterval(render, 60_000);
 
   if (Date.now() - Date.parse(meta.generated_at) < 30 * 60_000) {
     document.querySelector('.site-header .owl')?.setAttribute('data-state', 'blink');
