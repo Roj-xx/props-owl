@@ -12,7 +12,7 @@ Ang single ay isang taya sa isang pick. Kapag nanalo ang pick, ang bayad sa iyo 
 
 ## Ano ang sinasabi ng odds
 
-Ang odds na 1.80 ay katumbas ng humigit-kumulang 56% chance (1 divided by 1.80), at kasama na roon ang kita ng bookmaker. Ang pick na 70% ang chance ay talo pa rin nang 3 sa 10 beses.
+Ang odds na 1.80 ay katumbas ng mga 56% chance (1 divided by 1.80), at kasama na roon ang kita ng bookmaker. Ang pick na 70% ang chance ay talo pa rin nang 3 sa 10 beses.
 
 ## Sa builder
 

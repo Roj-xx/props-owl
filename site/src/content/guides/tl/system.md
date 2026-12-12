@@ -16,7 +16,7 @@ Kung 1.50, 1.60 at 1.80 ang odds:
 - Ang unang dalawa lang ang panalo: ₱240. Mas maliit ito sa ₱300 na binayad mo.
 - Isa lang ang panalo: wala.
 
-Kung tig-70% ang bawat pick, 78% ang chance na dalawa o higit ang manalo. Ang may tumama ay hindi ibig sabihing kumita ka.
+Kung tig-70% ang bawat pick, 78% ang chance na dalawa o higit ang manalo. Kahit may tumama, hindi ibig sabihing kumita ka.
 
 ## Trixie
 

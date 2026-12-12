@@ -8,7 +8,7 @@ Para lang sa 21 pataas ang pagtaya. Libangan itong may gastos, hindi paraan para
 
 ## Bago tumaya
 
-- Itakda kung magkano ang kaya mong ipatalo ngayong buwan, at doon ka huminto.
+- Itakda kung magkano ang kaya mong matalo ngayong buwan, at doon ka huminto.
 - Huwag itaya ang perang pang-pagkain, upa, bills, pang-eskwela o pambayad-utang.
 - Huwag habulin ang talo gamit ang mas malaking taya.
 - Huwag tumaya kapag lasing, galit o desperado.
