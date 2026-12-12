@@ -1,0 +1,146 @@
+{
+  "$defs": {
+    "RecordItem": {
+      "properties": {
+        "pick_id": {
+          "title": "Pick Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "pick",
+            "prop"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "sport": {
+          "enum": [
+            "nba",
+            "football",
+            "dota2",
+            "mlbb"
+          ],
+          "title": "Sport",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "starts_at": {
+          "format": "date-time",
+          "title": "Starts At",
+          "type": "string"
+        },
+        "odds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Odds"
+        },
+        "result": {
+          "enum": [
+            "won",
+            "lost",
+            "void",
+            "pending"
+          ],
+          "title": "Result",
+          "type": "string"
+        },
+        "profit_100": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Profit 100"
+        }
+      },
+      "required": [
+        "pick_id",
+        "kind",
+        "sport",
+        "label",
+        "starts_at",
+        "odds",
+        "result",
+        "profit_100"
+      ],
+      "title": "RecordItem",
+      "type": "object"
+    },
+    "RecordSummary": {
+      "properties": {
+        "picks": {
+          "title": "Picks",
+          "type": "integer"
+        },
+        "won": {
+          "title": "Won",
+          "type": "integer"
+        },
+        "lost": {
+          "title": "Lost",
+          "type": "integer"
+        },
+        "void": {
+          "title": "Void",
+          "type": "integer"
+        },
+        "hit_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hit Rate"
+        },
+        "profit_100": {
+          "title": "Profit 100",
+          "type": "number"
+        }
+      },
+      "required": [
+        "picks",
+        "won",
+        "lost",
+        "void",
+        "hit_rate",
+        "profit_100"
+      ],
+      "title": "RecordSummary",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "summary_30d": {
+      "$ref": "#/$defs/RecordSummary"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/RecordItem"
+      },
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "summary_30d",
+    "items"
+  ],
+  "title": "RecordFile",
+  "type": "object"
+}

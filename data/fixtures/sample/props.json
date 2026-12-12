@@ -1,0 +1,169 @@
+{
+  "props": [
+    {
+      "id": "nba-1001-jayson-tatum-points",
+      "sport": "nba",
+      "event_id": "1001",
+      "starts_at": "2026-12-13T16:30:00Z",
+      "player": "Jayson Tatum",
+      "team": "Boston Celtics",
+      "opponent": "Miami Heat",
+      "stat": "points",
+      "projection": 27.4,
+      "line": 25.5,
+      "side": "over",
+      "p_side": 0.62,
+      "dist": {
+        "kind": "normal",
+        "mean": 27.4,
+        "sd": 6.1
+      },
+      "last10": [
+        22,
+        31,
+        28,
+        19,
+        35,
+        27,
+        24,
+        30,
+        26,
+        32
+      ],
+      "sample": 10,
+      "confidence": "high",
+      "reasons": [
+        {
+          "code": "recent_avg",
+          "params": {
+            "avg": 27.4
+          }
+        },
+        {
+          "code": "minutes",
+          "params": {
+            "avg": 36.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "nba-1002-nguyen-van-trong-hoang-alexander-antetokounmpo-threes",
+      "sport": "nba",
+      "event_id": "1002",
+      "starts_at": "2026-12-14T01:00:00Z",
+      "player": "Nguyễn Văn Trọng-Hoàng Alexander-Antetokounmpo",
+      "team": "Denver Nuggets",
+      "opponent": "Phoenix Suns",
+      "stat": "threes",
+      "projection": 3.1,
+      "line": 2.5,
+      "side": "over",
+      "p_side": 0.6,
+      "dist": {
+        "kind": "poisson",
+        "lam": 3.1
+      },
+      "last10": [
+        2,
+        4,
+        3,
+        5,
+        1,
+        3,
+        4,
+        2,
+        4,
+        3
+      ],
+      "sample": 10,
+      "confidence": "medium",
+      "reasons": [
+        {
+          "code": "opp_defense",
+          "params": {
+            "rank": 26
+          }
+        }
+      ]
+    },
+    {
+      "id": "football-2001-bukayo-saka-anytime_goal",
+      "sport": "football",
+      "event_id": "2001",
+      "starts_at": "2026-12-13T16:30:00Z",
+      "player": "Bukayo Saka",
+      "team": "Arsenal",
+      "opponent": "Chelsea",
+      "stat": "anytime_goal",
+      "projection": 0.55,
+      "line": 0.5,
+      "side": "over",
+      "p_side": 0.42,
+      "dist": {
+        "kind": "poisson",
+        "lam": 0.55
+      },
+      "last10": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "sample": 10,
+      "confidence": "medium",
+      "reasons": [
+        {
+          "code": "recent_avg",
+          "params": {
+            "avg": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "dota2-4001-yatoro-kills",
+      "sport": "dota2",
+      "event_id": "4001",
+      "starts_at": "2026-12-13T18:00:00Z",
+      "player": "Yatoro",
+      "team": "Team Spirit",
+      "opponent": "Tundra Esports",
+      "stat": "kills",
+      "projection": 6.2,
+      "line": 5.5,
+      "side": "over",
+      "p_side": 0.59,
+      "dist": {
+        "kind": "poisson",
+        "lam": 6.2
+      },
+      "last10": [
+        8,
+        5,
+        7
+      ],
+      "sample": 3,
+      "confidence": "low",
+      "reasons": [
+        {
+          "code": "recent_avg",
+          "params": {
+            "avg": 6.7
+          }
+        }
+      ]
+    }
+  ],
+  "props_of_day": [
+    "nba-1001-jayson-tatum-points",
+    "nba-1002-nguyen-van-trong-hoang-alexander-antetokounmpo-threes",
+    "football-2001-bukayo-saka-anytime_goal"
+  ]
+}

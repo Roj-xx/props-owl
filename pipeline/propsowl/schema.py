@@ -1,0 +1,140 @@
+"""The JSON contract between the data job and the site."""
+
+from datetime import datetime, timezone
+from typing import Annotated, Literal
+
+from pydantic import AfterValidator, AwareDatetime, BaseModel, Field
+
+from propsowl import config
+
+# Naive datetimes are rejected; other offsets are converted, so output always ends in Z.
+UtcDatetime = Annotated[AwareDatetime, AfterValidator(lambda d: d.astimezone(timezone.utc))]
+Probability = Annotated[float, Field(ge=0, le=1)]
+
+Sport = Literal["nba", "football", "dota2", "mlbb"]
+Confidence = Literal["high", "medium", "low"]
+
+
+class Reason(BaseModel):
+    code: Literal[
+        "form_last10", "home_advantage", "rating_edge", "market_value",
+        "opp_defense", "minutes", "recent_avg",
+    ]
+    params: dict[str, str | int | float]
+
+
+class Pick(BaseModel):
+    id: str  # f"{sport}-{event_id}-{market}"
+    sport: Sport
+    league: str
+    event_id: str
+    starts_at: UtcDatetime
+    home: str
+    away: str
+    best_of: int | None
+    market: Literal["winner", "total", "btts", "series_score", "maps_total"]
+    selection: str
+    line: float | None
+    our_prob: Probability
+    odds: float | None
+    odds_at: UtcDatetime | None
+    implied_prob: Probability | None  # devigged
+    confidence: Confidence
+    value: bool
+    reasons: list[Reason] = Field(max_length=config.MAX_REASONS)
+
+
+class NormalDist(BaseModel):
+    kind: Literal["normal"]
+    mean: float
+    sd: float
+
+
+class PoissonDist(BaseModel):
+    kind: Literal["poisson"]
+    lam: float
+
+
+class Prop(BaseModel):
+    id: str  # f"{sport}-{event_id}-{player_slug}-{stat}"
+    sport: Sport
+    event_id: str
+    starts_at: UtcDatetime
+    player: str
+    team: str
+    opponent: str
+    stat: Literal["points", "rebounds", "assists", "threes", "pra", "anytime_goal", "kills"]
+    projection: float
+    line: float
+    side: Literal["over", "under"]
+    p_side: Probability
+    dist: NormalDist | PoissonDist = Field(discriminator="kind")
+    last10: list[float] = Field(max_length=config.LAST_GAMES)  # oldest -> newest
+    sample: int
+    confidence: Confidence
+    reasons: list[Reason]
+
+
+class SportMeta(BaseModel):
+    odds_updated_at: UtcDatetime | None
+    stats_updated_at: UtcDatetime | None
+    next_odds_at: UtcDatetime | None
+    next_stats_at: UtcDatetime
+    status: Literal["ok", "skipped_budget", "skipped_no_games", "error"]
+
+
+class Meta(BaseModel):
+    generated_at: UtcDatetime
+    timezone: Literal["Asia/Manila"]
+    sports: dict[Sport, SportMeta]
+    odds_credits_remaining: int | None
+    odds_credits_used_this_run: int
+
+
+class RecordItem(BaseModel):
+    pick_id: str
+    kind: Literal["pick", "prop"]
+    sport: Sport
+    label: str
+    starts_at: UtcDatetime
+    odds: float | None
+    result: Literal["won", "lost", "void", "pending"]
+    profit_100: float | None
+
+
+class RecordSummary(BaseModel):
+    picks: int
+    won: int
+    lost: int
+    void: int
+    hit_rate: float | None
+    profit_100: float
+
+
+class RecordFile(BaseModel):
+    summary_30d: RecordSummary
+    items: list[RecordItem]
+
+
+class PicksFile(BaseModel):
+    picks: list[Pick]
+
+
+class PropsFile(BaseModel):
+    props: list[Prop]
+    props_of_day: list[str]  # prop ids
+
+
+class PendingFile(BaseModel):  # data/pending.json
+    picks: list[Pick]
+    props: list[Prop]
+
+
+class HistoryLine(BaseModel):  # one per line in data/history.jsonl
+    item: RecordItem
+    frozen: Pick | Prop
+
+
+class EloFile(BaseModel):  # data/elo.json
+    ratings: dict[Sport, dict[str, float]]
+    processed: list[str]

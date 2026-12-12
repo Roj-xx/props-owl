@@ -1,0 +1,119 @@
+{
+  "$defs": {
+    "SportMeta": {
+      "properties": {
+        "odds_updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Odds Updated At"
+        },
+        "stats_updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stats Updated At"
+        },
+        "next_odds_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Odds At"
+        },
+        "next_stats_at": {
+          "format": "date-time",
+          "title": "Next Stats At",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "skipped_budget",
+            "skipped_no_games",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "odds_updated_at",
+        "stats_updated_at",
+        "next_odds_at",
+        "next_stats_at",
+        "status"
+      ],
+      "title": "SportMeta",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "timezone": {
+      "const": "Asia/Manila",
+      "title": "Timezone",
+      "type": "string"
+    },
+    "sports": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SportMeta"
+      },
+      "propertyNames": {
+        "enum": [
+          "nba",
+          "football",
+          "dota2",
+          "mlbb"
+        ]
+      },
+      "title": "Sports",
+      "type": "object"
+    },
+    "odds_credits_remaining": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Odds Credits Remaining"
+    },
+    "odds_credits_used_this_run": {
+      "title": "Odds Credits Used This Run",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "generated_at",
+    "timezone",
+    "sports",
+    "odds_credits_remaining",
+    "odds_credits_used_this_run"
+  ],
+  "title": "Meta",
+  "type": "object"
+}

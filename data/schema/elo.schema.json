@@ -1,0 +1,35 @@
+{
+  "properties": {
+    "ratings": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "type": "object"
+      },
+      "propertyNames": {
+        "enum": [
+          "nba",
+          "football",
+          "dota2",
+          "mlbb"
+        ]
+      },
+      "title": "Ratings",
+      "type": "object"
+    },
+    "processed": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Processed",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ratings",
+    "processed"
+  ],
+  "title": "EloFile",
+  "type": "object"
+}

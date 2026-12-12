@@ -1,0 +1,43 @@
+"""Every constant from the plan's Global Constraints. No logic here."""
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMA_DIR = ROOT / "data" / "schema"
+
+TIMEZONE = "Asia/Manila"
+
+# Refresh slots: GitHub cron strings, UTC (PHT = UTC+8).
+CRON_MINUTE = 7
+CRON_NBA_ODDS = "7 13,16,23 * * *"
+CRON_FOOTBALL_ODDS = "7 0,8,14 * * *"
+CRON_STATS = "7 3,6,9,12,15,18,21 * * *"
+FOOTBALL_STATS_HOUR_UTC = 21  # the only CRON_STATS hour that also runs football stats
+API_FOOTBALL_MAX_REQUESTS_PER_RUN = 25
+
+# The Odds API
+ODDS_REGIONS = "eu"
+ODDS_FORMAT = "decimal"
+ODDS_MARKETS = ("h2h", "totals")
+ODDS_REQUEST_COST = 2  # markets x regions
+ODDS_BUDGET_FLOOR = 100  # skip when remaining - cost < floor
+ODDS_EVENTS_WINDOW_HOURS = 36
+SPORT_KEY_NBA = "basketball_nba"
+SPORT_KEY_EPL = "soccer_epl"
+SPORT_KEY_UCL = "soccer_uefa_champs_league"
+
+STALE_AFTER_MINUTES = 60
+
+# Model
+MARKET_WEIGHT = 0.7
+VALUE_MARGIN = 0.03
+ELO_K = 20
+ELO_START = 1500
+ELO_HOME_ADVANTAGE = {"nba": 60, "football": 50, "dota2": 0, "mlbb": 0}
+
+# List sizes
+MAX_REASONS = 3
+LAST_GAMES = 10
+MIN_PROP_SAMPLE = 5  # fewer games than this: low confidence, not in props of the day
+MAX_PROPS_PER_MATCH = 5
+PROPS_OF_DAY_COUNT = 8

@@ -1,0 +1,52 @@
+{
+  "summary_30d": {
+    "picks": 3,
+    "won": 1,
+    "lost": 1,
+    "void": 1,
+    "hit_rate": 0.5,
+    "profit_100": -45.0
+  },
+  "items": [
+    {
+      "pick_id": "nba-0901-winner",
+      "kind": "pick",
+      "sport": "nba",
+      "label": "Boston Celtics to beat New York Knicks",
+      "starts_at": "2026-12-12T00:30:00Z",
+      "odds": 1.55,
+      "result": "won",
+      "profit_100": 55.0
+    },
+    {
+      "pick_id": "football-0902-total",
+      "kind": "pick",
+      "sport": "football",
+      "label": "Liverpool vs Everton: over 2.5 goals",
+      "starts_at": "2026-12-11T20:00:00Z",
+      "odds": 1.9,
+      "result": "lost",
+      "profit_100": -100.0
+    },
+    {
+      "pick_id": "nba-0903-luka-doncic-points",
+      "kind": "prop",
+      "sport": "nba",
+      "label": "Luka Doncic over 29.5 points",
+      "starts_at": "2026-12-10T01:00:00Z",
+      "odds": null,
+      "result": "void",
+      "profit_100": 0.0
+    },
+    {
+      "pick_id": "nba-1001-winner",
+      "kind": "pick",
+      "sport": "nba",
+      "label": "Boston Celtics to beat Miami Heat",
+      "starts_at": "2026-12-13T16:30:00Z",
+      "odds": 1.55,
+      "result": "pending",
+      "profit_100": null
+    }
+  ]
+}

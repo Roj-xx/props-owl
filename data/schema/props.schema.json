@@ -1,0 +1,250 @@
+{
+  "$defs": {
+    "NormalDist": {
+      "properties": {
+        "kind": {
+          "const": "normal",
+          "title": "Kind",
+          "type": "string"
+        },
+        "mean": {
+          "title": "Mean",
+          "type": "number"
+        },
+        "sd": {
+          "title": "Sd",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "mean",
+        "sd"
+      ],
+      "title": "NormalDist",
+      "type": "object"
+    },
+    "PoissonDist": {
+      "properties": {
+        "kind": {
+          "const": "poisson",
+          "title": "Kind",
+          "type": "string"
+        },
+        "lam": {
+          "title": "Lam",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "lam"
+      ],
+      "title": "PoissonDist",
+      "type": "object"
+    },
+    "Prop": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "sport": {
+          "enum": [
+            "nba",
+            "football",
+            "dota2",
+            "mlbb"
+          ],
+          "title": "Sport",
+          "type": "string"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "starts_at": {
+          "format": "date-time",
+          "title": "Starts At",
+          "type": "string"
+        },
+        "player": {
+          "title": "Player",
+          "type": "string"
+        },
+        "team": {
+          "title": "Team",
+          "type": "string"
+        },
+        "opponent": {
+          "title": "Opponent",
+          "type": "string"
+        },
+        "stat": {
+          "enum": [
+            "points",
+            "rebounds",
+            "assists",
+            "threes",
+            "pra",
+            "anytime_goal",
+            "kills"
+          ],
+          "title": "Stat",
+          "type": "string"
+        },
+        "projection": {
+          "title": "Projection",
+          "type": "number"
+        },
+        "line": {
+          "title": "Line",
+          "type": "number"
+        },
+        "side": {
+          "enum": [
+            "over",
+            "under"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "p_side": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P Side",
+          "type": "number"
+        },
+        "dist": {
+          "discriminator": {
+            "mapping": {
+              "normal": "#/$defs/NormalDist",
+              "poisson": "#/$defs/PoissonDist"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/NormalDist"
+            },
+            {
+              "$ref": "#/$defs/PoissonDist"
+            }
+          ],
+          "title": "Dist"
+        },
+        "last10": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 10,
+          "title": "Last10",
+          "type": "array"
+        },
+        "sample": {
+          "title": "Sample",
+          "type": "integer"
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/Reason"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "sport",
+        "event_id",
+        "starts_at",
+        "player",
+        "team",
+        "opponent",
+        "stat",
+        "projection",
+        "line",
+        "side",
+        "p_side",
+        "dist",
+        "last10",
+        "sample",
+        "confidence",
+        "reasons"
+      ],
+      "title": "Prop",
+      "type": "object"
+    },
+    "Reason": {
+      "properties": {
+        "code": {
+          "enum": [
+            "form_last10",
+            "home_advantage",
+            "rating_edge",
+            "market_value",
+            "opp_defense",
+            "minutes",
+            "recent_avg"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "title": "Params",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "params"
+      ],
+      "title": "Reason",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "props": {
+      "items": {
+        "$ref": "#/$defs/Prop"
+      },
+      "title": "Props",
+      "type": "array"
+    },
+    "props_of_day": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Props Of Day",
+      "type": "array"
+    }
+  },
+  "required": [
+    "props",
+    "props_of_day"
+  ],
+  "title": "PropsFile",
+  "type": "object"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "propsowl-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen:types": "node scripts/gen-types.mjs"
+  },
+  "devDependencies": {
+    "json-schema-to-typescript": "^16.0.0"
+  }
+}
