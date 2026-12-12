@@ -1,0 +1,26 @@
+---
+title: "How our picks work"
+description: "Where the % comes from, and how we keep score."
+order: 5
+---
+
+Our picks come from a simple model and free public data. It is often wrong. It is not inside information.
+
+## Who wins
+
+We keep a rating for each team (Elo style), updated from results. When we have odds, we remove the bookmaker's margin and blend the two: 70% market odds, 30% our rating. When there are no odds, as with MLBB, we use the rating only. There are no free MLBB odds, so type your sportsbook's odds into the builder.
+
+## Player props
+
+The projection mixes the last 10 games with the season average, then adjusts for expected minutes, the opponent and home or away. From that we work out the chance of going over the line. Edit the line to match your sportsbook and the % updates.
+
+## Labels
+
+- **Confidence** (High, Medium, Low) depends on how many games we have and how far our % is from the odds. Without odds, it is how far from 50%.
+- **Good value** means our % is at least 3 points above the % the odds imply, after removing the margin. For example 58% against 55%. It does not mean the pick will win.
+
+## Keeping score
+
+A pick can change between refreshes. The one that counts is frozen at the last refresh before the start. After the game it is marked Won or Lost. Postponed or cancelled games are Void and are left out of the hit rate.
+
+The record tracks win picks and the props of the day. Losses are never hidden.

@@ -1,0 +1,19 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { t, type Lang } from '../lib/i18n';
+import Helpline from './Helpline.astro';
+import Layout from './Layout.astro';
+
+interface Props { lang: Lang; guide: CollectionEntry<'guides'> }
+const { lang, guide } = Astro.props;
+const { Content } = await render(guide);
+---
+<Layout lang={lang} title={guide.data.title}>
+  <a class="tap" href={getRelativeLocaleUrl(lang, 'guides')}>{t(lang, 'guides.all')}</a>
+  <article>
+    <h1>{guide.data.title}</h1>
+    <Content />
+    {guide.id.endsWith('/bet-responsibly') && <div class="card"><Helpline lang={lang} /></div>}
+  </article>
+</Layout>

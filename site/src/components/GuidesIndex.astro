@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { t, type Lang } from '../lib/i18n';
+import Layout from './Layout.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const guides = (await getCollection('guides', ({ id }) => id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
+---
+<Layout lang={lang} title={t(lang, 'nav.guides')}>
+  <h1>{t(lang, 'nav.guides')}</h1>
+  <ul class="rows stack">
+    {guides.map((g, i) => (
+      <li>
+        <a class="card guide-link" style={`--i:${i}`} href={getRelativeLocaleUrl(lang, `guides/${g.id.split('/')[1]}`)}>
+          <strong>{g.data.title}</strong>
+          <span class="muted">{g.data.description}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Layout>

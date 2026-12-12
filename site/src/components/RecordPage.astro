@@ -1,0 +1,74 @@
+---
+import { loadData } from '../lib/data';
+import { formatPHT, signedPeso } from '../lib/format';
+import { t, type Lang } from '../lib/i18n';
+import EmptyState from './EmptyState.astro';
+import Layout from './Layout.astro';
+import SportChips from './SportChips.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { record } = loadData();
+const s = record.summary_30d;
+const items = [...record.items].sort((a, b) => Date.parse(b.starts_at) - Date.parse(a.starts_at));
+const tone = (n: number) => (n < 0 ? 'lost' : 'won');
+---
+<Layout lang={lang} title={t(lang, 'nav.record')}>
+  <h1>{t(lang, 'nav.record')}</h1>
+  <p class="muted">{t(lang, 'record.intro')}</p>
+
+  <section class="card summary" data-summary aria-labelledby="summary-title">
+    <h2 id="summary-title">{t(lang, 'record.summary')}</h2>
+    <dl>
+      <div class="spread">
+        <dt>{t(lang, 'record.hitRate')}</dt>
+        <dd class="big num">
+          {s.hit_rate === null
+            ? <><span aria-hidden="true">—</span><span class="sr-only">{t(lang, 'value.none')}</span></>
+            : `${Math.round(s.hit_rate * 100)}%`}
+        </dd>
+      </div>
+      <div class="spread">
+        <dt>{t(lang, 'record.profit')}</dt>
+        <dd class={`big num ${tone(s.profit_100)}`} data-profit>{signedPeso(s.profit_100)}</dd>
+      </div>
+    </dl>
+    <p class="muted num">{t(lang, 'record.counts', { won: s.won, lost: s.lost, void: s.void })}</p>
+    <p class="muted">{t(lang, 'record.note')}</p>
+  </section>
+
+  <h2>{t(lang, 'record.list')}</h2>
+  <SportChips lang={lang} />
+  <ul class="rows stack">
+    {items.map((item, i) => (
+      <li class="card" style={`--i:${i}`} data-sport={item.sport} data-result={item.result}>
+        <div class="spread">
+          <span>{item.label}</span>
+          <strong class={item.result === 'won' || item.result === 'lost' ? item.result : 'muted'}>{t(lang, `result.${item.result}`)}</strong>
+        </div>
+        <div class="spread muted num">
+          <span>{t(lang, `sport.${item.sport}`)} · {formatPHT(item.starts_at, lang, 'datetime')}{item.odds !== null && ` · ${item.odds.toFixed(2)}`}</span>
+          {item.profit_100 !== null && <span>{signedPeso(item.profit_100)}</span>}
+        </div>
+      </li>
+    ))}
+  </ul>
+  <EmptyState text={t(lang, items.length ? 'record.emptySport' : 'record.empty')} hidden={items.length > 0} />
+</Layout>
+
+<script>
+  const main = document.querySelector('main')!;
+  main.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>('[data-sport-button]');
+    if (!button) return;
+    const sport = button.dataset.sportButton!;
+    let shown = 0;
+    for (const item of main.querySelectorAll<HTMLElement>('[data-sport]')) {
+      item.hidden = sport !== 'all' && item.dataset.sport !== sport;
+      if (!item.hidden) shown++;
+    }
+    for (const b of main.querySelectorAll<HTMLElement>('[data-sport-button]')) b.setAttribute('aria-pressed', String(b === button));
+    main.classList.add('settled');
+    main.querySelector<HTMLElement>('.empty')!.hidden = shown > 0;
+  });
+</script>

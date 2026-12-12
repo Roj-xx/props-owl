@@ -1,0 +1,13 @@
+---
+import { HELPLINE_NUMBER } from '../config';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<p>
+  {t(lang, 'footer.helpline')}:
+  {HELPLINE_NUMBER
+    ? <a class="tap num" href={`tel:${HELPLINE_NUMBER.replace(/[^\d+]/g, '')}`}>{HELPLINE_NUMBER}</a>
+    : <strong>HELPLINE_NUMBER not set (dev only)</strong>}
+</p>

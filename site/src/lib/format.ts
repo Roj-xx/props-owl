@@ -13,6 +13,9 @@ export function formatPHT(iso: string, lang: Lang, style: 'datetime' | 'time' | 
 }
 
 export const peso = (n: number): string => pesos.format(n);
+const signed = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', signDisplay: 'always' });
+// -0 + 0 is 0, so a break-even total never reads "-₱0.00".
+export const signedPeso = (n: number): string => signed.format(n + 0);
 
 export function parseDecimal(raw: string): number | null {
   const text = raw.trim().replace(',', '.');

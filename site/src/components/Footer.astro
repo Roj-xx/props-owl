@@ -1,17 +1,12 @@
 ---
-import { HELPLINE_NUMBER } from '../config';
 import { t, type Lang } from '../lib/i18n';
+import Helpline from './Helpline.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
 <footer class="site-footer wrap">
   <p>{t(lang, 'footer.age')} · {t(lang, 'footer.disclaimer')}</p>
-  <p>
-    {t(lang, 'footer.helpline')}:
-    {HELPLINE_NUMBER
-      ? <a class="tap num" href={`tel:${HELPLINE_NUMBER.replace(/[^\d+]/g, '')}`}>{HELPLINE_NUMBER}</a>
-      : <strong>HELPLINE_NUMBER not set (dev only)</strong>}
-  </p>
+  <Helpline lang={lang} />
   <button type="button" class="btn" data-donate aria-haspopup="dialog">{t(lang, 'footer.donate')}</button>
 </footer>

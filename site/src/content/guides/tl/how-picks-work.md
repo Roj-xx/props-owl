@@ -1,0 +1,26 @@
+---
+title: "Paano gumagana ang picks namin"
+description: "Saan galing ang %, at paano kami nagbibilang."
+order: 5
+---
+
+Galing sa simpleng model at libreng public data ang picks namin. Madalas itong magkamali. Hindi ito inside info.
+
+## Sino ang mananalo
+
+May rating kami sa bawat team (Elo style) na ina-update mula sa mga resulta. Kapag may odds, inaalis namin ang margin ng bookmaker saka pinaghahalo: 70% market odds, 30% rating namin. Kapag walang odds, gaya sa MLBB, rating lang ang gamit. Walang libreng MLBB odds, kaya ilagay sa builder ang odds ng sportsbook mo.
+
+## Player props
+
+Pinaghahalo ng projection ang huling 10 laro at season average, saka ina-adjust sa inaasahang minutes, sa kalaban, at kung home o away. Mula roon, kinukuha ang chance na lumampas sa line. Palitan ang line para tumugma sa sportsbook mo at mag-a-update ang %.
+
+## Mga label
+
+- **Kumpiyansa** (High, Medium, Low): depende sa dami ng laro na hawak namin at layo ng % namin sa odds. Kapag walang odds, layo mula sa 50%.
+- **Sulit ang odds**: mas mataas nang hindi bababa sa 3 points ang % namin kaysa sa % na katumbas ng odds, tanggal na ang margin. Halimbawa 58% laban sa 55%. Hindi ibig sabihing mananalo ang pick.
+
+## Pagbibilang
+
+Pwedeng magbago ang pick sa bawat refresh. Ang binibilang ay ang naka-freeze sa huling refresh bago magsimula ang laro. Pagkatapos ng laro, mamarkahan itong Won o Lost. Void ang mga na-postpone o na-cancel na laro at hindi kasama sa hit rate.
+
+Kasama sa record ang win picks at ang props of the day. Hindi namin tinatago ang talo.
