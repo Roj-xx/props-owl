@@ -1,0 +1,10 @@
+---
+import MatchPage from '../../components/MatchPage.astro';
+import { loadData } from '../../lib/data';
+
+export function getStaticPaths() {
+  const { picks, props } = loadData();
+  return [...new Set([...picks, ...props].map((x) => x.event_id))].map((eventId) => ({ params: { eventId } }));
+}
+---
+<MatchPage lang="en" eventId={Astro.params.eventId!} />

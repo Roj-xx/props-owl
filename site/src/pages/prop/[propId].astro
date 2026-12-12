@@ -1,0 +1,9 @@
+---
+import PropPage from '../../components/PropPage.astro';
+import { loadData } from '../../lib/data';
+
+export function getStaticPaths() {
+  return loadData().props.map((prop) => ({ params: { propId: prop.id }, props: { prop } }));
+}
+---
+<PropPage lang="en" prop={Astro.props.prop} />

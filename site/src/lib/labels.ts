@@ -1,5 +1,6 @@
 import type { Pick, Prop } from '../types/contract';
 import { t, type Lang } from './i18n';
+import { pOver } from './pover';
 
 export function pickTitle(lang: Lang, p: Pick): string {
   if (p.market === 'winner') return t(lang, 'sel.winner', { team: p.selection });
@@ -15,3 +16,9 @@ export const propTitle = (lang: Lang, p: Pick | Prop, line: number, side: string
 /** Games on the given side of the line. */
 export const hits = (last10: number[], line: number, side: string): number =>
   last10.filter((v) => (side === 'under' ? v < line : v > line)).length;
+
+/** Model chance of the side. A whole-number count line can push, which is not an "under". */
+export function sideProb(dist: Prop['dist'], line: number, side: string): number {
+  if (side === 'over') return pOver(dist, line);
+  return 1 - pOver(dist, dist.kind === 'poisson' ? Math.ceil(line) - 1 : line);
+}

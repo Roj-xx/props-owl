@@ -100,6 +100,20 @@ dialog::backdrop { background: rgb(0 0 0 / .6); overflow: hidden; overscroll-beh
 .add .add-done, .add.added .add-label { visibility: hidden; opacity: 0; }
 .add.added .add-done { visibility: visible; opacity: 1; }
 
+.line-field { display: grid; gap: var(--s-1); font-size: var(--fs-sm); }
+.line-field input { width: 100%; min-height: 44px; padding: var(--s-2) var(--s-3); background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-muted); border-radius: var(--r-md); font: 600 var(--fs-lg) var(--font-ui); }
+.line-field input[aria-invalid="true"] { border-color: var(--c-lost); }
+.field-error { color: var(--c-lost); font-size: var(--fs-sm); }
+
+.chart { margin: 0; }
+.plot, .axis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s-1); }
+.plot { position: relative; height: 10rem; border-bottom: 1px solid var(--c-line); }
+.col { display: flex; align-items: flex-end; height: 100%; }
+.bar { width: 100%; background: var(--c-muted); border-radius: 4px 4px 0 0; transform-origin: bottom; }
+.bar.over { background: var(--c-accent); }
+.line-layer { position: absolute; inset: 0; border-bottom: 2px dashed var(--c-text); pointer-events: none; }
+.axis { margin-top: var(--s-1); color: var(--c-muted); font-size: var(--fs-xs); text-align: center; }
+
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { background: var(--c-surface); }
   .tabbar a:hover { color: var(--c-text); }

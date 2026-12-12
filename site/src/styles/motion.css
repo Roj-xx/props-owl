@@ -16,6 +16,10 @@
   .settled .card { animation: none; }
   .add span { transition: opacity var(--dur-fast) var(--ease-out), visibility var(--dur-fast); }
 
+  .bar { animation: bar-grow var(--dur-slow) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 20ms); }
+  .line-layer { transition: transform var(--dur-base) var(--ease-in-out); }
+  @keyframes bar-grow { from { transform: scaleY(0); } }
+
   .btn { transition: transform var(--dur-fast) var(--ease-out); }
   .btn:active { transform: scale(0.97); }
 

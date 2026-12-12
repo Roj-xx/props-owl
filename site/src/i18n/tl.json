@@ -66,5 +66,16 @@
   "empty.props": "Wala pang player props sa sport na ito.",
   "banner.live": "Hindi live. Odds na-update {odds} PHT · Stats na-update {stats} · Susunod na update {next} PHT. I-check ang odds sa sportsbook mo bago tumaya.",
   "banner.stale": "Luma na: huling update {n} oras na ang nakalipas.",
-  "banner.stale_one": "Luma na: huling update 1 oras na ang nakalipas."
+  "banner.stale_one": "Luma na: huling update 1 oras na ang nakalipas.",
+  "detail.projection": "Projection namin",
+  "detail.line": "Line ng sportsbook mo",
+  "detail.lineError": "Maglagay ng line na higit sa 0",
+  "detail.chance": "Chance ng over (model)",
+  "detail.hits": "Tumama {n} sa huling {m} (over)",
+  "detail.chart": "Huling {m} laro",
+  "detail.chartNote": "Luma hanggang bago. Putol-putol na guhit: line mo.",
+  "detail.game": "Laro",
+  "detail.adds": "Idadagdag sa builder: {title}",
+  "match.props": "Top player props",
+  "match.noProps": "Walang player props sa laban na ito."
 }

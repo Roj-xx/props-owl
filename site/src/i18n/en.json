@@ -66,5 +66,16 @@
   "empty.props": "No player props for this sport right now.",
   "banner.live": "Not live. Odds updated {odds} PHT · Stats updated {stats} · Next update {next} PHT. Check the odds at your sportsbook before you bet.",
   "banner.stale": "Outdated: last updated {n} hours ago.",
-  "banner.stale_one": "Outdated: last updated 1 hour ago."
+  "banner.stale_one": "Outdated: last updated 1 hour ago.",
+  "detail.projection": "Our projection",
+  "detail.line": "Your sportsbook's line",
+  "detail.lineError": "Enter a line above 0",
+  "detail.chance": "Chance of over (model)",
+  "detail.hits": "Hit {n} of last {m} (over)",
+  "detail.chart": "Last {m} games",
+  "detail.chartNote": "Oldest to newest. Dashed line: your line.",
+  "detail.game": "Game",
+  "detail.adds": "Adds to builder: {title}",
+  "match.props": "Top player props",
+  "match.noProps": "No player props for this match."
 }

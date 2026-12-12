@@ -1,0 +1,72 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { formatPHT } from '../lib/format';
+import { reasonText, t, type Lang } from '../lib/i18n';
+import { hits, propTitle, sideProb } from '../lib/labels';
+import { pOver } from '../lib/pover';
+import type { Prop } from '../types/contract';
+import AddButton from './AddButton.astro';
+import Layout from './Layout.astro';
+
+interface Props { lang: Lang; prop: Prop }
+const { lang, prop } = Astro.props;
+const { line, last10 } = prop;
+const max = Math.max(...last10, line) * 1.15 || 1;
+const m = last10.length;
+const title = propTitle(lang, prop, line, prop.side);
+const stat = t(lang, `stat.${prop.stat}`);
+const leg = { id: prop.id, label: title, eventId: prop.event_id, odds: null, prob: sideProb(prop.dist, line, prop.side), oddsAt: null };
+---
+<Layout lang={lang} title={`${prop.player} · ${stat}`}>
+  <h1>{prop.player}</h1>
+  <p class="muted">{stat} · {formatPHT(prop.starts_at, lang, 'datetime')}</p>
+  <a class="match-link" href={getRelativeLocaleUrl(lang, `match/${prop.event_id}`)}>{t(lang, 'card.vs', { home: prop.team, away: prop.opponent })}</a>
+
+  <prop-detail class="stack" data-lang={lang} data-max={max} data-prop={JSON.stringify(prop)}>
+    <div class="card pick">
+      <div class="spread">
+        <span class="muted">{t(lang, 'detail.projection')}: <strong class="num">{prop.projection}</strong></span>
+        <span class="conf"><span class="sr-only">{t(lang, 'confidence.label')}: </span>{t(lang, `confidence.${prop.confidence}`)}</span>
+      </div>
+      <label class="line-field">
+        <span>{t(lang, 'detail.line')}</span>
+        <input class="num" type="text" inputmode="decimal" autocomplete="off" value={line} aria-describedby="line-error" />
+      </label>
+      <p id="line-error" class="field-error" data-error role="alert" hidden>{t(lang, 'detail.lineError')}</p>
+      <div id="prop-summary" class="spread" aria-live="polite">
+        <span>{t(lang, 'detail.chance')}</span>
+        <span class="pct num" data-chance>{Math.round(pOver(prop.dist, line) * 100)}%</span>
+        <span class="muted num" data-hits>{t(lang, 'detail.hits', { n: hits(last10, line, 'over'), m })}</span>
+      </div>
+    </div>
+
+    <figure class="chart">
+      <div class="plot" role="img" aria-label={t(lang, 'detail.chart', { m })} aria-describedby="prop-summary">
+        {last10.map((v, i) => (
+          <span class="col"><span class={v > line ? 'bar over' : 'bar'} style={`height:${(v / max) * 100}%;--i:${i}`} /></span>
+        ))}
+        <span class="line-layer" style={`transform: translateY(-${(line / max) * 100}%)`} />
+      </div>
+      <div class="axis num" aria-hidden="true">{last10.map((v) => <span>{v}</span>)}</div>
+      <figcaption class="meta-line">{t(lang, 'detail.chartNote')}</figcaption>
+    </figure>
+    <div class="sr-only">
+      <table>
+        <caption>{t(lang, 'detail.chart', { m })}</caption>
+        <thead><tr><th scope="col">{t(lang, 'detail.game')}</th><th scope="col">{stat}</th></tr></thead>
+        <tbody>{last10.map((v, i) => <tr><th scope="row">{i + 1}</th><td>{v}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    <ul class="reasons">{prop.reasons.slice(0, 3).map((r) => <li>{reasonText(lang, r)}</li>)}</ul>
+    <p class="muted num" data-adds>{t(lang, 'detail.adds', { title })}</p>
+    <AddButton lang={lang} leg={leg} />
+  </prop-detail>
+</Layout>
+
+<script>
+  import './PropDetail';
+  import { track } from '../lib/track';
+
+  track('prop_opened');
+</script>
