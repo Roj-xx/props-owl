@@ -1,0 +1,11 @@
+.env
+node_modules/
+.venv/
+site/dist/
+site/.astro/
+site/test-results/
+site/playwright-report/
+__pycache__/
+.pytest_cache/
+graphify-out/cache/
+.superpowers/
