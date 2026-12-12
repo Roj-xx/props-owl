@@ -94,7 +94,7 @@ def _event_picks(
     sample = min(len(g) for g in games.values())
     p_home = expected(rating[event.home], rating[event.away], config.ELO_HOME_ADVANTAGE[sport])
 
-    def pick(market, selection, our, quote=None, key=None, market_p=None, line=None, team=None):
+    def pick(market, selection, our, quote=None, key=None, market_p=None, line=None, team=None, rated=None):
         implied = None if market_p is None else market_p[key]
         value = is_value(our, implied)
         reasons = []
@@ -129,7 +129,10 @@ def _event_picks(
             odds=None if implied is None else quote.outcomes[key],
             odds_at=None if implied is None else quote.fetched_at,
             implied_prob=implied,
-            confidence=confidence(our, implied, sample),
+            # rated below the market is never a confident pick
+            confidence=rated or (
+                "low" if implied is not None and our < implied else confidence(our, implied, sample)
+            ),
             value=value,
             reasons=reasons[: config.MAX_REASONS],
         )
@@ -163,7 +166,9 @@ def _event_picks(
             score = max(agreeing, key=series.get)
             home_won, away_won = map(int, score.split("-"))
             winner = event.home if home_won > away_won else event.away
-            picks.append(pick("series_score", score, series[score], team=winner))
+            # an exact score's own probability says nothing about how sure the series call is
+            rated = picks[-1].confidence
+            picks.append(pick("series_score", score, series[score], team=winner, rated=rated))
 
     if sport in ESPORTS or not sample:
         return picks
@@ -188,7 +193,7 @@ def _event_picks(
         model_over = over / (over + under)
         sides = devig({k: totals.outcomes[k] for k in ("over", "under")}) if totals else None
         our_over = blend(model_over, sides["over"] if sides else None)
-        side = "over" if our_over >= 0.5 else "under"
+        side = "over" if round(our_over, 9) > 0.5 else "under"
         our = our_over if side == "over" else 1 - our_over
         picks.append(pick("total", side, our, totals, side, sides, line=line))
 
@@ -205,7 +210,7 @@ def _slug(name: str, room: int) -> str:
     """URL-safe and stable for a name. Non-ASCII or cut names get a hash, so "José" is not "Jose"."""
     plain = "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c))
     ascii_name = re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")
-    if ascii_name and name.isascii() and len(ascii_name) <= room:
+    if ascii_name and name.isascii() and "\n" not in name and len(ascii_name) <= room:
         return ascii_name
     digest = hashlib.sha1(name.encode()).hexdigest()[:8]
     head = ascii_name[: max(room - 9, 0)].strip("-")
@@ -249,7 +254,9 @@ def build_props(events: list[Event], games: list[PlayerGame], now: datetime) -> 
     shared = Counter(p.id for p in props)
     for p in props:
         if shared[p.id] > 1:  # namesakes facing each other
-            p.id = _prop_id(p.sport, p.event_id, f"{p.player} {p.team}", p.stat)
+            # hash the exact name and team: "O'Neal" and "O Neal" slug alike
+            exact = f"{p.player}\n{p.team}"
+            p.id = _prop_id(p.sport, p.event_id, exact, p.stat)
     return props
 
 

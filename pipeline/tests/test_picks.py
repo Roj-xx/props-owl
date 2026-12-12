@@ -274,3 +274,33 @@ def test_anytime_goal_is_over_only():
     assert p.side == "over" and p.p_side < 0.5
     assert p.p_side == pytest.approx(1 - math.exp(-p.projection))
     assert p.confidence == "low" and props_of_day([p]) == []
+
+
+@pytest.mark.parametrize("rating, expected_confidence", [(1500, "low"), (1800, "high")])
+def test_series_score_reuses_winner_confidence(rating, expected_confidence):
+    history = [result(i, "Home", "Away", 2, 0, "mlbb") for i in range(6)]
+    picks = picks_by_market(build_game_picks([event("mlbb", 3)], [], {"Home": rating}, history, NOW))
+    assert picks["winner"].confidence == expected_confidence
+    assert picks["series_score"].confidence == expected_confidence
+
+
+def test_pick_below_the_market_is_low_confidence():
+    history = [result(i, "Home", "Away", 110, 100) for i in range(6)]
+    quotes = [quote("h2h", {"home": 1.1, "away": 8.0})]
+    [winner] = [p for p in build_game_picks([event()], quotes, {}, history, NOW) if p.market == "winner"]
+    assert winner.implied_prob - winner.our_prob > 0.06  # a gap that would otherwise rate "high"
+    assert winner.confidence == "low"
+
+
+def test_names_that_slug_alike_on_one_team_get_distinct_ids():
+    games = season("O'Neal", [5] * 6, "kills") + season("O Neal", [5] * 6, "kills")
+    ids = [p.id for p in build_props([event("dota2", 3)], games, NOW)]
+    assert len(ids) == len(set(ids)) == 2
+    assert all(re.fullmatch(r"[a-z0-9_-]{1,71}", i) for i in ids)
+
+
+def test_even_total_is_under():
+    history = [result(1, "Home", "X", 110, 110), result(2, "Away", "Y", 110, 110)]
+    quotes = [quote("totals", {"over": 1.9, "under": 1.9}, 220.0)]
+    total = picks_by_market(build_game_picks([event()], quotes, {}, history, NOW))["total"]
+    assert (total.selection, total.our_prob) == ("under", pytest.approx(0.5))
