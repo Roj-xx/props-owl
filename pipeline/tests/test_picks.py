@@ -1,4 +1,5 @@
 import json
+import math
 import re
 from datetime import datetime, timedelta, timezone
 
@@ -266,3 +267,9 @@ def test_namesake_on_an_idle_team_does_not_hide_a_player():
     games += [game("Pedro", i, {"anytime_goal": 1}, team="Idle", days_ago=d) for i, d in enumerate([20, 2])]
     [p] = build_props([event("football")], games, NOW)
     assert p.team == "Home"
+
+
+def test_anytime_goal_is_over_only():
+    [p] = build_props([event("football")], season("Defender", [0, 0, 0, 0, 0, 1], "anytime_goal"), NOW)
+    assert p.side == "over" and p.p_side < 0.5
+    assert p.p_side == pytest.approx(1 - math.exp(-p.projection))

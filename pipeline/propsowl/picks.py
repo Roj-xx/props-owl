@@ -292,7 +292,8 @@ def _prop(
     # default_line goes negative for a season mean under 0.5
     line = 0.5 if stat == "anytime_goal" else max(default_line(season_mean), 0.5)
     over = p_over(dist, line)
-    side = "over" if over >= 0.5 else "under"
+    # "won't score" is not a bet we show, so goals are over-only
+    side = "over" if stat == "anytime_goal" or over >= 0.5 else "under"
     p_side = over if side == "over" else 1 - over
 
     reasons = [Reason(code="recent_avg", params={"avg": round(mean(last10), 1)})]
