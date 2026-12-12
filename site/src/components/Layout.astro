@@ -35,15 +35,14 @@ const active = section === 'builder' || section === 'guides' || section === 'rec
     <script is:inline define:vars={{ lang, alt }}>
       let stored;
       try { stored = localStorage.getItem('propsowl.lang'); } catch {}
-      if ((stored === 'en' || stored === 'tl') && stored !== lang) {
+      // A 404 served at the mirrored address would otherwise reload itself for ever.
+      if ((stored === 'en' || stored === 'tl') && stored !== lang && alt !== location.pathname) {
         location.replace(alt + location.search + location.hash);
       }
-      for (const type of ['click', 'auxclick']) {
-        document.addEventListener(type, (event) => {
-          const link = event.target.closest?.('a[data-set-lang]');
-          if (link) try { localStorage.setItem('propsowl.lang', link.dataset.setLang); } catch {}
-        });
-      }
+      document.addEventListener('click', (event) => {
+        const link = event.target.closest?.('a[data-set-lang]');
+        if (link) try { localStorage.setItem('propsowl.lang', link.dataset.setLang); } catch {}
+      });
     </script>
     <title>{title} · {SITE_NAME}</title>
     <meta name="description" content={t(lang, 'meta.description')} />

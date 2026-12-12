@@ -110,3 +110,20 @@ test('tap targets are at least 44px and nothing overflows at 320px', async ({ pa
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
 });
+
+test('a page whose mirror is its own address does not redirect forever', async ({ page }) => {
+  // What a host does with a missing /tl/ page: the English 404 is served at the /tl/ address.
+  const english = await (await page.request.get('/')).text();
+  let loads = 0;
+  await page.route('**/tl/', (r) => (loads++, r.fulfill({ status: 404, contentType: 'text/html', body: english })));
+  await page.addInitScript(() => localStorage.setItem('propsowl.lang', 'tl'));
+  await page.goto('/tl/');
+  await page.waitForTimeout(1000);
+  expect(loads).toBe(1);
+});
+
+test('opening the language toggle in a new tab does not change the stored language', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Taglish' }).click({ button: 'middle' });
+  expect(await page.evaluate(() => localStorage.getItem('propsowl.lang'))).toBeNull();
+});
