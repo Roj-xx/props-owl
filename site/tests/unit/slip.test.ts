@@ -49,6 +49,12 @@ describe('slip', () => {
     expect(loadSlip()).toEqual([]);
   });
 
+  it('keeps odds of 1000 and drops higher ones, as the odds field does', () => {
+    const top = { ...leg('a'), odds: 1000 };
+    store.set(KEY, JSON.stringify([top, { ...leg('b'), odds: 1000.01 }]));
+    expect(loadSlip()).toEqual([top]);
+  });
+
   it('keeps one of a leg added twice and reports the count', () => {
     addLeg(leg('a'));
     addLeg(leg('a'));

@@ -155,3 +155,32 @@ test('the Taglish builder works', async ({ page }) => {
   await type(page, 'Parlay').click();
   await expect(shown(page, 'payout')).toHaveText('₱434.78');
 });
+
+const breakStorage = (page: Page) =>
+  page.evaluate(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException('full', 'QuotaExceededError');
+    };
+  });
+
+test('odds that could not be saved mark the payout out of date', async ({ page }) => {
+  await open(page);
+  await expect(shown(page, 'payout')).toHaveText('₱434.78');
+  await breakStorage(page);
+  await odds(page).first().fill('2');
+  await expect(page.locator('[data-stale]')).toBeVisible();
+  await expect(shown(page, 'payout')).toHaveText('₱434.78');
+});
+
+test('a remove that could not be saved marks the payout out of date', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('[data-stale]')).toBeHidden();
+  await breakStorage(page);
+  await page.locator('[data-remove]').first().click();
+  await expect(page.locator('[data-stale]')).toBeVisible();
+});
+
+test('a tiny chance is not shown as 0%', async ({ page }) => {
+  await open(page, [leg('a', 100, 0.001), leg('b', 100, 0.5)]);
+  await expect(shown(page, 'allwin')).toHaveText('<1%');
+});

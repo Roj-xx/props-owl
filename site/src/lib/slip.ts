@@ -10,7 +10,7 @@ function isLeg(value: unknown): value is Leg {
     typeof l?.id === 'string' &&
     typeof l.label === 'string' &&
     typeof l.eventId === 'string' &&
-    within(l.odds, (n) => n > 1) &&
+    within(l.odds, (n) => n > 1 && n <= 1000) &&
     within(l.prob, (n) => n >= 0 && n <= 1) &&
     (l.oddsAt == null || typeof l.oddsAt === 'string')
   );

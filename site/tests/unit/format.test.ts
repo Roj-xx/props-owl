@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { formatPHT, parseDecimal, peso } from '../../src/lib/format';
+import { formatPHT, parseDecimal, percent, peso } from '../../src/lib/format';
+
+it('never shows a possible outcome as 0%', () => {
+  expect(percent(0)).toBe('0%');
+  expect(percent(0.0001)).toBe('<1%');
+  expect(percent(0.0049)).toBe('<1%');
+  expect(percent(0.005)).toBe('1%');
+  expect(percent(0.724)).toBe('72%');
+  expect(percent(1)).toBe('100%');
+});
 
 describe('format', () => {
   it('formatPHT day boundary', () => {

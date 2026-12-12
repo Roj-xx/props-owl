@@ -1,5 +1,5 @@
 // Re-reads the chart and the numbers when the visitor types their sportsbook's line.
-import { parseDecimal } from '../lib/format';
+import { parseDecimal, percent } from '../lib/format';
 import { t, type Lang } from '../lib/i18n';
 import { hits, propTitle, sideProb } from '../lib/labels';
 import { pOver } from '../lib/pover';
@@ -29,7 +29,7 @@ class PropDetail extends HTMLElement {
         return;
       }
       showError(false);
-      find('[data-chance]').textContent = `${Math.round(pOver(prop.dist, line) * 100)}%`;
+      find('[data-chance]').textContent = percent(pOver(prop.dist, line));
       find('[data-hits]').textContent = t(lang, 'detail.hits', { n: hits(prop.last10, line, 'over'), m: prop.last10.length });
       this.querySelectorAll('.bar').forEach((bar, i) => bar.classList.toggle('over', prop.last10[i]! > line));
       find('.line-layer').style.transform = `translateY(-${Math.min(line / max, 1) * 100}%)`;

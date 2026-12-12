@@ -1,6 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { formatPHT } from '../lib/format';
+import { formatPHT, percent } from '../lib/format';
 import { reasonText, t, type Lang } from '../lib/i18n';
 import { pickTitle } from '../lib/labels';
 import type { Pick } from '../types/contract';
@@ -22,7 +22,7 @@ const leg = { id: pick.id, label: `${title} (${teams})`, eventId: pick.event_id,
     : <p class="muted">{teams}</p>}
   <div class="spread">
     <h2 class="selection">{title}</h2>
-    <span class="pct num">{Math.round(pick.our_prob * 100)}%</span>
+    <span class="pct num">{percent(pick.our_prob)}</span>
   </div>
   <p class="spread muted odds">
     <span class="num">

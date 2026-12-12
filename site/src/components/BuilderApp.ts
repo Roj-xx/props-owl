@@ -1,12 +1,11 @@
 // The bet builder: the legs come from localStorage, the maths from lib/odds.
-import { formatPHT, peso } from '../lib/format';
+import { formatPHT, percent, peso } from '../lib/format';
 import { t, type Lang } from '../lib/i18n';
 import { computeSlip, parseOdds, parseStake, type BetType, type Leg } from '../lib/odds';
 import { loadSlip, removeLeg, setLegOdds } from '../lib/slip';
 import { track } from '../lib/track';
 import { NumberTicker } from './NumberTicker';
 
-const percent = (n: number) => `${Math.round(n * 100)}%`;
 // "1" and "1." on the way to 1.5, "0" and "0." on the way to 0.5: complain only once the field is left.
 const HALF_ODDS = /^1([.,]0*)?$/;
 const HALF_STAKE = /^0([.,]0*)?$/;
@@ -37,12 +36,15 @@ class BuilderApp extends HTMLElement {
 
       const result = computeSlip(legs, type, stake);
       const failed = 'error' in result;
-      // A half-typed or cleared field was not stored, so the numbers still describe the last valid values.
+      // The numbers come from storage. Flag them when the screen says otherwise: a half-typed field, or a write that failed.
       const stale =
         !parseStake(stakeInput.value).ok ||
+        list.children.length !== legs.length ||
         [...list.children].some((row) => {
           const { value } = find<HTMLInputElement>('input', row);
-          return value === '' ? legs.find((l) => l.id === (row as HTMLElement).dataset.id)!.odds !== null : !parseOdds(value).ok;
+          const odds = legs.find((l) => l.id === (row as HTMLElement).dataset.id)?.odds;
+          const parsed = parseOdds(value);
+          return value === '' ? odds !== null : !parsed.ok || parsed.value !== odds;
         });
       find('[data-numbers]').hidden = failed;
       find('[data-stale]').hidden = failed || !stale;

@@ -12,6 +12,12 @@ export function formatPHT(iso: string, lang: Lang, style: 'datetime' | 'time' | 
   return text.replace(/ /g, ' ');
 }
 
+// A possible outcome never reads as impossible.
+export function percent(p: number): string {
+  const whole = Math.round(p * 100);
+  return whole === 0 && p > 0 ? '<1%' : `${whole}%`;
+}
+
 export const peso = (n: number): string => pesos.format(n);
 const signed = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', signDisplay: 'always' });
 // -0 + 0 is 0, so a break-even total never reads "-₱0.00".

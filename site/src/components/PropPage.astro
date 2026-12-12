@@ -1,6 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { formatPHT } from '../lib/format';
+import { formatPHT, percent } from '../lib/format';
 import { reasonText, t, type Lang } from '../lib/i18n';
 import { hits, propTitle, sideProb } from '../lib/labels';
 import { pOver } from '../lib/pover';
@@ -35,7 +35,7 @@ const leg = { id: prop.id, label: title, eventId: prop.event_id, odds: null, pro
       <p id="line-error" class="field-error" data-error role="alert" hidden>{t(lang, 'detail.lineError')}</p>
       <div id="prop-summary" class="spread" aria-live="polite">
         <span>{t(lang, 'detail.chance')}</span>
-        <span class="pct num" data-chance>{Math.round(pOver(prop.dist, line) * 100)}%</span>
+        <span class="pct num" data-chance>{percent(pOver(prop.dist, line))}</span>
         <span class="muted num" data-hits>{t(lang, 'detail.hits', { n: hits(last10, line, 'over'), m })}</span>
       </div>
     </div>
