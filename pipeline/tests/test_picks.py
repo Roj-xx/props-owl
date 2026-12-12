@@ -233,3 +233,36 @@ def test_props_of_day_backfills_and_skips_low():
     props = [make_prop("nba", i, 0.9 - i * 0.01) for i in range(5)]
     props += [make_prop("dota2", 0, 0.6), make_prop("dota2", 1, 0.99, "low")]
     assert props_of_day(props) == ["nba-0", "nba-1", "nba-2", "nba-3", "nba-4", "dota2-0"]
+
+
+def test_raw_outcome_names_are_understood():
+    history = [result(1, "Celtics", "X", 120, 110), result(2, "Heat", "Y", 118, 112)]
+    quotes = [quote("h2h", {"CELTICS": 1.55, "Heat": 2.5}), quote("totals", {"Over": 1.9, "Under": 1.9}, 220.5)]
+    picks = picks_by_market(build_game_picks([event(home="Celtics", away="Heat")], quotes, {}, history, NOW))
+    assert (picks["winner"].odds, picks["total"].odds) == (1.55, 1.9)
+    h2h = [quote("h2h", {"Home": 2.0, "Draw": 3.4, "Away": 3.8}, id="football-1")]
+    assert picks_by_market(build_game_picks([event("football")], h2h, {}, [], NOW))["winner"].odds == 2.0
+
+
+def test_dota_score_agrees_with_market_blended_winner():
+    quotes = [quote("h2h", {"home": 4.0, "away": 1.25}, id="dota2-1")]
+    picks = picks_by_market(build_game_picks([event("dota2", 3)], quotes, {"Home": 1550}, [], NOW))
+    assert picks["winner"].selection == "Away"
+    home_maps, away_maps = map(int, picks["series_score"].selection.split("-"))
+    assert away_maps > home_maps
+
+
+def test_namesakes_on_two_teams_both_get_distinct_props():
+    games = season("Pedro", [1, 1, 1, 1, 1, 1], "anytime_goal")
+    games += season("Pedro", [1, 1, 1, 1, 1, 1], "anytime_goal", team="Away", opponent="Home")
+    props = build_props([event("football")], games, NOW)
+    assert sorted(p.team for p in props) == ["Away", "Home"]
+    assert len({p.id for p in props}) == 2
+    assert all(re.fullmatch(r"[a-z0-9_-]{1,71}", p.id) for p in props)
+
+
+def test_namesake_on_an_idle_team_does_not_hide_a_player():
+    games = season("Pedro", [1] * 6, "anytime_goal")
+    games += [game("Pedro", i, {"anytime_goal": 1}, team="Idle", days_ago=d) for i, d in enumerate([20, 2])]
+    [p] = build_props([event("football")], games, NOW)
+    assert p.team == "Home"

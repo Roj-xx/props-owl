@@ -1,12 +1,12 @@
 """Turn source data into the picks and props the site shows.
 
-MarketQuote outcome keys: "home", "away", "draw" (h2h) and "over", "under" (totals).
+MarketQuote outcome keys may be "home"/"away" or the team names, plus "draw", "over", "under"; any case.
 """
 
 import hashlib
 import re
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import replace
 from datetime import datetime, timedelta
 from statistics import mean
@@ -61,6 +61,14 @@ def build_game_picks(
     return picks
 
 
+def _normalised(quote: MarketQuote | None, event: Event) -> MarketQuote | None:
+    if quote is None:
+        return None
+    names = {event.home.casefold(): "home", event.away.casefold(): "away"}
+    outcomes = {names.get(k.casefold(), k.casefold()): v for k, v in quote.outcomes.items()}
+    return replace(quote, outcomes=outcomes)
+
+
 def _games_of(team: str, sport: str, finals: list[TeamResult]) -> list[tuple[float, float]]:
     """(scored, allowed) per game, oldest first."""
     return [
@@ -78,6 +86,7 @@ def _event_picks(
     finals: list[TeamResult],
 ) -> list[Pick]:
     sport = event.sport
+    h2h, totals = _normalised(h2h, event), _normalised(totals, event)
     if sport in ESPORTS and (event.best_of is None or event.best_of % 2 == 0):
         return []  # a Bo2 can draw: no winner or exact score to pick
     rating = {t: ratings.get(t, config.ELO_START) for t in (event.home, event.away)}
@@ -148,7 +157,10 @@ def _event_picks(
         team = {"home": event.home, "away": event.away}.get(key)
         picks.append(pick("winner", team or "draw", ours[key], h2h, key, market_p, team=team))
         if sport in ESPORTS and event.best_of > 1:
-            score = max(series, key=series.get)
+            # only scores the winner pick can produce, so the two cards never disagree
+            sides = {s: [int(n) for n in s.split("-")] for s in series}
+            agreeing = [s for s, (h, a) in sides.items() if (h > a) == (key == "home")]
+            score = max(agreeing, key=series.get)
             home_won, away_won = map(int, score.split("-"))
             winner = event.home if home_won > away_won else event.away
             picks.append(pick("series_score", score, series[score], team=winner))
@@ -202,11 +214,10 @@ def _slug(name: str, room: int) -> str:
 
 def build_props(events: list[Event], games: list[PlayerGame], now: datetime) -> list[Prop]:
     games = sorted((_with_pra(g) for g in games if g.played_at <= now), key=lambda g: g.played_at)
-    # sources give no player id, so a player is (name, team); the newest game says where they are now
-    current_team = {}
+    # sources give no player id, so a player is (name, team)
+    debut = defaultdict(dict)  # name -> team -> first game
     for g in games:
-        for stat in g.stats:
-            current_team[g.player, stat] = g.team
+        debut[g.player].setdefault(g.team, g.played_at)
 
     next_match = {}  # (sport, team) -> next event
     for event in _upcoming(events, now):
@@ -227,12 +238,24 @@ def build_props(events: list[Event], games: list[PlayerGame], now: datetime) -> 
             for (player, team), played in history.items():
                 event = next_match.get((sport, team))
                 recent_enough = now - played[-1].played_at <= timedelta(days=ACTIVE_DAYS)
-                if not event or not recent_enough or current_team[player, stat] != team:
+                # a trade leaves no overlap: every game elsewhere is after the last one here
+                moved = any(first > played[-1].played_at for first in debut[player].values())
+                if not event or not recent_enough or moved:
                     continue
                 prop = _prop(event, player, team, stat, played, conceded, league_mean)
                 if prop:
                     props.append(prop)
+
+    shared = Counter(p.id for p in props)
+    for p in props:
+        if shared[p.id] > 1:  # namesakes facing each other
+            p.id = _prop_id(p.sport, p.event_id, f"{p.player} {p.team}", p.stat)
     return props
+
+
+def _prop_id(sport: str, event_id: str, name: str, stat: str) -> str:
+    prefix = f"{sport}-{event_id}-"
+    return f"{prefix}{_slug(name, MAX_PROP_ID - len(prefix) - len(stat) - 1)}-{stat}"
 
 
 def _with_pra(game: PlayerGame) -> PlayerGame:
@@ -279,10 +302,8 @@ def _prop(
         rank = 1 + sum(v < conceded[opponent] for v in conceded.values())  # 1 = allows fewest
         reasons.append(Reason(code="opp_defense", params={"opp": opponent, "rank": rank}))
 
-    prefix = f"{event.sport}-{event.id}-"
-    slug = _slug(player, MAX_PROP_ID - len(prefix) - len(stat) - 1)
     return Prop(
-        id=f"{prefix}{slug}-{stat}",
+        id=_prop_id(event.sport, event.id, player, stat),
         sport=event.sport,
         event_id=event.id,
         starts_at=event.starts_at,
