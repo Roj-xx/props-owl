@@ -1,0 +1,313 @@
+"""Turn source data into the picks and props the site shows.
+
+MarketQuote outcome keys: "home", "away", "draw" (h2h) and "over", "under" (totals).
+"""
+
+import hashlib
+import re
+import unicodedata
+from collections import defaultdict
+from dataclasses import replace
+from datetime import datetime, timedelta
+from statistics import mean
+
+from propsowl import config
+from propsowl.model.confidence import confidence, is_value
+from propsowl.model.elo import expected, series_probs
+from propsowl.model.odds_math import blend, devig
+from propsowl.model.props import default_line, make_dist, p_over, project
+from propsowl.model.totals import football_lams, nba_total, p_btts
+from propsowl.schema import Pick, PoissonDist, Prop, Reason
+from propsowl.sources.types import Event, MarketQuote, PlayerGame, TeamResult
+
+ESPORTS = ("dota2", "mlbb")
+STATS = {
+    "nba": ("points", "rebounds", "assists", "threes", "pra"),
+    "football": ("anytime_goal",),
+    "dota2": ("kills",),
+}
+ACTIVE_DAYS = 30
+FOOTBALL_DEFAULT_LINE = 2.5
+MAX_PER_SPORT_OF_DAY = 3
+MAX_PROP_ID = 71  # "/tl/prop/{id}/" must fit the path check in site/functions/api/e.ts
+
+
+def _upcoming(events: list[Event], now: datetime) -> list[Event]:
+    end = now + timedelta(hours=config.ODDS_EVENTS_WINDOW_HOURS)
+    return sorted((e for e in events if now < e.starts_at <= end), key=lambda e: e.starts_at)
+
+
+# --- game picks -------------------------------------------------------------
+
+
+def build_game_picks(
+    events: list[Event],
+    quotes: list[MarketQuote],
+    ratings: dict[str, float],
+    results: list[TeamResult],
+    now: datetime,
+) -> list[Pick]:
+    latest = {(q.event_id, q.market): q for q in sorted(quotes, key=lambda q: q.fetched_at)}
+    finals = sorted(
+        (r for r in results
+         if r.status == "final" and r.home_score is not None and r.away_score is not None),
+        key=lambda r: r.played_at,
+    )
+    picks = []
+    for event in _upcoming(events, now):
+        picks += _event_picks(
+            event, latest.get((event.id, "h2h")), latest.get((event.id, "totals")), ratings, finals
+        )
+    return picks
+
+
+def _games_of(team: str, sport: str, finals: list[TeamResult]) -> list[tuple[float, float]]:
+    """(scored, allowed) per game, oldest first."""
+    return [
+        (r.home_score, r.away_score) if r.home == team else (r.away_score, r.home_score)
+        for r in finals
+        if r.sport == sport and team in (r.home, r.away)
+    ]
+
+
+def _event_picks(
+    event: Event,
+    h2h: MarketQuote | None,
+    totals: MarketQuote | None,
+    ratings: dict[str, float],
+    finals: list[TeamResult],
+) -> list[Pick]:
+    sport = event.sport
+    if sport in ESPORTS and (event.best_of is None or event.best_of % 2 == 0):
+        return []  # a Bo2 can draw: no winner or exact score to pick
+    rating = {t: ratings.get(t, config.ELO_START) for t in (event.home, event.away)}
+    games = {t: _games_of(t, sport, finals) for t in (event.home, event.away)}
+    sample = min(len(g) for g in games.values())
+    p_home = expected(rating[event.home], rating[event.away], config.ELO_HOME_ADVANTAGE[sport])
+
+    def pick(market, selection, our, quote=None, key=None, market_p=None, line=None, team=None):
+        implied = None if market_p is None else market_p[key]
+        value = is_value(our, implied)
+        reasons = []
+        if value:
+            edge = round((our - implied) * 100, 1)
+            reasons.append(Reason(code="market_value", params={"edge_pct": edge}))
+        if team:
+            recent = games[team][-config.LAST_GAMES:]
+            if recent:
+                wins = sum(scored > allowed for scored, allowed in recent)
+                params = {"team": team, "wins": wins, "n": len(recent)}
+                reasons.append(Reason(code="form_last10", params=params))
+            other = event.away if team == event.home else event.home
+            diff = round(rating[team] - rating[other])
+            if diff > 0:
+                reasons.append(Reason(code="rating_edge", params={"team": team, "diff": diff}))
+            if team == event.home and config.ELO_HOME_ADVANTAGE[sport]:
+                reasons.append(Reason(code="home_advantage", params={"team": team}))
+        return Pick(
+            id=f"{sport}-{event.id}-{market}",
+            sport=sport,
+            league=event.league,
+            event_id=event.id,
+            starts_at=event.starts_at,
+            home=event.home,
+            away=event.away,
+            best_of=event.best_of,
+            market=market,
+            selection=selection,
+            line=line,
+            our_prob=our,
+            odds=None if implied is None else quote.outcomes[key],
+            odds_at=None if implied is None else quote.fetched_at,
+            implied_prob=implied,
+            confidence=confidence(our, implied, sample),
+            value=value,
+            reasons=reasons[: config.MAX_REASONS],
+        )
+
+    picks = []
+    keys = ("home", "draw", "away") if sport == "football" else ("home", "away")
+    market_p = None
+    if h2h and all(k in h2h.outcomes for k in keys):
+        market_p = devig({k: h2h.outcomes[k] for k in keys})
+
+    # Winner. Football needs the market's draw price to split three ways.
+    if sport != "football" or market_p:
+        if sport in ESPORTS:
+            # p_map is home's chance, so the score keys read home-first
+            series = series_probs(p_home, event.best_of)
+            model = {"home": series.pop("win")}
+            model["away"] = 1 - model["home"]
+        elif sport == "football":
+            draw = market_p["draw"]
+            model = {"home": p_home * (1 - draw), "draw": draw, "away": (1 - p_home) * (1 - draw)}
+        else:
+            model = {"home": p_home, "away": 1 - p_home}
+        ours = {k: blend(p, market_p[k] if market_p else None) for k, p in model.items()}
+        key = max(ours, key=ours.get)
+        team = {"home": event.home, "away": event.away}.get(key)
+        picks.append(pick("winner", team or "draw", ours[key], h2h, key, market_p, team=team))
+        if sport in ESPORTS and event.best_of > 1:
+            score = max(series, key=series.get)
+            home_won, away_won = map(int, score.split("-"))
+            winner = event.home if home_won > away_won else event.away
+            picks.append(pick("series_score", score, series[score], team=winner))
+
+    if sport in ESPORTS or not sample:
+        return picks
+
+    averages = []
+    for team in (event.home, event.away):
+        recent = games[team][-config.LAST_GAMES:]
+        averages += [mean(scored for scored, _ in recent), mean(allowed for _, allowed in recent)]
+
+    if totals and (totals.line is None or not {"over", "under"} <= totals.outcomes.keys()):
+        totals = None
+    line = totals.line if totals else FOOTBALL_DEFAULT_LINE if sport == "football" else None
+    if line is not None:
+        if sport == "football":
+            lams = football_lams(*averages)
+            dist = PoissonDist(kind="poisson", lam=sum(lams))
+        else:
+            dist = nba_total(*averages)
+        over = p_over(dist, line)
+        # a whole-number line can push, which is neither over nor under
+        under = 1 - p_over(dist, -(-line // 1) - 1 if dist.kind == "poisson" else line)
+        model_over = over / (over + under)
+        sides = devig({k: totals.outcomes[k] for k in ("over", "under")}) if totals else None
+        our_over = blend(model_over, sides["over"] if sides else None)
+        side = "over" if our_over >= 0.5 else "under"
+        our = our_over if side == "over" else 1 - our_over
+        picks.append(pick("total", side, our, totals, side, sides, line=line))
+
+    if sport == "football":
+        yes = p_btts(*football_lams(*averages))
+        picks.append(pick("btts", "yes" if yes >= 0.5 else "no", max(yes, 1 - yes)))
+    return picks
+
+
+# --- props ------------------------------------------------------------------
+
+
+def _slug(name: str, room: int) -> str:
+    """URL-safe and stable for a name. Non-ASCII or cut names get a hash, so "José" is not "Jose"."""
+    plain = "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c))
+    ascii_name = re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")
+    if ascii_name and name.isascii() and len(ascii_name) <= room:
+        return ascii_name
+    digest = hashlib.sha1(name.encode()).hexdigest()[:8]
+    head = ascii_name[: max(room - 9, 0)].strip("-")
+    return f"{head}-{digest}" if head else digest
+
+
+def build_props(events: list[Event], games: list[PlayerGame], now: datetime) -> list[Prop]:
+    games = sorted((_with_pra(g) for g in games if g.played_at <= now), key=lambda g: g.played_at)
+    # sources give no player id, so a player is (name, team); the newest game says where they are now
+    current_team = {}
+    for g in games:
+        for stat in g.stats:
+            current_team[g.player, stat] = g.team
+
+    next_match = {}  # (sport, team) -> next event
+    for event in _upcoming(events, now):
+        for team in (event.home, event.away):
+            next_match.setdefault((event.sport, team), event)
+
+    props = []
+    for sport, stats in STATS.items():
+        for stat in stats:
+            history = defaultdict(list)
+            allowed = defaultdict(lambda: defaultdict(float))  # defence -> game -> total
+            for g in games:
+                if stat in g.stats:
+                    history[g.player, g.team].append(g)
+                    allowed[g.opponent][g.event_id] += g.stats[stat]
+            conceded = {team: mean(totals.values()) for team, totals in allowed.items()}
+            league_mean = mean(conceded.values()) if conceded else 0
+            for (player, team), played in history.items():
+                event = next_match.get((sport, team))
+                recent_enough = now - played[-1].played_at <= timedelta(days=ACTIVE_DAYS)
+                if not event or not recent_enough or current_team[player, stat] != team:
+                    continue
+                prop = _prop(event, player, team, stat, played, conceded, league_mean)
+                if prop:
+                    props.append(prop)
+    return props
+
+
+def _with_pra(game: PlayerGame) -> PlayerGame:
+    parts = ("points", "rebounds", "assists")
+    if "pra" in game.stats or not all(p in game.stats for p in parts):
+        return game
+    return replace(game, stats={**game.stats, "pra": sum(game.stats[p] for p in parts)})
+
+
+def _prop(
+    event: Event,
+    player: str,
+    team: str,
+    stat: str,
+    played: list[PlayerGame],
+    conceded: dict[str, float],
+    league_mean: float,
+) -> Prop | None:
+    values = [g.stats[stat] for g in played]
+    season_mean = mean(values)
+    if season_mean <= 0:
+        return None  # never records this stat: nothing to bet on
+    last10 = values[-config.LAST_GAMES:]
+    home = team == event.home
+    opponent = event.away if home else event.home
+
+    minutes = [g.minutes for g in played if g.minutes is not None]
+    last5 = [g.minutes for g in played[-5:] if g.minutes is not None]
+    minutes_factor = mean(last5) / mean(minutes) if last5 and mean(minutes) > 0 else 1.0
+    opp_factor = conceded[opponent] / league_mean if opponent in conceded and league_mean else 1.0
+
+    projection = project(last10, season_mean, minutes_factor, opp_factor, home)
+    dist = make_dist(stat, projection, last10)
+    # default_line goes negative for a season mean under 0.5
+    line = 0.5 if stat == "anytime_goal" else max(default_line(season_mean), 0.5)
+    over = p_over(dist, line)
+    side = "over" if over >= 0.5 else "under"
+    p_side = over if side == "over" else 1 - over
+
+    reasons = [Reason(code="recent_avg", params={"avg": round(mean(last10), 1)})]
+    if last5:
+        reasons.append(Reason(code="minutes", params={"avg": round(mean(last5), 1)}))
+    if opponent in conceded:
+        rank = 1 + sum(v < conceded[opponent] for v in conceded.values())  # 1 = allows fewest
+        reasons.append(Reason(code="opp_defense", params={"opp": opponent, "rank": rank}))
+
+    prefix = f"{event.sport}-{event.id}-"
+    slug = _slug(player, MAX_PROP_ID - len(prefix) - len(stat) - 1)
+    return Prop(
+        id=f"{prefix}{slug}-{stat}",
+        sport=event.sport,
+        event_id=event.id,
+        starts_at=event.starts_at,
+        player=player,
+        team=team,
+        opponent=opponent,
+        stat=stat,
+        projection=projection,
+        line=line,
+        side=side,
+        p_side=p_side,
+        dist=dist,
+        last10=last10,
+        sample=len(values),
+        confidence=confidence(p_side, None, len(values)),
+        reasons=reasons,
+    )
+
+
+def props_of_day(props: list[Prop], n: int = config.PROPS_OF_DAY_COUNT) -> list[str]:
+    ranked = sorted((p for p in props if p.confidence != "low"), key=lambda p: (-p.p_side, p.id))
+    per_sport = defaultdict(int)
+    chosen, spare = [], []
+    for prop in ranked:
+        per_sport[prop.sport] += 1
+        (chosen if per_sport[prop.sport] <= MAX_PER_SPORT_OF_DAY else spare).append(prop)
+    best = chosen[:n] + spare[: max(n - len(chosen), 0)]
+    return [p.id for p in sorted(best, key=lambda p: (-p.p_side, p.id))]
