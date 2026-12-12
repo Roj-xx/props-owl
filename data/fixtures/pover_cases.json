@@ -1,0 +1,5 @@
+[
+  {"dist": {"kind": "normal", "mean": 28.1, "sd": 6.5}, "line": 26.5, "expected": 0.597218},
+  {"dist": {"kind": "poisson", "lam": 2.0}, "line": 2.5, "expected": 0.323324},
+  {"dist": {"kind": "poisson", "lam": 0.5}, "line": 0.5, "expected": 0.393469}
+]
