@@ -37,9 +37,9 @@ describe('slip', () => {
   });
 
   it('edits, removes and clears', () => {
-    addLeg(leg('a'));
+    addLeg({ ...leg('a'), oddsAt: '2026-12-13T13:07:00Z' });
     setLegOdds('a', 1.85);
-    expect(loadSlip()[0].odds).toBe(1.85);
+    expect(loadSlip()[0]).toMatchObject({ odds: 1.85, oddsAt: null });
     removeLeg('a');
     expect(loadSlip()).toEqual([]);
     addLeg(leg('b'));

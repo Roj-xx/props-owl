@@ -25,5 +25,6 @@ export function addLeg(leg: Leg): void {
   save(legs.some((l) => l.id === leg.id) ? legs : [...legs, leg]);
 }
 export const removeLeg = (id: string): void => save(loadSlip().filter((l) => l.id !== id));
-export const setLegOdds = (id: string, odds: number): void => save(loadSlip().map((l) => (l.id === id ? { ...l, odds } : l)));
+// Typed odds were not fetched by us, so the fetch time no longer applies.
+export const setLegOdds = (id: string, odds: number): void => save(loadSlip().map((l) => (l.id === id ? { ...l, odds, oddsAt: null } : l)));
 export const clearSlip = (): void => save([]);
