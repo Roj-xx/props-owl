@@ -106,7 +106,7 @@
   "builder.payout": "Pinakamataas na payout",
   "builder.allWin": "Chance na manalo lahat",
   "builder.atLeast": "Chance na {k} o higit ang manalo",
-  "builder.sameWarning": "Magkakakonekta ang mga leg na 'to, kaya mas mababa ang tunay na chance.",
+  "builder.sameWarning": "Magkakakonekta ang mga leg mula sa isang laro, kaya pahiwatig lang ang na-multiply na numero.",
   "guides.all": "Lahat ng guide",
   "record.intro": "Lahat ng pick na naitala namin, pati talo.",
   "record.summary": "Huling 30 araw, lahat ng sport",

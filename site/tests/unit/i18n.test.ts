@@ -24,6 +24,14 @@ describe('i18n', () => {
     expect(mocked.t('tl', 'nav.picks')).toBe(en['nav.picks']);
   });
 
+  // Correlated legs can make the real chance higher or lower, so the copy claims neither.
+  it('calls the same-game multiplied figure a rough guide, not too high', () => {
+    expect(en['builder.sameWarning']).toContain('rough guide');
+    expect(en['builder.sameWarning']).not.toMatch(/lower|higher/);
+    expect(tl['builder.sameWarning']).toContain('pahiwatig lang');
+    expect(tl['builder.sameWarning']).not.toMatch(/mas mababa|mas mataas/);
+  });
+
   it('returns the key itself when no language has it', () => {
     expect(t('tl', 'missing.key')).toBe('missing.key');
   });
