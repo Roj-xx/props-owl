@@ -114,6 +114,14 @@ dialog::backdrop { background: rgb(0 0 0 / .6); overflow: hidden; overscroll-beh
 .line-layer { position: absolute; inset: 0; border-bottom: 2px dashed var(--c-text); pointer-events: none; }
 .axis { margin-top: var(--s-1); color: var(--c-muted); font-size: var(--fs-xs); text-align: center; }
 
+.slip-empty { text-align: center; }
+a.btn { text-decoration: none; }
+.pick .remove { justify-self: start; }
+.results dl { display: grid; gap: var(--s-2); margin: 0; }
+.results dd { min-width: 0; margin: 0 0 0 auto; font-weight: 600; }
+.results .payout { font: 700 var(--fs-xl)/1.15 var(--font-head); }
+.results [data-status]:empty { display: none; }
+
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { background: var(--c-surface); }
   .tabbar a:hover { color: var(--c-text); }

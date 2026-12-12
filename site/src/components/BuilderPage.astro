@@ -1,0 +1,63 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { t, type Lang } from '../lib/i18n';
+import type { BetType } from '../lib/odds';
+import EmptyState from './EmptyState.astro';
+import Layout from './Layout.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const types: BetType[] = ['single', 'parlay', 'system_2_3', 'trixie', 'yankee', 'same_game'];
+---
+<Layout lang={lang} title={t(lang, 'nav.builder')}>
+  <h1 tabindex="-1">{t(lang, 'nav.builder')}</h1>
+  <builder-app data-lang={lang}>
+    <div class="slip-empty" data-empty-slip hidden>
+      <EmptyState text={t(lang, 'builder.empty')} />
+      <a class="btn tap" href={getRelativeLocaleUrl(lang, '')}>{t(lang, 'builder.toPicks')}</a>
+    </div>
+
+    <div class="stack" data-slip hidden>
+      <div class="chips" role="group" aria-label={t(lang, 'builder.types')}>
+        {types.map((type) => <button type="button" class="btn" data-type={type} aria-pressed="false">{t(lang, `bet.${type}`)}</button>)}
+      </div>
+      <ul class="stack rows" data-legs></ul>
+      <template>
+        <li class="card pick">
+          <p data-label></p>
+          <label class="line-field">
+            <span data-odds-label>{t(lang, 'builder.odds')}</span>
+            <input class="num" type="text" inputmode="decimal" autocomplete="off" />
+          </label>
+          <p class="field-error" data-error role="alert" hidden>{t(lang, 'builder.oddsError')}</p>
+          <p class="meta-line num" data-asof></p>
+          <button type="button" class="btn remove" data-remove>{t(lang, 'builder.remove')}</button>
+        </li>
+      </template>
+
+      <label class="line-field">
+        <span>{t(lang, 'builder.stake')}</span>
+        <input class="num" type="text" inputmode="decimal" autocomplete="off" value="100" data-stake aria-describedby="stake-error" />
+      </label>
+      <p id="stake-error" class="field-error" data-stake-error role="alert" hidden></p>
+
+      <section class="card pick results" aria-label={t(lang, 'builder.results')}>
+        <p data-status role="status"></p>
+        <p class="field-error" data-stale role="status" hidden>{t(lang, 'builder.stale')}</p>
+        <dl class="num" data-numbers>
+          <div class="spread"><dt>{t(lang, 'builder.bets')}</dt><dd data-bets></dd></div>
+          <div class="spread"><dt>{t(lang, 'builder.cost')}</dt><dd><number-ticker data-out="cost" /></dd></div>
+          <div class="spread"><dt>{t(lang, 'builder.payout')}</dt><dd class="payout"><number-ticker data-out="payout" /></dd></div>
+          <div class="spread"><dt>{t(lang, 'builder.allWin')}</dt><dd><number-ticker data-out="allwin" /></dd></div>
+          <div class="spread" data-row="atleast"><dt></dt><dd><number-ticker data-out="atleast" /></dd></div>
+        </dl>
+        <p class="muted" data-warning hidden>{t(lang, 'builder.sameWarning')}</p>
+        <p class="sr-only" data-announce aria-live="polite"></p>
+      </section>
+    </div>
+  </builder-app>
+</Layout>
+
+<script>
+  import './BuilderApp';
+</script>
