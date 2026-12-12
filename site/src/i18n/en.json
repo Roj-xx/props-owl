@@ -39,6 +39,7 @@
   "card.noOdds": "Enter your sportsbook's odds in the builder",
   "card.value": "Good value",
   "sel.winner": "{team} win",
+  "sel.draw": "Draw",
   "sel.over": "Over {line} {unit}",
   "sel.under": "Under {line} {unit}",
   "sel.btts_yes": "Both teams to score: Yes",

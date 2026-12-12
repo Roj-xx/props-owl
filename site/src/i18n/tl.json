@@ -39,6 +39,7 @@
   "card.noOdds": "Ilagay ang odds ng sportsbook mo sa builder",
   "card.value": "Sulit ang odds",
   "sel.winner": "Panalo ang {team}",
+  "sel.draw": "Tabla",
   "sel.over": "Over {line} {unit}",
   "sel.under": "Under {line} {unit}",
   "sel.btts_yes": "Parehong makaka-goal: Oo",

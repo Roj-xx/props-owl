@@ -3,6 +3,7 @@ import { t, type Lang } from './i18n';
 import { pOver } from './pover';
 
 export function pickTitle(lang: Lang, p: Pick): string {
+  if (p.market === 'winner' && p.selection === 'draw') return t(lang, 'sel.draw');
   if (p.market === 'winner') return t(lang, 'sel.winner', { team: p.selection });
   if (p.market === 'btts') return t(lang, `sel.btts_${p.selection === 'no' ? 'no' : 'yes'}`);
   if (p.market === 'series_score') return t(lang, 'sel.series_score', { score: p.selection });
