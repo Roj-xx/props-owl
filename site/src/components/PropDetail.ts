@@ -3,6 +3,7 @@ import { parseDecimal } from '../lib/format';
 import { t, type Lang } from '../lib/i18n';
 import { hits, propTitle, sideProb } from '../lib/labels';
 import { pOver } from '../lib/pover';
+import { track } from '../lib/track';
 import type { Prop } from '../types/contract';
 
 class PropDetail extends HTMLElement {
@@ -38,6 +39,11 @@ class PropDetail extends HTMLElement {
       add.dataset.add = JSON.stringify({ ...JSON.parse(add.dataset.add!), label: title, prob: sideProb(prop.dist, line, prop.side) });
     };
     input.addEventListener('input', update);
+    // 'change' fires once per committed edit, not once per keystroke.
+    input.addEventListener('change', () => {
+      const line = parseDecimal(input.value);
+      if (line !== null && line > 0 && line <= 1000) track('line_edit', { sport: prop.sport });
+    });
     input.addEventListener('blur', () => {
       const line = parseDecimal(input.value);
       showError(line === null || line <= 0 || line > 1000);

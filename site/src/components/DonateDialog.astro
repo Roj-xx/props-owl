@@ -11,7 +11,10 @@ const { lang } = Astro.props;
 </dialog>
 
 <script>
+  import { track } from '../lib/track';
+
   document.querySelector('[data-donate]')?.addEventListener('click', () => {
+    track('donate_click');
     document.querySelector<HTMLDialogElement>('#donate')?.showModal();
   });
 </script>

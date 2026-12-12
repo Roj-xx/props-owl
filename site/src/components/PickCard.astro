@@ -33,5 +33,5 @@ const leg = { id: pick.id, label: `${title} (${teams})`, eventId: pick.event_id,
     {pick.value && <span class="tag">{t(lang, 'card.value')}</span>}
   </p>
   <ul class="reasons">{pick.reasons.slice(0, 3).map((r) => <li>{reasonText(lang, r)}</li>)}</ul>
-  <AddButton lang={lang} leg={leg} />
+  <AddButton lang={lang} leg={leg} sport={pick.sport} />
 </article>

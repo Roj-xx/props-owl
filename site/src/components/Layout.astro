@@ -1,8 +1,9 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { SITE_NAME } from '../config';
+import { CF_BEACON_TOKEN, SITE_NAME } from '../config';
 import { t, type Lang } from '../lib/i18n';
 import { loadData } from '../lib/data';
+import type { EventName, Sport } from '../lib/track';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/motion.css';
@@ -15,8 +16,11 @@ import TabBar from './TabBar.astro';
 interface Props {
   lang: Lang;
   title: string;
+  /** Sent once when the page loads. */
+  event?: EventName;
+  sport?: Sport;
 }
-const { lang, title } = Astro.props;
+const { lang, title, event, sport } = Astro.props;
 
 const route = Astro.url.pathname.replace(/^\/tl(?=\/|$)/, '').replace(/^\/|\/$/g, '');
 const other: Lang = lang === 'en' ? 'tl' : 'en';
@@ -48,7 +52,7 @@ const active = section === 'builder' || section === 'guides' || section === 'rec
     <link rel="icon" href="/owl.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body>
+  <body data-event={event} data-track-sport={sport}>
     <header class="site-header wrap">
       <a class="brand" href={getRelativeLocaleUrl(lang, '')}><Owl />{SITE_NAME}</a>
       <a class="lang" href={alt} hreflang={other} lang={other} data-set-lang={other}>{t(lang, 'lang.other')}</a>
@@ -58,5 +62,15 @@ const active = section === 'builder' || section === 'guides' || section === 'rec
     <Footer lang={lang} />
     <TabBar lang={lang} active={active} />
     <DonateDialog lang={lang} />
+    <script>
+      import { track, type EventName, type Sport } from '../lib/track';
+
+      const { event, trackSport } = document.body.dataset;
+      if (event) track(event as EventName, { sport: trackSport as Sport | undefined });
+      document.addEventListener('click', (click) => {
+        if ((click.target as Element).closest('a[data-set-lang]')) track('lang_toggle');
+      });
+    </script>
+    {CF_BEACON_TOKEN && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}></script>}
   </body>
 </html>

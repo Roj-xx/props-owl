@@ -17,7 +17,7 @@ const title = picks[0]
   ? t(lang, 'card.vs', { home: picks[0].home, away: picks[0].away })
   : t(lang, 'card.vs', { home: props[0]!.team, away: props[0]!.opponent });
 ---
-<Layout lang={lang} title={title}>
+<Layout lang={lang} title={title} event={picks[0] && 'pick_view'} sport={picks[0]?.sport}>
   <h1>{title}</h1>
   <p class="muted">{formatPHT((picks[0] ?? props[0]!).starts_at, lang, 'datetime')}</p>
   <div class="stack">{picks.map((pick, i) => <PickCard lang={lang} pick={pick} index={i} link={false} />)}</div>

@@ -1,0 +1,8 @@
+# Cloudflare Pages config. Wrangler reads this and functions/ from the working directory: deploy from site/.
+name = "propsowl"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-13"
+
+[[analytics_engine_datasets]]
+binding = "EVENTS"
+dataset = "propsowl_events"

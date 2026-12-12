@@ -17,7 +17,7 @@ const title = propTitle(lang, prop, line, prop.side);
 const stat = t(lang, `stat.${prop.stat}`);
 const leg = { id: prop.id, label: title, eventId: prop.event_id, odds: null, prob: sideProb(prop.dist, line, prop.side), oddsAt: null };
 ---
-<Layout lang={lang} title={`${prop.player} · ${stat}`}>
+<Layout lang={lang} title={`${prop.player} · ${stat}`} event="prop_open" sport={prop.sport}>
   <h1>{prop.player}</h1>
   <p class="muted">{stat} · {formatPHT(prop.starts_at, lang, 'datetime')}</p>
   <a class="match-link" href={getRelativeLocaleUrl(lang, `match/${prop.event_id}`)}>{t(lang, 'card.vs', { home: prop.team, away: prop.opponent })}</a>
@@ -60,13 +60,10 @@ const leg = { id: prop.id, label: title, eventId: prop.event_id, odds: null, pro
 
     <ul class="reasons">{prop.reasons.slice(0, 3).map((r) => <li>{reasonText(lang, r)}</li>)}</ul>
     <p class="muted num" data-adds>{t(lang, 'detail.adds', { title })}</p>
-    <AddButton lang={lang} leg={leg} />
+    <AddButton lang={lang} leg={leg} sport={prop.sport} />
   </prop-detail>
 </Layout>
 
 <script>
   import './PropDetail';
-  import { track } from '../lib/track';
-
-  track('prop_opened');
 </script>

@@ -9,7 +9,7 @@ interface Props { lang: Lang; guide: CollectionEntry<'guides'> }
 const { lang, guide } = Astro.props;
 const { Content } = await render(guide);
 ---
-<Layout lang={lang} title={guide.data.title}>
+<Layout lang={lang} title={guide.data.title} event="guide_read">
   <a class="tap" href={getRelativeLocaleUrl(lang, 'guides')}>{t(lang, 'guides.all')}</a>
   <article>
     <h1>{guide.data.title}</h1>
