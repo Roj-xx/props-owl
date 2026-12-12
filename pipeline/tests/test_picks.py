@@ -273,3 +273,4 @@ def test_anytime_goal_is_over_only():
     [p] = build_props([event("football")], season("Defender", [0, 0, 0, 0, 0, 1], "anytime_goal"), NOW)
     assert p.side == "over" and p.p_side < 0.5
     assert p.p_side == pytest.approx(1 - math.exp(-p.projection))
+    assert p.confidence == "low" and props_of_day([p]) == []

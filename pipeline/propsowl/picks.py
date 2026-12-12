@@ -319,7 +319,8 @@ def _prop(
         dist=dist,
         last10=last10,
         sample=len(values),
-        confidence=confidence(p_side, None, len(values)),
+        # only goals can sit under 50%: a long shot is never a confident pick
+        confidence="low" if p_side < 0.5 else confidence(p_side, None, len(values)),
         reasons=reasons,
     )
 
