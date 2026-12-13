@@ -1,6 +1,6 @@
 import type { Pick, Prop } from '../types/contract';
 import { t, type Lang } from './i18n';
-import { pOver } from './pover';
+import { calibrate, pOver } from './pover';
 
 export function pickTitle(lang: Lang, p: Pick): string {
   if (p.market === 'winner' && p.selection === 'draw') return t(lang, 'sel.draw');
@@ -19,8 +19,9 @@ export const hits = (last10: number[], line: number, side: string): number =>
   last10.filter((v) => (side === 'under' ? v < line : v > line)).length;
 
 /** Model chance of the side, never exactly 0 or 1. A whole-number count line can push, which is not an "under". */
-export function sideProb(dist: Prop['dist'], line: number, side: string): number {
-  const p = side === 'over' ? pOver(dist, line) : 1 - pOver(dist, dist.kind === 'poisson' ? Math.ceil(line) - 1 : line);
+export function sideProb(dist: Prop['dist'], line: number, side: string, cal?: Prop['cal']): number {
+  const over = (at: number) => calibrate(pOver(dist, at), cal);
+  const p = side === 'over' ? over(line) : 1 - over(dist.kind === 'poisson' ? Math.ceil(line) - 1 : line);
   // Far lines round to exactly 0 or 1 in floating point, which would read as impossible or certain.
   return Math.min(Math.max(p, 1e-12), 1 - 1e-12);
 }

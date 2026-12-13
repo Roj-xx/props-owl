@@ -145,6 +145,7 @@ The owner wants it **flawless, modern and not "AI slop"**. Concretely:
 
 - **Who wins:** team rating (Elo-style, updated from results) blended with the bookmakers' implied probability (vig removed). Market weight is high so we never stray far from the market. For MLBB/Dota without odds: rating only.
 - **Props:** projection = weighted recent form (last 10) + season average (only the season average is scaled for expected minutes, NBA, as the last 10 already reflect them), adjusted for opponent's defence against that stat, and home/away. Probability of over: normal distribution for points/PRA, Poisson for counts (goals, 3PM, kills, assists, rebounds).
+- **Prop calibration:** those chances ran high in a walk-forward backtest, so the chance of over is rescaled, sigmoid(a + b·logit(p)), before the side is chosen; (a, b) per stat ships on each prop (`cal`) and the site applies it to an edited line too. Constants and fit: `config.py`, `pipeline/scripts/fit_calibration.py`.
 - **Confidence:** High / Medium / Low, set by sample size and how far our % differs from the implied %.
 - **"Good value":** our % > implied % by at least a set margin (builder's call, start at 3 points).
 - The track record is the honesty check. Every published pick is frozen at publish time and graded after the match.

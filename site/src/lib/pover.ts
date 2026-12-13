@@ -1,4 +1,4 @@
-import type { NormalDist, PoissonDist } from '../types/contract';
+import type { Calibration, NormalDist, PoissonDist } from '../types/contract';
 
 // Abramowitz & Stegun 7.1.26, error below 1.5e-7: JS has no erfc.
 function erfc(x: number): number {
@@ -17,4 +17,11 @@ export function pOver(dist: NormalDist | PoissonDist, line: number): number {
     term *= dist.lam / (k + 1);
   }
   return 1 - cdf;
+}
+
+/** sigmoid(a + b*logit(p)), as calibrate() in the pipeline. a=0, b=1 (or no pair) changes nothing. */
+export function calibrate(p: number, cal?: Calibration): number {
+  if (!cal || (cal.a === 0 && cal.b === 1)) return p;
+  const x = Math.min(Math.max(p, 1e-6), 1 - 1e-6);
+  return 1 / (1 + Math.exp(-(cal.a + cal.b * Math.log(x / (1 - x)))));
 }

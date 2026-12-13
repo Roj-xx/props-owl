@@ -59,6 +59,13 @@ class PoissonDist(Contract):
     lam: float
 
 
+class Calibration(Contract):
+    """Chance of over = sigmoid(a + b*logit(p)), p being what `dist` gives. a=0, b=1 changes nothing."""
+
+    a: float
+    b: float
+
+
 class Prop(Contract):
     id: str  # f"{sport}-{event_id}-{player_slug}-{stat}"
     sport: Sport
@@ -73,6 +80,7 @@ class Prop(Contract):
     side: Literal["over", "under"]
     p_side: Probability
     dist: NormalDist | PoissonDist = Field(discriminator="kind")
+    cal: Calibration = Calibration(a=0.0, b=1.0)  # default: props frozen before calibration
     last10: list[float] = Field(max_length=config.LAST_GAMES)  # oldest -> newest
     sample: int
     confidence: Confidence

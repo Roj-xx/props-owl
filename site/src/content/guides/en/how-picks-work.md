@@ -12,7 +12,7 @@ We keep a rating for each team (Elo style), updated from results. When we have o
 
 ## Player props
 
-The projection mixes the last 10 games with the season average, then adjusts for expected minutes, the opponent and home or away. From that we work out the chance of going over the line. Edit the line to match your sportsbook and the % updates.
+The projection mixes the last 10 games with the season average, then adjusts for expected minutes, the opponent and home or away. From that we work out the chance of going over the line. For NBA points, rebounds, assists and threes, we then pull that number towards 50%, because checked against past games it was too sure of itself. Edit the line to match your sportsbook and the % updates.
 
 ## Labels
 

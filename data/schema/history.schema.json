@@ -1,5 +1,24 @@
 {
   "$defs": {
+    "Calibration": {
+      "description": "Chance of over = sigmoid(a + b*logit(p)), p being what `dist` gives. a=0, b=1 changes nothing.",
+      "properties": {
+        "a": {
+          "title": "A",
+          "type": "number"
+        },
+        "b": {
+          "title": "B",
+          "type": "number"
+        }
+      },
+      "required": [
+        "a",
+        "b"
+      ],
+      "title": "Calibration",
+      "type": "object"
+    },
     "NormalDist": {
       "properties": {
         "kind": {
@@ -293,6 +312,13 @@
             }
           ],
           "title": "Dist"
+        },
+        "cal": {
+          "$ref": "#/$defs/Calibration",
+          "default": {
+            "a": 0.0,
+            "b": 1.0
+          }
         },
         "last10": {
           "items": {

@@ -579,6 +579,8 @@ def test_a_missing_nba_box_score_stays_pending_and_a_stale_file_shows(tmp_path, 
         seen.append(since)
         return results, games, None
 
+    # this history's props are near coin flips: calibrated they rate low and never reach the record
+    monkeypatch.setattr(config, "PROP_CALIBRATION", {})
     monkeypatch.setattr(nba_stats, "fetch_recent", nba)
     go(tmp_path, "--tasks", "odds:nba,stats:nba")
     assert read(tmp_path, "meta", Meta).sports["nba"].status == "ok"

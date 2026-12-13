@@ -15,9 +15,9 @@ from propsowl import config
 from propsowl.model.confidence import confidence, is_value
 from propsowl.model.elo import expected, series_probs
 from propsowl.model.odds_math import blend, devig
-from propsowl.model.props import default_line, make_dist, p_over, project
+from propsowl.model.props import calibrate, default_line, make_dist, p_over, project
 from propsowl.model.totals import football_lams, nba_total, p_btts
-from propsowl.schema import Pick, PoissonDist, Prop, Reason
+from propsowl.schema import Calibration, Pick, PoissonDist, Prop, Reason
 from propsowl.sources.types import Event, MarketQuote, PlayerGame, TeamResult
 
 ESPORTS = ("dota2", "mlbb")
@@ -318,7 +318,8 @@ def _prop(
     dist = make_dist(stat, projection, last10)
     # default_line goes negative for a season mean under 0.5
     line = 0.5 if stat == "anytime_goal" else max(default_line(season_mean), 0.5)
-    over = p_over(dist, line)
+    a, b = config.PROP_CALIBRATION.get(stat, (0.0, 1.0))
+    over = calibrate(p_over(dist, line), a, b)
     # "won't score" is not a bet we show, so goals are over-only
     side = "over" if stat == "anytime_goal" or over >= 0.5 else "under"
     p_side = over if side == "over" else 1 - over
@@ -344,6 +345,7 @@ def _prop(
         side=side,
         p_side=p_side,
         dist=dist,
+        cal=Calibration(a=a, b=b),
         last10=last10,
         sample=len(values),
         # only goals can sit under 50%: a long shot is never a confident pick.

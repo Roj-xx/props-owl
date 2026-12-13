@@ -22,6 +22,11 @@ PROP = dict(
 )
 
 
+def test_a_prop_frozen_before_calibration_still_loads():
+    cal = schema.Prop(**PROP, dist={"kind": "poisson", "lam": 2.0}).cal
+    assert (cal.a, cal.b) == (0, 1)
+
+
 def test_sample_files_validate():
     folder = ROOT / "data" / "fixtures" / "sample"
     assert {p.stem for p in folder.glob("*.json")} == set(SAMPLES)

@@ -14,7 +14,7 @@ const max = Math.max(...last10, line) * 1.15 || 1;
 const m = last10.length;
 const title = propTitle(lang, prop, line, prop.side);
 const stat = t(lang, `stat.${prop.stat}`);
-const prob = sideProb(prop.dist, line, prop.side);
+const prob = sideProb(prop.dist, line, prop.side, prop.cal);
 const hit = (v: number) => hits([v], line, prop.side) > 0;
 const leg = { id: prop.id, label: title, eventId: prop.event_id, odds: null, prob, oddsAt: null };
 ---

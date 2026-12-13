@@ -74,6 +74,7 @@ export interface Prop {
   side: "over" | "under";
   p_side: number;
   dist: NormalDist | PoissonDist;
+  cal?: Calibration;
   /**
    * @maxItems 10
    */
@@ -93,6 +94,13 @@ export interface NormalDist {
 export interface PoissonDist {
   kind: "poisson";
   lam: number;
+}
+/**
+ * Chance of over = sigmoid(a + b*logit(p)), p being what `dist` gives. a=0, b=1 changes nothing.
+ */
+export interface Calibration {
+  a: number;
+  b: number;
 }
 export interface Meta {
   generated_at: string;

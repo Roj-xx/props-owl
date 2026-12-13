@@ -12,7 +12,7 @@ May rating kami sa bawat team (Elo style) na ina-update mula sa mga resulta. Kap
 
 ## Player props
 
-Pinaghahalo ng projection ang huling 10 laro at season average, saka ina-adjust sa inaasahang minutes, sa kalaban, at kung home o away. Mula roon, kinukuha ang chance na lumampas sa line. Palitan ang line para tumugma sa sportsbook mo at mag-a-update ang %.
+Pinaghahalo ng projection ang huling 10 laro at season average, saka ina-adjust sa inaasahang minutes, sa kalaban, at kung home o away. Mula roon, kinukuha ang chance na lumampas sa line. Para sa NBA points, rebounds, assists at threes, inilalapit pa namin sa 50% ang numerong iyon, dahil nang ikumpara sa mga nakaraang laro, sobra ang kumpiyansa nito. Palitan ang line para tumugma sa sportsbook mo at mag-a-update ang %.
 
 ## Mga label
 

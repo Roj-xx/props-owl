@@ -1,12 +1,14 @@
 from math import floor
 from statistics import mean, pstdev
 
+from scipy.special import expit, logit
 from scipy.stats import norm, poisson
 
 from propsowl.schema import NormalDist, PoissonDist
 
 NORMAL_STATS = {"points", "pra"}
 POISSON_STATS = {"rebounds", "assists", "threes", "kills", "anytime_goal"}
+P_EPS = 1e-6  # logit(0) is infinite; site/src/lib/pover.ts clips the same way
 
 
 def project(
@@ -31,6 +33,13 @@ def p_over(dist: NormalDist | PoissonDist, line: float) -> float:
     if dist.kind == "normal":
         return float(norm.sf(line, dist.mean, dist.sd))
     return float(poisson.sf(floor(line), dist.lam))
+
+
+def calibrate(p: float, a: float, b: float) -> float:
+    """sigmoid(a + b*logit(p)): pulls an overconfident probability to how often it came true."""
+    if (a, b) == (0, 1):
+        return p
+    return float(expit(a + b * logit(min(max(p, P_EPS), 1 - P_EPS))))
 
 
 def default_line(season_mean: float) -> float:

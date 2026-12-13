@@ -1,3 +1,4 @@
+import importlib.util
 import json
 from pathlib import Path
 
@@ -52,3 +53,30 @@ def test_totals():
     # total of two Poissons is Poisson(2.0)
     assert totals.p_over_goals(1.2, 0.8, 2.5) == pytest.approx(0.323324, abs=1e-6)
     assert totals.p_btts(1.5, 1.2) == pytest.approx(0.542881, abs=1e-6)
+
+
+CAL_CASES = json.loads((Path(__file__).resolve().parents[2] / "data" / "fixtures" / "calibration_cases.json").read_text())
+
+
+@pytest.mark.parametrize("case", CAL_CASES)
+def test_calibrate_fixture(case):  # the site's tests read the same file
+    raw = props.p_over(DIST.validate_python(case["dist"]), case["line"])
+    assert props.calibrate(raw, **case["cal"]) == pytest.approx(case["expected"], abs=1e-6)
+
+
+def test_calibrate_ends():
+    assert props.calibrate(0.0, 0.0, 1.0) == 0.0  # identity changes nothing, not even the ends
+    for p in (0.0, 1.0):
+        assert 0 < props.calibrate(p, -0.2, 0.6) < 1
+
+
+def test_fit_recovers_the_pair():
+    spec = importlib.util.spec_from_file_location("fit", Path(__file__).parents[1] / "scripts" / "fit_calibration.py")
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    raw, hit = [], []
+    for i in range(1, 20):  # 1000 cases per raw probability, hit at exactly the calibrated rate
+        wins = round(1000 * props.calibrate(i / 20, -0.3, 0.6))
+        raw += [i / 20] * 1000
+        hit += [1] * wins + [0] * (1000 - wins)
+    assert script.fit(raw, hit) == pytest.approx((-0.3, 0.6), abs=0.01)

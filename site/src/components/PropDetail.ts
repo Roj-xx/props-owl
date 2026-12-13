@@ -31,7 +31,7 @@ class PropDetail extends HTMLElement {
         return;
       }
       showError(false);
-      find('[data-chance]').textContent = percent(sideProb(prop.dist, line, prop.side));
+      find('[data-chance]').textContent = percent(sideProb(prop.dist, line, prop.side, prop.cal));
       // A prop with no history has no hit count, bars or line to move.
       if (prop.last10.length) {
         find('[data-hits]').textContent = t(lang, `detail.hits_${prop.side}`, { n: hits(prop.last10, line, prop.side), m: prop.last10.length });
@@ -41,7 +41,7 @@ class PropDetail extends HTMLElement {
 
       const title = propTitle(lang, prop, line, prop.side);
       find('[data-adds]').textContent = t(lang, 'detail.adds', { title });
-      add.dataset.add = JSON.stringify({ ...JSON.parse(add.dataset.add!), label: title, prob: sideProb(prop.dist, line, prop.side) });
+      add.dataset.add = JSON.stringify({ ...JSON.parse(add.dataset.add!), label: title, prob: sideProb(prop.dist, line, prop.side, prop.cal) });
     };
     input.addEventListener('input', update);
     // 'change' fires once per committed edit, not once per keystroke.

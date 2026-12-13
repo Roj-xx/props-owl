@@ -8,6 +8,7 @@ import pytest
 from propsowl import config
 from propsowl.model.elo import expected
 from propsowl.model.odds_math import blend
+from propsowl.model.props import calibrate, p_over
 from propsowl.picks import build_game_picks, build_props, props_of_day
 from propsowl.schema import NormalDist, Prop
 from propsowl.sources.types import Event, MarketQuote, PlayerGame, TeamResult
@@ -329,3 +330,15 @@ def test_a_match_with_few_players_fills_with_second_props():
            for n in range(1, 4) for i in range(1, 7)]
     assert len(build_props([event("dota2", 3)], games, NOW)) <= 3
     assert len(build_props([event()], nba, NOW)) == 12  # 3 players x 4 stats incl. pra
+
+
+def test_calibration_is_applied_before_the_side_is_chosen(monkeypatch):
+    games = season("Star", [20, 30, 24, 26, 28, 22, 30, 24, 26, 30, 32, 28])
+    monkeypatch.setattr(config, "PROP_CALIBRATION", {})
+    [raw] = build_props([event()], games, NOW)
+    monkeypatch.setattr(config, "PROP_CALIBRATION", {"points": (-1.0, 0.6)})
+    [p] = build_props([event()], games, NOW)
+    over = calibrate(p_over(p.dist, p.line), -1.0, 0.6)
+    assert (raw.side, raw.cal.a, raw.cal.b) == ("over", 0, 1)
+    assert (p.side, p.cal.a, p.cal.b) == ("under", -1.0, 0.6)
+    assert p.p_side == pytest.approx(1 - over)
