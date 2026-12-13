@@ -37,14 +37,19 @@ function propBreakdown(lang: Lang, p: Prop, line: number): Breakdown {
   const n = hits(p.last10, line, p.side);
   const margin = over ? p.projection - line : line - p.projection;
 
+  // each sentence says which way the games went; a game landing on a whole-number line is neither
+  const went = (side: string) => ({ text: side === 'over' ? 'why.wentOver' : 'why.stayedUnder', count: hits(p.last10, line, side) });
   if (!m) cons.push(t(lang, 'why.noGames'));
-  else if (n / m >= 0.6) pros.push(t(lang, 'why.hitOften', { n, m }));
-  else cons.push(t(lang, 'why.missed', { n: m - n, m }));
+  else if (n / m >= 0.6) pros.push(t(lang, went(p.side).text, { n, m }));
+  else {
+    const other = went(over ? 'under' : 'over');
+    if (other.count) cons.push(t(lang, other.text, { n: other.count, m }));
+  }
   if (m && m < 10) cons.push(t(lang, 'why.fewGames', { m }));
 
   const projection = { projection: short(p.projection), gap: short(Math.abs(margin)) };
   if (margin >= Math.max(0.5, line * 0.1)) pros.push(t(lang, over ? 'why.projAbove' : 'why.projBelow', projection));
-  else cons.push(t(lang, 'why.thin', projection));
+  else cons.push(t(lang, margin < 0 ? 'why.wrongSide' : 'why.thin', projection));
 
   if (m >= 8) {
     const recent = average(p.last10.slice(-5));
@@ -63,18 +68,23 @@ function propBreakdown(lang: Lang, p: Prop, line: number): Breakdown {
       (tough === over ? cons : pros).push(t(lang, tough ? 'why.defTough' : 'why.defSoft', { opp: p.opponent, stat: stat.toLowerCase() }));
     }
   }
-  if (chance < 0.57) cons.push(t(lang, 'why.coinFlip'));
+  if (chance < 0.45) cons.push(t(lang, 'why.unlikely'));
+  else if (chance < 0.57) cons.push(t(lang, 'why.coinFlip'));
   if (!cons.length) cons.push(t(lang, 'why.stillMiss', { chance: percent(1 - chance) }));
 
+  const count = winningCount(line, p.side);
   const needs =
     p.stat === 'anytime_goal'
-      ? t(lang, 'why.needsGoal', { player: p.player })
-      : t(lang, over ? 'why.needsAtLeast' : 'why.needsAtMost', { player: p.player, count: winningCount(line, p.side), stat: stat.toLowerCase() });
+      ? t(lang, count > 1 ? 'why.needsGoals' : 'why.needsGoal', { player: p.player, count })
+      : t(lang, over ? 'why.needsAtLeast' : 'why.needsAtMost', { player: p.player, count, stat: stat.toLowerCase() });
   return { needs, pros, cons };
 }
 
 function pickNeeds(lang: Lang, p: Pick): string {
-  if (p.market === 'winner') return p.selection === 'draw' ? t(lang, 'why.needsDraw') : t(lang, 'why.needsWin', { team: p.selection });
+  const series = p.sport === 'dota2' || p.sport === 'mlbb'; // a "game" there is one map
+  if (p.market === 'winner') {
+    return p.selection === 'draw' ? t(lang, 'why.needsDraw') : t(lang, series ? 'why.needsSeries' : 'why.needsWin', { team: p.selection });
+  }
   if (p.market === 'btts') return t(lang, p.selection === 'no' ? 'why.needsBttsNo' : 'why.needsBttsYes');
   if (p.market === 'series_score') {
     // the score reads home first
@@ -97,7 +107,8 @@ function pickBreakdown(lang: Lang, p: Pick): Breakdown {
     if (r.code === 'form_last10' && Number(r.params.wins) / Number(r.params.n) < 0.6) cons.push(t(lang, 'why.poorForm', r.params));
     else pros.push(reasonText(lang, r));
   }
-  if (team && team === p.away) cons.push(t(lang, 'why.away', { team }));
+  // esports have no home side (ELO_HOME_ADVANTAGE is 0)
+  if (team && team === p.away && (p.sport === 'nba' || p.sport === 'football')) cons.push(t(lang, 'why.away', { team }));
 
   if (p.odds === null || p.implied_prob === null) cons.push(t(lang, 'why.noOdds'));
   else {
@@ -108,7 +119,10 @@ function pickBreakdown(lang: Lang, p: Pick): Breakdown {
     else if (p.odds * p.our_prob < 1) cons.push(t(lang, 'why.priceShort', { odds }));
     if (p.our_prob < p.implied_prob - 0.005) cons.push(t(lang, 'why.marketHigher'));
   }
-  if (p.our_prob < 0.55) cons.push(t(lang, p.market === 'series_score' ? 'why.longShot' : 'why.coinFlip'));
+  if (p.market === 'series_score') {
+    if (p.our_prob < 0.55) cons.push(t(lang, 'why.longShot'));
+  } else if (p.our_prob < 0.45) cons.push(t(lang, 'why.unlikely'));
+  else if (p.our_prob < 0.55) cons.push(t(lang, 'why.coinFlip'));
   if (!pros.length) cons.push(t(lang, 'why.modelOnly'));
   if (!cons.length) cons.push(t(lang, 'why.stillMiss', { chance: percent(1 - p.our_prob) }));
   return { needs: pickNeeds(lang, p), pros, cons };

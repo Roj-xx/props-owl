@@ -19,14 +19,14 @@ const data = { picks, props, generatedAt: meta.generated_at };
 const texts = Object.fromEntries(['all', 'nba', 'football', 'dota2', 'mlbb'].map((s) => [s, emptyText(lang, s, data)]));
 const unavailable = hasNoFootball(data) ? t(lang, 'empty.football') : undefined;
 const views = [
-  { view: 'picks', label: t(lang, 'switch.matches'), items: [...picks].sort(compareRank), limit: 20, empty: texts, text: texts.all! },
-  { view: 'props', label: t(lang, 'switch.players'), items: [...props].sort(compareRank), limit: 10, empty: { all: t(lang, 'empty.props'), ...(unavailable && { football: unavailable }) }, text: t(lang, 'empty.props') },
+  { view: 'picks', note: t(lang, 'list.ranked'), label: t(lang, 'switch.matches'), items: [...picks].sort(compareRank), limit: 20, empty: texts, text: texts.all! },
+  { view: 'props', note: t(lang, 'list.rankedProps'), label: t(lang, 'switch.players'), items: [...props].sort(compareRank), limit: 10, empty: { all: t(lang, 'empty.props'), ...(unavailable && { football: unavailable }) }, text: t(lang, 'empty.props') },
 ];
 ---
 <Layout lang={lang} title={t(lang, 'nav.picks')}>
   <div class="title-row">
     <h1>{t(lang, 'home.title')}</h1>
-    <button type="button" class="btn icon-btn" data-filter aria-haspopup="dialog">
+    <button type="button" class="btn icon-btn" data-filter data-active={t(lang, 'filter.active')} data-idle={t(lang, 'filter.button')} aria-haspopup="dialog">
       <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" /></svg>
       <span class="sr-only">{t(lang, 'filter.button')}</span>
     </button>
@@ -35,10 +35,10 @@ const views = [
     {views.map((v, i) => <button type="button" data-view-button={v.view} aria-pressed={i === 0 ? 'true' : 'false'}>{v.label}</button>)}
   </div>
   <SportChips lang={lang} />
-  <p class="meta-line footnote" data-ranked>{t(lang, 'list.ranked')}</p>
 
   {views.map((v) => (
     <section data-view={v.view} data-limit={v.limit} data-empty={JSON.stringify(v.empty)} data-none={t(lang, 'filter.none')} aria-label={v.label} hidden={v.view === 'props'}>
+      <p class="meta-line footnote" data-ranked>{v.note}</p>
       <ol class="group ranked">{v.items.map((item, i) => <RankRow lang={lang} item={item} rank={i + 1} />)}</ol>
       <button type="button" class="btn plain more" data-more data-label={t(lang, 'list.more')} hidden></button>
       <EmptyState text={v.text} hidden={v.items.length > 0} />

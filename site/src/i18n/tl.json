@@ -142,8 +142,6 @@
   "why.needsAtLeast": "Maka-{count} o higit pang {stat} si {player}",
   "why.needsAtMost": "{count} o mas kaunting {stat} lang si {player}",
   "why.needsGoal": "Maka-goal si {player}",
-  "why.hitOften": "Pasok sa line na ito sa {n} sa huling {m} games",
-  "why.missed": "Sablay sa line na ito sa {n} sa huling {m} games",
   "why.noGames": "Walang recent games na masusuri",
   "why.fewGames": "{m} recent games lang ang basehan",
   "why.projAbove": "Projection namin {projection}, lampas ng {gap} sa line",
@@ -194,5 +192,13 @@
   "market.btts": "Both teams score",
   "market.maps_total": "Maps",
   "facts.title": "Mga numero",
-  "why.value": "{ours} sa amin, {market} lang sa odds"
+  "why.value": "{ours} sa amin, {market} lang sa odds",
+  "why.wentOver": "Lampas sa line na ito sa {n} sa huling {m} games",
+  "why.stayedUnder": "Hindi umabot sa line na ito sa {n} sa huling {m} games",
+  "why.wrongSide": "Projection namin {projection}, {gap} sa maling side ng line",
+  "why.unlikely": "Mas malamang matalo kaysa manalo",
+  "why.needsGoals": "Maka-{count} o higit pang goal si {player}",
+  "why.needsSeries": "Manalo ang {team} sa match",
+  "list.rankedProps": "Pinakamaganda muna: confidence, tapos chance.",
+  "filter.active": "Sort at filter (may binago)"
 }

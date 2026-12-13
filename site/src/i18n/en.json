@@ -142,8 +142,6 @@
   "why.needsAtLeast": "{player} makes {count} or more {stat}",
   "why.needsAtMost": "{player} makes {count} or fewer {stat}",
   "why.needsGoal": "{player} scores a goal",
-  "why.hitOften": "Cleared this line in {n} of the last {m} games",
-  "why.missed": "Missed this line in {n} of the last {m} games",
   "why.noGames": "No recent games to check",
   "why.fewGames": "Only {m} recent games to go on",
   "why.projAbove": "We project {projection}, {gap} above the line",
@@ -194,5 +192,13 @@
   "market.btts": "Both teams score",
   "market.maps_total": "Maps",
   "facts.title": "Key numbers",
-  "why.value": "We rate it {ours}, the odds say {market}"
+  "why.value": "We rate it {ours}, the odds say {market}",
+  "why.wentOver": "Went over this line in {n} of the last {m} games",
+  "why.stayedUnder": "Stayed under this line in {n} of the last {m} games",
+  "why.wrongSide": "We project {projection}, {gap} on the wrong side of the line",
+  "why.unlikely": "More likely to lose than win",
+  "why.needsGoals": "{player} scores {count} or more goals",
+  "why.needsSeries": "{team} wins the match",
+  "list.rankedProps": "Best first: our confidence, then our chance.",
+  "filter.active": "Sort and filter (changed)"
 }

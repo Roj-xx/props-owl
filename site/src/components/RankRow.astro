@@ -41,6 +41,7 @@ const leg = isProp(item)
         {!isProp(item) && item.value && <span class="tag">{t(lang, 'card.value')}</span>}
       </span>
     </span>
+    <span class="sr-only">{t(lang, 'why.ours')}: </span>
     <Ring p={chanceOf(item)} />
   </a>
   {leg && <AddButton lang={lang} leg={leg} sport={item.sport} compact />}

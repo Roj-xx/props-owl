@@ -48,9 +48,27 @@ describe('breakdown', () => {
   it('weighs a prop against the line it is given', () => {
     const b = breakdown('en', prop);
     expect(b.needs).toBe('Ann makes 2 or more threes');
-    expect(b.pros).toContain('Cleared this line in 8 of the last 10 games');
+    expect(b.pros).toContain('Went over this line in 8 of the last 10 games');
     expect(b.cons).toContain('Away defends threes well');
-    expect(breakdown('en', prop, 4.5).cons).toContain('Missed this line in 8 of the last 10 games');
+    expect(breakdown('en', prop, 4.5).cons).toContain('Stayed under this line in 8 of the last 10 games');
+  });
+  it('does not call a wrong-side projection or a long shot close', () => {
+    const far = breakdown('en', prop, 9.5).cons;
+    expect(far).toContain('We project 2.6, 6.9 on the wrong side of the line');
+    expect(far).toContain('More likely to lose than win');
+    expect(far).not.toContain('Close to a coin flip');
+  });
+  it('speaks of under props the right way round', () => {
+    const under: Prop = { ...prop, side: 'under', line: 3.5, p_side: 0.7 };
+    expect(breakdown('en', under).pros).toContain('Stayed under this line in 7 of the last 10 games');
+  });
+  it('counts the goals a moved line needs', () => {
+    expect(breakdown('en', { ...prop, stat: 'anytime_goal', line: 0.5 }, 1.5).needs).toBe('Ann scores 2 or more goals');
+  });
+  it('gives esports no home side and no single game', () => {
+    const b = breakdown('en', pick({ sport: 'dota2', reasons: [] }));
+    expect(b.needs).toBe('Away wins the match');
+    expect(b.cons.join()).not.toContain('away from home');
   });
   it('always names a way to lose', () => {
     expect(breakdown('en', { ...prop, reasons: [] }).cons.length).toBeGreaterThan(0);

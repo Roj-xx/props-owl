@@ -49,15 +49,18 @@ function apply() {
   for (const b of main.querySelectorAll<HTMLElement>('[data-sport-button]')) b.setAttribute('aria-pressed', String(b.dataset.sportButton === sport));
   for (const f of sheet.querySelectorAll<HTMLElement>('fieldset[data-for]')) f.hidden = f.dataset.for !== view;
   // the note describes the default order only
-  main.querySelector<HTMLElement>('[data-ranked]')!.hidden = chosen('sort') !== 'best';
-  filterButton.classList.toggle('on', chosen('sort') !== 'best' || tier > 0 || chosen(view === 'picks' ? 'market' : 'stat') !== 'all');
+  for (const note of main.querySelectorAll<HTMLElement>('[data-ranked]')) note.hidden = chosen('sort') !== 'best';
+  const changed = chosen('sort') !== 'best' || tier > 0 || chosen(view === 'picks' ? 'market' : 'stat') !== 'all';
+  filterButton.classList.toggle('on', changed);
+  // the colour alone would not reach a screen reader
+  filterButton.querySelector('.sr-only')!.textContent = filterButton.dataset[changed ? 'active' : 'idle']!;
 }
 
-main.addEventListener('click', (event) => {
+main.addEventListener('click', (event: MouseEvent) => {
   const target = event.target as Element;
   if (target.closest('[data-filter]')) return sheet.showModal();
-  // a tap on the dimmed backdrop lands on the dialog itself
-  if (target === sheet) return sheet.close();
+  // a tap on the dimmed backdrop lands on the dialog itself, and so does one on its padding
+  if (target === sheet) return void (event.clientY < sheet.getBoundingClientRect().top && sheet.close());
   if (target.closest('[data-more]')) expanded.add(view);
   else {
     const button = target.closest<HTMLElement>('[data-view-button], [data-sport-button]');
