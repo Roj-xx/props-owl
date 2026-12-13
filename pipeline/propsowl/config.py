@@ -41,3 +41,9 @@ LAST_GAMES = 10
 MIN_PROP_SAMPLE = 5  # fewer games than this: low confidence, not in props of the day
 MAX_PROPS_PER_MATCH = 5
 PROPS_OF_DAY_COUNT = 8
+
+# Source data kept in data/state/, and how far back each stats fetch asks
+FIRST_FETCH_DAYS = {"nba": 30, "football": 60, "dota2": 7, "mlbb": 45}
+REFETCH_DAYS = (2, 7)  # at least, at most: late results are caught, OpenDota stays cheap
+HISTORY_GAMES = 20  # per team; covers the last-10 lists
+HISTORY_MAX_DAYS = 365

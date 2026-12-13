@@ -1,0 +1,16 @@
+"""Upcoming events and odds from The Odds API.
+
+No client yet: it needs recorded fixtures first.
+"""
+
+import httpx
+
+from propsowl.sources.types import Event, MarketQuote, SourceError
+
+
+def fetch_events(client: httpx.Client, api_key: str, sport_key: str) -> list[Event]:
+    raise SourceError("no client yet")
+
+
+def fetch_odds(client: httpx.Client, api_key: str, sport_key: str) -> tuple[list[MarketQuote], int | None]:
+    raise SourceError("no client yet")
