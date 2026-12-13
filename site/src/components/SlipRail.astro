@@ -93,11 +93,12 @@ const { lang } = Astro.props;
   });
   stakeInput.addEventListener('blur', show);
   window.addEventListener('slip:change', show);
-  window.addEventListener('storage', show);
-  window.addEventListener('pageshow', () => {
-    stakeInput.value = loadStake(); // it may have changed on the builder page
+  const reload = () => {
+    stakeInput.value = loadStake(); // it may have changed on the builder page or in another tab
     show();
-  });
+  };
+  window.addEventListener('storage', reload);
+  window.addEventListener('pageshow', reload);
   desktop.addEventListener('change', show);
   show();
 </script>

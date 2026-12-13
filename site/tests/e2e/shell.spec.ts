@@ -170,7 +170,11 @@ test('a wide screen gets a sidebar, open filters and a slip beside the list', as
   await expect(slip.getByText('Press + on a pick')).toBeVisible();
   await page.locator('[data-view=picks] [data-add]').first().click();
   await expect(slip.getByRole('listitem')).toHaveCount(1);
-  await expect(slip.getByRole('link', { name: 'Open builder' })).toBeVisible();
+  // the stake carries over to the builder
+  await slip.getByRole('textbox', { name: /^Stake/ }).fill('500');
+  await slip.getByRole('link', { name: 'Open builder' }).click();
+  await expect(page.getByRole('textbox', { name: /^Stake/ })).toHaveValue('500');
+  await page.goto('/');
   await slip.getByRole('button', { name: /^Remove/ }).click();
   await expect(slip.getByRole('listitem')).toHaveCount(0);
 });

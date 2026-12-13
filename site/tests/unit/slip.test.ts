@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Leg } from '../../src/lib/odds';
-import { addLeg, clearSlip, loadSlip, removeLeg, setLegOdds } from '../../src/lib/slip';
+import { addLeg, clearSlip, loadSlip, loadStake, removeLeg, saveStake, setLegOdds } from '../../src/lib/slip';
 
 const KEY = 'propsowl.slip.v1';
 const leg = (id: string): Leg => ({ id, label: id, eventId: 'e', odds: null, prob: null });
@@ -73,5 +73,17 @@ describe('slip', () => {
     clearSlip();
     expect(loadSlip()).toEqual([]);
     expect(counts).toEqual([1, 1, 0, 1, 0]);
+  });
+});
+
+describe('stake', () => {
+  it('starts at 100, keeps a valid stake and ignores a bad one', () => {
+    expect(loadStake()).toBe('100');
+    saveStake('500');
+    expect(loadStake()).toBe('500');
+    for (const bad of ['', '0', 'abc']) saveStake(bad);
+    expect(loadStake()).toBe('500');
+    store.set('propsowl.stake.v1', 'junk');
+    expect(loadStake()).toBe('100');
   });
 });

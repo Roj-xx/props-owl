@@ -170,8 +170,14 @@ class BuilderApp extends HTMLElement {
       update();
     });
     // The slip can change in another tab, or on another page before a back-navigation restores this one.
-    window.addEventListener('storage', render);
-    window.addEventListener('pageshow', (event) => event.persisted && render());
+    // The stake can change there too, from the slip panel.
+    const reload = () => {
+      stakeInput.value = loadStake();
+      readStake(false);
+      render();
+    };
+    window.addEventListener('storage', reload);
+    window.addEventListener('pageshow', (event) => event.persisted && reload());
 
     stakeInput.value = loadStake();
     readStake(false);

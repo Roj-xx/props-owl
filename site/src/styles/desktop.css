@@ -42,7 +42,10 @@
   .has-rail .rail { display: flex; flex-direction: column; gap: var(--s-3); position: fixed; inset: 0 0 0 auto; width: var(--rail); padding: var(--s-5) var(--s-4); overflow-y: auto; border-left: 0.5px solid var(--c-line); }
   .rail h2 { margin: 0; }
   .rail p, .rail dl { margin: 0; }
-  .rail-body { display: grid; gap: var(--s-3); }
+  .rail > * { flex: none; }
+  .rail > .rail-body { display: flex; flex: 0 1 auto; flex-direction: column; gap: var(--s-3); min-height: 0; }
+  .rail-body > * { flex: none; }
+  .rail-body > .group { flex: 0 1 auto; min-height: 6rem; overflow-y: auto; }
   .rail .group > li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--s-2); padding: var(--s-1) var(--s-1) var(--s-1) var(--s-3); font-size: var(--fs-sm); }
   .rail .group button { color: var(--c-muted); font-size: var(--fs-lg); }
   .rail-sums { display: grid; gap: var(--s-2); }
