@@ -3,6 +3,7 @@ import { loadData } from '../lib/data';
 import { formatPHT, percent, signedPeso } from '../lib/format';
 import { t, type Lang } from '../lib/i18n';
 import EmptyState from './EmptyState.astro';
+import Icon from './Icon.astro';
 import Layout from './Layout.astro';
 import SportChips from './SportChips.astro';
 
@@ -11,7 +12,9 @@ const { lang } = Astro.props;
 const { record } = loadData();
 const s = record.summary_30d;
 const items = [...record.items].sort((a, b) => Date.parse(b.starts_at) - Date.parse(a.starts_at));
-const tone = (n: number) => (n < 0 ? 'lost' : 'won');
+// Nothing settled yet: a green ₱0.00 would read as a result.
+const settled = s.won + s.lost > 0;
+const tone = (n: number) => (!settled || n === 0 ? '' : n < 0 ? 'lost' : 'won');
 ---
 <Layout lang={lang} title={t(lang, 'nav.record')}>
   <h1>{t(lang, 'nav.record')}</h1>
@@ -30,7 +33,11 @@ const tone = (n: number) => (n < 0 ? 'lost' : 'won');
       </div>
       <div class="spread">
         <dt>{t(lang, 'record.profit')}</dt>
-        <dd class={`big num ${tone(s.profit_100)}`} data-profit>{signedPeso(s.profit_100)}</dd>
+        <dd class={`big num ${tone(s.profit_100)}`} data-profit>
+          {settled
+            ? signedPeso(s.profit_100)
+            : <><span aria-hidden="true">—</span><span class="sr-only">{t(lang, 'value.none')}</span></>}
+        </dd>
       </div>
     </dl>
     <p class="muted num">{t(lang, 'record.counts', { won: s.won, lost: s.lost, void: s.void })}</p>
@@ -47,7 +54,7 @@ const tone = (n: number) => (n < 0 ? 'lost' : 'won');
           <strong class={item.result === 'won' || item.result === 'lost' ? item.result : 'muted'}>{t(lang, `result.${item.result}`)}</strong>
         </div>
         <div class="spread keep muted num">
-          <span>{t(lang, `sport.${item.sport}`)} · {formatPHT(item.starts_at, lang, 'datetime')}{item.odds !== null && ` · ${item.odds.toFixed(2)}`}</span>
+          <span><Icon name={item.sport} size={14} /> {t(lang, `sport.${item.sport}`)} · {formatPHT(item.starts_at, lang, 'datetime')}{item.odds !== null && ` · ${item.odds.toFixed(2)}`}</span>
           {item.profit_100 !== null && <span>{signedPeso(item.profit_100)}</span>}
         </div>
       </li>

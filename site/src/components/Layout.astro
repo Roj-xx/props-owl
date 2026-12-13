@@ -1,6 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { CF_BEACON_TOKEN, SITE_NAME } from '../config';
+import { CF_BEACON_TOKEN, SITE_NAME, SITE_URL } from '../config';
 import { t, type Lang } from '../lib/i18n';
 import { loadData } from '../lib/data';
 import type { EventName, Sport } from '../lib/track';
@@ -27,6 +27,7 @@ const { lang, title, event, sport, admin } = Astro.props;
 const route = Astro.url.pathname.replace(/^\/tl(?=\/|$)/, '').replace(/^\/|\/$/g, '');
 const other: Lang = lang === 'en' ? 'tl' : 'en';
 const alt = getRelativeLocaleUrl(other, route);
+const notFound = route === '404'; // it has no mirror to switch to
 const section = route.split('/')[0];
 const active = admin ? undefined : section === 'builder' || section === 'guides' || section === 'record' ? section : 'picks';
 ---
@@ -39,9 +40,9 @@ const active = admin ? undefined : section === 'builder' || section === 'guides'
     <!-- The page background of each theme (tokens.css), for the browser toolbar. -->
     <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0E1626" media="(prefers-color-scheme: dark)" />
-    {admin && <meta name="robots" content="noindex" />}
+    {(admin || notFound) && <meta name="robots" content="noindex" />}
     <!-- Runs before paint: send the visitor to their stored language, and remember a new choice. -->
-    <script is:inline define:vars={{ lang, alt: admin ? null : alt }}>
+    <script is:inline define:vars={{ lang, alt: admin || notFound ? null : alt }}>
       let stored;
       try { stored = localStorage.getItem('propsowl.lang'); } catch {}
       // A 404 served at the mirrored address would otherwise reload itself for ever.
@@ -56,12 +57,20 @@ const active = admin ? undefined : section === 'builder' || section === 'guides'
     <title>{title} · {SITE_NAME}</title>
     <meta name="description" content={t(lang, 'meta.description')} />
     <link rel="icon" href="/owl.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={`${title} · ${SITE_NAME}`} />
+    <meta property="og:description" content={t(lang, 'meta.description')} />
+    {SITE_URL && <meta property="og:image" content={`${SITE_URL}/og.png`} />}
+    {SITE_URL && <meta name="twitter:card" content="summary_large_image" />}
     <link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body data-event={event} data-track-sport={sport}>
     <header class="site-header wrap">
       <a class="brand" href={getRelativeLocaleUrl(lang, '')}><Owl />{SITE_NAME}</a>
-      {!admin && <a class="lang" href={alt} hreflang={other} lang={other} data-set-lang={other}>{t(lang, 'lang.other')}</a>}
+      {!admin && !notFound && <a class="lang" href={alt} hreflang={other} lang={other} data-set-lang={other}>{t(lang, 'lang.other')}</a>}
     </header>
     <div class="wrap"><FreshnessBanner lang={lang} meta={loadData().meta} /></div>
     <main class="wrap"><slot /></main>

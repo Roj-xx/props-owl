@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatPHT, parseDecimal, percent, peso } from '../../src/lib/format';
+import { formatPHT, oneDecimal, parseDecimal, percent, peso } from '../../src/lib/format';
 
 it('never shows a possible outcome as 0%', () => {
   expect(percent(0)).toBe('0%');
@@ -39,4 +39,9 @@ describe('format', () => {
     expect(parseDecimal('')).toBeNull();
     expect(parseDecimal('1.85abc')).toBeNull();
   });
+});
+
+it('shows a projection to one decimal', () => {
+  expect(oneDecimal(0.08336876759241532)).toBe('0.1');
+  expect(oneDecimal(25)).toBe('25');
 });

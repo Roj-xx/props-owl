@@ -1,6 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { formatPHT, percent } from '../lib/format';
+import { formatPHT, oneDecimal, percent } from '../lib/format';
 import { reasonText, t, type Lang } from '../lib/i18n';
 import { hits, propTitle, sideProb } from '../lib/labels';
 import type { Prop } from '../types/contract';
@@ -26,7 +26,7 @@ const leg = { id: prop.id, label: title, eventId: prop.event_id, odds: null, pro
   <prop-detail class="stack" data-lang={lang} data-max={max} data-prop={JSON.stringify(prop)}>
     <div class="card pick">
       <div class="spread">
-        <span class="muted">{t(lang, 'detail.projection')}: <strong class="num">{prop.projection}</strong></span>
+        <span class="muted">{t(lang, 'detail.projection')}: <strong class="num">{oneDecimal(prop.projection)}</strong></span>
         <span class="conf"><span class="sr-only">{t(lang, 'confidence.label')}: </span>{t(lang, `confidence.${prop.confidence}`)}</span>
       </div>
       <label class="line-field">

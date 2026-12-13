@@ -4,13 +4,14 @@ import { t, type Lang } from '../lib/i18n';
 import { percent } from '../lib/format';
 import { hits, propTitle } from '../lib/labels';
 import type { Prop } from '../types/contract';
+import Icon from './Icon.astro';
 
 interface Props { lang: Lang; prop: Prop }
 const { lang, prop } = Astro.props;
 ---
 <li data-sport={prop.sport}>
   <a class="prop-row num" href={getRelativeLocaleUrl(lang, `prop/${prop.id}`)}>
-    <span>{propTitle(lang, prop, prop.line, prop.side)} · <span class="muted">{prop.last10.length ? t(lang, 'prop.hit', { n: hits(prop.last10, prop.line, prop.side), m: prop.last10.length }) : t(lang, 'prop.noGames')}</span></span>
+    <span><Icon name={prop.sport} size={14} /> {propTitle(lang, prop, prop.line, prop.side)} · <span class="muted">{prop.last10.length ? t(lang, 'prop.hit', { n: hits(prop.last10, prop.line, prop.side), m: prop.last10.length }) : t(lang, 'prop.noGames')}</span></span>
     <strong>{percent(prop.p_side)}</strong>
   </a>
 </li>

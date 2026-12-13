@@ -60,6 +60,7 @@ Versions: Python 3.12 (installed by uv), Node 24 (wrangler needs 22.19 or newer)
     |---|---|
     | `HELPLINE_NUMBER` | the current PAGCOR 24/7 helpline number. Check it yourself. The build fails if it is empty. |
     | `CF_BEACON_TOKEN` | from step 8, recommended option only |
+    | `SITE_URL` | the site address, for example `https://<project>.pages.dev`. Optional: without it, shared links show no picture. |
 
 ## C2. Load past results (once, before the first run)
 

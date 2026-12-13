@@ -303,8 +303,9 @@ def _prop(
 ) -> Prop | None:
     values = [g.stats[stat] for g in played]
     season_mean = mean(values)
-    if season_mean <= 0:
-        return None  # never records this stat: nothing to bet on
+    # under 0.5 a game there is no real line, only "under 0.5" for someone who rarely does it
+    if season_mean <= 0 or (stat != "anytime_goal" and season_mean < 0.5):
+        return None
     last10 = values[-config.LAST_GAMES:]
     home = team == event.home
     opponent = event.away if home else event.home

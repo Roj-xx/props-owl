@@ -19,6 +19,8 @@ export function percent(p: number): string {
   return whole === 100 && p < 1 ? '>99%' : `${whole}%`;
 }
 
+export const oneDecimal = (n: number): string => String(Math.round(n * 10) / 10);
+
 export const peso = (n: number): string => pesos.format(n);
 const signed = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', signDisplay: 'exceptZero' });
 export const signedPeso = (n: number): string => signed.format(n);

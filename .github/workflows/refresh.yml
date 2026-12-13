@@ -81,6 +81,7 @@ jobs:
         env:
           HELPLINE_NUMBER: ${{ vars.HELPLINE_NUMBER }} # no fallback: the build fails if unset
           CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
+          SITE_URL: ${{ vars.SITE_URL }}
         run: |
           npm --prefix site ci
           npm --prefix site run build

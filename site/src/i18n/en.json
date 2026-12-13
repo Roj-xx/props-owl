@@ -1,4 +1,6 @@
 {
+  "notFound.title": "Page not found",
+  "notFound.text": "This game is over or the link is wrong. See today's picks.",
   "meta.description": "Daily picks and player props for NBA, football, Dota 2 and MLBB. Free, no account.",
   "nav.label": "Main",
   "nav.picks": "Picks",

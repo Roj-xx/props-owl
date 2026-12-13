@@ -181,11 +181,11 @@ def test_who_gets_a_prop():
 
 
 def test_lines_and_pra():
-    games = [game("A", i, {"points": 10, "rebounds": 0 if i else 1, "assists": 2}) for i in range(6)]
+    games = [game("A", i, {"points": 10, "rebounds": 1, "assists": 2}) for i in range(6)]
     props = {p.stat: p for p in build_props([event()], games, NOW)}
     assert set(props) == {"points", "rebounds", "assists", "pra"}
     assert props["rebounds"].line == 0.5
-    assert props["pra"].last10 == [13, 12, 12, 12, 12, 12]
+    assert props["pra"].last10 == [13] * 6
     goals = season("S", [1, 2, 1, 2, 1, 2], "anytime_goal")
     [goal] = build_props([event("football")], goals, NOW)
     assert goal.line == 0.5
@@ -351,3 +351,9 @@ def test_a_dropped_prop_leaves_its_place_to_another(monkeypatch):
     monkeypatch.setattr(config, "PROP_CALIBRATION", {"points": (-9.0, 1.0)})
     kept = build_props([event()], games, NOW)
     assert len(kept) == config.MAX_PROPS_PER_EVENT and {p.stat for p in kept} == {"rebounds"}
+
+
+def test_no_prop_for_a_player_who_rarely_records_the_stat():
+    assert build_props([event()], season("Big", [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "threes"), NOW) == []
+    [p] = build_props([event()], season("Guard", [1, 0, 1, 0, 1, 0], "threes"), NOW)
+    assert p.line == 0.5

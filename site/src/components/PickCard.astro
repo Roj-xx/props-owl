@@ -5,6 +5,7 @@ import { reasonText, t, type Lang } from '../lib/i18n';
 import { pickTitle } from '../lib/labels';
 import type { Pick } from '../types/contract';
 import AddButton from './AddButton.astro';
+import Icon from './Icon.astro';
 
 interface Props { lang: Lang; pick: Pick; index?: number; link?: boolean }
 const { lang, pick, index = 0, link = true } = Astro.props;
@@ -14,7 +15,7 @@ const leg = { id: pick.id, label: `${title} (${teams})`, eventId: pick.event_id,
 ---
 <article class="card pick" data-sport={pick.sport} style={`--i:${index}`}>
   <div class="spread meta-line">
-    <span>{pick.league} · {formatPHT(pick.starts_at, lang, 'datetime')}</span>
+    <span><Icon name={pick.sport} size={14} /> {pick.league} · {formatPHT(pick.starts_at, lang, 'datetime')}</span>
     <span class="conf"><span class="sr-only">{t(lang, 'confidence.label')}: </span>{t(lang, `confidence.${pick.confidence}`)}</span>
   </div>
   {link
