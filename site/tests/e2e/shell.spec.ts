@@ -150,11 +150,33 @@ test('the theme switch overrides the device setting and is remembered', async ({
   await expect(page.getByRole('button', { name: 'Light' })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Dark' }).click();
   const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(await background()).toBe('rgb(11, 16, 32)');
+  await expect.poll(background).toBe('rgb(11, 16, 32)');
   await page.goto('/record/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#0B1020');
   await page.getByRole('button', { name: 'Light' }).click();
-  expect(await background()).toBe('rgb(242, 242, 247)');
+  await expect.poll(background).toBe('rgb(242, 242, 247)');
+});
+
+test('a wide screen gets a sidebar, open filters and a slip beside the list', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto('/');
+  const nav = page.getByRole('navigation');
+  expect((await nav.boundingBox())!.width).toBeLessThan(260);
+  await expect(page.getByRole('radio', { name: 'Soonest' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Sort and filter' })).toBeHidden();
+  const slip = page.getByRole('complementary', { name: 'Your slip' });
+  await expect(slip.getByText('Press + on a pick')).toBeVisible();
+  await page.locator('[data-view=picks] [data-add]').first().click();
+  await expect(slip.getByRole('listitem')).toHaveCount(1);
+  await expect(slip.getByRole('link', { name: 'Open builder' })).toBeVisible();
+  await slip.getByRole('button', { name: /^Remove/ }).click();
+  await expect(slip.getByRole('listitem')).toHaveCount(0);
+});
+
+test('a phone keeps the bottom tabs and no side slip', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-rail]')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Sort and filter' })).toBeVisible();
 });

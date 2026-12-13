@@ -28,13 +28,36 @@ const icons = {
     const current = root.dataset.theme ?? (system.matches ? 'dark' : 'light');
     for (const b of group.querySelectorAll<HTMLElement>('button')) b.setAttribute('aria-pressed', String(b.dataset.themeChoice === current));
   }
+  let latest: ViewTransition | undefined;
   group.addEventListener('click', (event) => {
     const theme = (event.target as Element).closest<HTMLElement>('[data-theme-choice]')?.dataset.themeChoice;
     if (!theme) return;
-    root.dataset.theme = theme;
-    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = theme === 'dark' ? '#0B1020' : '#F2F2F7';
-    try { localStorage.setItem('propsowl.theme', theme); } catch {}
-    show();
+    group.classList.add('toggled'); // the icon turns on a press, not on page load
+    const current = root.dataset.theme ?? (system.matches ? 'dark' : 'light');
+    const change = () => {
+      root.dataset.theme = theme;
+      for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = theme === 'dark' ? '#0B1020' : '#F2F2F7';
+      try { localStorage.setItem('propsowl.theme', theme); } catch {}
+      show();
+    };
+    if (theme === current || !document.startViewTransition || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return change();
+
+    // the new theme spreads out from the button that was pressed
+    const box = (event.target as Element).closest('button')!.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('theme-wipe');
+    const transition = document.startViewTransition(change);
+    transition.ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 550, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', pseudoElement: '::view-transition-new(root)' },
+      );
+    }).catch(() => {});
+    latest = transition;
+    // a second press must keep the class its own wipe needs
+    transition.finished.finally(() => latest === transition && root.classList.remove('theme-wipe'));
   });
   system.addEventListener('change', show);
   group.hidden = false;

@@ -1,0 +1,70 @@
+/* Wide screens only. The phone layout in global.css is left as it is. */
+.rail { display: none; }
+
+@media screen and (min-width: 64rem) {
+  :root { --side: 14.5rem; --tabbar-h: 0px; }
+  body { padding-left: var(--side); }
+  .wrap { max-width: 62rem; padding-inline: var(--s-6); }
+
+  /* the header and the tab bar become one sidebar: brand on top, sections, then theme and language */
+  .site-header { position: fixed; inset: 0 auto 0 0; flex-direction: column; align-items: stretch; width: var(--side); padding: var(--s-5) var(--s-3); border-right: 0.5px solid var(--c-line); }
+  .site-header .brand { justify-content: flex-start; padding-inline: var(--s-3); font-size: var(--fs-lg); }
+  .header-actions { flex-direction: column; align-items: flex-start; padding-inline: var(--s-3); }
+  .tabbar { inset: 6rem auto auto 0; z-index: 3; width: var(--side); padding: 0 var(--s-3); background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .tabbar ul { display: grid; grid-template-columns: 1fr; gap: var(--s-1); max-width: none; }
+  .tabbar a { flex-direction: row; justify-content: flex-start; gap: var(--s-3); height: 46px; padding-inline: var(--s-3); border-radius: 12px; font-size: var(--fs-md); }
+  .tabbar a[aria-current="page"] { background: var(--c-fill); }
+  .badge { position: static; margin-left: auto; }
+  h1 { margin-top: var(--s-5); }
+
+  /* sort and filter sit open above the list */
+  [data-filter], .sheet-head .btn { display: none; }
+  dialog.sheet:not(:modal) { display: block; position: static; width: auto; max-height: none; margin: 0 0 var(--s-4); padding: var(--s-4); background: var(--c-surface); border-radius: var(--r-md); transform: none; }
+  dialog.sheet:not(:modal) .sheet-head { display: none; }
+  dialog.sheet:not(:modal) form { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+  dialog.sheet:not(:modal) fieldset { margin: 0; }
+  dialog.sheet:not(:modal) .options span { background: var(--c-fill); }
+  dialog.sheet:not(:modal) .options input:checked + span { background: var(--c-text); }
+  .seg { max-width: 22rem; width: 100%; }
+
+  /* room for the reasons beside each pick, so the list can be compared without opening anything */
+  [data-view] { container-type: inline-size; }
+
+  builder-app [data-slip] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; align-items: start; column-gap: var(--s-5); }
+  builder-app [data-slip] > * { grid-column: 1; }
+  builder-app [data-slip] > [data-legs] { grid-column: 2; grid-row: 1 / -1; }
+  builder-app [data-slip] > .results { position: sticky; top: var(--s-4); }
+}
+
+@media screen and (min-width: 75rem) {
+  :root { --rail: 21rem; }
+  body.has-rail { padding-right: var(--rail); }
+  .has-rail .rail { display: flex; flex-direction: column; gap: var(--s-3); position: fixed; inset: 0 0 0 auto; width: var(--rail); padding: var(--s-5) var(--s-4); overflow-y: auto; border-left: 0.5px solid var(--c-line); }
+  .rail h2 { margin: 0; }
+  .rail p, .rail dl { margin: 0; }
+  .rail-body { display: grid; gap: var(--s-3); }
+  .rail .group > li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--s-2); padding: var(--s-1) var(--s-1) var(--s-1) var(--s-3); font-size: var(--fs-sm); }
+  .rail .group button { color: var(--c-muted); font-size: var(--fs-lg); }
+  .rail-sums { display: grid; gap: var(--s-2); }
+  .rail-sums dd { margin: 0 0 0 auto; font-weight: 600; }
+  .rail-open { background: var(--c-accent-fill); color: var(--c-on-accent); }
+}
+
+@container (min-width: 40rem) {
+  .row { grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 1fr) auto; column-gap: var(--s-4); padding-right: var(--s-2); }
+  .row > .rank { grid-area: 1 / 1; }
+  .row > .row-link, .row > .row-link.solo { grid-area: 1 / 2; padding-right: var(--s-2); }
+  .row > .row-more, .row.featured > .row-more { grid-area: 1 / 3; display: grid; align-content: center; gap: var(--s-2); padding: var(--s-3) 0; }
+  .row > .add { grid-area: 1 / 4; }
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .row:hover { background: var(--c-fill); }
+  .tabbar a:hover { background: var(--c-fill); }
+  .rail-open:hover, .add:not(.compact):hover { filter: brightness(1.06); }
+  .rail-open:hover { background: var(--c-accent-fill); }
+}
+
+@media print {
+  .rail { display: none !important; }
+}

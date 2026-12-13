@@ -205,5 +205,9 @@
   "theme.light": "Light",
   "theme.dark": "Dark",
   "reason.teammates_out": "Out: {players}",
-  "why.outUp": "{players} out: we added {shift} to the projection"
+  "why.outUp": "{players} out: we added {shift} to the projection",
+  "rail.title": "Your slip",
+  "rail.empty": "Press + on a pick to start a slip. It stays here while you look around.",
+  "rail.open": "Open builder",
+  "rail.missingOdds": "Open the builder to add the missing odds."
 }

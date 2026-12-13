@@ -1,0 +1,103 @@
+---
+// Desktop only: the bet slip stays beside the lists, so picks can be added without leaving them.
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<aside class="rail" aria-labelledby="rail-title" data-rail data-lang={lang} data-remove-label={t(lang, 'builder.removeLeg', { label: '{label}' })}>
+  <h2 id="rail-title" tabindex="-1">{t(lang, 'rail.title')}</h2>
+  <p class="muted" data-rail-empty>{t(lang, 'rail.empty')}</p>
+  <div class="rail-body" data-rail-body hidden>
+    <ul class="group" data-rail-legs></ul>
+    <label class="line-field">
+      <span>{t(lang, 'builder.stake')}</span>
+      <input class="num" type="text" inputmode="decimal" autocomplete="off" value="100" data-rail-stake />
+    </label>
+    <dl class="rail-sums num" data-rail-sums>
+      <div class="spread"><dt data-rail-type></dt><dd class="big" data-rail-payout></dd></div>
+      <div class="spread"><dt>{t(lang, 'builder.allWin')}</dt><dd data-rail-allwin></dd></div>
+    </dl>
+    <p class="muted" role="status" data-rail-status></p>
+    <a class="btn tap rail-open" href={getRelativeLocaleUrl(lang, 'builder')}>{t(lang, 'rail.open')}</a>
+  </div>
+</aside>
+
+<script>
+  import { percent, peso } from '../lib/format';
+  import { t, type Lang } from '../lib/i18n';
+  import { enter, still } from '../lib/motion';
+  import { computeSlip, parseStake } from '../lib/odds';
+  import { HALF_STAKE, loadSlip, loadStake, removeLeg, saveStake } from '../lib/slip';
+
+  const rail = document.querySelector<HTMLElement>('[data-rail]')!;
+  const find = <T extends HTMLElement = HTMLElement>(selector: string) => rail.querySelector<T>(selector)!;
+  const lang = rail.dataset.lang as Lang;
+  const desktop = matchMedia('(min-width: 75rem)');
+  const stakeInput = find<HTMLInputElement>('[data-rail-stake]');
+  let known: Set<string> | null = null; // ids already on screen, so only new legs animate in
+
+  function show() {
+    if (!desktop.matches) return; // on a phone the builder tab is the slip
+    const legs = loadSlip();
+    find('[data-rail-empty]').hidden = legs.length > 0;
+    find('[data-rail-body]').hidden = legs.length === 0;
+    const rows = legs.map((leg) => {
+      const row = document.createElement('li');
+      const text = document.createElement('span');
+      text.textContent = leg.label;
+      const odds = document.createElement('span');
+      odds.className = 'num muted';
+      odds.textContent = leg.odds === null ? '—' : String(leg.odds);
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'btn plain';
+      remove.textContent = '×';
+      remove.setAttribute('aria-label', rail.dataset.removeLabel!.replace('{label}', () => leg.label));
+      remove.addEventListener('click', () => {
+        const at = [...find('[data-rail-legs]').children].indexOf(row);
+        removeLeg(leg.id);
+        const left = find('[data-rail-legs]').querySelectorAll('button');
+        (left[Math.min(at, left.length - 1)] ?? find('#rail-title')).focus();
+      });
+      row.append(text, odds, remove);
+      return { id: leg.id, row };
+    });
+    find('[data-rail-legs]').replaceChildren(...rows.map((r) => r.row));
+    if (known && !still()) for (const { id, row } of rows) if (!known.has(id)) enter(row);
+    known = new Set(legs.map((l) => l.id));
+    if (!legs.length) return;
+
+    const stake = parseStake(stakeInput.value);
+    const type = legs.length > 1 ? 'parlay' : 'single'; // what the builder opens on
+    const result = stake.ok ? computeSlip(legs, type, stake.value) : null;
+    const typing = document.activeElement === stakeInput && HALF_STAKE.test(stakeInput.value.trim());
+    stakeInput.setAttribute('aria-invalid', String(!stake.ok && !typing));
+    find('[data-rail-type]').textContent = `${t(lang, 'builder.payout')} (${t(lang, `bet.${type}`)})`;
+    const ok = result && !('error' in result) ? result : null;
+    find('[data-rail-sums]').hidden = !ok;
+    find('[data-rail-payout]').textContent = ok && Number.isFinite(ok.bestPayout) ? peso(ok.bestPayout) : '—';
+    find('[data-rail-allwin]').textContent = ok && ok.pAllWin !== null ? percent(ok.pAllWin) : '—';
+    let status = '';
+    if (!stake.ok) status = typing ? '' : t(lang, stake.error === 'too_high' ? 'builder.stakeMax' : 'builder.stakeError');
+    else if (result && 'error' in result) status = t(lang, result.error === 'missing_odds' ? 'rail.missingOdds' : 'builder.sameMatch');
+    else if (ok?.warning) status = t(lang, 'builder.sameWarning');
+    find('[data-rail-status]').textContent = status;
+  }
+
+  stakeInput.value = loadStake();
+  stakeInput.addEventListener('input', () => {
+    saveStake(stakeInput.value);
+    show();
+  });
+  stakeInput.addEventListener('blur', show);
+  window.addEventListener('slip:change', show);
+  window.addEventListener('storage', show);
+  window.addEventListener('pageshow', () => {
+    stakeInput.value = loadStake(); // it may have changed on the builder page
+    show();
+  });
+  desktop.addEventListener('change', show);
+  show();
+</script>

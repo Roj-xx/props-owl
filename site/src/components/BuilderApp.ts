@@ -2,13 +2,12 @@
 import { formatPHT, percent, peso } from '../lib/format';
 import { t, type Lang } from '../lib/i18n';
 import { computeSlip, parseOdds, parseStake, type BetType, type Leg } from '../lib/odds';
-import { clearSlip, loadSlip, removeLeg, setLegOdds } from '../lib/slip';
+import { clearSlip, HALF_STAKE, loadSlip, loadStake, removeLeg, saveStake, setLegOdds } from '../lib/slip';
 import { track } from '../lib/track';
 import { NumberTicker } from './NumberTicker';
 
 // "1" and "1." on the way to 1.5, "0" and "0." on the way to 0.5: complain only once the field is left.
 const HALF_ODDS = /^1([.,]0*)?$/;
-const HALF_STAKE = /^0([.,]0*)?$/;
 
 class BuilderApp extends HTMLElement {
   connectedCallback() {
@@ -151,6 +150,7 @@ class BuilderApp extends HTMLElement {
       showError(stakeInput, stakeError, !parsed.ok && (leaving || !HALF_STAKE.test(stakeInput.value.trim())));
     };
     stakeInput.addEventListener('input', () => {
+      saveStake(stakeInput.value);
       readStake(false);
       update();
     });
@@ -173,7 +173,7 @@ class BuilderApp extends HTMLElement {
     window.addEventListener('storage', render);
     window.addEventListener('pageshow', (event) => event.persisted && render());
 
-    // A stake the browser restored on back-navigation must match the numbers beside it.
+    stakeInput.value = loadStake();
     readStake(false);
     render();
   }

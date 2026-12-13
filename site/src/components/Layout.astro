@@ -7,10 +7,12 @@ import type { EventName, Sport } from '../lib/track';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/motion.css';
+import '../styles/desktop.css';
 import DonateDialog from './DonateDialog.astro';
 import Footer from './Footer.astro';
 import FreshnessBanner from './FreshnessBanner.astro';
 import Owl from './Owl.astro';
+import SlipRail from './SlipRail.astro';
 import TabBar from './TabBar.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 
@@ -30,6 +32,7 @@ const other: Lang = lang === 'en' ? 'tl' : 'en';
 const alt = getRelativeLocaleUrl(other, route);
 const notFound = route === '404'; // it has no mirror to switch to
 const section = route.split('/')[0];
+const rail = !admin && !notFound && section !== 'builder'; // the builder page is the slip itself
 const active = admin ? undefined : section === 'builder' || section === 'guides' || section === 'record' ? section : 'picks';
 ---
 <!doctype html>
@@ -78,7 +81,7 @@ const active = admin ? undefined : section === 'builder' || section === 'guides'
     {SITE_URL && <meta name="twitter:card" content="summary_large_image" />}
     <link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body data-event={event} data-track-sport={sport}>
+  <body class={rail ? 'has-rail' : undefined} data-event={event} data-track-sport={sport}>
     <header class="site-header wrap">
       <a class="brand" href={getRelativeLocaleUrl(lang, '')}><Owl />{SITE_NAME}</a>
       <div class="header-actions">
@@ -86,13 +89,17 @@ const active = admin ? undefined : section === 'builder' || section === 'guides'
       {!admin && !notFound && <a class="lang" href={alt} hreflang={other} lang={other} data-set-lang={other}>{t(lang, 'lang.other')}</a>}
       </div>
     </header>
+    <TabBar lang={lang} active={active} />
     <div class="wrap"><FreshnessBanner lang={lang} meta={loadData().meta} /></div>
     <main class="wrap"><slot /></main>
     <Footer lang={lang} />
-    <TabBar lang={lang} active={active} />
+    {rail && <SlipRail lang={lang} />}
     <DonateDialog lang={lang} />
     <script>
+      import { revealOnScroll } from '../lib/motion';
       import { track, type EventName, type Sport } from '../lib/track';
+
+      revealOnScroll('main .group > li, main .card:not(li), main .seg, main .chips');
 
       const { event, trackSport } = document.body.dataset;
       if (event) track(event as EventName, { sport: trackSport as Sport | undefined });

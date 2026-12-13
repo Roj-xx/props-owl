@@ -1,4 +1,4 @@
-import type { Leg } from './odds';
+import { parseStake, type Leg } from './odds';
 
 const KEY = 'propsowl.slip.v1';
 
@@ -44,3 +44,24 @@ export const removeLeg = (id: string): void => save(loadSlip().filter((l) => l.i
 // Typed odds were not fetched by us, so the fetch time no longer applies.
 export const setLegOdds = (id: string, odds: number): void => save(loadSlip().map((l) => (l.id === id ? { ...l, odds, oddsAt: null } : l)));
 export const clearSlip = (): void => save([]);
+
+// One stake for the builder and the desktop slip panel, so they show the same payout.
+const STAKE_KEY = 'propsowl.stake.v1';
+/** "0" and "0." on the way to 0.5: complain only once the field is left. */
+export const HALF_STAKE = /^0([.,]0*)?$/;
+export function loadStake(): string {
+  try {
+    const stake = localStorage.getItem(STAKE_KEY);
+    return stake !== null && parseStake(stake).ok ? stake : '100';
+  } catch {
+    return '100';
+  }
+}
+export function saveStake(stake: string): void {
+  if (!parseStake(stake).ok) return;
+  try {
+    localStorage.setItem(STAKE_KEY, stake);
+  } catch {
+    // Storage blocked or full: each page starts from 100 again.
+  }
+}

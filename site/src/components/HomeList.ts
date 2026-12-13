@@ -1,4 +1,6 @@
 // Switch, sport row, sort and filter for the home lists.
+import { glide } from '../lib/motion';
+
 const main = document.querySelector('main')!;
 const sheet = main.querySelector<HTMLDialogElement>('[data-sheet]')!;
 const form = sheet.querySelector('form')!;
@@ -68,7 +70,11 @@ main.addEventListener('click', (event: MouseEvent) => {
     view = button.dataset.viewButton ?? view;
     sport = button.dataset.sportButton ?? sport;
   }
-  apply();
+  update();
 });
-sheet.addEventListener('change', apply);
+const rows = () => [...main.querySelectorAll<HTMLElement>('.ranked > li')];
+const update = () => glide(rows, apply);
+sheet.addEventListener('change', update);
+// the sheet is a bottom sheet on a phone and an open panel on a wide screen
+matchMedia('(min-width: 64rem)').addEventListener('change', (wide) => wide.matches && sheet.close());
 apply();

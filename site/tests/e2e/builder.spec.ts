@@ -208,6 +208,7 @@ test('the filled slip does not shift a desktop page as it loads', async ({ page 
 });
 
 test('the results come before the legs, so a long slip does not bury them', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // measure where things end up, not mid-entrance
   await open(page);
   const results = (await page.locator('.results').boundingBox())!;
   const first = (await page.locator('[data-legs] li').first().boundingBox())!;

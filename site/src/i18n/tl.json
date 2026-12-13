@@ -205,5 +205,9 @@
   "theme.light": "Light",
   "theme.dark": "Dark",
   "reason.teammates_out": "Wala: {players}",
-  "why.outUp": "Hindi maglalaro ({players}): dinagdagan namin ng {shift} ang projection"
+  "why.outUp": "Hindi maglalaro ({players}): dinagdagan namin ng {shift} ang projection",
+  "rail.title": "Slip mo",
+  "rail.empty": "Pindutin ang + sa isang pick para magsimula ng slip. Mananatili ito rito habang tumitingin ka.",
+  "rail.open": "Buksan ang builder",
+  "rail.missingOdds": "Buksan ang builder para ilagay ang kulang na odds."
 }
