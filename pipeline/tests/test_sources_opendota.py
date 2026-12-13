@@ -74,8 +74,13 @@ def test_non_latin_names_survive_and_unnamed_players_are_left_out():
     match["players"][0]["name"] = "emptiness死"
     match["players"][1]["name"] = None
     match["players"][2]["kills"] = 0  # appeared without a kill: still a row
-    mock_api(match=match)
-    _, _, games = fetch()
+    rows = load("pro_matches")
+    for row in rows:
+        if row["series_id"] == 1178562:
+            row["radiant_name"] = "护鼠宝"
+    mock_api(pages=[rows], match=match)
+    events, results, games = fetch()
+    assert events[-1].home == results[-1].home == "护鼠宝"
     series = [g for g in games if g.event_id == "dota2-1178562"]
     assert len(series) == 9 and series[0].player == "emptiness死"
     assert series[1].stats == {"kills": 0}

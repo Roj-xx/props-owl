@@ -1,6 +1,6 @@
 """Call each data source once, save a trimmed raw response as a fixture, print a summary.
 
-Usage: uv run --project pipeline python pipeline/scripts/probe_sources.py [--only opendota,nba_stats]
+Usage: uv run --project pipeline python pipeline/scripts/probe_sources.py [--only opendota,nba_stats] [--overwrite]
 Sources whose key is missing are skipped. Key values are never printed or saved.
 """
 
@@ -56,7 +56,8 @@ def trim(data):
 
 
 class Probe:
-    def __init__(self):
+    def __init__(self, overwrite=False):
+        self.overwrite = overwrite
         self.client = httpx.Client(timeout=30, headers={"User-Agent": "propsowl"})
         self.rows = []
 
@@ -80,8 +81,12 @@ class Probe:
             print(f"{source}/{name}: {scrub(r.text[:300])}")
             return None
         rows = body if isinstance(body, list) else next((v for v in body.values() if isinstance(v, list)), [])
-        self.rows.append((source, name, r.status_code, len(rows), limits))
         path = FIXTURES / source / f"{name}.json"
+        # tests pin what is in a fixture: a rerun must not replace it unasked
+        keep = path.exists() and not self.overwrite
+        self.rows.append((source, name, f"{r.status_code} kept" if keep else r.status_code, len(rows), limits))
+        if keep:
+            return body
         path.parent.mkdir(parents=True, exist_ok=True)
         text = json.dumps(trim(shape(body)), ensure_ascii=False, indent=1)
         path.write_text(scrub(text) + "\n", encoding="utf-8")
@@ -207,11 +212,13 @@ SOURCES = {
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", default=",".join(SOURCES), help="comma-separated source names")
-    only = parser.parse_args().only.split(",")
+    parser.add_argument("--overwrite", action="store_true", help="replace fixtures that already exist")
+    args = parser.parse_args()
+    only = args.only.split(",")
     if unknown := set(only) - SOURCES.keys():
         parser.error(f"unknown source: {', '.join(sorted(unknown))}")
     load_env()
-    probe = Probe()
+    probe = Probe(args.overwrite)
     for name in only:
         call, env = SOURCES[name]
         key = os.environ.get(env) if env else None

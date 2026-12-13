@@ -2,6 +2,7 @@
 
 Probed 2026-12-13 from the owner's Windows machine with `pipeline/scripts/probe_sources.py`.
 Only the keyless sources have been called; everything else is pending a key.
+Existing fixtures are kept on a rerun (tests pin their contents); `--overwrite` replaces them.
 
 | Source | Used for | Status |
 |---|---|---|
