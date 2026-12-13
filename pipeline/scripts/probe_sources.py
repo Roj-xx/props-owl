@@ -137,30 +137,6 @@ def api_football(p, key):
               params={"fixture": done[0]["fixture"]["id"]})
 
 
-def nba_cdn(p, _key):
-    base = "https://cdn.nba.com/static/json"
-    headers = {"User-Agent": BROWSER, "Referer": "https://www.nba.com/", "Origin": "https://www.nba.com"}
-    today = date.today().isoformat()
-
-    def around_today(body):
-        days = body["leagueSchedule"]["gameDates"]
-        def iso(day):
-            month, dom, year = day["gameDate"].split()[0].split("/")
-            return f"{year}-{int(month):02}-{int(dom):02}"
-        past = [d for d in days if iso(d) < today][-3:]
-        coming = [d for d in days if iso(d) >= today][:2]
-        return {"leagueSchedule": {**body["leagueSchedule"], "gameDates": past + coming}}
-
-    schedule = p.get("nba_stats", "schedule", f"{base}/staticData/scheduleLeagueV2.json",
-                     headers=headers, shape=around_today)
-    if not schedule:
-        return
-    done = [g for d in schedule["leagueSchedule"]["gameDates"] for g in d["games"] if g["gameStatus"] == 3]
-    if done:
-        p.get("nba_stats", "boxscore", f"{base}/liveData/boxscore/boxscore_{done[-1]['gameId']}.json",
-              headers=headers)
-
-
 def oddspapi(p, key):
     base = "https://api.oddspapi.io/v4"
     # /account is free of quota; it echoes the key, which is not saved
@@ -248,7 +224,6 @@ SOURCES = {
     "pandascore": (pandascore, "PANDASCORE_TOKEN"),
     "opendota": (opendota, None),
     "nba_stats": (nba_stats, None),
-    "nba_cdn": (nba_cdn, None),
 }
 
 

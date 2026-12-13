@@ -1,6 +1,6 @@
 ---
 import { loadData } from '../lib/data';
-import { formatPHT } from '../lib/format';
+import { emptyText, hasNoFootball } from '../lib/empty';
 import { t, type Lang } from '../lib/i18n';
 import EmptyState from './EmptyState.astro';
 import Layout from './Layout.astro';
@@ -14,21 +14,9 @@ const { meta, picks, props, propsOfDay } = loadData();
 const byStart = [...picks].sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at));
 const day = propsOfDay.flatMap((id) => props.find((p) => p.id === id) ?? []).slice(0, 8);
 
-// Football has no current results source; drop this once it does.
-const noFootball = ![...picks, ...props].some((x) => x.sport === 'football');
-const unavailable = t(lang, 'empty.football');
-
-// The contract has no schedule, so "next game" is the earliest upcoming start the data mentions.
-function emptyText(sport: string): string {
-  if (sport === 'football' && noFootball) return unavailable;
-  const next = [...picks, ...props]
-    .filter((x) => (sport === 'all' || x.sport === sport) && Date.parse(x.starts_at) > Date.parse(meta.generated_at))
-    .map((x) => x.starts_at)
-    .sort((a, b) => Date.parse(a) - Date.parse(b))[0];
-  const none = t(lang, 'empty.games');
-  return next ? `${none} ${t(lang, 'empty.next', { time: formatPHT(next, lang, 'datetime') })}` : none;
-}
-const texts = Object.fromEntries(['all', 'nba', 'football', 'dota2', 'mlbb'].map((s) => [s, emptyText(s)]));
+const data = { picks, props, generatedAt: meta.generated_at };
+const texts = Object.fromEntries(['all', 'nba', 'football', 'dota2', 'mlbb'].map((s) => [s, emptyText(lang, s, data)]));
+const unavailable = hasNoFootball(data) ? t(lang, 'empty.football') : undefined;
 ---
 <Layout lang={lang} title={t(lang, 'nav.picks')}>
   <h1>{t(lang, 'home.intro')}</h1>
@@ -42,7 +30,7 @@ const texts = Object.fromEntries(['all', 'nba', 'football', 'dota2', 'mlbb'].map
     {byStart.map((pick, i) => <PickCard lang={lang} pick={pick} index={i} />)}
     <EmptyState text={texts.all!} hidden={picks.length > 0} />
   </section>
-  <section data-view="props" data-empty={JSON.stringify({ all: t(lang, 'empty.props'), ...(noFootball && { football: unavailable }) })} aria-label={t(lang, 'switch.props')} hidden>
+  <section data-view="props" data-empty={JSON.stringify({ all: t(lang, 'empty.props'), ...(unavailable && { football: unavailable }) })} aria-label={t(lang, 'switch.props')} hidden>
     <ul class="rows">{day.map((prop) => <PropRow lang={lang} prop={prop} />)}</ul>
     <EmptyState text={t(lang, 'empty.props')} hidden={day.length > 0} />
   </section>

@@ -61,6 +61,8 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
 - `did_not_play` rows are stored with 0 minutes and no stats, so that player's props void.
 - A missing box score keeps the pick pending and is asked for again. If finished games older than 3 days
   are all newer than the last box score, NBA shows status `error` and the run log says so.
+- Checked 2026-12-13 on the 2026-27 file (356 games): every game has both sides and each side's points add
+  up to its score. A game is downloaded once, so a partial one would not be corrected.
 - It is a community mirror of ESPN data with no uptime promise. We do not call ESPN or NBA.com.
 
 ## API-Football
@@ -107,4 +109,4 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
 ## NBA sites (not used)
 
 - `stats.nba.com` closed the connection without a response; `cdn.nba.com` (schedule, scoreboard, box
-  score) answered 403. Not tried from a GitHub Actions runner.
+  score) answered 403. Not used.

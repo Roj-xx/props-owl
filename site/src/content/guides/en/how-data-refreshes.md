@@ -9,14 +9,12 @@ This site is not live. A job fetches data at set times. All times below are Phil
 ## Odds
 
 - **NBA:** 9:07 PM, 12:07 AM and 7:07 AM.
-- **Football:** 8:07 AM, 4:07 PM and 10:07 PM.
 - **Dota 2:** only when our free source has them.
 - **MLBB:** none. Type your own odds.
 
 ## Stats and results
 
 - **NBA, Dota 2 and MLBB:** 12:07 AM, 2:07 AM, 5:07 AM, 7:07 AM, 8:07 AM, 11:07 AM, 2:07 PM, 4:07 PM, 5:07 PM, 8:07 PM, 9:07 PM, 10:07 PM and 11:07 PM.
-- **Football:** 5:07 AM, 8:07 AM, 4:07 PM and 10:07 PM.
 
 ## Where the NBA player stats come from
 

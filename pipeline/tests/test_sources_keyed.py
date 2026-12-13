@@ -2,16 +2,19 @@
 
 import json
 import re
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
 import pytest
 import respx
 
+from propsowl.record import freeze_started, grade
+from propsowl.schema import PendingFile
 from propsowl.sources import football_stats, nba_stats, odds_api, oddspapi, pandascore
 from propsowl.sources.teams import FOOTBALL, NBA
 from propsowl.sources.types import SourceError
+from test_record import prop
 
 FIXTURES = Path(__file__).parent / "fixtures"
 ODDS = "https://api.the-odds-api.com/v4/sports"
@@ -343,3 +346,25 @@ def test_dota_series_length_skips_a_line_that_is_not_one(client):
     respx.get(f"{PAPI}/fixtures").respond(json=load("oddspapi/fixtures_dota"))
     respx.get(f"{PAPI}/odds-by-tournaments").respond(json=odds)
     assert oddspapi.fetch_dota(client, "k")[0][0].best_of == 3
+
+
+@respx.mock
+def test_nba_props_grade_against_the_downloaded_box_score(client):
+    bdl_fixture()
+    box()
+    results, games, _ = nba_stats.fetch_recent(client, "k", date(2026, 12, 7))
+    boxed = {g.event_id for g in games if g.player == "Brandon Ingram"}
+    [clippers] = [r for r in results if r.event_id in boxed]
+    old = next(r for r in results if r.event_id == "nba-24975406")  # 6 December: no rows in the file
+
+    def on(result, player, stat, line):  # the odds source numbers games its own way, minutes apart
+        return prop(stat, line, player=player, id=f"{player}-{stat}").model_copy(update={
+            "event_id": "nba-xyz", "starts_at": result.played_at - timedelta(minutes=10),
+            "team": result.home, "opponent": result.away})
+
+    frozen = [on(clippers, "Brandon Ingram", "points", 17.5), on(clippers, "Brandon Ingram", "pra", 30.5),
+              on(clippers, "Jalen Pickett", "points", 4.5), on(old, "Kevin Durant", "points", 20.5)]
+    now = clippers.played_at + timedelta(days=1)
+    objs, items = freeze_started(PendingFile(picks=[], props=frozen), now)
+    graded = grade(items, {o.id: o for o in objs}, results, games, now)
+    assert [i.result for i in graded] == ["won", "lost", "void", "pending"]
