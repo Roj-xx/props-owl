@@ -166,7 +166,7 @@ def test_minutes_factor_uses_last_five():
     flat = [game("A", i, {"points": 20}, minutes=30) for i in range(10)]
     ramp = [game("A", i, {"points": 20}, minutes=20 if i < 5 else 40) for i in range(10)]
     [a], [b] = build_props([event()], flat, NOW), build_props([event()], ramp, NOW)
-    assert b.projection == pytest.approx(a.projection * 40 / 30)
+    assert b.projection == pytest.approx(a.projection * (0.6 + 0.4 * 40 / 30))
 
 
 def test_who_gets_a_prop():

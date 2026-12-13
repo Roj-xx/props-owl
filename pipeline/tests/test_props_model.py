@@ -22,6 +22,9 @@ def test_project():
     assert props.project([27] * 10, 25, 1.0, 1.30, True) == pytest.approx(26.2 * 1.15 * 1.02)
     assert props.project([27] * 10, 25, 1.0, 0.5, False) == pytest.approx(26.2 * 0.85 * 0.98)
     assert props.project([], 25, 1.0, 1.0, True) == pytest.approx(25 * 1.02)
+    # minutes scale the season half only: last10 already reflects recent minutes
+    assert props.project([27] * 10, 25, 1.2, 1.0, True) == pytest.approx((0.6 * 27 + 0.4 * 25 * 1.2) * 1.02)
+    assert props.project([], 25, 1.2, 1.0, False) == pytest.approx(25 * 1.2 * 0.98)
 
 
 def test_make_dist():

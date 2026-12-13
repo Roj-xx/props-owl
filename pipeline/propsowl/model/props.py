@@ -12,8 +12,9 @@ POISSON_STATS = {"rebounds", "assists", "threes", "kills", "anytime_goal"}
 def project(
     last10: list[float], season_mean: float, minutes_factor: float, opp_factor: float, home: bool
 ) -> float:
-    base = 0.6 * mean(last10) + 0.4 * season_mean if last10 else season_mean
-    return base * minutes_factor * min(max(opp_factor, 0.85), 1.15) * (1.02 if home else 0.98)
+    season = season_mean * minutes_factor  # not last10: recent minutes are already in it
+    base = 0.6 * mean(last10) + 0.4 * season if last10 else season
+    return base * min(max(opp_factor, 0.85), 1.15) * (1.02 if home else 0.98)
 
 
 def make_dist(stat: str, projection: float, last10: list[float]) -> NormalDist | PoissonDist:

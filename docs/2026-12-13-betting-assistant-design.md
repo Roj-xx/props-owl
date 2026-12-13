@@ -144,7 +144,7 @@ The owner wants it **flawless, modern and not "AI slop"**. Concretely:
 ## 9. Prediction approach (v1, deliberately simple)
 
 - **Who wins:** team rating (Elo-style, updated from results) blended with the bookmakers' implied probability (vig removed). Market weight is high so we never stray far from the market. For MLBB/Dota without odds: rating only.
-- **Props:** projection = weighted recent form (last 10) + season average, adjusted for expected minutes (NBA), opponent's defence against that stat, and home/away. Probability of over: normal distribution for points/PRA, Poisson for counts (goals, 3PM, kills, assists, rebounds).
+- **Props:** projection = weighted recent form (last 10) + season average (only the season average is scaled for expected minutes, NBA, as the last 10 already reflect them), adjusted for opponent's defence against that stat, and home/away. Probability of over: normal distribution for points/PRA, Poisson for counts (goals, 3PM, kills, assists, rebounds).
 - **Confidence:** High / Medium / Low, set by sample size and how far our % differs from the implied %.
 - **"Good value":** our % > implied % by at least a set margin (builder's call, start at 3 points).
 - The track record is the honesty check. Every published pick is frozen at publish time and graded after the match.
