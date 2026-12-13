@@ -63,6 +63,7 @@
   "add.button": "+ Idagdag sa builder",
   "add.done": "Nasa builder na",
   "empty.games": "Walang laro ngayon.",
+  "empty.football": "Wala pang football sa ngayon.",
   "empty.next": "Next game {time}.",
   "empty.props": "Wala pang player props sa sport na ito.",
   "banner.live": "Hindi live. Odds na-update {odds} · Stats na-update {stats} · Susunod na update {next}. I-check ang odds sa sportsbook mo bago tumaya.",

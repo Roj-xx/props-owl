@@ -52,3 +52,15 @@ def test_paces_calls_to_a_rate_limited_host(sleeps):
         for _ in range(2):
             http.get_json(client, "https://api.opendota.com/api/x")
     assert len(sleeps) == 1 and 0 < sleeps[0] <= http.MIN_INTERVAL["api.opendota.com"]
+
+
+@respx.mock
+@pytest.mark.parametrize("url", [
+    "https://api.the-odds-api.com/v4/sports/basketball_nba/odds",
+    "https://api.oddspapi.io/v4/fixtures",
+])
+def test_calls_that_cost_quota_are_not_retried(sleeps, url):
+    route = respx.get(url).respond(500)
+    with http.make_client() as client, pytest.raises(SourceError):
+        http.get_json(client, url)
+    assert route.call_count == 1

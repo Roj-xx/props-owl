@@ -4,7 +4,7 @@ The free plan is 250 requests a month. One fetch is at most two (fixtures, then 
 tournaments at once), and run.py spaces the fetches out.
 """
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
 import httpx
 
@@ -22,7 +22,7 @@ BEST_OF_BY_LINE = {2.5: 3, 3.5: 5, 4.5: 5}
 
 @readable("OddsPapi")
 def fetch_dota(client: httpx.Client, api_key: str) -> tuple[list[Event], list[MarketQuote]]:
-    today = date.today()
+    today = datetime.now(timezone.utc).date()
     fixtures = get(client, f"{API}/fixtures", params={
         "apiKey": api_key, "sportId": DOTA, "from": today.isoformat(),
         "to": (today + timedelta(days=9)).isoformat(),
@@ -64,6 +64,7 @@ def _best_of(markets: dict) -> int | None:
         if not market["bookmakerMarketId"].endswith("/0/totals"):
             continue  # map totals count kills
         outcome = next(iter(market["outcomes"].values()))["players"]["0"]
-        if outcome["mainLine"]:
-            return BEST_OF_BY_LINE.get(float(outcome["bookmakerOutcomeId"].split("/")[0]))
+        line = float(outcome["bookmakerOutcomeId"].split("/")[0])
+        if outcome["mainLine"] and line in BEST_OF_BY_LINE:
+            return BEST_OF_BY_LINE[line]
     return None

@@ -7,7 +7,7 @@ fetch_recent returns (results, games, resume_from): the whole window's results, 
 fixture first, and the date of the oldest fixture still without one (None when nothing was left out).
 """
 
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
 import httpx
 
@@ -37,7 +37,7 @@ def fetch_recent(
         left = response.headers.get("x-ratelimit-requests-remaining")
         return body["response"]
 
-    today = date.today()
+    today = datetime.now(timezone.utc).date()
     window = {"season": since.year - (since.month < 7), "from": since.isoformat(), "to": today.isoformat()}
     results, fixtures = [], {}
     for league in LEAGUES:

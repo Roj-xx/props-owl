@@ -63,6 +63,7 @@
   "add.button": "+ Add to builder",
   "add.done": "Added to builder",
   "empty.games": "No games today.",
+  "empty.football": "Football isn't available yet.",
   "empty.next": "Next game {time}.",
   "empty.props": "No player props for this sport right now.",
   "banner.live": "Not live. Odds updated {odds} · Stats updated {stats} · Next update {next}. Check the odds at your sportsbook before you bet.",

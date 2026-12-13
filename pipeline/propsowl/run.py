@@ -263,9 +263,10 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
         state = states[sport]
         if sport in plan.stats:
             attempt(sport, "stats", lambda: _fetch_stats(client, sport, state, now, backfill))
-        # without a single result nothing can be modelled or graded: do not pay for its odds
-        unusable = sport in failed and state.fetched_at is None
-        if sport in plan.odds and sport in ODDS_SPORT_KEYS and not unusable:
+        # without a single result nothing can be modelled or graded: never pay for its odds
+        if sport in plan.odds and sport in ODDS_SPORT_KEYS and state.fetched_at is None:
+            failed.add(sport)
+        elif sport in plan.odds and sport in ODDS_SPORT_KEYS:
             def odds():
                 status = _fetch_odds(client, sport, state, credits, now)
                 if status:
@@ -282,6 +283,7 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
         gap = timedelta(hours=config.ODDSPAPI_MIN_HOURS)
         if sport == "dota2" and (state.odds_tried_at is None or now - state.odds_tried_at >= gap):
             state.odds_tried_at = now
+            _write(data / "state" / "dota2.json", state)  # a later crash must not forget the request
             if attempt(sport, "odds", lambda: _fetch_dota_odds(client, state)):
                 odds_fetched.add(sport)
         _apply_elo(ratings, sport, state.results)  # before pruning, so a backfill counts in full

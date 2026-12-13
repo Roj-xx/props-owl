@@ -4,7 +4,7 @@ Box scores are a paid endpoint and stats.nba.com / cdn.nba.com refuse us, so the
 and no NBA props.
 """
 
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 import httpx
 
@@ -14,6 +14,13 @@ from propsowl.sources.types import PlayerGame, SourceError, TeamResult
 
 API = "https://api.balldontlie.io/v1/games"
 MAX_PAGES = 20  # 100 games a page: more than a whole season
+
+
+def _tipoff(game: dict) -> datetime:
+    if game["datetime"]:
+        return datetime.fromisoformat(game["datetime"])
+    # US date only: 23:00 UTC is within 6 h of any tip-off that day, inside the 12 h match window
+    return datetime.fromisoformat(game["date"]).replace(hour=23, tzinfo=timezone.utc)
 
 
 @readable("BALLDONTLIE")
@@ -31,7 +38,7 @@ def fetch_recent(client: httpx.Client, api_key: str, since: date) -> tuple[list[
             home, away = (g[s]["full_name"] for s in ("home_team", "visitor_team"))
             score = (g["home_team_score"], g["visitor_team_score"]) if status == "final" else (None, None)
             results.append(TeamResult(
-                f"nba-{g['id']}", "nba", "NBA", datetime.fromisoformat(g["datetime"]),
+                f"nba-{g['id']}", "nba", "NBA", _tipoff(g),
                 NBA.get(home, home), NBA.get(away, away), *score, status,
             ))
         cursor = body["meta"].get("next_cursor")

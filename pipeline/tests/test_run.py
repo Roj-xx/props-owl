@@ -115,6 +115,13 @@ def of(sport, items):
     return [i for i in items if i.sport == sport]
 
 
+def seed(data, *sports):
+    """As if a stats run had worked before: an odds run pays only for a sport that has results."""
+    (data / "state").mkdir(parents=True, exist_ok=True)
+    for sport in sports:
+        (data / "state" / f"{sport}.json").write_text(json.dumps({"fetched_at": NOW.isoformat()}))
+
+
 def boom(*args, **kwargs):
     raise SourceError("HTTP 500")
 
@@ -285,6 +292,7 @@ def test_budget_skip_keeps_old_odds(tmp_path, fakes):
 
 
 def test_no_games_skips_paid_call(tmp_path, fakes):
+    seed(tmp_path, "nba")
     fakes.events_at = NOW + timedelta(hours=37)
     go(tmp_path, "--tasks", "odds:nba")
     assert not [c for c in fakes.calls if c[0] == "odds"]
@@ -401,6 +409,7 @@ def test_a_bad_source_value_fails_only_that_sport(tmp_path, fakes, monkeypatch, 
 
 @pytest.mark.parametrize("error", [SourceError("unreadable"), KeyError("odds")])
 def test_a_failed_paid_call_still_counts(tmp_path, fakes, monkeypatch, error):
+    seed(tmp_path, "nba")
     go(tmp_path, "--tasks", "odds:nba")
 
     def paid_then_broke(*args):
@@ -415,6 +424,7 @@ def test_a_failed_paid_call_still_counts(tmp_path, fakes, monkeypatch, error):
 
 @pytest.mark.parametrize("answer", ["raises", "no header"])
 def test_paid_calls_stop_while_the_balance_stays_unknown(tmp_path, fakes, monkeypatch, answer):
+    seed(tmp_path, "nba")
     tried = []
 
     def odds(*args):
@@ -482,6 +492,7 @@ def test_a_capped_backfill_does_not_crawl_the_whole_year(tmp_path, fakes, monkey
 
 
 def test_each_sports_blind_calls_reset_with_its_own_month(tmp_path, fakes, monkeypatch):
+    seed(tmp_path, "nba", "football")
     tried = []
 
     def odds(client, key, sport_key):
@@ -506,6 +517,7 @@ def test_a_price_that_cannot_be_devigged_is_rejected(price):
 
 
 def test_the_odds_charge_survives_a_later_crash(tmp_path, fakes, monkeypatch):
+    seed(tmp_path, "nba")
     go(tmp_path, "--tasks", "odds:nba")
     fakes.remaining = 398
 
@@ -538,3 +550,19 @@ def test_resume_from_is_validated_within_the_sport(tmp_path, fakes, monkeypatch,
     else:
         assert (after, status) == (before, "error")
     go(tmp_path, "--tasks", "stats:football", now=later)  # the file still loads
+
+
+def test_the_dota_gate_survives_a_later_crash(tmp_path, fakes, monkeypatch):
+    def crash(*args):
+        raise RuntimeError("bug")
+
+    monkeypatch.setattr(run, "build_game_picks", crash)
+    with pytest.raises(RuntimeError):
+        go(tmp_path, "--tasks", "stats:dota2")
+    assert datetime.fromisoformat(state_of(tmp_path, "dota2")["odds_tried_at"]) == NOW
+
+
+def test_a_manual_odds_run_never_pays_without_results(tmp_path, fakes):
+    go(tmp_path, "--tasks", "odds:football")
+    assert not [c for c in fakes.calls if c[0] in ("events", "odds")]
+    assert read(tmp_path, "meta", Meta).sports["football"].status == "error"

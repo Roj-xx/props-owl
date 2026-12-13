@@ -270,3 +270,24 @@ def test_mlbb_error(client):
     respx.get(f"{PANDA}/upcoming").respond(500)
     with pytest.raises(SourceError):
         pandascore.fetch_mlbb(client, "secret", date(2026, 12, 1))
+
+
+@respx.mock
+def test_nba_game_without_a_time_uses_its_date(client):
+    game = {**load("nba_stats/balldontlie_games")["data"][0], "datetime": None}
+    respx.get(BDL).respond(json={"data": [game], "meta": {}})
+    [result], _ = nba_stats.fetch_recent(client, "k", date(2026, 12, 1))
+    assert result.played_at == utc(2026, 12, 6, 23)
+
+
+@respx.mock
+def test_dota_series_length_skips_a_line_that_is_not_one(client):
+    odds = load("oddspapi/odds_dota")
+    markets = odds[0]["bookmakerOdds"]["pinnacle+30"]["markets"]
+    first = json.loads(json.dumps(markets["163"]))
+    for outcome in first["outcomes"].values():
+        outcome["players"]["0"]["bookmakerOutcomeId"] = "1.5/over"
+    odds[0]["bookmakerOdds"]["pinnacle+30"]["markets"] = {"1": first, **markets}
+    respx.get(f"{PAPI}/fixtures").respond(json=load("oddspapi/fixtures_dota"))
+    respx.get(f"{PAPI}/odds-by-tournaments").respond(json=odds)
+    assert oddspapi.fetch_dota(client, "k")[0][0].best_of == 3

@@ -67,7 +67,7 @@ class Probe:
         if path.exists() and not self.overwrite:  # quotas are small: never pay twice
             self.rows.append((source, name, "saved", "-", ""))
             return json.loads(path.read_text(encoding="utf-8"))
-        time.sleep(13 if "balldontlie" in url else 1.5)  # free tiers: balldontlie is 5 a minute  # well inside every free tier's per-minute limit
+        time.sleep(13 if "balldontlie" in url else 1.5)  # free tiers: balldontlie is 5 a minute
         try:
             r = self.client.get(url, **kwargs)
         except httpx.HTTPError as e:

@@ -24,6 +24,9 @@ class _Polite(httpx.HTTPTransport):
 
     def handle_request(self, request):
         host = request.url.host
+        # each attempt at these is paid for or counts against a small quota
+        costly = host == "api.oddspapi.io" or (
+            host == "api.the-odds-api.com" and request.url.path.endswith("/odds"))
         for attempt in range(RETRIES + 1):
             wait = self._last.get(host, float("-inf")) + MIN_INTERVAL.get(host, 0) - time.monotonic()
             if wait > 0:
@@ -31,7 +34,7 @@ class _Polite(httpx.HTTPTransport):
             self._last[host] = time.monotonic()
             response = super().handle_request(request)
             retry = response.status_code == 429 or response.status_code >= 500
-            if not retry or attempt == RETRIES:
+            if not retry or costly or attempt == RETRIES:
                 return response
             response.close()
             time.sleep(2**attempt)
