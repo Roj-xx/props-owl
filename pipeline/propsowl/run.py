@@ -76,6 +76,9 @@ def _fetch_odds(client, sport: Sport, state: SportState, credits: Credits, now: 
         if not any(now < e.starts_at <= window for e in found):
             continue
         blind = credits.remaining is None
+        # per sport: a run that skips this sport must not leave last month's count in force
+        if state.paid_at and (state.paid_at.year, state.paid_at.month) < (now.year, now.month):
+            state.blind_calls = 0
         if not can_spend(credits.remaining, config.ODDS_REQUEST_COST) or (
             blind and state.blind_calls >= config.ODDS_BLIND_CALLS
         ):
@@ -91,7 +94,9 @@ def _fetch_odds(client, sport: Sport, state: SportState, credits: Credits, now: 
         try:
             quotes, remaining = odds_api.fetch_odds(client, key, sport_key)
         except Exception as e:  # even a client bug: a crashed run would not save the charge
-            raise SourceError(f"paid call failed ({type(e).__name__}: {e})") from e
+            # other errors by name only: their messages can carry the URL, and the key is in it
+            detail = e if isinstance(e, (SourceError, ValidationError)) else type(e).__name__
+            raise SourceError(f"paid call failed: {detail}") from e
         if remaining is not None:
             credits.remaining, state.blind_calls = remaining, 0
         state.quotes = _merge(state.quotes, quotes, lambda q: (q.event_id, q.market))
@@ -109,7 +114,8 @@ def _since(sport: Sport, state: SportState, now: datetime, backfill: int | None)
     if backfill:
         return (now - timedelta(days=backfill)).date()
     if state.resume_from:  # not clamped by REFETCH_DAYS, or the gap would be skipped
-        return state.resume_from
+        # but never past the first-fetch window: a capped backfill would crawl a year of box scores
+        return max(state.resume_from, (now - timedelta(days=config.FIRST_FETCH_DAYS[sport])).date())
     if state.fetched_at is None:
         return (now - timedelta(days=config.FIRST_FETCH_DAYS[sport])).date()
     least, most = (timedelta(days=d) for d in config.REFETCH_DAYS)
@@ -235,8 +241,6 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
     # shortcut: assumes The Odds API resets on the 1st (UTC); only a paid call reports the balance
     if paid and (max(paid).year, max(paid).month) < (now.year, now.month):
         credits.remaining = None
-        for state in states.values():
-            state.blind_calls = 0
 
     planned = [s for s in ORDER if s in plan.odds | plan.stats]
     failed: set[Sport] = set()

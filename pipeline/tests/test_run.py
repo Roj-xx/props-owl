@@ -388,3 +388,34 @@ def test_a_stats_run_does_not_clear_an_odds_error(tmp_path, fakes, monkeypatch):
     go(tmp_path, "--tasks", "odds:nba")
     go(tmp_path, "--tasks", "stats:nba")
     assert read(tmp_path, "meta", Meta).sports["nba"].status == "error"
+
+
+def test_a_capped_backfill_does_not_crawl_the_whole_year(tmp_path, fakes, monkeypatch):
+    seen = []
+
+    def football(client, key, since, max_requests, have):
+        seen.append(since)
+        return *history("football"), (NOW - timedelta(days=300)).date()
+
+    monkeypatch.setattr(football_stats, "fetch_recent", football)
+    go(tmp_path, "--tasks", "stats:football", "--backfill-elo", "365")
+    go(tmp_path, "--tasks", "stats:football")
+    assert seen[1] == date(2026, 10, 14)  # the first-fetch window, not 300 days back
+
+
+def test_each_sports_blind_calls_reset_with_its_own_month(tmp_path, fakes, monkeypatch):
+    tried = []
+
+    def odds(client, key, sport_key):
+        tried.append(sport_key)
+        raise SourceError("unreadable")
+
+    monkeypatch.setattr(odds_api, "fetch_odds", odds)
+    for _ in range(2):
+        go(tmp_path, "--tasks", "odds:nba")
+    new_month = datetime(2027, 1, 1, 0, 7, tzinfo=timezone.utc)
+    fakes.events_at = new_month + timedelta(hours=20)
+    go(tmp_path, "--tasks", "odds:football", now=new_month)  # nba is not in this run
+    tried.clear()
+    go(tmp_path, "--tasks", "odds:nba", now=new_month + timedelta(hours=13))
+    assert tried == [config.SPORT_KEY_NBA]

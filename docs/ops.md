@@ -81,7 +81,7 @@ Then run the last line again with `stats:football`, `stats:mlbb` and `stats:nba`
 - A failed source prints a line such as `dota2: stats: ...` and the command still finishes. Nothing is
   stored for a failed fetch: run it again, with fewer days if it fails the same way.
 - Football player stats are limited to 25 requests a run. One run rates all the teams; the scheduled
-  runs then fill in the player stats over the next days.
+  runs then fill in the player stats of the last 60 days over the next days.
 
 Then save the result:
 
