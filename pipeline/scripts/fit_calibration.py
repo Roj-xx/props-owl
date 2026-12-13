@@ -30,6 +30,7 @@ MIN_PRIOR = 10  # games a player needs before a case counts
 
 def cases(games, sport: str, stat: str):
     """(day, raw over probability, went over) for every prop the model would have made."""
+    config.PROP_CALIBRATION = {}  # _prop drops the ones calibration flips; the fit needs them all
     games = sorted((picks._with_pra(g) for g in games), key=lambda g: g.played_at)
     history, allowed = defaultdict(list), defaultdict(lambda: defaultdict(float))
     for day, batch in groupby((g for g in games if stat in g.stats), key=lambda g: g.played_at.date()):

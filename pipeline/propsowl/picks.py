@@ -319,7 +319,10 @@ def _prop(
     # default_line goes negative for a season mean under 0.5
     line = 0.5 if stat == "anytime_goal" else max(default_line(season_mean), 0.5)
     a, b = config.PROP_CALIBRATION.get(stat, (0.0, 1.0))
-    over = calibrate(p_over(dist, line), a, b)
+    raw = p_over(dist, line)
+    over = calibrate(raw, a, b)
+    if stat != "anytime_goal" and (over >= 0.5) != (raw >= 0.5):
+        return None  # "projection 25.3, under 24.5" reads as a mistake, and it is a coin flip anyway
     # "won't score" is not a bet we show, so goals are over-only
     side = "over" if stat == "anytime_goal" or over >= 0.5 else "under"
     p_side = over if side == "over" else 1 - over

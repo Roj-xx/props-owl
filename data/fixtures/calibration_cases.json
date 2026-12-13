@@ -1,5 +1,9 @@
 [
-  {"dist": {"kind": "normal", "mean": 28.1, "sd": 6.5}, "line": 26.5, "cal": {"a": -0.2, "b": 0.6}, "expected": 0.509082},
-  {"dist": {"kind": "poisson", "lam": 2.0}, "line": 1.5, "cal": {"a": -0.1, "b": 0.8}, "expected": 0.550923},
-  {"dist": {"kind": "poisson", "lam": 6.2}, "line": 4.5, "cal": {"a": -0.3, "b": 0.7}, "expected": 0.607108}
+  {"dist": {"kind": "normal", "mean": 28.1, "sd": 6.5}, "line": 26.5, "side": "over", "cal": {"a": -0.2, "b": 0.6}, "expected": 0.509082},
+  {"dist": {"kind": "poisson", "lam": 2.0}, "line": 1.5, "side": "over", "cal": {"a": -0.1, "b": 0.8}, "expected": 0.550923},
+  {"dist": {"kind": "poisson", "lam": 6.2}, "line": 4.5, "side": "over", "cal": {"a": -0.3, "b": 0.7}, "expected": 0.607108},
+  {"dist": {"kind": "normal", "mean": 0.0, "sd": 1e-09}, "line": 0.5, "side": "over", "cal": {"a": -0.2, "b": 0.4}, "expected": 0.003249},
+  {"dist": {"kind": "normal", "mean": 10.0, "sd": 1e-09}, "line": 0.5, "side": "over", "cal": {"a": -0.2, "b": 0.4}, "expected": 0.995161},
+  {"dist": {"kind": "normal", "mean": 28.1, "sd": 6.5}, "line": 26.5, "side": "over", "cal": {"a": 0, "b": 1}, "expected": 0.597218},
+  {"dist": {"kind": "poisson", "lam": 2.0}, "line": 2, "side": "under", "cal": {"a": -0.1, "b": 0.8}, "expected": 0.449077}
 ]

@@ -15,22 +15,15 @@ describe('pOver', () => {
 });
 
 describe('calibrated chance', () => {
-  it('matches the Python cases, on both sides', () => {
+  it('matches the Python cases, ends, identity and a whole-number under included', () => {
     expect(calCases.length).toBeGreaterThan(0);
     for (const c of calCases) {
-      const dist = c.dist as NormalDist | PoissonDist;
-      expect(Math.abs(calibrate(pOver(dist, c.line), c.cal) - c.expected)).toBeLessThan(1e-4);
-      expect(Math.abs(sideProb(dist, c.line, 'over', c.cal) - c.expected)).toBeLessThan(1e-4);
-      expect(Math.abs(sideProb(dist, c.line, 'under', c.cal) - (1 - c.expected))).toBeLessThan(1e-4);
+      const got = sideProb(c.dist as NormalDist | PoissonDist, c.line, c.side, c.cal);
+      expect(Math.abs(got - c.expected)).toBeLessThan(1e-4);
     }
   });
   it('leaves the number alone without a pair or with the identity one', () => {
     expect(calibrate(0, { a: 0, b: 1 })).toBe(0);
     expect(calibrate(0.7)).toBe(0.7);
-  });
-  it('calibrates a whole-number under, where a push is not an under', () => {
-    const dist: PoissonDist = { kind: 'poisson', lam: 2 };
-    const cal = { a: -0.1, b: 0.8 };
-    expect(sideProb(dist, 2, 'under', cal)).toBeCloseTo(1 - calibrate(pOver(dist, 1), cal), 10);
   });
 });

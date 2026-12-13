@@ -1,14 +1,19 @@
 import importlib.util
 import json
+from datetime import datetime, timedelta, timezone
+import math
 from pathlib import Path
 
 import pytest
 from pydantic import TypeAdapter
 
+from propsowl import config
 from propsowl.model import props, totals
 from propsowl.schema import NormalDist, PoissonDist
+from propsowl.sources.types import PlayerGame
 
 CASES = json.loads((Path(__file__).resolve().parents[2] / "data" / "fixtures" / "pover_cases.json").read_text())
+NOW = datetime(2026, 12, 13, tzinfo=timezone.utc)
 DIST = TypeAdapter(NormalDist | PoissonDist)
 
 
@@ -60,8 +65,11 @@ CAL_CASES = json.loads((Path(__file__).resolve().parents[2] / "data" / "fixtures
 
 @pytest.mark.parametrize("case", CAL_CASES)
 def test_calibrate_fixture(case):  # the site's tests read the same file
-    raw = props.p_over(DIST.validate_python(case["dist"]), case["line"])
-    assert props.calibrate(raw, **case["cal"]) == pytest.approx(case["expected"], abs=1e-6)
+    dist, line, under = DIST.validate_python(case["dist"]), case["line"], case["side"] == "under"
+    if under and dist.kind == "poisson":
+        line = math.ceil(line) - 1  # a push is not an under
+    over = props.calibrate(props.p_over(dist, line), **case["cal"])
+    assert (1 - over if under else over) == pytest.approx(case["expected"], abs=1e-6)
 
 
 def test_calibrate_ends():
@@ -70,13 +78,24 @@ def test_calibrate_ends():
         assert 0 < props.calibrate(p, -0.2, 0.6) < 1
 
 
-def test_fit_recovers_the_pair():
+def fit_script():
     spec = importlib.util.spec_from_file_location("fit", Path(__file__).parents[1] / "scripts" / "fit_calibration.py")
     script = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(script)
+    return script
+
+
+def test_fit_sees_the_cases_the_site_would_drop(monkeypatch):
+    games = [PlayerGame("A", "Home", "Away", f"e{i}", NOW + timedelta(days=i), True, 30, {"points": v})
+             for i, v in enumerate([20, 30, 24, 26, 28, 22, 30, 24, 26, 30, 32])]
+    monkeypatch.setattr(config, "PROP_CALIBRATION", {"points": (-9.0, 1.0)})  # flips every over
+    assert len(list(fit_script().cases(games, "nba", "points"))) == 1
+
+
+def test_fit_recovers_the_pair():
     raw, hit = [], []
     for i in range(1, 20):  # 1000 cases per raw probability, hit at exactly the calibrated rate
         wins = round(1000 * props.calibrate(i / 20, -0.3, 0.6))
         raw += [i / 20] * 1000
         hit += [1] * wins + [0] * (1000 - wins)
-    assert script.fit(raw, hit) == pytest.approx((-0.3, 0.6), abs=0.01)
+    assert fit_script().fit(raw, hit) == pytest.approx((-0.3, 0.6), abs=0.01)
