@@ -29,16 +29,19 @@ const types: BetType[] = ['single', 'parlay', 'system_2_3', 'trixie', 'yankee', 
       <p id="stake-error" class="field-error" data-stake-error role="alert" hidden></p>
 
       <section class="card pick results" aria-label={t(lang, 'builder.results')}>
-        <p data-status role="status"></p>
-        <p class="field-error" data-stale role="status" hidden>{t(lang, 'builder.stale')}</p>
-        <dl class="num" data-numbers>
-          <div class="spread"><dt>{t(lang, 'builder.bets')}</dt><dd data-bets></dd></div>
-          <div class="spread"><dt>{t(lang, 'builder.cost')}</dt><dd><number-ticker data-out="cost" /></dd></div>
-          <div class="spread"><dt>{t(lang, 'builder.payout')}</dt><dd class="payout"><number-ticker data-out="payout" /></dd></div>
-          <div class="spread"><dt>{t(lang, 'builder.allWin')}</dt><dd><number-ticker data-out="allwin" /></dd></div>
-          <div class="spread" data-row="atleast"><dt></dt><dd><number-ticker data-out="atleast" /></dd></div>
-        </dl>
-        <p class="muted" data-warning hidden>{t(lang, 'builder.sameWarning')}</p>
+        {/* Every part keeps its space (visibility, not hidden): this card sits above the odds fields being typed in. */}
+        <div class="swap">
+          <p data-status role="status"></p>
+          <dl class="num" data-numbers>
+            <div class="spread"><dt>{t(lang, 'builder.bets')}</dt><dd data-bets></dd></div>
+            <div class="spread"><dt>{t(lang, 'builder.cost')}</dt><dd><number-ticker data-out="cost" /></dd></div>
+            <div class="spread"><dt>{t(lang, 'builder.payout')}</dt><dd class="payout"><number-ticker data-out="payout" /></dd></div>
+            <div class="spread"><dt>{t(lang, 'builder.allWin')}</dt><dd><number-ticker data-out="allwin" /></dd></div>
+            <div class="spread" data-row="atleast"><dt></dt><dd><number-ticker data-out="atleast" /></dd></div>
+          </dl>
+        </div>
+        <p class="field-error" data-stale role="status" style="visibility: hidden">{t(lang, 'builder.stale')}</p>
+        <p class="muted" data-warning style="visibility: hidden">{t(lang, 'builder.sameWarning')}</p>
         <p class="sr-only" data-announce aria-live="polite"></p>
       </section>
 

@@ -227,3 +227,18 @@ test('clear slip asks first', async ({ page }) => {
   await expect(page.locator('nav [data-slip-count]')).toBeHidden();
   expect(await stored(page)).toEqual([]);
 });
+
+test('typing odds does not move the field being typed in', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // the cards' entrance would read as movement
+  await open(page, [leg('a', null, 0.6), leg('b', null, 0.5)]);
+  await odds(page).first().fill('1.5');
+  const field = odds(page).nth(1);
+  const top = async () => (await field.boundingBox())!.y;
+  await field.focus();
+  const before = await top();
+  for (const keys of ['1', '.5']) {
+    await field.pressSequentially(keys);
+    expect(Math.abs((await top()) - before), `after typing ${keys}`).toBeLessThan(1);
+  }
+});

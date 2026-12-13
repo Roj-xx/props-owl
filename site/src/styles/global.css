@@ -134,7 +134,11 @@ a.btn { text-decoration: none; }
 .results dl { display: grid; gap: var(--s-2); margin: 0; }
 .results dd { min-width: 0; margin: 0 0 0 auto; font-weight: 600; }
 .results .payout { font: 700 var(--fs-xl)/1.15 var(--font-head); }
-.results [data-status]:empty { display: none; }
+/* Status and numbers share one cell, and empty rows hold a line, so the card's height does not follow the typing. */
+.results .swap { display: grid; grid-template-columns: minmax(0, 1fr); }
+.results .swap > * { grid-area: 1 / 1; }
+/* Without a baseline an empty value makes its row taller than a filled one. */
+.results :is(dt, [data-bets], number-ticker):empty::before { content: '\200b'; }
 
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { background: var(--c-surface); }

@@ -28,6 +28,8 @@ class BuilderApp extends HTMLElement {
       input.setAttribute('aria-invalid', String(show));
     };
 
+    const reveal = (selector: string, show: boolean) => (find(selector).style.visibility = show ? '' : 'hidden');
+
     const update = () => {
       find('[data-empty-slip]').hidden = legs.length > 0;
       find('[data-slip]').hidden = legs.length === 0;
@@ -46,9 +48,9 @@ class BuilderApp extends HTMLElement {
           const parsed = parseOdds(value);
           return value === '' ? odds !== null : !parsed.ok || parsed.value !== odds;
         });
-      find('[data-numbers]').hidden = failed;
-      find('[data-stale]').hidden = failed || !stale;
-      find('[data-warning]').hidden = failed || !result.warning;
+      reveal('[data-numbers]', !failed);
+      reveal('[data-stale]', !failed && stale);
+      reveal('[data-warning]', !failed && !!result.warning);
 
       let status = '';
       if (failed) {
@@ -68,7 +70,8 @@ class BuilderApp extends HTMLElement {
       }
 
       const atleast = result.minWins === null ? '' : t(lang, 'builder.atLeast', { k: result.minWins });
-      find('[data-row="atleast"]').hidden = result.minWins === null;
+      // '' inherits from the list, which is hidden while the slip is incomplete.
+      reveal('[data-row="atleast"]', result.minWins !== null);
       find('[data-row="atleast"] dt').textContent = atleast;
       const money = (n: number) => (Number.isFinite(n) ? peso(n) : '—');
       const out = (key: string) => find<NumberTicker>(`[data-out="${key}"]`);
