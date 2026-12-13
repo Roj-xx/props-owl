@@ -196,7 +196,7 @@ def update_history(
     """Adds newly frozen picks, grades what is pending, returns record.json's content.
 
     One line per id and start time. A start over 12 h later under the same id is a replay: it gets its own line
-    unless the pick was already won or lost, and the line it replaces can no longer grade (void).
+    unless the pick was already won or lost, and the line it replaces, if its own results cannot grade it, is void.
     """
     history = load_history(path)
     latest = {h.item.pick_id: h for h in history}
@@ -205,6 +205,10 @@ def update_history(
         if old:
             if old.item.result not in ("void", "pending") or item.starts_at - old.item.starts_at <= MATCH_WINDOW:
                 continue
+            if old.item.result == "pending":
+                # the original may have been played after all: its own result beats a void
+                earlier = [r for r in results if r.played_at < item.starts_at - MATCH_WINDOW]
+                [old.item] = grade([old.item], {item.pick_id: old.frozen}, earlier, games, now)
             if old.item.result == "pending":
                 old.item = old.item.model_copy(update={"result": "void", "profit_100": 0.0})
         latest[item.pick_id] = HistoryLine(item=item, frozen=pick)

@@ -307,3 +307,10 @@ def test_a_small_delay_is_the_same_game(tmp_path, delay):
     delayed = pick(odds=2.0, starts_at=START + delay)
     after = run(path, [result(played_at=START + delay)], [delayed], now=START + delay + timedelta(hours=1))
     assert [(i.starts_at, i.odds, i.result) for i in after.items] == [(START, 1.55, "won")]
+
+
+def test_a_lost_original_is_not_voided_by_the_replay(tmp_path):
+    path = tmp_path / "history.jsonl"
+    run(path, [], [pick()])
+    after = run(path, [result(80, 90)], [pick(starts_at=REPLAY)], now=REPLAY + timedelta(hours=1))
+    assert [(i.starts_at, i.result) for i in after.items] == [(REPLAY, "pending"), (START, "lost")]
