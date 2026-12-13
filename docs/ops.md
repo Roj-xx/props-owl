@@ -12,6 +12,8 @@ Versions: Python 3.12 (installed by uv), Node 24 (wrangler needs 22.19 or newer)
    Scheduled runs only work from the default branch.
 3. Do not add a branch rule that requires pull requests on `main`: the refresh job pushes data to it.
    Before you edit files on your own computer, run `git pull` (the job commits to `data/` all day).
+   Then go to Actions > **refresh** > the `...` menu > **Disable workflow**. It stays off until the
+   past results are loaded (section C2).
 
 ## B. Cloudflare: project, tokens, analytics
 
@@ -59,7 +61,41 @@ Versions: Python 3.12 (installed by uv), Node 24 (wrangler needs 22.19 or newer)
     | `HELPLINE_NUMBER` | the current PAGCOR 24/7 helpline number. Check it yourself. The build fails if it is empty. |
     | `CF_BEACON_TOKEN` | from step 8, recommended option only |
 
+## C2. Load past results (once, before the first run)
+
+Without this, ratings start from only the last 7 to 60 days, and winner picks mostly copy the market.
+It must happen **before** the first refresh: ratings depend on the order games are applied, and a game
+already counted is never replayed. It runs on your own computer, because the workflow stops after
+10 minutes. It needs that sport's data client to exist (see `docs/data-sources.md`, "Client requirements").
+
+In PowerShell, in the project folder (`Read-Host` keeps the keys out of your command history):
+
+    $env:ODDSPAPI_KEY = Read-Host 'ODDSPAPI_KEY'
+    $env:API_FOOTBALL_KEY = Read-Host 'API_FOOTBALL_KEY'
+    $env:PANDASCORE_TOKEN = Read-Host 'PANDASCORE_TOKEN'
+    uv run --frozen --project pipeline python -m propsowl.run --tasks stats:dota2 --backfill-elo 365
+
+Then run the last line again with `stats:football`, `stats:mlbb` and `stats:nba`, one at a time.
+
+- A run can take a long time (Dota makes one slow call per series).
+- A failed source prints a line such as `dota2: stats: ...` and the command still finishes. Nothing is
+  stored for a failed fetch: run it again, with fewer days if it fails the same way.
+- Football player stats are limited to 25 requests a run. One run rates all the teams; the scheduled
+  runs then fill in the player stats over the next days.
+
+Then save the result:
+
+    git add data
+    git commit -m "data: load past results"
+    git push
+
 ## D. First run
+
+First turn the workflow back on: Actions > **refresh** > **Enable workflow**.
+
+Until a sport's data clients are built, its run shows `error`, the site has no picks for it and the
+banner has no "Stats updated" time. Today that is every sport (Dota too: its schedule client is missing),
+so do steps 12 and 13 once the clients are in.
 
 12. Repository > Actions > **refresh** > Run workflow. Branch `main`, tasks
     `stats:nba,stats:dota2,stats:mlbb` (statistics only, so no odds credits are spent).
@@ -134,6 +170,15 @@ Add `stats:football` sparingly: its free API allows about 100 requests a day.
 
 **When do changes go live?** Pushing to `main` does not deploy. Code changes, a new QR image or a changed
 `HELPLINE_NUMBER` go live on the next refresh run, or at once if you run the workflow by hand.
+
+**Odds stay "skipped_budget" although credits are left.** Until an odds call reports the balance
+(a new month, or the first run), the job tries at most 2 paid calls per sport and then waits for the next
+month. After fixing the cause, set `blind_calls` to `0` in `data/state/nba.json` and
+`data/state/football.json`, commit and push.
+
+**A warning "no rating or results for 'Team'" in a run log.** The odds source and the stats source spell
+that team differently (or it is new). Until the names match, its picks use a default rating and may never
+be graded.
 
 **A run is red.** Open it and read the failed step. If only the deploy failed, the data is already saved;
 the next run deploys it.

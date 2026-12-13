@@ -78,9 +78,9 @@ class Fakes:
         self.calls.append(("nba", since))
         return history("nba")
 
-    def football(self, client, key, since, max_requests):
+    def football(self, client, key, since, max_requests, have):
         self.calls.append(("football", since, max_requests))
-        return history("football")
+        return *history("football"), None
 
     def dota(self, client, since):
         self.calls.append(("dota2", since))
@@ -281,7 +281,7 @@ def test_first_run_with_nothing_available(tmp_path, monkeypatch):
     go(tmp_path, "--tasks", "odds:nba,stats:football")
     meta = read(tmp_path, "meta", Meta)
     assert meta.sports["nba"].status == meta.sports["football"].status == "error"
-    assert meta.sports["mlbb"].status == "ok"
+    assert meta.sports["mlbb"].status == "error"  # never ran: no data is not "ok"
     assert read(tmp_path, "picks", PicksFile).picks == []
     assert read(tmp_path, "props", PropsFile).props == []
     assert read(tmp_path, "record", RecordFile).summary_30d.picks == 0
@@ -300,3 +300,91 @@ def test_carried_over_picks_drop_started_games(tmp_path, fakes, monkeypatch):
         go(tmp_path, "--tasks", tasks, now=SOON + timedelta(minutes=1))
         assert of("nba", read(tmp_path, "picks", PicksFile).picks) == []
         assert of("nba", read(tmp_path, "props", PropsFile).props) == []
+
+
+def state_of(data, sport):
+    return json.loads((data / "state" / f"{sport}.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("bad", [
+    lambda: TeamResult("x", "nba", "L", NOW, None, "Miami Heat", 1, 2, "final"),
+    lambda: TeamResult("x", "nba", "L", datetime(2026, 12, 12), "A", "B", 1, 2, "final"),
+    lambda: PlayerGame("P", "A", "B", "x", NOW, True, "34:12", {"points": 1}),
+    lambda: PlayerGame("P", "A", "B", "x", NOW, True, 30, {"points": float("nan")}),
+])
+def test_a_bad_source_value_fails_only_that_sport(tmp_path, fakes, monkeypatch, bad):
+    go(tmp_path, "--tasks", "stats:nba")
+    stored = state_of(tmp_path, "nba")
+    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, s: ([bad()], []))
+    go(tmp_path, "--tasks", "stats:nba")
+    assert read(tmp_path, "meta", Meta).sports["nba"].status == "error"
+    assert state_of(tmp_path, "nba") == stored
+
+
+@pytest.mark.parametrize("error", [SourceError("unreadable"), KeyError("odds")])
+def test_a_failed_paid_call_still_counts(tmp_path, fakes, monkeypatch, error):
+    go(tmp_path, "--tasks", "odds:nba")
+
+    def paid_then_broke(*args):
+        raise error
+
+    monkeypatch.setattr(odds_api, "fetch_odds", paid_then_broke)
+    go(tmp_path, "--tasks", "odds:nba")
+    meta = read(tmp_path, "meta", Meta)
+    assert meta.sports["nba"].status == "error"
+    assert (meta.odds_credits_remaining, meta.odds_credits_used_this_run) == (398, 2)
+
+
+@pytest.mark.parametrize("answer", ["raises", "no header"])
+def test_paid_calls_stop_while_the_balance_stays_unknown(tmp_path, fakes, monkeypatch, answer):
+    tried = []
+
+    def odds(*args):
+        tried.append(1)
+        if answer == "raises":
+            raise SourceError("unreadable")
+        return [], None
+
+    monkeypatch.setattr(odds_api, "fetch_odds", odds)
+    for _ in range(3):
+        go(tmp_path, "--tasks", "odds:nba")
+    assert len(tried) == 2
+    assert read(tmp_path, "meta", Meta).sports["nba"].status == "skipped_budget"
+
+    fakes.events_at = datetime(2027, 1, 1, 20, tzinfo=timezone.utc)  # a new month tries again
+    go(tmp_path, "--tasks", "odds:nba", now=datetime(2027, 1, 1, 13, 7, tzinfo=timezone.utc))
+    assert len(tried) == 3
+
+
+def test_a_capped_football_fetch_resumes_where_it_stopped(tmp_path, fakes, monkeypatch):
+    stopped = date(2026, 10, 24)
+    seen = []
+
+    def football(client, key, since, max_requests, have):
+        seen.append((since, have))
+        return *history("football"), stopped if len(seen) == 1 else None
+
+    monkeypatch.setattr(football_stats, "fetch_recent", football)
+    for hours in (0, 3, 6):
+        go(tmp_path, "--tasks", "stats:football", now=NOW + timedelta(hours=hours))
+
+    stored = {f"football-h{i}" for i in range(1, 7)}
+    assert seen == [(date(2026, 10, 14), set()), (stopped, stored), (date(2026, 12, 11), stored)]
+
+
+def test_unknown_team_names_are_warned(tmp_path, fakes, monkeypatch, capsys):
+    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, s: ([], []))
+    go(tmp_path, "--tasks", "odds:nba,stats:nba")
+    err = capsys.readouterr().err
+    assert all(f"nba: no rating or results for {team!r}" in err for team in TEAMS["nba"])
+
+    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, s: history("nba"))
+    go(tmp_path, "--tasks", "odds:nba,stats:nba")
+    assert "no rating" not in capsys.readouterr().err
+
+
+def test_a_stats_run_does_not_clear_an_odds_error(tmp_path, fakes, monkeypatch):
+    monkeypatch.setattr(odds_api, "fetch_events", boom)
+    go(tmp_path, "--tasks", "odds:nba")
+    go(tmp_path, "--tasks", "stats:nba")
+    assert read(tmp_path, "meta", Meta).sports["nba"].status == "error"

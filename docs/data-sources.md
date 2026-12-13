@@ -14,6 +14,22 @@ Existing fixtures are kept on a rerun (tests pin their contents); `--overwrite` 
 | OddsPapi | Dota 2 schedule and odds | pending key |
 | PandaScore | MLBB schedule and results | pending key |
 
+## Client requirements
+
+Each stub in `pipeline/propsowl/sources/` lists its own; these hold for all of them.
+
+- **Bad values:** turn parsing errors (`KeyError`, `TypeError`, `ValueError`, `AttributeError`) into
+  `SourceError`, as `opendota.py` does.
+- **Team names:** sources are joined on exact equality. Map stats sources to the spelling of the odds
+  source (The Odds API: "Los Angeles Clippers", not "LA Clippers"). A mismatch fails silently: default
+  rating, no player history, picks pending forever. The job warns about upcoming teams it has no data for.
+  Dota is the exception: OddsPapi names are mapped to OpenDota's.
+- **Start times:** `played_at` is the real start time with a UTC offset. A bare date misses the 12 h
+  match window for US evening games.
+- **Odds API:** always return `x-requests-remaining`.
+- **API-Football:** request cap, resume date and stored box scores, see `football_stats.py`. Four stats
+  runs a day at 25 requests is the whole free day, so stop at the remaining-requests header.
+
 ## OpenDota
 
 - **Limits observed** (response headers, no key): 60 calls a minute, 3,000 a day.

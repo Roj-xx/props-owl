@@ -1,38 +1,45 @@
-"""Shapes every data source returns."""
+"""Shapes every data source returns.
 
-from dataclasses import dataclass
-from datetime import datetime
+Validated when built: a value that could not be read back from data/state/ raises ValidationError
+inside the fetch, so only that sport fails and nothing bad is stored.
+"""
+
 from typing import Literal
+
+from pydantic import AwareDatetime, ConfigDict
+from pydantic.dataclasses import dataclass
 
 from propsowl.schema import Sport
 
+_record = dataclass(frozen=True, config=ConfigDict(allow_inf_nan=False))  # NaN is written as null
 
-@dataclass(frozen=True)
+
+@_record
 class Event:
     id: str
     sport: Sport
     league: str
-    starts_at: datetime
+    starts_at: AwareDatetime
     home: str
     away: str
     best_of: int | None
 
 
-@dataclass(frozen=True)
+@_record
 class MarketQuote:
     event_id: str
     market: Literal["h2h", "totals"]
     outcomes: dict[str, float]
     line: float | None
-    fetched_at: datetime
+    fetched_at: AwareDatetime
 
 
-@dataclass(frozen=True)
+@_record
 class TeamResult:
     event_id: str
     sport: Sport
     league: str
-    played_at: datetime
+    played_at: AwareDatetime
     home: str
     away: str
     home_score: float | None
@@ -40,13 +47,13 @@ class TeamResult:
     status: Literal["final", "postponed", "cancelled"]
 
 
-@dataclass(frozen=True)
+@_record
 class PlayerGame:
     player: str
     team: str
     opponent: str
     event_id: str
-    played_at: datetime
+    played_at: AwareDatetime
     home: bool
     minutes: float | None
     stats: dict[str, float]

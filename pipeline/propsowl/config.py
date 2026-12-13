@@ -22,6 +22,7 @@ ODDS_MARKETS = ("h2h", "totals")
 ODDS_REQUEST_COST = 2  # markets x regions
 ODDS_BUDGET_FLOOR = 100  # skip when remaining - cost < floor
 ODDS_EVENTS_WINDOW_HOURS = 36
+ODDS_BLIND_CALLS = 2  # per sport and month, while the balance is unknown
 SPORT_KEY_NBA = "basketball_nba"
 SPORT_KEY_EPL = "soccer_epl"
 SPORT_KEY_UCL = "soccer_uefa_champs_league"

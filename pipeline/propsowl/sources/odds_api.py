@@ -1,6 +1,13 @@
 """Upcoming events and odds from The Odds API.
 
 No client yet: it needs recorded fixtures first.
+
+The client must:
+- turn KeyError, TypeError, ValueError and AttributeError from parsing into SourceError (see opendota.py);
+- always return the x-requests-remaining header from fetch_odds, and test for it: without it
+  paid calls stop after config.ODDS_BLIND_CALLS;
+- use this source's team names as the reference spelling: stats clients map to it;
+- give the real start time, with a UTC offset.
 """
 
 import httpx

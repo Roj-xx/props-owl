@@ -1,6 +1,11 @@
 """Dota 2 schedule and odds from OddsPapi.
 
 No client yet: it needs recorded fixtures first.
+
+The client must:
+- turn KeyError, TypeError, ValueError and AttributeError from parsing into SourceError (see opendota.py);
+- spell team names as OpenDota does (the join is exact equality);
+- give the real start time, with a UTC offset.
 """
 
 import httpx

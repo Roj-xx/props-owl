@@ -7,11 +7,11 @@ Each run fetches a short window, so what sources return is kept per sport in dat
 import argparse
 import os
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 from propsowl import config
 from propsowl.budget import can_spend
@@ -41,7 +41,9 @@ class SportState(BaseModel):
     results: list[TeamResult] = []
     games: list[PlayerGame] = []
     fetched_at: datetime | None = None  # last good stats fetch; sets the next window
-    paid_at: datetime | None = None  # last paid odds call; dates the credit balance
+    paid_at: datetime | None = None  # last paid odds call, failed or not; dates the credit balance
+    blind_calls: int = 0  # paid calls this month that never told us the balance
+    resume_from: date | None = None  # a capped fetch stopped here: the next one starts here
 
 
 class Credits(BaseModel):
@@ -73,15 +75,26 @@ def _fetch_odds(client, sport: Sport, state: SportState, credits: Credits, now: 
     for sport_key, found in events.items():
         if not any(now < e.starts_at <= window for e in found):
             continue
-        if not can_spend(credits.remaining, config.ODDS_REQUEST_COST):
+        blind = credits.remaining is None
+        if not can_spend(credits.remaining, config.ODDS_REQUEST_COST) or (
+            blind and state.blind_calls >= config.ODDS_BLIND_CALLS
+        ):
             skipped = "skipped_budget"
             continue
-        quotes, remaining = odds_api.fetch_odds(client, key, sport_key)
-        if remaining is None and credits.remaining is not None:
-            remaining = credits.remaining - config.ODDS_REQUEST_COST
-        credits.remaining, credits.used = remaining, credits.used + config.ODDS_REQUEST_COST
-        state.quotes = _merge(state.quotes, quotes, lambda q: (q.event_id, q.market))
+        # charged before the call: a failure after spending must still count
+        if blind:
+            state.blind_calls += 1
+        else:
+            credits.remaining -= config.ODDS_REQUEST_COST
+        credits.used += config.ODDS_REQUEST_COST
         state.paid_at = now
+        try:
+            quotes, remaining = odds_api.fetch_odds(client, key, sport_key)
+        except Exception as e:  # even a client bug: a crashed run would not save the charge
+            raise SourceError(f"paid call failed ({type(e).__name__}: {e})") from e
+        if remaining is not None:
+            credits.remaining, state.blind_calls = remaining, 0
+        state.quotes = _merge(state.quotes, quotes, lambda q: (q.event_id, q.market))
         if skipped != "skipped_budget":
             skipped = None
     return skipped
@@ -95,6 +108,8 @@ def _fetch_dota_odds(client, state: SportState) -> None:
 def _since(sport: Sport, state: SportState, now: datetime, backfill: int | None):
     if backfill:
         return (now - timedelta(days=backfill)).date()
+    if state.resume_from:  # not clamped by REFETCH_DAYS, or the gap would be skipped
+        return state.resume_from
     if state.fetched_at is None:
         return (now - timedelta(days=config.FIRST_FETCH_DAYS[sport])).date()
     least, most = (timedelta(days=d) for d in config.REFETCH_DAYS)
@@ -104,12 +119,14 @@ def _since(sport: Sport, state: SportState, now: datetime, backfill: int | None)
 def _fetch_stats(client, sport: Sport, state: SportState, now: datetime, backfill: int | None) -> None:
     since = _since(sport, state, now, backfill)
     games: list[PlayerGame] = []
+    resume_from = None
     if sport == "nba":
         results, games = nba_stats.fetch_recent(client, since)
     elif sport == "football":
-        results, games = football_stats.fetch_recent(
+        results, games, resume_from = football_stats.fetch_recent(
             client, _key("API_FOOTBALL_KEY"), since,
             max_requests=config.API_FOOTBALL_MAX_REQUESTS_PER_RUN,
+            have={g.event_id for g in state.games},
         )
     elif sport == "dota2":
         _, results, games = opendota.fetch_recent(client, since)  # finished series only
@@ -120,7 +137,7 @@ def _fetch_stats(client, sport: Sport, state: SportState, now: datetime, backfil
     # a box score is replaced whole, so namesakes within a game stay two rows
     refreshed = {g.event_id for g in games}
     state.games = [g for g in state.games if g.event_id not in refreshed] + games
-    state.fetched_at = now
+    state.fetched_at, state.resume_from = now, resume_from
 
 
 def _prune(state: SportState, now: datetime) -> None:
@@ -152,6 +169,17 @@ def _prune(state: SportState, now: datetime) -> None:
     state.quotes = sorted(
         (q for q in state.quotes if q.event_id in upcoming), key=lambda q: (q.event_id, q.market)
     )
+
+
+def _warn_unknown_teams(sport: Sport, state: SportState, ratings: EloFile, now: datetime) -> None:
+    """Sources are joined on exact team names; a mismatch fails silently, so say it in the log."""
+    known = set(ratings.ratings.get(sport, {}))
+    known.update(t for r in state.results for t in (r.home, r.away))
+    window = now + timedelta(hours=config.ODDS_EVENTS_WINDOW_HOURS)
+    upcoming = {t for e in state.events if e.starts_at <= window for t in (e.home, e.away)}
+    for team in sorted(upcoming - known):
+        print(f"warning: {sport}: no rating or results for {team!r}: check the name mapping",
+              file=sys.stderr)
 
 
 def _apply_elo(ratings: EloFile, sport: Sport, results: list[TeamResult]) -> None:
@@ -207,6 +235,8 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
     # shortcut: assumes The Odds API resets on the 1st (UTC); only a paid call reports the balance
     if paid and (max(paid).year, max(paid).month) < (now.year, now.month):
         credits.remaining = None
+        for state in states.values():
+            state.blind_calls = 0
 
     planned = [s for s in ORDER if s in plan.odds | plan.stats]
     failed: set[Sport] = set()
@@ -217,7 +247,7 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
         try:
             fetch()
             return True
-        except SourceError as e:
+        except (SourceError, ValidationError) as e:  # ValidationError: a bad value from a source
             print(f"{sport}: {what}: {e}", file=sys.stderr)
             failed.add(sport)
             return False
@@ -239,6 +269,7 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
             attempt(sport, "stats", lambda: _fetch_stats(client, sport, state, now, backfill))
         _apply_elo(ratings, sport, state.results)  # before pruning, so a backfill counts in full
         _prune(state, now)
+        _warn_unknown_teams(sport, state, ratings, now)
 
     picks, props = [], []
     for sport in ORDER:  # carried-over lists shed started games, like fresh ones
@@ -278,9 +309,12 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
             status = "error"
         elif sport in skipped:
             status = skipped[sport]
-        elif old and sport not in planned:
-            status = old.status
-        elif old and sport not in plan.odds and old.status.startswith("skipped"):
+        elif sport not in planned:
+            status = old.status if old else "error"  # never run: no data is not "ok"
+        elif old and sport not in plan.odds and (
+            old.status.startswith("skipped")
+            or (old.status == "error" and sport in ODDS_SPORT_KEYS)  # esports have no odds slot
+        ):
             status = old.status  # a stats run says nothing about why the odds are old
         else:
             status = "ok"
