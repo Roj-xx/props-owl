@@ -304,3 +304,28 @@ def test_even_total_is_under():
     quotes = [quote("totals", {"over": 1.9, "under": 1.9}, 220.0)]
     total = picks_by_market(build_game_picks([event()], quotes, {}, history, NOW))["total"]
     assert (total.selection, total.our_prob) == ("under", pytest.approx(0.5))
+
+
+def test_a_prop_is_never_rated_high():
+    games = [game("Ace", i, {"points": 10 if i < 10 else 40}, minutes=30, days_ago=20 - i) for i in range(20)]
+    props = build_props([event()], games, NOW)
+    assert props[0].p_side > 0.65 and props[0].confidence == "medium"  # would be "high" against a market
+
+
+def test_a_match_publishes_its_twelve_most_used_players():
+    games = [game(f"P{n:02}", i, {"points": 10 + n, "rebounds": 5}, minutes=n)
+             for n in range(1, 21) for i in range(1, 7)]
+    props = build_props([event()], games, NOW)
+    assert sorted(p.player for p in props) == [f"P{n:02}" for n in range(9, 21)]  # one each
+    assert len({p.id for p in props}) == config.MAX_PROPS_PER_EVENT == 12
+    for p in props:  # the same id the player would have alone, and his stronger stat
+        alone = build_props([event()], [g for g in games if g.player == p.player], NOW)
+        assert p.id in {a.id for a in alone} and p.p_side == max(a.p_side for a in alone)
+
+
+def test_a_match_with_few_players_fills_with_second_props():
+    games = [game(f"P{n}", i, {"kills": n}, minutes=None) for n in range(1, 4) for i in range(1, 7)]
+    nba = [game(f"N{n}", i, {"points": 20, "rebounds": 5, "assists": 4}, minutes=30)
+           for n in range(1, 4) for i in range(1, 7)]
+    assert len(build_props([event("dota2", 3)], games, NOW)) <= 3
+    assert len(build_props([event()], nba, NOW)) == 12  # 3 players x 4 stats incl. pra

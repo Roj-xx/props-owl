@@ -46,6 +46,7 @@ MAX_REASONS = 3
 LAST_GAMES = 10
 MIN_PROP_SAMPLE = 5  # fewer games than this: low confidence, not in props of the day
 MAX_PROPS_PER_MATCH = 5
+MAX_PROPS_PER_EVENT = 12  # published per match, so the site and the track record stay readable
 PROPS_OF_DAY_COUNT = 8
 
 # Source data kept in data/state/, and how far back each stats fetch asks

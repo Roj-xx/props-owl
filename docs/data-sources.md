@@ -12,7 +12,7 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
 | OddsPapi | Tier 1 Dota 2 schedule and winner odds | **250 requests a month** | used, at most 3 fetches a day |
 | OpenDota | Dota 2 results, player kills | 60 a minute, 3,000 a day | used |
 | PandaScore | MLBB schedule and results | 1,000 an hour | used; no odds, no player stats |
-| stats.nba.com, cdn.nba.com | (NBA alternatives) | refused: disconnect, and HTTP 403 | not used |
+| stats.nba.com, cdn.nba.com | (NBA alternatives) | refuse automated requests | not used |
 
 ## What this means for the site
 
@@ -108,5 +108,5 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
 
 ## NBA sites (not used)
 
-- `stats.nba.com` closed the connection without a response; `cdn.nba.com` (schedule, scoreboard, box
-  score) answered 403. Not used.
+- `stats.nba.com` and `cdn.nba.com` refuse automated requests. We do not work around blocks, so neither
+  is used and the probe script no longer calls them.

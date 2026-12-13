@@ -1,6 +1,6 @@
 """Call each data source once, save a trimmed raw response as a fixture, print a summary.
 
-Usage: uv run --project pipeline python pipeline/scripts/probe_sources.py [--only opendota,nba_stats] [--overwrite]
+Usage: uv run --project pipeline python pipeline/scripts/probe_sources.py [--only opendota,pandascore] [--overwrite]
 Sources whose key is missing are skipped. Key values are never printed or saved.
 """
 
@@ -17,18 +17,6 @@ import httpx
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "pipeline" / "tests" / "fixtures"
 MAX_ITEMS = 50
-# a generic client: no names or emails in any request
-BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-NBA_HEADERS = {
-    "User-Agent": BROWSER,
-    "Accept": "application/json, text/plain, */*",
-    "Referer": "https://www.nba.com/",
-    "Origin": "https://www.nba.com",
-    "x-nba-stats-origin": "stats",
-    "x-nba-stats-token": "true",
-}
-
-
 def load_env(path: Path = ROOT / ".env") -> None:
     if not path.exists():
         return
@@ -185,37 +173,6 @@ def opendota(p, _key):
     p.get("opendota", "match", f"{base}/matches/{first}", shape=slim_match)
 
 
-def game_log(body, keep_games):
-    table = body["resultSets"][0]
-    at = table["headers"].index("GAME_ID")
-    rows = [r for r in table["rowSet"] if r[at] in keep_games]
-    return {"resultSets": [{**table, "rowSet": rows}]}
-
-
-def nba_stats(p, _key):
-    season_start = date.today().year - (date.today().month < 9)
-    params = {
-        "Counter": 0, "Direction": "DESC", "LeagueID": "00", "Sorter": "DATE",
-        "Season": f"{season_start}-{(season_start + 1) % 100:02}", "SeasonType": "Regular Season",
-        "DateFrom": (date.today() - timedelta(days=7)).strftime("%m/%d/%Y"),
-        "DateTo": date.today().strftime("%m/%d/%Y"),
-    }
-    url = "https://stats.nba.com/stats/leaguegamelog"
-    keep = []
-
-    def two_games(body):
-        table = body["resultSets"][0]
-        at = table["headers"].index("GAME_ID")
-        keep.extend(list(dict.fromkeys(r[at] for r in table["rowSet"]))[:2])
-        return game_log(body, keep)
-
-    team = p.get("nba_stats", "teams", url, shape=two_games, headers=NBA_HEADERS,
-                 params={**params, "PlayerOrTeam": "T"})
-    if team:
-        p.get("nba_stats", "players", url, shape=lambda b: game_log(b, keep), headers=NBA_HEADERS,
-              params={**params, "PlayerOrTeam": "P"})
-
-
 SOURCES = {
     "odds_api": (odds_api, "ODDS_API_KEY"),
     "balldontlie": (balldontlie, "BALLDONTLIE_KEY"),
@@ -223,7 +180,6 @@ SOURCES = {
     "oddspapi": (oddspapi, "ODDSPAPI_KEY"),
     "pandascore": (pandascore, "PANDASCORE_TOKEN"),
     "opendota": (opendota, None),
-    "nba_stats": (nba_stats, None),
 }
 
 

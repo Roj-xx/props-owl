@@ -230,6 +230,7 @@ def build_props(events: list[Event], games: list[PlayerGame], now: datetime) -> 
             next_match.setdefault((event.sport, team), event)
 
     props = []
+    usage = {}  # (event, player, team) -> (recent minutes, games): who matters in a match
     for sport, stats in STATS.items():
         for stat in stats:
             history = defaultdict(list)
@@ -250,6 +251,10 @@ def build_props(events: list[Event], games: list[PlayerGame], now: datetime) -> 
                 prop = _prop(event, player, team, stat, played, conceded, league_mean)
                 if prop:
                     props.append(prop)
+                    minutes = [g.minutes for g in played[-5:] if g.minutes is not None]
+                    key = (event.id, player, team)
+                    used = (mean(minutes) if minutes else 0, len(played))
+                    usage[key] = max(used, usage.get(key, used))
 
     shared = Counter(p.id for p in props)
     for p in props:
@@ -257,7 +262,22 @@ def build_props(events: list[Event], games: list[PlayerGame], now: datetime) -> 
             # hash the exact name and team: "O'Neal" and "O Neal" slug alike
             exact = f"{p.player}\n{p.team}"
             p.id = _prop_id(p.sport, p.event_id, exact, p.stat)
-    return props
+    return _most_relevant(props, usage)  # after the ids: trimming must not change one
+
+
+def _most_relevant(props: list[Prop], usage: dict[tuple, tuple]) -> list[Prop]:
+    """Per match: the most used players' strongest prop each, then their second, up to the cap."""
+    of_player = defaultdict(list)
+    for p in sorted(props, key=lambda p: (-p.p_side, p.id)):
+        of_player[p.event_id, p.player, p.team].append(p)
+    players = sorted(of_player, key=lambda k: (-usage[k][0], -usage[k][1], k))
+    turns = sorted((turn, rank, p.id, p) for rank, k in enumerate(players) for turn, p in enumerate(of_player[k]))
+    taken, kept = Counter(), set()
+    for *_, p in turns:
+        if taken[p.event_id] < config.MAX_PROPS_PER_EVENT:
+            taken[p.event_id] += 1
+            kept.add(p.id)
+    return [p for p in props if p.id in kept]
 
 
 def _prop_id(sport: str, event_id: str, name: str, stat: str) -> str:
@@ -326,10 +346,15 @@ def _prop(
         dist=dist,
         last10=last10,
         sample=len(values),
-        # only goals can sit under 50%: a long shot is never a confident pick
-        confidence="low" if p_side < 0.5 else confidence(p_side, None, len(values)),
+        # only goals can sit under 50%: a long shot is never a confident pick.
+        # "high" needs a bookmaker to beat, and props are measured against our own line
+        confidence="low" if p_side < 0.5 else _capped(confidence(p_side, None, len(values))),
         reasons=reasons,
     )
+
+
+def _capped(rating: str) -> str:
+    return "medium" if rating == "high" else rating
 
 
 def props_of_day(props: list[Prop], n: int = config.PROPS_OF_DAY_COUNT) -> list[str]:
