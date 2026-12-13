@@ -11,6 +11,7 @@ import respx
 from propsowl import config, run
 from propsowl.schema import EloFile, Meta, PendingFile, PicksFile, PropsFile, RecordFile
 from propsowl.sources import (
+    nba_injuries,
     football_stats, nba_stats, odds_api, oddspapi, opendota, pandascore,
 )
 from propsowl.sources.types import Event, MarketQuote, PlayerGame, SourceError, TeamResult
@@ -61,6 +62,7 @@ class Fakes:
         monkeypatch.setattr(opendota, "fetch_recent", self.dota)
         monkeypatch.setattr(oddspapi, "fetch_dota", self.dota_odds)
         monkeypatch.setattr(pandascore, "fetch_mlbb", self.mlbb)
+        monkeypatch.setattr(nba_injuries, "fetch_out", lambda client, events: {})
 
     def sport_of(self, key):
         return "nba" if key == config.SPORT_KEY_NBA else "football"
@@ -171,6 +173,8 @@ def recorded(router):
     router.get(url__regex=r".*balldontlie.*").mock(return_value=httpx.Response(200, json={
         "data": json.loads((FIXTURES / "nba_stats/balldontlie_games.json").read_text(encoding="utf-8"))["data"],
         "meta": {}}))
+    router.get(url__regex=r".*injury_report_2027.csv").respond(
+        text="report_datetime,game_date,team,report_player_name,current_status\n")
     refused = {"errors": {"plan": "Free plans do not have access to this season, try from 2022 to 2024."},
                "response": []}
     router.get(url__regex=r".*player_box_2027.csv").respond(
@@ -610,3 +614,15 @@ def test_a_late_box_score_is_asked_for_again(tmp_path, fakes, monkeypatch):
     go(tmp_path, "--tasks", "stats:nba")
     go(tmp_path, "--tasks", "stats:nba", now=NOW + timedelta(hours=3))
     assert seen[1] == date(2026, 12, 3)  # not just the usual two days
+
+
+def test_a_missing_injury_file_keeps_the_last_list_and_the_picks(tmp_path, fakes, monkeypatch):
+    listed = {"2026-12-14": ["Some Player"]}
+    seed(tmp_path, "nba")
+    monkeypatch.setattr(nba_injuries, "fetch_out", lambda client, events: listed)
+    go(tmp_path, "--tasks", "odds:nba")
+    monkeypatch.setattr(nba_injuries, "fetch_out", boom)
+    go(tmp_path, "--tasks", "stats:nba")
+    state = json.loads((tmp_path / "state" / "nba.json").read_text(encoding="utf-8"))
+    assert state["out"] == listed
+    assert read(tmp_path, "meta", Meta).sports["nba"].status == "ok"

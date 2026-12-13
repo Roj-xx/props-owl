@@ -157,7 +157,7 @@ Football shows `error` and has no picks: the free API-Football plan has no curre
 
 ### Mark NBA players as out
 
-Edit `data/out.json`, then run a refresh. Use the date the site shows for the game (Philippine time) and the
+Each NBA run already reads a free injury file, but it is about a day behind. For late news, edit `data/out.json`, then run a refresh. Use the date the site shows for the game (Philippine time) and the
 player's name as on the site. Add only players you know are not playing: their props are removed and their
 teammates' projections adjust. Old dates are ignored.
 

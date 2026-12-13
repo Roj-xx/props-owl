@@ -23,7 +23,7 @@ from propsowl.record import freeze_started, merge_pending, update_history
 from propsowl.schedule import SPORTS, Plan, next_run, parse_manual, plan_for
 from propsowl.schema import EloFile, Meta, PendingFile, PicksFile, PropsFile, Sport, SportMeta
 from propsowl.sources import (
-    football_stats, nba_stats, odds_api, oddspapi, opendota, pandascore,
+    football_stats, nba_injuries, nba_stats, odds_api, oddspapi, opendota, pandascore,
 )
 from propsowl.sources.http import make_client
 from propsowl.sources.types import Event, MarketQuote, PlayerGame, SourceError, TeamResult
@@ -49,6 +49,7 @@ class SportState(BaseModel):
     blind_calls: int = 0  # paid calls this month that never told us the balance
     resume_from: date | None = None  # a capped fetch stopped here: the next one starts here
     odds_tried_at: datetime | None = None  # Dota: last OddsPapi fetch, to space them out
+    out: dict[str, list[str]] = {}  # NBA: the last injury report read, by site date
 
 
 class Credits(BaseModel):
@@ -186,6 +187,16 @@ def _out_list(data: Path, games: list[PlayerGame]) -> dict[str, set[str]]:
             if plain not in known:
                 print(f"out list: no NBA player called {typed!r}", file=sys.stderr)
     return {day: set(names) for day, names in out.items()}
+
+
+def _fetch_injuries(client, state: SportState, now: datetime) -> None:
+    """A failure keeps the last list and does not fail the sport: its picks are still good."""
+    window = now + timedelta(hours=config.ODDS_EVENTS_WINDOW_HOURS)
+    upcoming = [e for e in state.events if now < e.starts_at <= window]
+    try:
+        state.out = nba_injuries.fetch_out(client, upcoming)
+    except (SourceError, ValidationError) as e:
+        print(f"nba: injuries: {e}", file=sys.stderr)
 
 
 def _prune(state: SportState, now: datetime) -> None:
@@ -329,6 +340,8 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
             _write(data / "state" / "dota2.json", state)  # a later crash must not forget the request
             if attempt(sport, "odds", lambda: _fetch_dota_odds(client, state)):
                 odds_fetched.add(sport)
+        if sport == "nba":  # after the odds: they bring the upcoming games
+            _fetch_injuries(client, state, now)
         _apply_elo(ratings, sport, state.results)  # before pruning, so a backfill counts in full
         _prune(state, now)
         _warn_unknown_teams(sport, state, ratings, now)
@@ -341,7 +354,11 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
                 state.events, state.quotes, ratings.ratings.get(sport, {}), state.results, now
             )
             picks += sorted(built, key=lambda p: (p.starts_at, p.id))
-            out = _out_list(data, state.games) if sport == "nba" else None
+            out = None
+            if sport == "nba":  # the report and what was typed by hand add up
+                out = _out_list(data, state.games)
+                for day, names in state.out.items():
+                    out[day] = out.get(day, set()) | {nba.plain_name(n) for n in names}
             props += sorted(build_props(state.events, state.games, now, out), key=lambda p: (p.starts_at, p.id))
         else:
             picks += [p for p in old_picks if p.sport == sport and p.starts_at > now]

@@ -25,6 +25,10 @@ NBA player box scores: SportsDataverse (CC BY 4.0).
 
 We use a few of the columns and work out our own projections from them. They arrive about a day after a game, so NBA props can stay ungraded that long.
 
+## Injuries
+
+For NBA props we read who is listed Out or Doubtful, from the same source (CC BY 4.0). **This is not live.** It is updated about once a day, so it often has nothing yet for today's games, and late scratches are missing. Check the latest injury and lineup news before you bet.
+
 Football isn't available yet.
 
 ## Why an odds time can be older

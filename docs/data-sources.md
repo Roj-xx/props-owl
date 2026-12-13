@@ -65,6 +65,13 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
   up to its score. A game is downloaded once, so a partial one would not be corrected.
 - It is a community mirror of ESPN data with no uptime promise. We do not call ESPN or NBA.com.
 
+- Injuries: release `nba_stats_injury_report`, `injury_report_{season}.csv` (16 to 64 MB), read on each NBA
+  run with upcoming games; only players listed Out or Doubtful are used, on top of `data/out.json`.
+- It lags. On 2026-12-13 the file published 2026-12-12 22:55 UTC reached only 2026-12-12 00:00 US Eastern
+  and listed nobody for that day's games. One observation; check again before relying on it.
+- It is derived from the NBA's official injury report. NBA.com's terms bar using NBA statistics in connection
+  with gambling; the owner chose this file knowing that (2026-12-13). Drop `nba_injuries` to stop using it.
+
 ## API-Football
 
 - `/fixtures?league=39|2&season&from&to`, `/fixtures/players?fixture=`; key in `x-apisports-key`.

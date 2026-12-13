@@ -25,6 +25,10 @@ NBA player box scores: SportsDataverse (CC BY 4.0).
 
 Ilang column lang ang ginagamit namin at sarili naming kinukwenta ang projections. Dumarating ito mga isang araw pagkatapos ng laro, kaya puwedeng wala pang grade ang NBA props hanggang doon.
 
+## Injuries
+
+Para sa NBA props, binabasa namin kung sino ang nakalistang Out o Doubtful, mula sa parehong source (CC BY 4.0). **Hindi ito live.** Halos isang beses lang sa isang araw ito ina-update, kaya madalas wala pa itong laman para sa mga laro ngayong araw, at wala ang mga biglaang hindi maglalaro. I-check ang pinakabagong balita sa injury at lineup bago tumaya.
+
 Wala pang football sa ngayon.
 
 ## Bakit minsan luma ang odds
