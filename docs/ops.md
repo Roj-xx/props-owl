@@ -155,6 +155,18 @@ Football shows `error` and has no picks: the free API-Football plan has no curre
 
 ## Everyday tasks
 
+### Mark NBA players as out
+
+Edit `data/out.json`, then run a refresh. Use the date the site shows for the game (Philippine time) and the
+player's name as on the site. Add only players you know are not playing: their props are removed and their
+teammates' projections adjust. Old dates are ignored.
+
+```json
+{ "2026-12-14": ["Jaylen Brown", "Dean Wade"] }
+```
+
+A name the site does not know is reported in the refresh log.
+
 **Odds credits.** Open `/admin`: "Odds credits remaining", as of the last data update. The free plan has
 500 a month; the job stops paying for odds before fewer than 100 would remain.
 

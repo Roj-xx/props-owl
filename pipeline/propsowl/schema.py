@@ -22,7 +22,7 @@ class Contract(BaseModel):
 class Reason(Contract):
     code: Literal[
         "form_last10", "home_advantage", "rating_edge", "market_value",
-        "opp_defense", "minutes", "recent_avg",
+        "opp_defense", "minutes", "recent_avg", "teammates_out",
     ]
     params: dict[str, str | int | float]
 

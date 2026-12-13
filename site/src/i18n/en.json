@@ -203,5 +203,8 @@
   "filter.active": "Sort and filter (changed)",
   "theme.label": "Theme",
   "theme.light": "Light",
-  "theme.dark": "Dark"
+  "theme.dark": "Dark",
+  "reason.teammates_out": "Out: {players}",
+  "why.outUp": "{players} out: we added {shift} to the projection",
+  "why.outDown": "{players} out: we took {shift} off the projection"
 }

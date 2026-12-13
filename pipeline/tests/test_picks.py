@@ -6,10 +6,12 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from propsowl import config
+from propsowl.model import nba
 from propsowl.model.elo import expected
 from propsowl.model.odds_math import blend
 from propsowl.model.props import calibrate
 from propsowl.picks import build_game_picks, build_props, props_of_day
+from propsowl.run import _out_list
 from propsowl.schema import NormalDist, Prop
 from propsowl.sources.types import Event, MarketQuote, PlayerGame, TeamResult
 
@@ -167,7 +169,7 @@ def test_minutes_factor_uses_last_five():
     flat = [game("A", i, {"points": 20}, minutes=30) for i in range(10)]
     ramp = [game("A", i, {"points": 20}, minutes=20 if i < 5 else 40) for i in range(10)]
     [a], [b] = build_props([event()], flat, NOW), build_props([event()], ramp, NOW)
-    assert b.projection == pytest.approx(a.projection * (0.6 + 0.4 * 40 / 30))
+    assert b.projection > a.projection  # more minutes lately, higher projection
 
 
 def test_who_gets_a_prop():
@@ -357,3 +359,44 @@ def test_no_prop_for_a_player_who_rarely_records_the_stat():
     assert build_props([event()], season("Big", [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "threes"), NOW) == []
     [p] = build_props([event()], season("Guard", [1, 0, 1, 0, 1, 0], "threes"), NOW)
     assert p.line == 0.5
+
+
+def squad_games(star_out_in_last=0):
+    """Home: a star and a mate over ten shared games."""
+    rows = []
+    for i in range(10):
+        days = 12 - i
+        rows.append(PlayerGame("Mate", "Home", "Away", f"g{days}", NOW - timedelta(days=days), True, 30,
+                               {"points": 14, "rebounds": 4, "assists": 3}))
+        played = i < 10 - star_out_in_last
+        rows.append(PlayerGame("José Star Jr.", "Home", "Away", f"g{days}", NOW - timedelta(days=days), True,
+                               36 if played else 0, {"points": 28, "rebounds": 6, "assists": 5} if played else {}))
+    return rows
+
+
+TODAY = (NOW + timedelta(hours=10)).astimezone(timezone(timedelta(hours=8))).date().isoformat()
+
+
+def test_a_listed_player_loses_his_props_and_his_teammates_gain():
+    listed = {TODAY: {nba.plain_name("jose star jr")}}
+    before = {(p.player, p.stat): p for p in build_props([event()], squad_games(), NOW)}
+    after = {(p.player, p.stat): p for p in build_props([event()], squad_games(), NOW, listed)}
+    assert {name for name, _ in after} == {"Mate"}
+    assert after["Mate", "points"].projection > before["Mate", "points"].projection
+    [why] = [r for r in after["Mate", "points"].reasons if r.code == "teammates_out"]
+    assert why.params["players"] == "José Star Jr." and why.params["shift"] > 0
+
+
+def test_a_list_for_another_day_changes_nothing():
+    stale = {"2000-01-01": {nba.plain_name("José Star Jr.")}}
+    assert build_props([event()], squad_games(), NOW, stale) == build_props([event()], squad_games(), NOW)
+
+
+def test_the_hand_typed_out_list_survives_typos(tmp_path, capsys):
+    games = squad_games()
+    assert _out_list(tmp_path, games) == {}
+    (tmp_path / "out.json").write_text('{"2026-12-14": ["José Star Jr.", "Nobody"]}', encoding="utf-8-sig")
+    assert _out_list(tmp_path, games) == {"2026-12-14": {"josestarjr", "nobody"}}
+    assert "Nobody" in capsys.readouterr().err
+    (tmp_path / "out.json").write_text("{oops", encoding="utf-8")
+    assert _out_list(tmp_path, games) == {}

@@ -1,8 +1,8 @@
-"""Fit config.PROP_CALIBRATION from past games, walk-forward: each case sees only earlier days.
+"""Fit config.PROP_CALIBRATION for kills from past games, walk-forward: each case sees only earlier days.
 
 Rerun at season's end, then copy the "ship" pairs into config.py:
     uv run --project pipeline python pipeline/scripts/fit_calibration.py [state folder]
-It reads the model's raw over probability, so an earlier calibration never stacks on the new one.
+NBA is fitted by fit_model.py. It reads the model's raw over probability, so an earlier calibration never stacks on the new one.
 """
 
 import sys
@@ -21,8 +21,6 @@ from propsowl.run import SportState
 from propsowl.sources.types import Event
 
 GROUPS = {  # name -> (sport, stats that share a pair, fewest cases worth fitting)
-    "points/pra": ("nba", ("points", "pra"), 0),
-    "rebounds/assists/threes": ("nba", ("rebounds", "assists", "threes"), 0),
     "kills": ("dota2", ("kills",), 500),
 }
 MIN_PRIOR = 10  # games a player needs before a case counts

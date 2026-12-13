@@ -8,10 +8,11 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import replace
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from statistics import mean
 
 from propsowl import config
+from propsowl.model import nba
 from propsowl.model.confidence import confidence, is_value
 from propsowl.model.elo import expected, series_probs
 from propsowl.model.odds_math import blend, devig
@@ -28,6 +29,7 @@ STATS = {
 }
 ACTIVE_DAYS = 30
 FOOTBALL_DEFAULT_LINE = 2.5
+PHT = timezone(timedelta(hours=8))  # the site's dates; the Philippines has no daylight saving
 MAX_PER_SPORT_OF_DAY = 3
 MAX_PROP_ID = 71  # "/tl/prop/{id}/" must fit the path check in site/functions/api/e.ts
 
@@ -217,7 +219,10 @@ def _slug(name: str, room: int) -> str:
     return f"{head}-{digest}" if head else digest
 
 
-def build_props(events: list[Event], games: list[PlayerGame], now: datetime) -> list[Prop]:
+def build_props(
+    events: list[Event], games: list[PlayerGame], now: datetime, out: dict[str, set[str]] | None = None
+) -> list[Prop]:
+    """out: the site's date (YYYY-MM-DD) -> plain names (nba.plain_name) of NBA players not playing."""
     games = sorted((_with_pra(g) for g in games if g.played_at <= now), key=lambda g: g.played_at)
     # sources give no player id, so a player is (name, team)
     debut = defaultdict(dict)  # name -> team -> first game
@@ -228,6 +233,11 @@ def build_props(events: list[Event], games: list[PlayerGame], now: datetime) -> 
     for event in _upcoming(events, now):
         for team in (event.home, event.away):
             next_match.setdefault((event.sport, team), event)
+
+    squads = defaultdict(dict)  # NBA team -> game -> {player: box score row}, oldest first
+    for g in games:
+        if "points" in g.stats or g.minutes == 0:
+            squads[g.team].setdefault(g.event_id, {})[g.player] = g
 
     props = []
     usage = {}  # (event, player, team) -> (recent minutes, games): who matters in a match
@@ -248,7 +258,11 @@ def build_props(events: list[Event], games: list[PlayerGame], now: datetime) -> 
                 moved = any(first > played[-1].played_at for first in debut[player].values())
                 if not event or not recent_enough or moved:
                     continue
-                prop = _prop(event, player, team, stat, played, conceded, league_mean)
+                absent = (out or {}).get(event.starts_at.astimezone(PHT).date().isoformat(), set())
+                if sport == "nba" and nba.plain_name(player) in absent:
+                    continue
+                squad = list(squads[team].values())[-config.HISTORY_GAMES:] if sport == "nba" else []
+                prop = _prop(event, player, team, stat, played, conceded, league_mean, squad, absent)
                 if prop:
                     props.append(prop)
                     minutes = [g.minutes for g in played[-5:] if g.minutes is not None]
@@ -300,6 +314,8 @@ def _prop(
     played: list[PlayerGame],
     conceded: dict[str, float],
     league_mean: float,
+    squad: list[dict[str, PlayerGame]] = [],
+    absent: set[str] = frozenset(),
 ) -> Prop | None:
     values = [g.stats[stat] for g in played]
     season_mean = mean(values)
@@ -315,7 +331,17 @@ def _prop(
     minutes_factor = mean(last5) / mean(minutes) if last5 and mean(minutes) > 0 else 1.0
     opp_factor = conceded[opponent] / league_mean if opponent in conceded and league_mean else 1.0
 
-    projection = project(last10, season_mean, minutes_factor, opp_factor, home)
+    inputs = nba.inputs(stat, played, season_mean, minutes_factor, opp_factor, home) if event.sport == "nba" else None
+    absences, gone = None, []
+    # a team with nobody listed is "not known", not "everyone plays"
+    if inputs and any(nba.plain_name(n) in absent for game in squad for n in game):
+        by_id = {next(iter(game.values())).event_id: game for game in squad}
+        absences, gone = nba.absence_inputs(
+            player, season_mean, played, nba.rotation(squad, stat), by_id, absent)
+    if inputs:
+        projection = nba.project(stat, inputs, absences)
+    else:
+        projection = project(last10, season_mean, minutes_factor, opp_factor, home)
     dist = make_dist(stat, projection, last10)
     # default_line goes negative for a season mean under 0.5
     line = 0.5 if stat == "anytime_goal" else max(default_line(season_mean), 0.5)
@@ -328,12 +354,17 @@ def _prop(
     side = "over" if stat == "anytime_goal" or over >= 0.5 else "under"
     p_side = over if side == "over" else 1 - over
 
-    reasons = [Reason(code="recent_avg", params={"avg": round(mean(last10), 1)})]
-    if last5:
-        reasons.append(Reason(code="minutes", params={"avg": round(mean(last5), 1)}))
+    reasons = []
+    if gone:
+        names = ", ".join(gone[:2]) + (f" +{len(gone) - 2}" if len(gone) > 2 else "")
+        params = {"players": names, "shift": round(nba.shift(stat, absences), 1)}
+        reasons.append(Reason(code="teammates_out", params=params))
+    reasons.append(Reason(code="recent_avg", params={"avg": round(mean(last10), 1)}))
     if opponent in conceded:
         rank = 1 + sum(v < conceded[opponent] for v in conceded.values())  # 1 = allows fewest
         reasons.append(Reason(code="opp_defense", params={"opp": opponent, "rank": rank}))
+    if last5:
+        reasons.append(Reason(code="minutes", params={"avg": round(mean(last5), 1)}))
 
     return Prop(
         id=_prop_id(event.sport, event.id, player, stat),
@@ -355,7 +386,7 @@ def _prop(
         # only goals can sit under 50%: a long shot is never a confident pick.
         # "high" needs a bookmaker to beat, and props are measured against our own line
         confidence="low" if p_side < 0.5 else _capped(confidence(p_side, None, len(values))),
-        reasons=reasons,
+        reasons=reasons[: config.MAX_REASONS],
     )
 
 

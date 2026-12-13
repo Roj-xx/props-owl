@@ -5,6 +5,7 @@ Each run fetches a short window, so what sources return is kept per sport in dat
 """
 
 import argparse
+import json
 import os
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -16,6 +17,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 from propsowl import config
 from propsowl.budget import can_spend
 from propsowl.model import elo
+from propsowl.model import nba
 from propsowl.picks import build_game_picks, build_props, props_of_day
 from propsowl.record import freeze_started, merge_pending, update_history
 from propsowl.schedule import SPORTS, Plan, next_run, parse_manual, plan_for
@@ -161,6 +163,25 @@ def _box_scores_stale(state: SportState, now: datetime) -> bool:
         r.status == "final" and r.played_at < overdue and (newest is None or r.played_at > newest)
         for r in state.results
     )
+
+
+def _out_list(data: Path, games: list[PlayerGame]) -> dict[str, set[str]]:
+    """data/out.json, typed by hand: {"YYYY-MM-DD" as the site shows the game: ["Player Name", ...]}."""
+    path = data / "out.json"
+    if not path.exists():
+        return {}
+    try:
+        listed = json.loads(path.read_text(encoding="utf-8-sig"))
+        out = {day: {nba.plain_name(n): n for n in names} for day, names in listed.items()}
+    except (ValueError, TypeError, AttributeError):
+        print('out list: data/out.json is not {"date": ["name"]}; ignored', file=sys.stderr)
+        return {}
+    known = {nba.plain_name(g.player) for g in games}
+    for names in out.values():
+        for plain, typed in names.items():
+            if plain not in known:
+                print(f"out list: no NBA player called {typed!r}", file=sys.stderr)
+    return {day: set(names) for day, names in out.items()}
 
 
 def _prune(state: SportState, now: datetime) -> None:
@@ -316,7 +337,8 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
                 state.events, state.quotes, ratings.ratings.get(sport, {}), state.results, now
             )
             picks += sorted(built, key=lambda p: (p.starts_at, p.id))
-            props += sorted(build_props(state.events, state.games, now), key=lambda p: (p.starts_at, p.id))
+            out = _out_list(data, state.games) if sport == "nba" else None
+            props += sorted(build_props(state.events, state.games, now, out), key=lambda p: (p.starts_at, p.id))
         else:
             picks += [p for p in old_picks if p.sport == sport and p.starts_at > now]
             props += [p for p in old_props if p.sport == sport and p.starts_at > now]

@@ -68,6 +68,14 @@ function propBreakdown(lang: Lang, p: Prop, line: number): Breakdown {
       (tough === over ? cons : pros).push(t(lang, tough ? 'why.defTough' : 'why.defSoft', { opp: p.opponent, stat: stat.toLowerCase() }));
     }
   }
+  const gone = p.reasons.find((r) => r.code === 'teammates_out');
+  if (gone) {
+    const shift = Number(gone.params.shift);
+    if (Math.abs(shift) >= 0.1) {
+      const params = { players: String(gone.params.players), shift: short(Math.abs(shift)) };
+      (shift > 0 === over ? pros : cons).unshift(t(lang, shift > 0 ? 'why.outUp' : 'why.outDown', params));
+    }
+  }
   if (chance < 0.45) cons.push(t(lang, 'why.unlikely'));
   else if (chance < 0.57) cons.push(t(lang, 'why.coinFlip'));
   if (!cons.length) cons.push(t(lang, 'why.stillMiss', { chance: percent(1 - chance) }));

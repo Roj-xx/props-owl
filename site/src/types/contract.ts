@@ -55,7 +55,15 @@ export interface Pick {
   reasons: Reason[];
 }
 export interface Reason {
-  code: "form_last10" | "home_advantage" | "rating_edge" | "market_value" | "opp_defense" | "minutes" | "recent_avg";
+  code:
+    | "form_last10"
+    | "home_advantage"
+    | "rating_edge"
+    | "market_value"
+    | "opp_defense"
+    | "minutes"
+    | "recent_avg"
+    | "teammates_out";
   params: {
     [k: string]: string | number;
   };

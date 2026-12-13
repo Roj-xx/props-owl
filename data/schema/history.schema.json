@@ -382,7 +382,8 @@
             "market_value",
             "opp_defense",
             "minutes",
-            "recent_avg"
+            "recent_avg",
+            "teammates_out"
           ],
           "title": "Code",
           "type": "string"

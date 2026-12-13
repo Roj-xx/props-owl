@@ -56,11 +56,11 @@ HISTORY_GAMES = 20  # per team; covers the last-10 lists
 HISTORY_MAX_DAYS = 365
 
 # Player props only: chance of over = sigmoid(a + b*logit(model's p)). The raw model was overconfident.
-# Fitted 2026-12-13 by maximum likelihood on walk-forward NBA cases from 2026-11-15 to 2026-12-12.
-# Refit at season's end with pipeline/scripts/fit_calibration.py. A stat not listed is left as it is
-# (kills had too few past games to fit; goals were not fitted).
-_POINTS = (-0.129, 0.392)  # 4792 cases
-_COUNTS = (-0.034, 0.643)  # 7011 cases
+# NBA pairs are printed by pipeline/scripts/fit_model.py, which also fits model/nba_weights.json; fitted
+# 2026-12-13 on 2025-26 and 2026-27 to date. A stat not listed is left as it is (kills had too few past
+# games to fit; goals were not fitted).
+_POINTS = (-0.1, 0.753)
+_COUNTS = (-0.064, 0.867)
 PROP_CALIBRATION = {
     "points": _POINTS, "pra": _POINTS,
     "rebounds": _COUNTS, "assists": _COUNTS, "threes": _COUNTS,
