@@ -12,6 +12,7 @@ import Footer from './Footer.astro';
 import FreshnessBanner from './FreshnessBanner.astro';
 import Owl from './Owl.astro';
 import TabBar from './TabBar.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
 
 interface Props {
   lang: Lang;
@@ -54,6 +55,16 @@ const active = admin ? undefined : section === 'builder' || section === 'guides'
         if (link) try { localStorage.setItem('propsowl.lang', link.dataset.setLang); } catch {}
       });
     </script>
+    <!-- Before paint too, so a chosen theme never flashes the other one. -->
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('propsowl.theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+          for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = theme === 'dark' ? '#0B1020' : '#F2F2F7';
+        }
+      } catch {}
+    </script>
     <title>{title} · {SITE_NAME}</title>
     <meta name="description" content={t(lang, 'meta.description')} />
     <link rel="icon" href="/owl.svg" type="image/svg+xml" />
@@ -70,7 +81,10 @@ const active = admin ? undefined : section === 'builder' || section === 'guides'
   <body data-event={event} data-track-sport={sport}>
     <header class="site-header wrap">
       <a class="brand" href={getRelativeLocaleUrl(lang, '')}><Owl />{SITE_NAME}</a>
+      <div class="header-actions">
+      <ThemeSwitch lang={lang} />
       {!admin && !notFound && <a class="lang" href={alt} hreflang={other} lang={other} data-set-lang={other}>{t(lang, 'lang.other')}</a>}
+      </div>
     </header>
     <div class="wrap"><FreshnessBanner lang={lang} meta={loadData().meta} /></div>
     <main class="wrap"><slot /></main>

@@ -34,6 +34,10 @@ h2 { font-size: var(--fs-lg); letter-spacing: -0.012em; }
 .brand, .lang, .tap { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
 .brand { gap: var(--s-2); color: var(--c-text); font: 700 var(--fs-md) var(--font-head); letter-spacing: -0.01em; text-decoration: none; }
 .lang { font-size: var(--fs-sm); text-decoration: none; }
+.header-actions { display: flex; align-items: center; gap: var(--s-2); }
+.theme { display: flex; gap: 2px; padding: 2px; background: var(--c-fill); border-radius: var(--r-pill); }
+.theme button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; color: var(--c-muted); border: 0; border-radius: var(--r-pill); cursor: pointer; }
+.theme button[aria-pressed="true"] { background: var(--c-thumb); color: var(--c-accent); box-shadow: 0 1px 4px rgb(0 0 0 / .14); }
 
 .card { padding: var(--s-4); background: var(--c-surface); border-radius: var(--r-md); }
 .btn {

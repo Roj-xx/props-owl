@@ -200,5 +200,8 @@
   "why.needsGoals": "{player} scores {count} or more goals",
   "why.needsSeries": "{team} wins the match",
   "list.rankedProps": "Best first: our confidence, then our chance.",
-  "filter.active": "Sort and filter (changed)"
+  "filter.active": "Sort and filter (changed)",
+  "theme.label": "Theme",
+  "theme.light": "Light",
+  "theme.dark": "Dark"
 }

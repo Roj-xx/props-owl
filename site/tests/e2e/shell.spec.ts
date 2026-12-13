@@ -143,3 +143,18 @@ test('a tab left open turns stale by itself, and the change is announced', async
   await expect(banner.locator('.when-stale')).toBeVisible();
   await expect(banner.locator('.when-stale')).toContainText('Outdated');
 });
+
+test('the theme switch overrides the device setting and is remembered', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Light' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Dark' }).click();
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(await background()).toBe('rgb(11, 16, 32)');
+  await page.goto('/record/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#0B1020');
+  await page.getByRole('button', { name: 'Light' }).click();
+  expect(await background()).toBe('rgb(242, 242, 247)');
+});

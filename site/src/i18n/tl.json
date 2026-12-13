@@ -200,5 +200,8 @@
   "why.needsGoals": "Maka-{count} o higit pang goal si {player}",
   "why.needsSeries": "Manalo ang {team} sa match",
   "list.rankedProps": "Pinakamaganda muna: confidence, tapos chance.",
-  "filter.active": "Sort at filter (may binago)"
+  "filter.active": "Sort at filter (may binago)",
+  "theme.label": "Theme",
+  "theme.light": "Light",
+  "theme.dark": "Dark"
 }
