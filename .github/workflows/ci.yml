@@ -31,7 +31,9 @@ jobs:
       - name: Contract drift check
         run: |
           npm --prefix site run gen:types
-          git diff --exit-code site/src/types data/schema
+          # status, not diff: a new, untracked file is drift too
+          changed=$(git status --porcelain site/src/types data/schema)
+          if [ -n "$changed" ]; then echo "$changed"; git diff; exit 1; fi
       - run: npm --prefix site run check
       - run: npm --prefix site run test:unit
       - name: Install Chromium

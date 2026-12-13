@@ -109,8 +109,8 @@ def test_match_without_a_series_uses_the_match_id():
 @respx.mock
 def test_pages_back_until_the_window_is_covered():
     rows = load("pro_matches")
-    respx_pages = [rows[:25], rows[25:], []]
-    mock_api(pages=respx_pages)
+    older = {**rows[-1], "match_id": 1, "series_id": 1, "start_time": rows[-1]["start_time"] - 30 * 86400}
+    mock_api(pages=[rows[:25], rows[25:], [older]])
     events, _, _ = fetch(since=date(2026, 12, 1))
     assert len(events) == 8
     second = respx.calls[2].request.url  # leagues, page 1, page 2
@@ -130,3 +130,31 @@ def test_http_failure_raises():
     respx.get(url__startswith=API).respond(500)
     with pytest.raises(SourceError):
         fetch()
+
+
+@respx.mock
+def test_empty_page_before_the_cutoff_raises():
+    rows = load("pro_matches")
+    mock_api(pages=[rows, []])
+    with pytest.raises(SourceError):
+        fetch(since=date(2026, 12, 1))
+
+
+@respx.mock
+def test_page_count_is_capped(monkeypatch):
+    monkeypatch.setattr(opendota, "PAGES_PER_DAY", 0)
+    mock_api(pages=[load("pro_matches")] * 3)
+    with pytest.raises(SourceError):
+        fetch(since=date(2026, 12, 1))
+
+
+@respx.mock
+@pytest.mark.parametrize("team_id", [None, "same"])
+def test_series_without_two_teams_is_skipped(team_id):
+    rows = load("pro_matches")
+    for row in rows:
+        if row["series_id"] == 1178562:
+            row["dire_team_id"] = row["radiant_team_id"] if team_id == "same" else None
+    mock_api(pages=[rows])
+    events, _, _ = fetch()
+    assert [e.id for e in events] == ["dota2-1178347", "dota2-1178480"]

@@ -38,3 +38,13 @@ def test_next_run():
     assert next_run("nba", "stats", manila) == utc(14, 3, 7)
     with pytest.raises(ValueError):
         next_run("dota2", "odds", utc(13, 0))  # esports have no odds slot
+
+
+@pytest.mark.parametrize("hour", [22, 23, 0])
+def test_late_football_stats_slot_still_runs_football(hour):
+    assert plan_for("7 3,6,9,12,15,18,21 * * *", hour).stats == frozenset(ALL)
+
+
+def test_next_run_rejects_naive_datetimes():
+    with pytest.raises(ValueError):
+        next_run("nba", "stats", datetime(2026, 12, 13, 14, 0))

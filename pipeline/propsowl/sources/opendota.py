@@ -20,6 +20,7 @@ TIER1 = re.compile(
 )
 NOT_TIER1 = re.compile(r"qualifier|division 2|practice", re.I)
 BEST_OF = {0: 1, 1: 3, 2: 5}  # series_type; any other value is skipped, its length is unknown
+PAGES_PER_DAY = 10  # 100 matches a page: a ceiling on paging, well above real pro volume
 
 
 def fetch_recent(client: httpx.Client, since: date) -> tuple[list[Event], list[TeamResult], list[PlayerGame]]:
@@ -43,12 +44,17 @@ def _recent_matches(client: httpx.Client, since: datetime) -> list[dict]:
     # one extra day, so a series that straddles `since` is seen from its first map
     cutoff = (since - timedelta(days=1)).timestamp()
     matches, params = [], {}
-    while True:
+    days = (datetime.now(timezone.utc) - since).days + 2
+    for _ in range(max(days, 1) * PAGES_PER_DAY):
         page = get_json(client, f"{API}/proMatches", params=params)
+        if not page:
+            break
         matches += page
-        if not page or min(m["start_time"] for m in page) < cutoff:
+        if min(m["start_time"] for m in page) < cutoff:
             return matches
         params = {"less_than_match_id": min(m["match_id"] for m in page)}
+    # a partial window would pass for a quiet week
+    raise SourceError("OpenDota: match list ended before the window was covered")
 
 
 def _fetch(client, since):
@@ -67,6 +73,8 @@ def _fetch(client, since):
         sides = [(first[f"{s}_team_id"], (first[f"{s}_name"] or "").strip()) for s in ("radiant", "dire")]
         (home_id, home), (away_id, away) = sides
         if started < since or best_of is None or not home or not away:
+            continue
+        if not home_id or not away_id or home_id == away_id:
             continue
         wins = Counter(m["radiant_team_id" if m["radiant_win"] else "dire_team_id"] for m in maps)
         if max(wins[home_id], wins[away_id]) <= best_of // 2:
