@@ -1,19 +1,22 @@
 :root {
   color-scheme: light dark;
 
-  --c-bg: #FAF7F0;
+  --c-bg: #F2F2F7;
   --c-surface: #FFFFFF;
-  --c-line: #E6E0D3;
-  --c-text: #18202F;
-  --c-muted: #586274;
-  --c-accent: #8F5B00;
+  --c-line: rgb(60 60 67 / .16);
+  --c-fill: rgb(118 118 128 / .12);
+  --c-thumb: #FFFFFF;
+  --c-bar: rgb(249 249 251 / .8);
+  --c-text: #0B0B12;
+  --c-muted: #5C5C66;
+  --c-accent: #8A5700;
   --c-accent-fill: #F0A92E;
   --c-on-accent: #18202F;
   --c-won: #1C7A4A;
   --c-lost: #B42F28;
 
-  --font-ui: 'Public Sans', 'Public Sans Fallback', sans-serif;
-  --font-head: 'Schibsted Grotesk', 'Schibsted Grotesk Fallback', sans-serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Public Sans', 'Public Sans Fallback', sans-serif;
+  --font-head: -apple-system, BlinkMacSystemFont, 'Schibsted Grotesk', 'Schibsted Grotesk Fallback', sans-serif;
   --fs-xs: .75rem;
   --fs-sm: .875rem;
   --fs-md: 1rem;
@@ -29,7 +32,7 @@
   --s-6: 32px;
   --s-7: 48px;
   --r-sm: 6px;
-  --r-md: 12px;
+  --r-md: 14px;
   --r-pill: 999px;
   --tabbar-h: calc(56px + env(safe-area-inset-bottom));
 
@@ -42,14 +45,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --c-bg: #0E1626;
-    --c-surface: #17223A;
-    --c-line: #26324D;
-    --c-text: #EEF1F6;
-    --c-muted: #9CA8BE;
+    --c-bg: #0B1020;
+    --c-surface: #171E30;
+    --c-line: rgb(150 160 190 / .18);
+    --c-fill: rgb(150 160 190 / .16);
+    --c-thumb: #2C3550;
+    --c-bar: rgb(17 23 40 / .78);
+    --c-text: #F5F6FA;
+    --c-muted: #A3AABF;
     --c-accent: #F5B83D;
     --c-accent-fill: #F5B83D;
-    --c-on-accent: #0E1626;
+    --c-on-accent: #0B1020;
     --c-won: #4CC38A;
     --c-lost: #F27A72;
   }

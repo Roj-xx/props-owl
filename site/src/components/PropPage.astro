@@ -5,6 +5,7 @@ import { reasonText, t, type Lang } from '../lib/i18n';
 import { hits, propTitle, sideProb } from '../lib/labels';
 import type { Prop } from '../types/contract';
 import AddButton from './AddButton.astro';
+import Breakdown from './Breakdown.astro';
 import Layout from './Layout.astro';
 
 interface Props { lang: Lang; prop: Prop }
@@ -36,7 +37,7 @@ const leg = { id: prop.id, label: title, eventId: prop.event_id, odds: null, pro
       <p id="line-error" class="field-error" data-error role="alert" hidden>{t(lang, 'detail.lineError')}</p>
       <div id="prop-summary" class="spread" aria-live="polite">
         <span>{t(lang, `detail.chance_${prop.side}`)}</span>
-        <span class="pct num" data-chance>{percent(prob)}</span>
+        <span class="ring large num" data-ring style={`--p:${Math.round(prob * 100)}`}><strong class="pct" data-chance>{percent(prob)}</strong></span>
         <span class="muted num" data-hits>{m ? t(lang, `detail.hits_${prop.side}`, { n: hits(last10, line, prop.side), m }) : t(lang, 'detail.noGames')}</span>
       </div>
     </div>
@@ -63,6 +64,8 @@ const leg = { id: prop.id, label: title, eventId: prop.event_id, odds: null, pro
       </>
     )}
 
+    <div class="card"><Breakdown lang={lang} item={prop} /></div>
+    <h2>{t(lang, 'facts.title')}</h2>
     <ul class="reasons">{prop.reasons.slice(0, 3).map((r) => <li>{reasonText(lang, r)}</li>)}</ul>
     <p class="muted num" data-adds>{t(lang, 'detail.adds', { title })}</p>
     <AddButton lang={lang} leg={leg} sport={prop.sport} />

@@ -1,0 +1,29 @@
+---
+import { breakdown, chanceOf, isProp, type Item } from '../lib/analysis';
+import { percent } from '../lib/format';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; item: Item }
+const { lang, item } = Astro.props;
+const { needs, pros, cons } = breakdown(lang, item);
+const implied = isProp(item) ? null : item.implied_prob;
+const ours = chanceOf(item);
+---
+<div class="breakdown">
+  <p class="needs"><span class="muted">{t(lang, 'why.wins')}</span> <strong data-needs>{needs}</strong></p>
+  {implied !== null && (
+    <dl class="compare num">
+      <div><dt>{t(lang, 'why.ours')}</dt><dd><span class="meter"><span style={`width:${ours * 100}%`} /></span>{percent(ours)}</dd></div>
+      <div><dt>{t(lang, 'why.market')}</dt><dd><span class="meter market"><span style={`width:${implied * 100}%`} /></span>{percent(implied)}</dd></div>
+    </dl>
+  )}
+  <section data-pros-section hidden={!pros.length}>
+    <h3>{t(lang, 'why.for')}</h3>
+    <ul class="points" data-pros>{pros.map((x) => <li class="pro">{x}</li>)}</ul>
+  </section>
+  <section>
+    <h3>{t(lang, 'why.against')}</h3>
+    <ul class="points" data-cons>{cons.map((x) => <li class="con">{x}</li>)}</ul>
+  </section>
+  {!isProp(item) && <p class="meta-line num">{t(lang, 'why.breakEven', { odds: (1 / ours).toFixed(2) })}</p>}
+</div>

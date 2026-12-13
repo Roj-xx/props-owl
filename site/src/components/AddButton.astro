@@ -3,11 +3,12 @@ import { t, type Lang } from '../lib/i18n';
 import type { Leg } from '../lib/odds';
 import type { Sport } from '../lib/track';
 
-interface Props { lang: Lang; leg: Leg; sport: Sport }
-const { lang, leg, sport } = Astro.props;
+interface Props { lang: Lang; leg: Leg; sport: Sport; compact?: boolean }
+const { lang, leg, sport, compact = false } = Astro.props;
 ---
-<button type="button" class="btn add" data-add={JSON.stringify(leg)} data-track-sport={sport} aria-live="polite">
-  <span class="add-label">{t(lang, 'add.button')}</span><span class="add-done">{t(lang, 'add.done')}</span>
+<button type="button" class:list={['btn', 'add', { compact }]} data-add={JSON.stringify(leg)} data-track-sport={sport} aria-live="polite">
+  <span class="add-label">{compact ? <><span aria-hidden="true">+</span><span class="sr-only">{t(lang, 'add.button')}</span></> : t(lang, 'add.button')}</span>
+  <span class="add-done">{compact ? <><span aria-hidden="true">✓</span><span class="sr-only">{t(lang, 'add.done')}</span></> : t(lang, 'add.done')}</span>
 </button>
 
 <script>

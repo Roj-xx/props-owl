@@ -1,0 +1,7 @@
+---
+// The chance as a dial: the one bold element on every list and breakdown.
+import { percent } from '../lib/format';
+interface Props { p: number; large?: boolean }
+const { p, large = false } = Astro.props;
+---
+<span class:list={['ring', 'num', { large }]} style={`--p:${Math.round(p * 100)}`}><strong class="pct">{percent(p)}</strong></span>

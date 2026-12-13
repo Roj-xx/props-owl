@@ -108,7 +108,7 @@ const slip = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem
 
 test('an under prop shows the under chance everywhere, also after a line edit', async ({ page }) => {
   await page.goto(`${VARIANT}/`);
-  await page.getByRole('button', { name: 'Player props' }).click();
+  await page.getByRole('button', { name: 'Players' }).click();
   const row = page.locator('a[href="/prop/nba-under/"]');
   await expect(row.locator('strong')).toHaveText('40%');
   await expect(row).toContainText('hit 4 of last 10');
@@ -134,7 +134,7 @@ test('an under prop shows the under chance everywhere, also after a line edit', 
 
 test('a prop with no history says so instead of drawing an empty chart', async ({ page }) => {
   await page.goto(`${VARIANT}/`);
-  await page.getByRole('button', { name: 'Player props' }).click();
+  await page.getByRole('button', { name: 'Players' }).click();
   const row = page.locator('a[href="/prop/nba-no-history/"]');
   await expect(row).toContainText('no recent games');
   await expect(row).not.toContainText('of last');

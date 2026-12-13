@@ -28,25 +28,28 @@ test('banner turns stale when a refresh is over an hour late', async ({ page }) 
   await expect(page.locator('.banner')).toHaveClass(/stale/);
 });
 
-test('a card shows the pick, its odds time and its reasons', async ({ page }) => {
-  await open(page);
-  const card = cards(page).filter({ hasText: 'Miami Heat' });
+test('the match page argues both sides of a pick, with its odds time', async ({ page }) => {
+  await open(page, '/match/1001/');
+  const card = page.locator('.pick');
   await expect(card).toContainText('Mon, Dec 14, 12:30 AM');
   await expect(card).toContainText('71%');
   await expect(card).toContainText('1.55 as of Sun, Dec 13, 9:07 PM');
   await expect(card).toContainText('Good value');
-  await expect(card).toContainText('Boston Celtics has a rating edge of 112 points');
-  await expect(card.locator('li')).toHaveCount(3);
+  await expect(card).toContainText('Wins if Boston Celtics wins the game');
+  await expect(card.locator('[data-pros]')).toContainText('Boston Celtics has a rating edge of 112 points');
+  expect(await card.locator('[data-cons] li').count()).toBeGreaterThan(0);
+  await expect(card.locator('.compare')).toContainText('In the odds');
 });
 
-test('MLBB card has no odds number', async ({ page }) => {
-  await open(page);
-  const card = cards(page).filter({ hasText: 'MPL Philippines' });
+test('a pick without odds says so instead of showing a number', async ({ page }) => {
+  await open(page, '/match/3001/');
+  const card = page.locator('.pick');
   await expect(card).toContainText("Enter your sportsbook's odds in the builder");
   await expect(card.locator('.odds')).not.toContainText(/\d/);
+  await expect(card.locator('.compare')).toHaveCount(0);
 });
 
-test('chips filter by sport and the switch shows props of the day', async ({ page }) => {
+test('chips filter by sport and the switch shows every prop, ranked', async ({ page }) => {
   await open(page);
   await expect(cards(page)).toHaveCount(5);
   await page.getByRole('button', { name: 'Dota 2' }).click();
@@ -55,23 +58,46 @@ test('chips filter by sport and the switch shows props of the day', async ({ pag
   await expect(page.getByRole('button', { name: 'Dota 2' })).toHaveAttribute('aria-pressed', 'true');
 
   await page.getByRole('button', { name: 'All', exact: true }).click();
-  await page.getByRole('button', { name: 'Player props' }).click();
+  await page.getByRole('button', { name: 'Players' }).click();
   await expect(cards(page)).toHaveCount(0);
   const rows = page.locator('.prop-row:visible');
-  await expect(rows).toHaveCount(8);
+  await expect(rows).toHaveCount(10);
   await expect(rows.first()).toContainText('Jayson Tatum');
   await expect(rows.first()).toContainText('hit 6 of last 10');
   await expect(rows.first()).toHaveAttribute('href', '/prop/nba-1001-jayson-tatum-points/');
 
-  await page.getByRole('button', { name: 'Dota 2' }).click();
+  await page.getByRole('button', { name: 'MLBB' }).click();
   await expect(page.locator('.empty:visible')).toContainText('No player props for this sport right now.');
 });
 
-test('a revealed card does not replay its entrance', async ({ page }) => {
+test('the top row is numbered one and shows its case, whatever the filter', async ({ page }) => {
   await open(page);
-  await page.getByRole('button', { name: 'NBA', exact: true }).click();
-  await page.getByRole('button', { name: 'All', exact: true }).click();
-  await expect(cards(page).first()).toHaveCSS('animation-name', 'none');
+  const top = page.locator('.row.featured:visible');
+  await expect(top).toHaveCount(1);
+  await expect(top.locator('.rank')).toHaveText('1');
+  await expect(top.locator('.row-more')).toContainText('Wins if');
+  await page.getByRole('button', { name: 'Dota 2' }).click();
+  await expect(top).toContainText('Team Spirit');
+  await expect(top.locator('.rank')).toHaveText('1');
+});
+
+test('sort and filter change the order and can empty the list', async ({ page }) => {
+  await open(page);
+  const chances = () => cards(page).locator('.pct').allInnerTexts().then((all) => all.map((x) => parseInt(x)));
+  await page.getByRole('button', { name: 'Sort and filter' }).click();
+  const sheet = page.getByRole('dialog');
+  await sheet.getByRole('radio', { name: 'Highest chance' }).check();
+  await sheet.getByRole('button', { name: 'Done' }).click();
+  await expect(sheet).toBeHidden();
+  expect(await chances()).toEqual([71, 58, 58, 52, 31]);
+
+  await page.getByRole('button', { name: 'Sort and filter' }).click();
+  await sheet.getByRole('radio', { name: 'Medium or higher' }).check();
+  await sheet.getByRole('button', { name: 'Done' }).click();
+  await expect(cards(page)).toHaveCount(4);
+  await page.getByRole('button', { name: 'MLBB' }).click();
+  await expect(cards(page)).toHaveCount(0);
+  await expect(page.locator('.empty:visible')).toContainText('Nothing matches these filters.');
 });
 
 test('add to builder confirms, counts, and survives a reload', async ({ page }) => {
@@ -121,26 +147,28 @@ test('a sport with no picks shows the owl and the next game time', async ({ page
   await expect(page.locator('.empty:visible')).toContainText('No games today. Next game Mon, Dec 14, 12:30 AM.');
 });
 
-test('the % and the result stay on the line of a long label', async ({ page }) => {
+test('the dial and the result stay beside a long label', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  const paired = (row: string) =>
-    page.locator(row).evaluateAll((rows) =>
-      rows.map((el) => {
-        const a = el.firstElementChild!.getBoundingClientRect();
-        const b = el.lastElementChild!.getBoundingClientRect();
-        return b.left >= a.right && b.top < a.bottom;
-      }),
+  const paired = (row: string, first: string, last: string) =>
+    page.locator(row).evaluateAll(
+      (rows, [first, last]) =>
+        rows.map((el) => {
+          const a = el.querySelector(first!)!.getBoundingClientRect();
+          const b = el.querySelector(last!)!.getBoundingClientRect();
+          return b.left >= a.right && b.top < a.bottom;
+        }),
+      [first, last],
     );
   await open(page);
   await expect(cards(page)).toHaveCount(5);
-  expect(await paired('.pick div.spread:has(.selection)')).toEqual([true, true, true, true, true]);
+  expect(await paired('.pick:visible .row-link', '.row-text', '.ring')).toEqual([true, true, true, true, true]);
   await page.goto('/record/');
   await page.locator('[data-result] .spread > span').first().evaluate((el) => (el.textContent = 'Nguyễn Văn Trọng-Hoàng Alexander-Antetokounmpo over 2.5 threes'));
-  expect(await paired('[data-result] .spread:first-child')).toEqual([true, true, true, true]);
+  expect(await paired('[data-result] .spread:first-child', ':first-child', ':last-child')).toEqual([true, true, true, true]);
 });
 
 test('the browser toolbar follows the theme', async ({ page }) => {
   await open(page);
-  await expect(page.locator('meta[name="theme-color"][media*="light"]')).toHaveAttribute('content', '#FAF7F0');
-  await expect(page.locator('meta[name="theme-color"][media*="dark"]')).toHaveAttribute('content', '#0E1626');
+  await expect(page.locator('meta[name="theme-color"][media*="light"]')).toHaveAttribute('content', '#F2F2F7');
+  await expect(page.locator('meta[name="theme-color"][media*="dark"]')).toHaveAttribute('content', '#0B1020');
 });

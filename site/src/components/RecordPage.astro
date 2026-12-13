@@ -46,9 +46,9 @@ const tone = (n: number) => (!settled || n === 0 ? '' : n < 0 ? 'lost' : 'won');
 
   <h2>{t(lang, 'record.list')}</h2>
   <SportChips lang={lang} />
-  <ul class="rows stack">
-    {items.map((item, i) => (
-      <li class="card" style={`--i:${i}`} data-sport={item.sport} data-result={item.result}>
+  <ul class="rows group">
+    {items.map((item) => (
+      <li class="card" data-sport={item.sport} data-result={item.result}>
         <div class="spread keep">
           <span>{item.label}</span>
           <strong class={item.result === 'won' || item.result === 'lost' ? item.result : 'muted'}>{t(lang, `result.${item.result}`)}</strong>
@@ -75,7 +75,6 @@ const tone = (n: number) => (!settled || n === 0 ? '' : n < 0 ? 'lost' : 'won');
       if (!item.hidden) shown++;
     }
     for (const b of main.querySelectorAll<HTMLElement>('[data-sport-button]')) b.setAttribute('aria-pressed', String(b === button));
-    main.classList.add('settled');
     main.querySelector<HTMLElement>('.empty')!.hidden = shown > 0;
   });
 </script>

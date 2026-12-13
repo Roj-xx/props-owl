@@ -1,17 +1,19 @@
 ---
+import { compareRank } from '../lib/analysis';
 import { loadData } from '../lib/data';
 import { formatPHT } from '../lib/format';
 import { t, type Lang } from '../lib/i18n';
 import Layout from './Layout.astro';
 import PickCard from './PickCard.astro';
-import PropRow from './PropRow.astro';
+import RankRow from './RankRow.astro';
 
 interface Props { lang: Lang; eventId: string }
 const { lang, eventId } = Astro.props;
 const data = loadData();
-// Main pick first, the total after it.
-const picks = data.picks.filter((p) => p.event_id === eventId).sort((a, b) => Number(a.market === 'total') - Number(b.market === 'total'));
-const props = data.props.filter((p) => p.event_id === eventId).sort((a, b) => b.p_side - a.p_side).slice(0, 5);
+// Winner first, then the total, then the long shot.
+const order = ['winner', 'total', 'btts', 'maps_total', 'series_score'];
+const picks = data.picks.filter((p) => p.event_id === eventId).sort((a, b) => order.indexOf(a.market) - order.indexOf(b.market));
+const props = data.props.filter((p) => p.event_id === eventId).sort(compareRank).slice(0, 5);
 // An event can have props and no pick.
 const title = picks[0]
   ? t(lang, 'card.vs', { home: picks[0].home, away: picks[0].away })
@@ -20,9 +22,9 @@ const title = picks[0]
 <Layout lang={lang} title={title} event={picks[0] && 'pick_view'} sport={picks[0]?.sport}>
   <h1>{title}</h1>
   <p class="muted">{formatPHT((picks[0] ?? props[0]!).starts_at, lang, 'datetime')}</p>
-  <div class="stack">{picks.map((pick, i) => <PickCard lang={lang} pick={pick} index={i} link={false} />)}</div>
+  <div class="stack">{picks.map((pick) => <PickCard lang={lang} pick={pick} />)}</div>
   <h2>{t(lang, 'match.props')}</h2>
   {props.length
-    ? <ul class="rows">{props.map((prop) => <PropRow lang={lang} prop={prop} />)}</ul>
+    ? <ol class="group ranked">{props.map((prop, i) => <RankRow lang={lang} item={prop} rank={i + 1} />)}</ol>
     : <p class="muted">{t(lang, 'match.noProps')}</p>}
 </Layout>

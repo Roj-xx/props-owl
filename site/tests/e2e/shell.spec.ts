@@ -48,15 +48,16 @@ test('Tab reaches every tab with visible focus', async ({ page }) => {
   expect([...seen].sort()).toEqual(['/', '/builder/', '/guides/', '/record/']);
 });
 
-test('cards animate in by default', async ({ page }) => {
+test('the filter sheet slides, unless motion is reduced', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.card').first()).toHaveCSS('animation-name', 'card-enter');
+  await expect(page.locator('dialog.sheet')).toHaveCSS('transition-property', /transform/);
 });
 
 test('reduced motion means no running animations', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.locator('.card').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('dialog.sheet')).toHaveCSS('transition-duration', '0s');
+  await page.getByRole('button', { name: 'Sort and filter' }).click();
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 

@@ -1,38 +1,37 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n';
-import { formatPHT, percent } from '../lib/format';
-import { reasonText, t, type Lang } from '../lib/i18n';
+// A pick with its whole case, for the match page.
+import { formatPHT } from '../lib/format';
+import { t, type Lang } from '../lib/i18n';
 import { pickTitle } from '../lib/labels';
 import type { Pick } from '../types/contract';
 import AddButton from './AddButton.astro';
+import Breakdown from './Breakdown.astro';
 import Icon from './Icon.astro';
+import Ring from './Ring.astro';
 
-interface Props { lang: Lang; pick: Pick; index?: number; link?: boolean }
-const { lang, pick, index = 0, link = true } = Astro.props;
+interface Props { lang: Lang; pick: Pick }
+const { lang, pick } = Astro.props;
 const title = pickTitle(lang, pick);
 const teams = t(lang, 'card.vs', { home: pick.home, away: pick.away });
 const leg = { id: pick.id, label: `${title} (${teams})`, eventId: pick.event_id, odds: pick.odds, prob: pick.our_prob, oddsAt: pick.odds_at };
 ---
-<article class="card pick" data-sport={pick.sport} style={`--i:${index}`}>
-  <div class="spread meta-line">
-    <span><Icon name={pick.sport} size={14} /> {pick.league} · {formatPHT(pick.starts_at, lang, 'datetime')}</span>
-    <span class="conf"><span class="sr-only">{t(lang, 'confidence.label')}: </span>{t(lang, `confidence.${pick.confidence}`)}</span>
+<article class="card pick" data-sport={pick.sport}>
+  <div class="hero">
+    <div>
+      <p class="meta-line"><Icon name={pick.sport} size={14} /> {pick.league} · {formatPHT(pick.starts_at, lang, 'datetime')}</p>
+      <h2 class="selection">{title}</h2>
+      <p class="odds muted num">
+        {pick.odds === null
+          ? t(lang, 'card.noOdds')
+          : t(lang, 'card.asOf', { odds: pick.odds.toFixed(2), time: pick.odds_at ? formatPHT(pick.odds_at, lang, 'datetime') : '—' })}
+      </p>
+      <p class="row-meta">
+        <span class={`conf ${pick.confidence}`}><span class="sr-only">{t(lang, 'confidence.label')}: </span>{t(lang, `confidence.${pick.confidence}`)}</span>
+        {pick.value && <span class="tag">{t(lang, 'card.value')}</span>}
+      </p>
+    </div>
+    <Ring p={pick.our_prob} large />
   </div>
-  {link
-    ? <a class="match-link" href={getRelativeLocaleUrl(lang, `match/${pick.event_id}`)}>{teams}</a>
-    : <p class="muted">{teams}</p>}
-  <div class="spread keep">
-    <h2 class="selection">{title}</h2>
-    <span class="pct num">{percent(pick.our_prob)}</span>
-  </div>
-  <p class="spread muted odds">
-    <span class="num">
-      {pick.odds === null
-        ? t(lang, 'card.noOdds')
-        : t(lang, 'card.asOf', { odds: pick.odds.toFixed(2), time: pick.odds_at ? formatPHT(pick.odds_at, lang, 'datetime') : '—' })}
-    </span>
-    {pick.value && <span class="tag">{t(lang, 'card.value')}</span>}
-  </p>
-  <ul class="reasons">{pick.reasons.slice(0, 3).map((r) => <li>{reasonText(lang, r)}</li>)}</ul>
+  <Breakdown lang={lang} item={pick} />
   <AddButton lang={lang} leg={leg} sport={pick.sport} />
 </article>

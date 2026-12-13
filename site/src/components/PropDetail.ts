@@ -1,4 +1,5 @@
 // Re-reads the chart and the numbers when the visitor types their sportsbook's line.
+import { breakdown } from '../lib/analysis';
 import { parseDecimal, percent } from '../lib/format';
 import { t, type Lang } from '../lib/i18n';
 import { hits, propTitle, sideProb } from '../lib/labels';
@@ -27,11 +28,22 @@ class PropDetail extends HTMLElement {
         showError(!/^(0[.,]?0*)?$/.test(input.value.trim()));
         // Numbers for an earlier line must not sit beside this one.
         find('[data-chance]').textContent = '—';
+        find('[data-ring]').style.setProperty('--p', '0');
+        find('.breakdown').hidden = true;
         if (prop.last10.length) find('[data-hits]').textContent = '—';
         return;
       }
       showError(false);
-      find('[data-chance]').textContent = percent(sideProb(prop.dist, line, prop.side, prop.cal));
+      const chance = sideProb(prop.dist, line, prop.side, prop.cal);
+      find('[data-chance]').textContent = percent(chance);
+      find('[data-ring]').style.setProperty('--p', String(Math.round(chance * 100)));
+      const why = breakdown(lang, prop, line);
+      find('.breakdown').hidden = false;
+      find('[data-needs]').textContent = why.needs;
+      for (const [list, kind] of [['pros', 'pro'], ['cons', 'con']] as const) {
+        find(`[data-${list}]`).replaceChildren(...why[list].map((text) => Object.assign(document.createElement('li'), { className: kind, textContent: text })));
+      }
+      find('[data-pros-section]').hidden = !why.pros.length;
       // A prop with no history has no hit count, bars or line to move.
       if (prop.last10.length) {
         find('[data-hits]').textContent = t(lang, `detail.hits_${prop.side}`, { n: hits(prop.last10, line, prop.side), m: prop.last10.length });

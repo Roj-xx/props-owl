@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import en from '../../src/i18n/en.json';
+import tl from '../../src/i18n/tl.json';
+import { breakdown, compareRank, winningCount } from '../../src/lib/analysis';
+import type { Pick, Prop } from '../../src/types/contract';
+
+const pick = (over: Partial<Pick>): Pick => ({
+  id: 'x', sport: 'nba', league: 'NBA', event_id: '1', starts_at: '2026-12-14T00:00:00Z', home: 'Home', away: 'Away', best_of: null,
+  market: 'winner', selection: 'Away', line: null, our_prob: 0.74, odds: 1.3, odds_at: null, implied_prob: 0.73, confidence: 'low', value: false,
+  reasons: [{ code: 'form_last10', params: { team: 'Away', wins: 3, n: 10 } }], ...over,
+});
+const prop: Prop = {
+  id: 'p', sport: 'nba', event_id: '1', starts_at: '2026-12-14T00:00:00Z', player: 'Ann', team: 'Home', opponent: 'Away', stat: 'threes',
+  projection: 2.6, line: 1.5, side: 'over', p_side: 0.65, dist: { kind: 'poisson', lam: 2.6 }, last10: [1, 4, 3, 2, 1, 2, 3, 2, 6, 6],
+  sample: 20, confidence: 'medium', reasons: [{ code: 'opp_defense', params: { opp: 'Away', rank: 4 } }],
+};
+
+it('ranks by confidence, then edge over the odds, then chance', () => {
+  const low = pick({ id: 'low', our_prob: 0.9, implied_prob: 0.6 });
+  const medium = pick({ id: 'medium', confidence: 'medium', our_prob: 0.55 });
+  const thinEdge = pick({ id: 'thin', our_prob: 0.8, implied_prob: 0.79 });
+  const noOdds = pick({ id: 'none', our_prob: 0.99, implied_prob: null, odds: null });
+  expect([noOdds, thinEdge, low, medium].sort(compareRank).map((p) => p.id)).toEqual(['medium', 'low', 'thin', 'none']);
+});
+
+it('knows the count that wins', () => {
+  expect([winningCount(1.5, 'over'), winningCount(1.5, 'under'), winningCount(2, 'over'), winningCount(2, 'under')]).toEqual([2, 1, 3, 1]);
+});
+
+describe('breakdown', () => {
+  it('turns poor form, a road game and a short price into reasons against', () => {
+    const b = breakdown('en', pick({}));
+    expect(b.needs).toBe('Away wins the game');
+    expect(b.pros).toEqual([]);
+    expect(b.cons).toEqual([
+      'Away won only 3 of last 10',
+      'Away is playing away from home',
+      'At 1.30 the payout does not cover the risk, by our numbers',
+      "Only our model's number backs this",
+    ]);
+  });
+  it('leads with the edge on a value pick', () => {
+    expect(breakdown('en', pick({ value: true, implied_prob: 0.6 })).pros[0]).toBe('We rate it 74%, the odds say 60%');
+  });
+  it('reads a series score home first', () => {
+    expect(breakdown('en', pick({ market: 'series_score', selection: '1-2' })).needs).toBe('Away wins the series 2-1');
+  });
+  it('weighs a prop against the line it is given', () => {
+    const b = breakdown('en', prop);
+    expect(b.needs).toBe('Ann makes 2 or more threes');
+    expect(b.pros).toContain('Cleared this line in 8 of the last 10 games');
+    expect(b.cons).toContain('Away defends threes well');
+    expect(breakdown('en', prop, 4.5).cons).toContain('Missed this line in 8 of the last 10 games');
+  });
+  it('always names a way to lose', () => {
+    expect(breakdown('en', { ...prop, reasons: [] }).cons.length).toBeGreaterThan(0);
+  });
+});
+
+it('has every string in both languages', () => {
+  expect(Object.keys(tl).sort()).toEqual(Object.keys(en).sort());
+});
