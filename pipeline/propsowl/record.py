@@ -195,7 +195,7 @@ def update_history(
 ) -> RecordFile:
     """Adds newly frozen picks, grades what is pending, returns record.json's content.
 
-    One line per id and start time. A later start under the same id is a replay: it gets its own line
+    One line per id and start time. A start over 12 h later under the same id is a replay: it gets its own line
     unless the pick was already won or lost, and the line it replaces can no longer grade (void).
     """
     history = load_history(path)
@@ -203,7 +203,7 @@ def update_history(
     for pick, item in zip(frozen, items, strict=True):
         old = latest.get(item.pick_id)
         if old:
-            if old.item.result not in ("void", "pending") or item.starts_at <= old.item.starts_at:
+            if old.item.result not in ("void", "pending") or item.starts_at - old.item.starts_at <= MATCH_WINDOW:
                 continue
             if old.item.result == "pending":
                 old.item = old.item.model_copy(update={"result": "void", "profit_100": 0.0})

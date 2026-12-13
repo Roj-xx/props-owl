@@ -298,3 +298,12 @@ def test_winner_with_home_and_away_swapped_in_the_result():
 def test_pick_dropped_from_a_later_run_stays_pending():
     pending = merge_pending(empty(), [pick()], [], set(), at(13, 4))
     assert merge_pending(pending, [], [], set(), at(13, 7)).picks == [pick()]
+
+
+@pytest.mark.parametrize("delay", [timedelta(minutes=5), timedelta(hours=12)])
+def test_a_small_delay_is_the_same_game(tmp_path, delay):
+    path = tmp_path / "history.jsonl"
+    run(path, [], [pick()])
+    delayed = pick(odds=2.0, starts_at=START + delay)
+    after = run(path, [result(played_at=START + delay)], [delayed], now=START + delay + timedelta(hours=1))
+    assert [(i.starts_at, i.odds, i.result) for i in after.items] == [(START, 1.55, "won")]
