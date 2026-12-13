@@ -382,9 +382,20 @@ def test_a_listed_player_loses_his_props_and_his_teammates_gain():
     before = {(p.player, p.stat): p for p in build_props([event()], squad_games(), NOW)}
     after = {(p.player, p.stat): p for p in build_props([event()], squad_games(), NOW, listed)}
     assert {name for name, _ in after} == {"Mate"}
-    assert after["Mate", "points"].projection > before["Mate", "points"].projection
-    [why] = [r for r in after["Mate", "points"].reasons if r.code == "teammates_out"]
+    # a stat near its line can drop out, so compare whichever of his props both runs made
+    both = [key for key in after if key in before]
+    assert both and all(after[key].projection > before[key].projection for key in both)
+    [why] = [r for r in after[both[0]].reasons if r.code == "teammates_out"]
     assert why.params["players"] == "José Star Jr." and why.params["shift"] > 0
+
+
+def test_listing_someone_who_has_been_out_changes_nothing():
+    listed = {TODAY: {nba.plain_name("José Star Jr.")}}
+    long_gone = squad_games(star_out_in_last=10)
+    before = build_props([event()], long_gone, NOW)
+    after = build_props([event()], long_gone, NOW, listed)
+    assert [p.projection for p in after] == [p.projection for p in before if p.player == "Mate"]
+    assert not [r for p in after for r in p.reasons if r.code == "teammates_out"]
 
 
 def test_a_list_for_another_day_changes_nothing():
@@ -398,5 +409,7 @@ def test_the_hand_typed_out_list_survives_typos(tmp_path, capsys):
     (tmp_path / "out.json").write_text('{"2026-12-14": ["José Star Jr.", "Nobody"]}', encoding="utf-8-sig")
     assert _out_list(tmp_path, games) == {"2026-12-14": {"josestarjr", "nobody"}}
     assert "Nobody" in capsys.readouterr().err
-    (tmp_path / "out.json").write_text("{oops", encoding="utf-8")
-    assert _out_list(tmp_path, games) == {}
+    for bad in ("{oops", '{"12/14/2026": ["Mate"]}', '{"2026-12-14": "Mate"}'):
+        (tmp_path / "out.json").write_text(bad, encoding="utf-8")
+        assert _out_list(tmp_path, games) == {}
+        assert "ignored" in capsys.readouterr().err

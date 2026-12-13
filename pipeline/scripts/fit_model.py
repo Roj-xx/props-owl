@@ -30,7 +30,7 @@ from propsowl.sources.types import PlayerGame
 
 STATS = ("points", "rebounds", "assists", "threes", "pra")
 CALIBRATE = {"points": ("points", "pra"), "counts": ("rebounds", "assists", "threes")}
-MIN_RECENT_MINUTES = 18  # the site lists a match's most used players
+MIN_RECENT_MINUTES = 18  # scored on these: the site lists a match's most used players
 
 
 def read_games(folder: Path):
@@ -92,7 +92,7 @@ def cases(games, reports):
                 for name, row in rows.items():
                     played = [g[name] for g in past if name in g and g[name].stats]
                     minutes = [g.minutes for g in played]
-                    if not row.minutes or len(played) < nba.MIN_GAMES or mean(minutes[-5:]) < MIN_RECENT_MINUTES:
+                    if not row.minutes or len(played) < nba.MIN_GAMES:
                         continue
                     for stat in STATS:
                         values = [g.stats[stat] for g in played]
@@ -106,6 +106,7 @@ def cases(games, reports):
                             absences = nba.absence_inputs(name, season_mean, played, usual[stat], by_id, versions[best])[0]
                         yield {
                             "season": season, "stat": stat, "y": row.stats[stat],
+                            "shown": mean(m or 0 for m in minutes[-5:]) >= MIN_RECENT_MINUTES,
                             "line": max(default_line(season_mean), 0.5), "spread": pstdev(values[-10:]),
                             "plain": project(values[-10:], season_mean, factor, opp, row.home),
                             "base": nba.inputs(stat, played, season_mean, factor, opp, row.home),
@@ -136,18 +137,25 @@ def chances(stat, rows, mu):
     return np.array([p_over(make_dist(stat, max(m, 0.05), [0.0, 2 * r["spread"]]), r["line"]) for r, m in zip(rows, mu)])
 
 
+def predict(rows, variant, weights):
+    if variant == "plain":
+        return np.array([r["plain"] for r in rows])
+    mu = np.array([r["base"] for r in rows]) @ weights["base"]
+    return mu + np.array([r["absences"] for r in rows]) * weights["out"] if variant == "out" else mu
+
+
 def fit(by_stat, variant):
     """(weights per stat, calibration per group) for "plain", "base" or "out"."""
-    def matrix(rows):
-        return np.array([r["base"] + (r["absences"] if variant == "out" else []) for r in rows])
-
     weights, raw = {}, {}
     for stat, rows in by_stat.items():
         y = np.array([r["y"] for r in rows])
         if variant != "plain":
-            weights[stat] = ridge(matrix(rows), y)
-        mu = [r["plain"] for r in rows] if variant == "plain" else matrix(rows) @ weights[stat]
-        raw[stat] = chances(stat, rows, mu)
+            x = np.array([r["base"] for r in rows])
+            weights[stat] = {"base": ridge(x, y)}
+            # absences only explain what is left over, so with nobody listed nothing changes
+            freed = np.array([r["absences"] for r in rows])
+            weights[stat]["out"] = float(freed @ (y - x @ weights[stat]["base"]) / (freed @ freed + 1))
+        raw[stat] = chances(stat, rows, predict(rows, variant, weights.get(stat)))
     cals = {group: calibration(np.concatenate([raw[s] for s in stats]),
                                [r["y"] > r["line"] for s in stats for r in by_stat[s]])
             for group, stats in CALIBRATE.items()}
@@ -157,16 +165,14 @@ def fit(by_stat, variant):
 def score(by_stat, variant, weights, cals):
     losses, hits = [], []
     for stat, rows in by_stat.items():
-        if variant == "plain":
-            mu = [r["plain"] for r in rows]
-        else:
-            mu = np.array([r["base"] + (r["absences"] if variant == "out" else []) for r in rows]) @ weights[stat]
+        rows = [r for r in rows if r["shown"]]
         a, b = cals[next(g for g, stats in CALIBRATE.items() if stat in stats)]
-        p = expit(a + b * logit(np.clip(chances(stat, rows, mu), 1e-6, 1 - 1e-6)))
+        p = expit(a + b * logit(np.clip(chances(stat, rows, predict(rows, variant, weights.get(stat))), 1e-6, 1 - 1e-6)))
         over = np.array([r["y"] > r["line"] for r in rows])
         losses.append(-np.log(np.where(over, p, 1 - p)))
         hits.append((p >= 0.5) == over)
-    return np.concatenate(losses).mean(), np.concatenate(hits).mean(), sum(len(r) for r in by_stat.values())
+    losses = np.concatenate(losses)
+    return losses.mean(), np.concatenate(hits).mean(), len(losses)
 
 
 def main() -> None:
@@ -189,11 +195,11 @@ def main() -> None:
 
     everything = pick(lambda s: True)
     out = {"weights": {s: {} for s in STATS}}
-    for variant in ("base", "out"):
-        weights, cals = fit(everything, variant)
-        for stat in STATS:
-            out["weights"][stat][variant] = [round(float(w), 6) for w in weights[stat]]
-        print(f"{variant} calibration to copy into config.py:", {k: [round(v, 3) for v in c] for k, c in cals.items()})
+    weights, _ = fit(everything, "out")
+    _, cals = fit(everything, "base")  # most days nothing is listed, so calibrate for that
+    for stat in STATS:
+        out["weights"][stat] = {"base": [round(float(w), 6) for w in weights[stat]["base"]], "out": round(weights[stat]["out"], 6)}
+    print("calibration to copy into config.py:", {k: [round(v, 3) for v in c] for k, c in cals.items()})
     if "--write" in sys.argv:
         path = Path(nba.__file__).parent / "nba_weights.json"
         path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")

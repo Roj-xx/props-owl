@@ -205,6 +205,5 @@
   "theme.light": "Light",
   "theme.dark": "Dark",
   "reason.teammates_out": "Out: {players}",
-  "why.outUp": "{players} out: we added {shift} to the projection",
-  "why.outDown": "{players} out: we took {shift} off the projection"
+  "why.outUp": "{players} out: we added {shift} to the projection"
 }

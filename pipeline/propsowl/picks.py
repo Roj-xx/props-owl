@@ -332,14 +332,13 @@ def _prop(
     opp_factor = conceded[opponent] / league_mean if opponent in conceded and league_mean else 1.0
 
     inputs = nba.inputs(stat, played, season_mean, minutes_factor, opp_factor, home) if event.sport == "nba" else None
-    absences, gone = None, []
-    # a team with nobody listed is "not known", not "everyone plays"
-    if inputs and any(nba.plain_name(n) in absent for game in squad for n in game):
+    freed, gone = 0.0, []
+    if inputs and absent:
         by_id = {next(iter(game.values())).event_id: game for game in squad}
-        absences, gone = nba.absence_inputs(
+        freed, gone = nba.absence_inputs(
             player, season_mean, played, nba.rotation(squad, stat), by_id, absent)
     if inputs:
-        projection = nba.project(stat, inputs, absences)
+        projection = nba.project(stat, inputs, freed)
     else:
         projection = project(last10, season_mean, minutes_factor, opp_factor, home)
     dist = make_dist(stat, projection, last10)
@@ -357,7 +356,7 @@ def _prop(
     reasons = []
     if gone:
         names = ", ".join(gone[:2]) + (f" +{len(gone) - 2}" if len(gone) > 2 else "")
-        params = {"players": names, "shift": round(nba.shift(stat, absences), 1)}
+        params = {"players": names, "shift": round(nba.shift(stat, freed), 1)}
         reasons.append(Reason(code="teammates_out", params=params))
     reasons.append(Reason(code="recent_avg", params={"avg": round(mean(last10), 1)}))
     if opponent in conceded:

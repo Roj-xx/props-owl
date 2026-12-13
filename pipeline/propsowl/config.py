@@ -59,8 +59,8 @@ HISTORY_MAX_DAYS = 365
 # NBA pairs are printed by pipeline/scripts/fit_model.py, which also fits model/nba_weights.json; fitted
 # 2026-12-13 on 2025-26 and 2026-27 to date. A stat not listed is left as it is (kills had too few past
 # games to fit; goals were not fitted).
-_POINTS = (-0.1, 0.753)
-_COUNTS = (-0.064, 0.867)
+_POINTS = (-0.153, 0.632)
+_COUNTS = (-0.1, 0.833)
 PROP_CALIBRATION = {
     "points": _POINTS, "pra": _POINTS,
     "rebounds": _COUNTS, "assists": _COUNTS, "threes": _COUNTS,

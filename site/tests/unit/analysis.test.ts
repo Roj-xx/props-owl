@@ -62,6 +62,11 @@ describe('breakdown', () => {
     const under: Prop = { ...prop, side: 'under', line: 3.5, p_side: 0.7 };
     expect(breakdown('en', under).pros).toContain('Stayed under this line in 7 of the last 10 games');
   });
+  it('says what a listed absence adds, for or against the side', () => {
+    const out: Prop['reasons'] = [{ code: 'teammates_out', params: { players: 'Bo', shift: 1.4 } }];
+    expect(breakdown('en', { ...prop, reasons: out }).pros[0]).toBe('Bo out: we added 1.4 to the projection');
+    expect(breakdown('en', { ...prop, side: 'under', line: 3.5, reasons: out }).cons[0]).toBe('Bo out: we added 1.4 to the projection');
+  });
   it('counts the goals a moved line needs', () => {
     expect(breakdown('en', { ...prop, stat: 'anytime_goal', line: 0.5 }, 1.5).needs).toBe('Ann scores 2 or more goals');
   });

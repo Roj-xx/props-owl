@@ -12,7 +12,7 @@ We keep a rating for each team (Elo style), updated from results. When we have o
 
 ## Player props
 
-For NBA props the projection weighs recent games (the latest ones most), the season average, playing time, the opponent and home or away. When we know a team's absences, it also adds or takes off what those absences change. How much each of these counts was set by testing on past games. We also tried pace, defence by position, rest days and playing style, and left them out because they did not make the picks better.
+For NBA props the projection weighs recent games (the latest ones most), the season average, playing time, the opponent and home or away. When we know a team's absences, it also adds what those absences free up for teammates. How much each of these counts was set by testing on past games. We also tried pace, defence by position, rest days and playing style, and left them out because they did not make the picks better. Props in other sports mix the last 10 games with the season average, then adjust for minutes, the opponent and home or away.
 
 From the projection we work out the chance of going over the line. For NBA props, we then pull that number towards 50%, because checked against past games it was too sure of itself. Edit the line to match your sportsbook and the % updates.
 

@@ -205,6 +205,5 @@
   "theme.light": "Light",
   "theme.dark": "Dark",
   "reason.teammates_out": "Wala: {players}",
-  "why.outUp": "Wala si {players}: dinagdagan namin ng {shift} ang projection",
-  "why.outDown": "Wala si {players}: binawasan namin ng {shift} ang projection"
+  "why.outUp": "Hindi maglalaro ({players}): dinagdagan namin ng {shift} ang projection"
 }

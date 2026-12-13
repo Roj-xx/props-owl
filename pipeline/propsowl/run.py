@@ -172,7 +172,11 @@ def _out_list(data: Path, games: list[PlayerGame]) -> dict[str, set[str]]:
         return {}
     try:
         listed = json.loads(path.read_text(encoding="utf-8-sig"))
-        out = {day: {nba.plain_name(n): n for n in names} for day, names in listed.items()}
+        out = {}
+        for day, names in listed.items():
+            if not isinstance(names, list):
+                raise ValueError
+            out[date.fromisoformat(day).isoformat()] = {nba.plain_name(n): n for n in names}
     except (ValueError, TypeError, AttributeError):
         print('out list: data/out.json is not {"date": ["name"]}; ignored', file=sys.stderr)
         return {}

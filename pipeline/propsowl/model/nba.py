@@ -57,25 +57,31 @@ def inputs(
 def absence_inputs(
     player: str, season_mean: float, played: list[PlayerGame], usual: dict[str, tuple[float, float]],
     games_by_id: dict[str, dict[str, PlayerGame]], out: set[str],
-) -> tuple[list[float], list[str]]:
-    """What the listed absences free up beyond what his recent games already had, and who they are."""
-    mates = {n: u for n, u in usual.items() if n != player}
-    gone = sorted((n for n in mates if plain_name(n) in out), key=lambda n: (-mates[n][0], n))
-    before = [
-        sum(stat for n, (_, stat) in mates.items() if not (n in games_by_id[g.event_id] and games_by_id[g.event_id][n].minutes))
-        for g in played[-10:]
-    ]
+) -> tuple[float, list[str]]:
+    """What the listed teammates free up for this player beyond what his recent games already had.
+
+    Only listed players count, so a list with one name never assumes anything about the others, and a
+    listed absence never lowers a projection. A minutes term would have scored a little better but
+    could lower it, so it is left out.
+    """
+    recent = played[-10:]
     share = season_mean / max(sum(stat for _, stat in usual.values()), 1)
-    freed = (sum(mates[n][1] for n in gone) - mean(before)) * share
-    minutes = sum(mates[n][0] for n in gone) * season_mean / 240
-    return [freed, minutes], gone
+    freed, gone = 0.0, []
+    for name, (_, mate_stat) in sorted(usual.items(), key=lambda kv: (-kv[1][0], kv[0])):
+        if name == player or plain_name(name) not in out:
+            continue
+        there = sum(bool(name in games_by_id[g.event_id] and games_by_id[g.event_id][name].minutes) for g in recent)
+        if there:  # 0: these games were already played without him
+            freed += mate_stat * there / len(recent) * share
+            gone.append(name)
+    return freed, gone
 
 
-def shift(stat: str, absences: list[float]) -> float:
+def shift(stat: str, freed: float) -> float:
     """How much of the projection the listed absences account for."""
-    return sum(w * v for w, v in zip(FITTED["weights"][stat]["out"][-len(absences):], absences))
+    return FITTED["weights"][stat]["out"] * freed
 
 
-def project(stat: str, x: list[float], absences: list[float] | None = None) -> float:
-    weights = FITTED["weights"][stat]["base" if absences is None else "out"]
-    return max(sum(w * v for w, v in zip(weights, x + (absences or []), strict=True)), 0.0)
+def project(stat: str, x: list[float], freed: float = 0.0) -> float:
+    usual = sum(w * v for w, v in zip(FITTED["weights"][stat]["base"], x, strict=True))
+    return max(usual + shift(stat, freed), 0.0)
