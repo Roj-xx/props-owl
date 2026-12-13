@@ -21,20 +21,7 @@ const types: BetType[] = ['single', 'parlay', 'system_2_3', 'trixie', 'yankee', 
       <div class="chips" role="group" aria-label={t(lang, 'builder.types')}>
         {types.map((type) => <button type="button" class="btn" data-type={type} aria-pressed="false">{t(lang, `bet.${type}`)}</button>)}
       </div>
-      <ul class="stack rows" data-legs></ul>
-      <template>
-        <li class="card pick">
-          <p data-label></p>
-          <label class="line-field">
-            <span data-odds-label>{t(lang, 'builder.odds')}</span>
-            <input class="num" type="text" inputmode="decimal" autocomplete="off" />
-          </label>
-          <p class="field-error" data-error role="alert" hidden>{t(lang, 'builder.oddsError')}</p>
-          <p class="meta-line num" data-asof></p>
-          <button type="button" class="btn remove" data-remove>{t(lang, 'builder.remove')}</button>
-        </li>
-      </template>
-
+      <button type="button" class="btn clear" data-clear>{t(lang, 'builder.clear')}</button>
       <label class="line-field">
         <span>{t(lang, 'builder.stake')}</span>
         <input class="num" type="text" inputmode="decimal" autocomplete="off" value="100" data-stake aria-describedby="stake-error" />
@@ -54,6 +41,20 @@ const types: BetType[] = ['single', 'parlay', 'system_2_3', 'trixie', 'yankee', 
         <p class="muted" data-warning hidden>{t(lang, 'builder.sameWarning')}</p>
         <p class="sr-only" data-announce aria-live="polite"></p>
       </section>
+
+      <ul class="stack rows" data-legs></ul>
+      <template>
+        <li class="card pick">
+          <p data-label></p>
+          <label class="line-field">
+            <span data-odds-label>{t(lang, 'builder.odds')}</span>
+            <input class="num" type="text" inputmode="decimal" autocomplete="off" />
+          </label>
+          <p class="field-error" data-error role="alert" hidden>{t(lang, 'builder.oddsError')}</p>
+          <p class="meta-line num" data-asof></p>
+          <button type="button" class="btn remove" data-remove>{t(lang, 'builder.remove')}</button>
+        </li>
+      </template>
     </div>
   </builder-app>
 </Layout>

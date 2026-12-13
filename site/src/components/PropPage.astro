@@ -3,7 +3,6 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { formatPHT, percent } from '../lib/format';
 import { reasonText, t, type Lang } from '../lib/i18n';
 import { hits, propTitle, sideProb } from '../lib/labels';
-import { pOver } from '../lib/pover';
 import type { Prop } from '../types/contract';
 import AddButton from './AddButton.astro';
 import Layout from './Layout.astro';
@@ -15,7 +14,9 @@ const max = Math.max(...last10, line) * 1.15 || 1;
 const m = last10.length;
 const title = propTitle(lang, prop, line, prop.side);
 const stat = t(lang, `stat.${prop.stat}`);
-const leg = { id: prop.id, label: title, eventId: prop.event_id, odds: null, prob: sideProb(prop.dist, line, prop.side), oddsAt: null };
+const prob = sideProb(prop.dist, line, prop.side);
+const hit = (v: number) => hits([v], line, prop.side) > 0;
+const leg = { id: prop.id, label: title, eventId: prop.event_id, odds: null, prob, oddsAt: null };
 ---
 <Layout lang={lang} title={`${prop.player} · ${stat}`} event="prop_open" sport={prop.sport}>
   <h1>{prop.player}</h1>
@@ -34,29 +35,33 @@ const leg = { id: prop.id, label: title, eventId: prop.event_id, odds: null, pro
       </label>
       <p id="line-error" class="field-error" data-error role="alert" hidden>{t(lang, 'detail.lineError')}</p>
       <div id="prop-summary" class="spread" aria-live="polite">
-        <span>{t(lang, 'detail.chance')}</span>
-        <span class="pct num" data-chance>{percent(pOver(prop.dist, line))}</span>
-        <span class="muted num" data-hits>{t(lang, 'detail.hits', { n: hits(last10, line, 'over'), m })}</span>
+        <span>{t(lang, `detail.chance_${prop.side}`)}</span>
+        <span class="pct num" data-chance>{percent(prob)}</span>
+        <span class="muted num" data-hits>{m ? t(lang, `detail.hits_${prop.side}`, { n: hits(last10, line, prop.side), m }) : t(lang, 'detail.noGames')}</span>
       </div>
     </div>
 
-    <figure class="chart">
-      <div class="plot" role="img" aria-label={t(lang, 'detail.chart', { m })} aria-describedby="prop-summary">
-        {last10.map((v, i) => (
-          <span class="col"><span class={v > line ? 'bar over' : 'bar'} style={`height:${(v / max) * 100}%;--i:${i}`} /></span>
-        ))}
-        <span class="line-layer" style={`transform: translateY(-${(line / max) * 100}%)`} />
-      </div>
-      <div class="axis num" aria-hidden="true">{last10.map((v) => <span>{v}</span>)}</div>
-      <figcaption class="meta-line">{t(lang, 'detail.chartNote')}</figcaption>
-    </figure>
-    <div class="sr-only">
-      <table>
-        <caption>{t(lang, 'detail.chart', { m })}</caption>
-        <thead><tr><th scope="col">{t(lang, 'detail.game')}</th><th scope="col">{stat}</th></tr></thead>
-        <tbody>{last10.map((v, i) => <tr><th scope="row">{i + 1}</th><td>{v}</td></tr>)}</tbody>
-      </table>
-    </div>
+    {m > 0 && (
+      <>
+        <figure class="chart">
+          <div class="plot" role="img" aria-label={t(lang, 'detail.chart', { m })} aria-describedby="prop-summary">
+            {last10.map((v, i) => (
+              <span class="col"><span class={hit(v) ? 'bar over' : 'bar'} style={`height:${(v / max) * 100}%;--i:${i}`} /></span>
+            ))}
+            <span class="line-layer" style={`transform: translateY(-${(line / max) * 100}%)`} />
+          </div>
+          <div class="axis num" aria-hidden="true">{last10.map((v) => <span>{v}</span>)}</div>
+          <figcaption class="meta-line">{t(lang, 'detail.chartNote')}</figcaption>
+        </figure>
+        <div class="sr-only">
+          <table>
+            <caption>{t(lang, 'detail.chart', { m })}</caption>
+            <thead><tr><th scope="col">{t(lang, 'detail.game')}</th><th scope="col">{stat}</th></tr></thead>
+            <tbody>{last10.map((v, i) => <tr><th scope="row">{i + 1}</th><td>{v}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </>
+    )}
 
     <ul class="reasons">{prop.reasons.slice(0, 3).map((r) => <li>{reasonText(lang, r)}</li>)}</ul>
     <p class="muted num" data-adds>{t(lang, 'detail.adds', { title })}</p>

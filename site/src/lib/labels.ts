@@ -18,8 +18,9 @@ export const propTitle = (lang: Lang, p: Pick | Prop, line: number, side: string
 export const hits = (last10: number[], line: number, side: string): number =>
   last10.filter((v) => (side === 'under' ? v < line : v > line)).length;
 
-/** Model chance of the side. A whole-number count line can push, which is not an "under". */
+/** Model chance of the side, never exactly 0 or 1. A whole-number count line can push, which is not an "under". */
 export function sideProb(dist: Prop['dist'], line: number, side: string): number {
-  if (side === 'over') return pOver(dist, line);
-  return 1 - pOver(dist, dist.kind === 'poisson' ? Math.ceil(line) - 1 : line);
+  const p = side === 'over' ? pOver(dist, line) : 1 - pOver(dist, dist.kind === 'poisson' ? Math.ceil(line) - 1 : line);
+  // Far lines round to exactly 0 or 1 in floating point, which would read as impossible or certain.
+  return Math.min(Math.max(p, 1e-12), 1 - 1e-12);
 }

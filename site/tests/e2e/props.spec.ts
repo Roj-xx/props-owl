@@ -36,14 +36,15 @@ test('editing the line updates chance, hits, bars, line and the leg', async ({ p
   expect(legs[0].prob).toBeCloseTo(0.356, 2);
 });
 
-test('an invalid line shows an error and keeps the last valid chance', async ({ page }) => {
+test('an invalid line shows an error and blanks the numbers', async ({ page }) => {
   await page.goto(TATUM);
   await input(page).fill('30,5');
   for (const bad of ['-1', 'abc', '1000000000']) {
     await input(page).fill(bad);
     await expect(page.getByText('Enter a line above 0')).toBeVisible();
     await expect(input(page)).toHaveAttribute('aria-invalid', 'true');
-    await expect(chance(page)).toHaveText('36%');
+    await expect(chance(page)).toHaveText('—');
+    await expect(page.locator('[data-hits]')).toHaveText('—');
     expect(await page.locator('body').innerText()).not.toContain('NaN');
   }
   // Half-typed decimals are not errors until the field is left.
@@ -53,6 +54,7 @@ test('an invalid line shows an error and keeps the last valid chance', async ({ 
   await expect(page.getByText('Enter a line above 0')).toBeVisible();
   await input(page).fill('25.5');
   await expect(page.getByText('Enter a line above 0')).toBeHidden();
+  await expect(chance(page)).not.toHaveText('—');
 });
 
 test('a line far off the chart stays inside it', async ({ page }) => {
@@ -98,4 +100,55 @@ test('both pages exist in Taglish and fit a narrow screen', async ({ page }) => 
     }
   }
   await expect(page.getByLabel('Line ng sportsbook mo')).toBeVisible();
+});
+
+// The variant build (port 4330) adds an under prop and a prop with no history: see make-variant.mjs.
+const VARIANT = 'http://localhost:4330';
+const slip = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('propsowl.slip.v1')!));
+
+test('an under prop shows the under chance everywhere, also after a line edit', async ({ page }) => {
+  await page.goto(`${VARIANT}/`);
+  await page.getByRole('button', { name: 'Player props' }).click();
+  const row = page.locator('a[href="/prop/nba-under/"]');
+  await expect(row.locator('strong')).toHaveText('40%');
+  await expect(row).toContainText('hit 4 of last 10');
+
+  await row.click();
+  await expect(chance(page)).toHaveText('40%');
+  await expect(page.locator('#prop-summary')).toContainText('Chance of under (model)');
+  await expect(page.locator('[data-hits]')).toHaveText('Hit 4 of last 10 (under)');
+  await expect(page.locator('.bar.over')).toHaveCount(4);
+
+  await input(page).fill('30.5');
+  await expect(chance(page)).toHaveText('64%');
+  await expect(page.locator('[data-hits]')).toHaveText('Hit 7 of last 10 (under)');
+  await expect(page.locator('.bar.over')).toHaveCount(7);
+  await page.getByRole('button', { name: '+ Add to builder' }).click();
+  const [leg] = await slip(page);
+  expect(leg.label).toContain('U 30.5');
+  expect(leg.prob).toBeCloseTo(0.644, 2);
+
+  await page.goto(`${VARIANT}/tl/prop/nba-under/`);
+  await expect(page.locator('#prop-summary')).toContainText('Chance ng under (model)');
+});
+
+test('a prop with no history says so instead of drawing an empty chart', async ({ page }) => {
+  await page.goto(`${VARIANT}/`);
+  await page.getByRole('button', { name: 'Player props' }).click();
+  const row = page.locator('a[href="/prop/nba-no-history/"]');
+  await expect(row).toContainText('no recent games');
+  await expect(row).not.toContainText('of last');
+
+  await row.click();
+  await expect(page.locator('[data-hits]')).toHaveText('No recent games');
+  await expect(page.locator('.plot, figure, table')).toHaveCount(0);
+  await input(page).fill('30.5');
+  await expect(chance(page)).toHaveText('36%');
+  await expect(page.locator('[data-hits]')).toHaveText('No recent games');
+  await input(page).fill('abc');
+  await expect(chance(page)).toHaveText('—');
+  await expect(page.locator('[data-hits]')).toHaveText('No recent games');
+  await input(page).fill('30.5');
+  await page.getByRole('button', { name: '+ Add to builder' }).click();
+  expect((await slip(page))[0].label).toContain('O 30.5');
 });

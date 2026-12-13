@@ -7,9 +7,13 @@ import type { Meta } from '../types/contract';
 interface Props { lang: Lang; meta: Meta }
 const { lang, meta } = Astro.props;
 const { oddsAt, statsAt, nextAt } = freshness(meta, new Date(meta.generated_at));
-const time = (iso: string | null) => (iso ? formatPHT(iso, lang, 'time') : '—');
+const time = (iso: string | null) => (iso ? `${formatPHT(iso, lang, 'time')} PHT` : '—');
 ---
-<p class="banner num" data-lang={lang} aria-live="polite">{t(lang, 'banner.live', { odds: time(oddsAt), stats: time(statsAt), next: time(nextAt) })}</p>
+<p class="banner num" data-lang={lang} aria-live="polite">
+  <span class="when-live">{t(lang, 'banner.live', { odds: time(oddsAt), stats: time(statsAt), next: time(nextAt) })}</span>
+  {/* 24 stands in until the script knows the age: the hidden text must already take its space. */}
+  <span class="when-stale">{t(lang, 'banner.stale', { n: 24 })}</span>
+</p>
 <script type="application/json" id="meta" set:html={JSON.stringify(meta).replace(/</g, '\\u003c')} />
 
 <script>
@@ -21,18 +25,19 @@ const time = (iso: string | null) => (iso ? formatPHT(iso, lang, 'time') : '—'
   const banner = document.querySelector<HTMLElement>('.banner')!;
   const meta: Meta = JSON.parse(document.getElementById('meta')!.textContent!);
   const lang = banner.dataset.lang as Lang;
-  const time = (iso: string | null) => (iso ? formatPHT(iso, lang, 'time') : '—');
+  const time = (iso: string | null) => (iso ? `${formatPHT(iso, lang, 'time')} PHT` : '—');
 
   function render() {
     const { state, oddsAt, statsAt, nextAt, hoursSince } = freshness(meta, new Date());
     const n = Math.floor(hoursSince);
     banner.classList.toggle('stale', state === 'stale');
-    const text =
+    const [part, text] =
       state === 'stale'
-        ? t(lang, n === 1 ? 'banner.stale_one' : 'banner.stale', { n })
-        : t(lang, 'banner.live', { odds: time(oddsAt), stats: time(statsAt), next: time(nextAt) });
+        ? ['.when-stale', t(lang, n === 1 ? 'banner.stale_one' : 'banner.stale', { n })]
+        : ['.when-live', t(lang, 'banner.live', { odds: time(oddsAt), stats: time(statsAt), next: time(nextAt) })];
+    const shown = banner.querySelector(part!)!;
     // Rewriting the same words would have a screen reader repeat them every minute.
-    if (banner.textContent !== text) banner.textContent = text;
+    if (shown.textContent !== text) shown.textContent = text!;
   }
   render();
   // A tab left open overnight must still turn red when the visitor comes back to it.

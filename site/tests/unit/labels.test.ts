@@ -22,3 +22,14 @@ describe('pick titles', () => {
     expect(pickTitle('tl', draw)).toBe('Tabla');
   });
 });
+
+// Far lines underflow to exactly 0 or 1 in floating point; a model chance is never certain.
+it('sideProb never returns a certainty', () => {
+  for (const dist of [{ kind: 'normal', mean: 28.1, sd: 6.5 }, { kind: 'poisson', lam: 3.1 }] as const) {
+    for (const side of ['over', 'under']) {
+      const p = sideProb(dist, 900, side);
+      expect(p).toBeGreaterThan(0);
+      expect(p).toBeLessThan(1);
+    }
+  }
+});

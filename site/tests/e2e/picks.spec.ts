@@ -13,15 +13,18 @@ test('banner says the data is not live, on every page and in both languages', as
   await page.clock.setFixedTime(FRESH);
   for (const url of ['/', '/builder/', '/record/']) {
     await page.goto(url);
-    await expect(page.locator('.banner'), url).toContainText('Not live. Odds updated 10:07 PM PHT · Stats updated 11:07 PM · Next update 12:07 AM PHT.');
+    await expect(page.locator('.banner .when-live'), url).toContainText('Not live. Odds updated 10:07 PM PHT · Stats updated 11:07 PM PHT · Next update 12:07 AM PHT.');
+    await expect(page.locator('.banner .when-stale'), url).toBeHidden();
   }
   await page.goto('/tl/');
-  await expect(page.locator('.banner')).toContainText('Hindi live.');
+  await expect(page.locator('.banner .when-live')).toContainText('Hindi live.');
 });
 
 test('banner turns stale when a refresh is over an hour late', async ({ page }) => {
   await open(page, '/', new Date('2026-12-13T18:07:00Z'));
-  await expect(page.locator('.banner')).toHaveText('Outdated: last updated 3 hours ago.');
+  await expect(page.locator('.banner .when-stale')).toHaveText('Outdated: last updated 3 hours ago. Check the odds at your sportsbook before you bet.');
+  await expect(page.locator('.banner .when-stale')).toBeVisible();
+  await expect(page.locator('.banner .when-live')).toBeHidden();
   await expect(page.locator('.banner')).toHaveClass(/stale/);
 });
 
@@ -30,7 +33,7 @@ test('a card shows the pick, its odds time and its reasons', async ({ page }) =>
   const card = cards(page).filter({ hasText: 'Miami Heat' });
   await expect(card).toContainText('Mon, Dec 14, 12:30 AM');
   await expect(card).toContainText('71%');
-  await expect(card).toContainText('1.55 as of 9:07 PM');
+  await expect(card).toContainText('1.55 as of Sun, Dec 13, 9:07 PM');
   await expect(card).toContainText('Good value');
   await expect(card).toContainText('Boston Celtics has a rating edge of 112 points');
   await expect(card.locator('li')).toHaveCount(3);
@@ -116,4 +119,28 @@ test('a sport with no picks shows the owl and the next game time', async ({ page
   await expect(cards(page)).toHaveCount(0);
   await expect(page.locator('.empty:visible svg')).toBeVisible();
   await expect(page.locator('.empty:visible')).toContainText('No games today. Next game Mon, Dec 14, 12:30 AM.');
+});
+
+test('the % and the result stay on the line of a long label', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  const paired = (row: string) =>
+    page.locator(row).evaluateAll((rows) =>
+      rows.map((el) => {
+        const a = el.firstElementChild!.getBoundingClientRect();
+        const b = el.lastElementChild!.getBoundingClientRect();
+        return b.left >= a.right && b.top < a.bottom;
+      }),
+    );
+  await open(page);
+  await expect(cards(page)).toHaveCount(5);
+  expect(await paired('.pick div.spread:has(.selection)')).toEqual([true, true, true, true, true]);
+  await page.goto('/record/');
+  await page.locator('[data-result] .spread > span').first().evaluate((el) => (el.textContent = 'Nguyễn Văn Trọng-Hoàng Alexander-Antetokounmpo over 2.5 threes'));
+  expect(await paired('[data-result] .spread:first-child')).toEqual([true, true, true, true]);
+});
+
+test('the browser toolbar follows the theme', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('meta[name="theme-color"][media*="light"]')).toHaveAttribute('content', '#FAF7F0');
+  await expect(page.locator('meta[name="theme-color"][media*="dark"]')).toHaveAttribute('content', '#0E1626');
 });

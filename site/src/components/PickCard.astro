@@ -20,7 +20,7 @@ const leg = { id: pick.id, label: `${title} (${teams})`, eventId: pick.event_id,
   {link
     ? <a class="match-link" href={getRelativeLocaleUrl(lang, `match/${pick.event_id}`)}>{teams}</a>
     : <p class="muted">{teams}</p>}
-  <div class="spread">
+  <div class="spread keep">
     <h2 class="selection">{title}</h2>
     <span class="pct num">{percent(pick.our_prob)}</span>
   </div>
@@ -28,7 +28,7 @@ const leg = { id: pick.id, label: `${title} (${teams})`, eventId: pick.event_id,
     <span class="num">
       {pick.odds === null
         ? t(lang, 'card.noOdds')
-        : t(lang, 'card.asOf', { odds: pick.odds.toFixed(2), time: pick.odds_at ? formatPHT(pick.odds_at, lang, 'time') : '—' })}
+        : t(lang, 'card.asOf', { odds: pick.odds.toFixed(2), time: pick.odds_at ? formatPHT(pick.odds_at, lang, 'datetime') : '—' })}
     </span>
     {pick.value && <span class="tag">{t(lang, 'card.value')}</span>}
   </p>

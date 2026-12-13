@@ -10,6 +10,12 @@ it('never shows a possible outcome as 0%', () => {
   expect(percent(1)).toBe('100%');
 });
 
+it('never shows an uncertain outcome as 100%', () => {
+  expect(percent(0.9949)).toBe('99%');
+  expect(percent(0.995)).toBe('>99%');
+  expect(percent(0.999999)).toBe('>99%');
+});
+
 describe('format', () => {
   it('formatPHT day boundary', () => {
     expect(formatPHT('2026-12-13T16:30:00Z', 'en', 'datetime')).toBe('Mon, Dec 14, 12:30 AM');

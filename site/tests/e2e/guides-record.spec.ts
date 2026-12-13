@@ -46,6 +46,8 @@ test('record shows the summary, and voids and pending are listed', async ({ page
   await expect(rows.first()).toContainText('Miami Heat'); // newest first
   await expect(rows.first()).toContainText('Pending');
   await expect(rows.filter({ hasText: 'Luka Doncic' })).toContainText('Void');
+  await expect(rows.filter({ hasText: 'Luka Doncic' })).toContainText('₱0.00');
+  await expect(rows.filter({ hasText: 'Luka Doncic' })).not.toContainText('+₱0.00');
   await expect(rows.filter({ hasText: 'New York Knicks' })).toContainText('+₱55.00');
 });
 

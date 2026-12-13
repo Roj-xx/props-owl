@@ -2,7 +2,7 @@
 import { formatPHT, percent, peso } from '../lib/format';
 import { t, type Lang } from '../lib/i18n';
 import { computeSlip, parseOdds, parseStake, type BetType, type Leg } from '../lib/odds';
-import { loadSlip, removeLeg, setLegOdds } from '../lib/slip';
+import { clearSlip, loadSlip, removeLeg, setLegOdds } from '../lib/slip';
 import { track } from '../lib/track';
 import { NumberTicker } from './NumberTicker';
 
@@ -153,6 +153,12 @@ class BuilderApp extends HTMLElement {
     });
     stakeInput.addEventListener('blur', () => readStake(true));
 
+    find('[data-clear]').addEventListener('click', () => {
+      if (!confirm(t(lang, 'builder.clearConfirm'))) return;
+      clearSlip();
+      render();
+      document.querySelector<HTMLElement>('main h1')?.focus();
+    });
     this.addEventListener('click', (event) => {
       const button = (event.target as Element).closest<HTMLElement>('[data-type]');
       if (!button) return;

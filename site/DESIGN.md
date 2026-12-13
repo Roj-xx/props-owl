@@ -134,6 +134,6 @@ Calm night owl: says what it saw, admits misses, never hypes. Short sentences, n
 | Added | Added to builder | Nasa builder na |
 | Loss on record | Lost. We log every miss. | Talo. Nilalagay namin lahat, pati talo. |
 | Same-game warning | These legs depend on each other, so the real chance is lower than shown. | Magkakakonekta ang mga leg na 'to, kaya mas mababa ang tunay na chance. |
-| Stale | Outdated: last updated 3 hours ago. | Luma na: huling update 3 oras na ang nakalipas. |
+| Stale | Outdated: last updated 3 hours ago. Check the odds at your sportsbook before you bet. | Luma na: huling update 3 oras na ang nakalipas. I-check ang odds sa sportsbook mo bago tumaya. |
 
 Taglish copy needs native review before launch (owner checklist).

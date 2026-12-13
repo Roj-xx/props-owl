@@ -1,6 +1,6 @@
 ---
 import { loadData } from '../lib/data';
-import { formatPHT, signedPeso } from '../lib/format';
+import { formatPHT, percent, signedPeso } from '../lib/format';
 import { t, type Lang } from '../lib/i18n';
 import EmptyState from './EmptyState.astro';
 import Layout from './Layout.astro';
@@ -25,7 +25,7 @@ const tone = (n: number) => (n < 0 ? 'lost' : 'won');
         <dd class="big num">
           {s.hit_rate === null
             ? <><span aria-hidden="true">—</span><span class="sr-only">{t(lang, 'value.none')}</span></>
-            : `${Math.round(s.hit_rate * 100)}%`}
+            : percent(s.hit_rate)}
         </dd>
       </div>
       <div class="spread">
@@ -42,11 +42,11 @@ const tone = (n: number) => (n < 0 ? 'lost' : 'won');
   <ul class="rows stack">
     {items.map((item, i) => (
       <li class="card" style={`--i:${i}`} data-sport={item.sport} data-result={item.result}>
-        <div class="spread">
+        <div class="spread keep">
           <span>{item.label}</span>
           <strong class={item.result === 'won' || item.result === 'lost' ? item.result : 'muted'}>{t(lang, `result.${item.result}`)}</strong>
         </div>
-        <div class="spread muted num">
+        <div class="spread keep muted num">
           <span>{t(lang, `sport.${item.sport}`)} · {formatPHT(item.starts_at, lang, 'datetime')}{item.odds !== null && ` · ${item.odds.toFixed(2)}`}</span>
           {item.profit_100 !== null && <span>{signedPeso(item.profit_100)}</span>}
         </div>

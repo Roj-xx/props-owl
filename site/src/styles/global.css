@@ -63,8 +63,14 @@ dialog img { display: block; width: 100%; height: auto; margin-bottom: var(--s-3
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { background: rgb(0 0 0 / .6); overflow: hidden; overscroll-behavior: contain; }
 
-.banner { margin: 0 0 var(--s-3); padding: var(--s-2) var(--s-3); color: var(--c-muted); font-size: var(--fs-xs); border: 1px solid var(--c-line); border-radius: var(--r-sm); }
-.banner.stale { background: var(--c-surface); color: var(--c-lost); border-left: 4px solid var(--c-lost); font-size: var(--fs-sm); font-weight: 600; }
+/* Both messages share one cell, so the box keeps the taller height and nothing below it moves when it turns stale. */
+.banner { display: grid; margin: 0 0 var(--s-3); padding: var(--s-2) var(--s-3); border: 1px solid var(--c-line); border-left-width: 4px; border-radius: var(--r-sm); }
+.banner > * { grid-area: 1 / 1; }
+.when-live { color: var(--c-muted); font-size: var(--fs-xs); }
+.when-stale { color: var(--c-lost); font-size: var(--fs-sm); font-weight: 600; }
+.banner .when-stale, .banner.stale .when-live { visibility: hidden; }
+.banner.stale { background: var(--c-surface); border-left-color: var(--c-lost); }
+.banner.stale .when-stale { visibility: visible; }
 
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); margin-bottom: var(--s-3); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-4); }
@@ -78,6 +84,10 @@ dialog::backdrop { background: rgb(0 0 0 / .6); overflow: hidden; overscroll-beh
 .pick { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
 .pick :is(h2, p, ul) { margin: 0; }
 .spread { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-1) var(--s-3); }
+/* A value paired with its label never drops to its own line; the label wraps instead. */
+.spread.keep { flex-wrap: nowrap; }
+.keep > :first-child { min-width: 0; }
+.keep > :last-child { flex-shrink: 0; }
 .muted { color: var(--c-muted); font-size: var(--fs-sm); }
 .meta-line { color: var(--c-muted); font-size: var(--fs-xs); }
 .conf { padding: 2px var(--s-2); color: var(--c-accent); border: 1px solid currentColor; border-radius: var(--r-sm); font-size: var(--fs-xs); }
@@ -114,7 +124,11 @@ dialog::backdrop { background: rgb(0 0 0 / .6); overflow: hidden; overscroll-beh
 .line-layer { position: absolute; inset: 0; border-bottom: 2px dashed var(--c-text); pointer-events: none; }
 .axis { margin-top: var(--s-1); color: var(--c-muted); font-size: var(--fs-xs); text-align: center; }
 
+/* Keeps the footer below the fold while the slip is read from storage, so filling it shifts nothing. */
+builder-app { display: block; min-height: 100svh; }
 .slip-empty { text-align: center; }
+[data-slip] .chips { margin-bottom: 0; }
+.btn.clear { justify-self: start; padding-inline: 0; border: 0; text-decoration: underline; }
 a.btn { text-decoration: none; }
 .pick .remove { justify-self: start; }
 .results dl { display: grid; gap: var(--s-2); margin: 0; }

@@ -139,5 +139,6 @@ test('a tab left open turns stale by itself, and the change is announced', async
   await page.clock.setSystemTime(new Date('2026-12-13T18:00:00Z'));
   await page.clock.runFor(60_000); // no reload, no visibilitychange
   await expect(banner).toHaveClass(/stale/);
-  await expect(banner).toContainText('Outdated');
+  await expect(banner.locator('.when-stale')).toBeVisible();
+  await expect(banner.locator('.when-stale')).toContainText('Outdated');
 });

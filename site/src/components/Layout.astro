@@ -36,6 +36,9 @@ const active = admin ? undefined : section === 'builder' || section === 'guides'
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <!-- The page background of each theme (tokens.css), for the browser toolbar. -->
+    <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1626" media="(prefers-color-scheme: dark)" />
     {admin && <meta name="robots" content="noindex" />}
     <!-- Runs before paint: send the visitor to their stored language, and remember a new choice. -->
     <script is:inline define:vars={{ lang, alt: admin ? null : alt }}>

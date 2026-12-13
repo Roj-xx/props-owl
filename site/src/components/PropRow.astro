@@ -10,7 +10,7 @@ const { lang, prop } = Astro.props;
 ---
 <li data-sport={prop.sport}>
   <a class="prop-row num" href={getRelativeLocaleUrl(lang, `prop/${prop.id}`)}>
-    <span>{propTitle(lang, prop, prop.line, prop.side)} · <span class="muted">{t(lang, 'prop.hit', { n: hits(prop.last10, prop.line, prop.side), m: prop.last10.length })}</span></span>
+    <span>{propTitle(lang, prop, prop.line, prop.side)} · <span class="muted">{prop.last10.length ? t(lang, 'prop.hit', { n: hits(prop.last10, prop.line, prop.side), m: prop.last10.length }) : t(lang, 'prop.noGames')}</span></span>
     <strong>{percent(prop.p_side)}</strong>
   </a>
 </li>

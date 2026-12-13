@@ -184,3 +184,46 @@ test('a tiny chance is not shown as 0%', async ({ page }) => {
   await open(page, [leg('a', 100, 0.001), leg('b', 100, 0.5)]);
   await expect(shown(page, 'allwin')).toHaveText('<1%');
 });
+
+test('the filled slip does not shift a desktop page as it loads', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  // Stale, so the banner is exercised too.
+  await page.clock.setFixedTime(new Date('2026-12-14T03:00:00Z'));
+  await page.addInitScript(() => {
+    const w = window as unknown as { cls: number };
+    w.cls = 0;
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) w.cls += e.value;
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  // On localhost the script can beat the first paint; hold it back so the empty page is painted first.
+  await page.route('**/*.js', async (route) => {
+    await new Promise((done) => setTimeout(done, 500));
+    await route.continue();
+  });
+  await open(page);
+  await expect(page.locator('[data-legs] li')).toHaveCount(3);
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => (window as unknown as { cls: number }).cls)).toBe(0);
+});
+
+test('the results come before the legs, so a long slip does not bury them', async ({ page }) => {
+  await open(page);
+  const results = (await page.locator('.results').boundingBox())!;
+  const first = (await page.locator('[data-legs] li').first().boundingBox())!;
+  expect(results.y + results.height).toBeLessThanOrEqual(first.y);
+});
+
+test('clear slip asks first', async ({ page }) => {
+  await open(page);
+  const clear = page.getByRole('button', { name: 'Clear slip' });
+  page.once('dialog', (d) => d.dismiss());
+  await clear.click();
+  await expect(page.locator('[data-legs] li')).toHaveCount(3);
+  page.once('dialog', (d) => d.accept());
+  await clear.click();
+  await expect(page.locator('[data-empty-slip]')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+  await expect(page.locator('nav [data-slip-count]')).toBeHidden();
+  expect(await stored(page)).toEqual([]);
+});

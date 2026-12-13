@@ -12,16 +12,16 @@ export function formatPHT(iso: string, lang: Lang, style: 'datetime' | 'time' | 
   return text.replace(/ /g, ' ');
 }
 
-// A possible outcome never reads as impossible.
+// A possible outcome never reads as impossible, nor an uncertain one as certain.
 export function percent(p: number): string {
   const whole = Math.round(p * 100);
-  return whole === 0 && p > 0 ? '<1%' : `${whole}%`;
+  if (whole === 0 && p > 0) return '<1%';
+  return whole === 100 && p < 1 ? '>99%' : `${whole}%`;
 }
 
 export const peso = (n: number): string => pesos.format(n);
-const signed = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', signDisplay: 'always' });
-// -0 + 0 is 0, so a break-even total never reads "-₱0.00".
-export const signedPeso = (n: number): string => signed.format(n + 0);
+const signed = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', signDisplay: 'exceptZero' });
+export const signedPeso = (n: number): string => signed.format(n);
 
 export function parseDecimal(raw: string): number | null {
   const text = raw.trim().replace(',', '.');
