@@ -1,0 +1,105 @@
+{
+ "match_id": 9138528739,
+ "start_time": 1797099420,
+ "series_id": 1178562,
+ "series_type": 1,
+ "leagueid": 20635,
+ "radiant_win": false,
+ "radiant_score": 38,
+ "dire_score": 34,
+ "radiant_team": {
+  "team_id": 10331139,
+  "name": "DO KONCA",
+  "tag": "DK",
+  "logo_url": "https://cdn.steamusercontent.com/ugc/16741709553350469130/3C8E810A79DAA472BCB45CF6209AF01417EB9369/"
+ },
+ "dire_team": {
+  "team_id": 10182357,
+  "name": "1win",
+  "tag": "1win",
+  "logo_url": "https://cdn.steamusercontent.com/ugc/13917094375182496140/1C33171B550F6E3699BB7BECEF2A0F883E27E7B2/"
+ },
+ "duration": 3553,
+ "players": [
+  {
+   "name": "Kiritych~",
+   "isRadiant": true,
+   "kills": 13,
+   "deaths": 5,
+   "assists": 10,
+   "player_slot": 0
+  },
+  {
+   "name": "kiyotaka",
+   "isRadiant": true,
+   "kills": 10,
+   "deaths": 6,
+   "assists": 15,
+   "player_slot": 1
+  },
+  {
+   "name": "MieRo",
+   "isRadiant": true,
+   "kills": 5,
+   "deaths": 7,
+   "assists": 17,
+   "player_slot": 2
+  },
+  {
+   "name": "Save-",
+   "isRadiant": true,
+   "kills": 4,
+   "deaths": 5,
+   "assists": 23,
+   "player_slot": 3
+  },
+  {
+   "name": "Kataomi`",
+   "isRadiant": true,
+   "kills": 5,
+   "deaths": 11,
+   "assists": 18,
+   "player_slot": 4
+  },
+  {
+   "name": "33",
+   "isRadiant": false,
+   "kills": 7,
+   "deaths": 8,
+   "assists": 17,
+   "player_slot": 128
+  },
+  {
+   "name": "Ari",
+   "isRadiant": false,
+   "kills": 2,
+   "deaths": 8,
+   "assists": 24,
+   "player_slot": 129
+  },
+  {
+   "name": "Whitemon",
+   "isRadiant": false,
+   "kills": 9,
+   "deaths": 7,
+   "assists": 19,
+   "player_slot": 130
+  },
+  {
+   "name": "bzm",
+   "isRadiant": false,
+   "kills": 6,
+   "deaths": 8,
+   "assists": 17,
+   "player_slot": 131
+  },
+  {
+   "name": "Pure",
+   "isRadiant": false,
+   "kills": 9,
+   "deaths": 7,
+   "assists": 11,
+   "player_slot": 132
+  }
+ ]
+}

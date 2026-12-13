@@ -1,0 +1,230 @@
+"""Call each data source once, save a trimmed raw response as a fixture, print a summary.
+
+Usage: uv run --project pipeline python pipeline/scripts/probe_sources.py [--only opendota,nba_stats]
+Sources whose key is missing are skipped. Key values are never printed or saved.
+"""
+
+import argparse
+import json
+import os
+import re
+import time
+from datetime import date, timedelta
+from pathlib import Path
+
+import httpx
+
+ROOT = Path(__file__).resolve().parents[2]
+FIXTURES = ROOT / "pipeline" / "tests" / "fixtures"
+MAX_ITEMS = 50
+# a generic client: no names or emails in any request
+BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+NBA_HEADERS = {
+    "User-Agent": BROWSER,
+    "Accept": "application/json, text/plain, */*",
+    "Referer": "https://www.nba.com/",
+    "Origin": "https://www.nba.com",
+    "x-nba-stats-origin": "stats",
+    "x-nba-stats-token": "true",
+}
+
+
+def load_env(path: Path = ROOT / ".env") -> None:
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        name, sep, value = line.strip().partition("=")
+        value = value.strip().strip("\"'")
+        if sep and value and not name.startswith("#"):
+            os.environ.setdefault(name.strip(), value)
+
+
+def scrub(text: str) -> str:
+    text = re.sub(r"(?i)(apikey|api_key|token)=[^&\s\"']+", r"\1=***", text)
+    for name, value in os.environ.items():
+        if value and name.endswith(("_KEY", "_TOKEN")):
+            text = text.replace(value, "***")
+    return text
+
+
+def trim(data):
+    if isinstance(data, list):
+        return [trim(x) for x in data[:MAX_ITEMS]]
+    if isinstance(data, dict):
+        return {k: trim(v) for k, v in data.items()}
+    return data
+
+
+class Probe:
+    def __init__(self):
+        self.client = httpx.Client(timeout=30, headers={"User-Agent": "propsowl"})
+        self.rows = []
+
+    def get(self, source, name, url, shape=lambda d: d, **kwargs):
+        """One call. Returns the untrimmed body, or None if it failed."""
+        time.sleep(1.5)  # well inside every free tier's per-minute limit
+        try:
+            r = self.client.get(url, **kwargs)
+        except httpx.HTTPError as e:
+            self.rows.append((source, name, type(e).__name__, "-", ""))
+            return None
+        limits = " ".join(
+            f"{k}={v}" for k, v in r.headers.items() if re.search("rate|limit|remaining|requests", k, re.I)
+        )
+        try:
+            body = r.json()
+        except ValueError:
+            body = None
+        if body is None or not r.is_success:
+            self.rows.append((source, name, r.status_code, "-", limits))
+            print(f"{source}/{name}: {scrub(r.text[:300])}")
+            return None
+        rows = body if isinstance(body, list) else next((v for v in body.values() if isinstance(v, list)), [])
+        self.rows.append((source, name, r.status_code, len(rows), limits))
+        path = FIXTURES / source / f"{name}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(trim(shape(body)), ensure_ascii=False, indent=1)
+        path.write_text(scrub(text) + "\n", encoding="utf-8")
+        return body
+
+
+def odds_api(p, key):
+    base = "https://api.the-odds-api.com/v4/sports"
+    p.get("odds_api", "sports", base, params={"apiKey": key})
+    p.get("odds_api", "events_nba", f"{base}/basketball_nba/events", params={"apiKey": key})
+    for sport, name in (("basketball_nba", "odds_nba"), ("soccer_epl", "odds_epl")):
+        params = {"apiKey": key, "regions": "eu", "markets": "h2h,totals", "oddsFormat": "decimal"}
+        p.get("odds_api", name, f"{base}/{sport}/odds", params=params)
+
+
+def balldontlie(p, key):
+    since = (date.today() - timedelta(days=7)).isoformat()
+    for name in ("games", "stats"):
+        p.get(
+            "nba_stats", f"balldontlie_{name}", f"https://api.balldontlie.io/v1/{name}",
+            params={"start_date": since, "per_page": MAX_ITEMS}, headers={"Authorization": key},
+        )
+
+
+def api_football(p, key):
+    base, headers = "https://v3.football.api-sports.io", {"x-apisports-key": key}
+    season = date.today().year - (date.today().month < 7)
+    fixtures = p.get(
+        "football_stats", "fixtures", f"{base}/fixtures", headers=headers,
+        params={"league": 39, "season": season, "from": (date.today() - timedelta(days=7)).isoformat(),
+                "to": date.today().isoformat()},
+    )
+    done = [f for f in (fixtures or {}).get("response", []) if f["fixture"]["status"]["short"] == "FT"]
+    if done:
+        p.get("football_stats", "players", f"{base}/fixtures/players", headers=headers,
+              params={"fixture": done[0]["fixture"]["id"]})
+
+
+def oddspapi(p, key):
+    base = "https://api.oddspapi.io/v4"
+    window = {"from": date.today().isoformat(), "to": (date.today() + timedelta(days=7)).isoformat()}
+    fixtures = p.get("oddspapi", "fixtures_dota", f"{base}/fixtures",
+                     params={"apiKey": key, "sportId": 16, "hasOdds": "true", **window})
+    if fixtures:
+        first = fixtures[0]["fixtureId"]
+        p.get("oddspapi", "odds_dota", f"{base}/odds", params={"apiKey": key, "fixtureId": first})
+
+
+def pandascore(p, token):
+    for name in ("upcoming", "past"):
+        p.get("pandascore", f"mlbb_{name}", f"https://api.pandascore.co/mlbb/matches/{name}",
+              params={"per_page": MAX_ITEMS}, headers={"Authorization": f"Bearer {token}"})
+
+
+# Fields the client does not read; the raw match is several MB with them.
+MATCH_KEYS = ("match_id", "start_time", "series_id", "series_type", "leagueid", "radiant_win",
+              "radiant_score", "dire_score", "radiant_team", "dire_team", "duration")
+PLAYER_KEYS = ("name", "isRadiant", "kills", "deaths", "assists", "player_slot")
+
+
+def slim_match(match):
+    slim = {k: match.get(k) for k in MATCH_KEYS}
+    slim["players"] = [{k: pl.get(k) for k in PLAYER_KEYS} for pl in match["players"]]
+    return slim
+
+
+def opendota(p, _key):
+    base = "https://api.opendota.com/api"
+    matches = p.get("opendota", "pro_matches", f"{base}/proMatches")
+    if not matches:
+        return
+    seen = {m["leagueid"] for m in matches[:MAX_ITEMS]}
+    p.get("opendota", "leagues", f"{base}/leagues",
+          shape=lambda rows: [x for x in rows if x["leagueid"] in seen])
+    # map 1 of the newest series from a tournament the client keeps
+    newest = next((m for m in matches if "DreamLeague" in m["league_name"]), matches[0])
+    first = min(m["match_id"] for m in matches if m["series_id"] == newest["series_id"])
+    p.get("opendota", "match", f"{base}/matches/{first}", shape=slim_match)
+
+
+def game_log(body, keep_games):
+    table = body["resultSets"][0]
+    at = table["headers"].index("GAME_ID")
+    rows = [r for r in table["rowSet"] if r[at] in keep_games]
+    return {"resultSets": [{**table, "rowSet": rows}]}
+
+
+def nba_stats(p, _key):
+    season_start = date.today().year - (date.today().month < 9)
+    params = {
+        "Counter": 0, "Direction": "DESC", "LeagueID": "00", "Sorter": "DATE",
+        "Season": f"{season_start}-{(season_start + 1) % 100:02}", "SeasonType": "Regular Season",
+        "DateFrom": (date.today() - timedelta(days=7)).strftime("%m/%d/%Y"),
+        "DateTo": date.today().strftime("%m/%d/%Y"),
+    }
+    url = "https://stats.nba.com/stats/leaguegamelog"
+    keep = []
+
+    def two_games(body):
+        table = body["resultSets"][0]
+        at = table["headers"].index("GAME_ID")
+        keep.extend(list(dict.fromkeys(r[at] for r in table["rowSet"]))[:2])
+        return game_log(body, keep)
+
+    team = p.get("nba_stats", "teams", url, shape=two_games, headers=NBA_HEADERS,
+                 params={**params, "PlayerOrTeam": "T"})
+    if team:
+        p.get("nba_stats", "players", url, shape=lambda b: game_log(b, keep), headers=NBA_HEADERS,
+              params={**params, "PlayerOrTeam": "P"})
+
+
+SOURCES = {
+    "odds_api": (odds_api, "ODDS_API_KEY"),
+    "balldontlie": (balldontlie, "BALLDONTLIE_KEY"),
+    "api_football": (api_football, "API_FOOTBALL_KEY"),
+    "oddspapi": (oddspapi, "ODDSPAPI_KEY"),
+    "pandascore": (pandascore, "PANDASCORE_TOKEN"),
+    "opendota": (opendota, None),
+    "nba_stats": (nba_stats, None),
+}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", default=",".join(SOURCES), help="comma-separated source names")
+    only = parser.parse_args().only.split(",")
+    if unknown := set(only) - SOURCES.keys():
+        parser.error(f"unknown source: {', '.join(sorted(unknown))}")
+    load_env()
+    probe = Probe()
+    for name in only:
+        call, env = SOURCES[name]
+        key = os.environ.get(env) if env else None
+        if env and not key:
+            print(f"{name}: no key ({env}), skipped")
+            continue
+        try:
+            call(probe, key)
+        except Exception as e:  # one source's surprising body must not stop the others
+            print(f"{name}: probe failed: {type(e).__name__}: {scrub(str(e))[:200]}")
+    for source, name, status, items, limits in probe.rows:
+        print(f"{source:15} {name:18} {status!s:16} {items!s:6} {limits}")
+
+
+if __name__ == "__main__":
+    main()
