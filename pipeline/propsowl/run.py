@@ -46,6 +46,7 @@ class SportState(BaseModel):
     paid_at: datetime | None = None  # last paid odds call, failed or not; dates the credit balance
     blind_calls: int = 0  # paid calls this month that never told us the balance
     resume_from: date | None = None  # a capped fetch stopped here: the next one starts here
+    odds_tried_at: datetime | None = None  # Dota: last OddsPapi fetch, to space them out
 
 
 class Credits(BaseModel):
@@ -128,7 +129,7 @@ def _fetch_stats(client, sport: Sport, state: SportState, now: datetime, backfil
     since = _since(sport, state, now, backfill)
     games: list[PlayerGame] = []
     if sport == "nba":
-        results, games = nba_stats.fetch_recent(client, since)
+        results, games = nba_stats.fetch_recent(client, _key("BALLDONTLIE_KEY"), since)
     elif sport == "football":
         results, games, resume_from = football_stats.fetch_recent(
             client, _key("API_FOOTBALL_KEY"), since,
@@ -260,7 +261,11 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
 
     for sport in planned:
         state = states[sport]
-        if sport in plan.odds and sport in ODDS_SPORT_KEYS:
+        if sport in plan.stats:
+            attempt(sport, "stats", lambda: _fetch_stats(client, sport, state, now, backfill))
+        # without a single result nothing can be modelled or graded: do not pay for its odds
+        unusable = sport in failed and state.fetched_at is None
+        if sport in plan.odds and sport in ODDS_SPORT_KEYS and not unusable:
             def odds():
                 status = _fetch_odds(client, sport, state, credits, now)
                 if status:
@@ -274,10 +279,11 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
                     charged = {"odds_credits_remaining": credits.remaining}
                     _write(data / "meta.json", meta.model_copy(update=charged))
         # Dota's schedule and odds have no slot of their own, so they come with either task
-        if sport == "dota2" and attempt(sport, "odds", lambda: _fetch_dota_odds(client, state)):
-            odds_fetched.add(sport)
-        if sport in plan.stats:
-            attempt(sport, "stats", lambda: _fetch_stats(client, sport, state, now, backfill))
+        gap = timedelta(hours=config.ODDSPAPI_MIN_HOURS)
+        if sport == "dota2" and (state.odds_tried_at is None or now - state.odds_tried_at >= gap):
+            state.odds_tried_at = now
+            if attempt(sport, "odds", lambda: _fetch_dota_odds(client, state)):
+                odds_fetched.add(sport)
         _apply_elo(ratings, sport, state.results)  # before pruning, so a backfill counts in full
         _prune(state, now)
         _warn_unknown_teams(sport, state, ratings, now)

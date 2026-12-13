@@ -1,0 +1,2052 @@
+[
+ {
+  "id": 1859773,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-12-12T13:45:22Z",
+  "scheduled_at": "2026-12-12T13:40:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139725,
+     "name": "Team Falcons Academy"
+    }
+   },
+   {
+    "opponent": {
+     "id": 135144,
+     "name": "Falcon Esports"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139725,
+    "score": 0
+   },
+   {
+    "team_id": 135144,
+    "score": 2
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859774,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-12-12T11:10:34Z",
+  "scheduled_at": "2026-12-12T11:00:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139723,
+     "name": "Saigon Phantom"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139272,
+     "name": " Vigor Apex"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139723,
+    "score": 0
+   },
+   {
+    "team_id": 139272,
+    "score": 2
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859772,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-12-12T08:46:54Z",
+  "scheduled_at": "2026-12-12T08:40:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139272,
+     "name": " Vigor Apex"
+    }
+   },
+   {
+    "opponent": {
+     "id": 135144,
+     "name": "Falcon Esports"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139272,
+    "score": 1
+   },
+   {
+    "team_id": 135144,
+    "score": 2
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859771,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-12-12T06:19:48Z",
+  "scheduled_at": "2026-12-12T06:20:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139725,
+     "name": "Team Falcons Academy"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139723,
+     "name": "Saigon Phantom"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139725,
+    "score": 2
+   },
+   {
+    "team_id": 139723,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859770,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-12-11T13:46:33Z",
+  "scheduled_at": "2026-12-11T13:45:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 135144,
+     "name": "Falcon Esports"
+    }
+   },
+   {
+    "opponent": {
+     "id": 138595,
+     "name": "Tenacity"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 135144,
+    "score": 2
+   },
+   {
+    "team_id": 138595,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859769,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-12-11T11:13:43Z",
+  "scheduled_at": "2026-12-11T11:10:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 135118,
+     "name": "Evil"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139272,
+     "name": " Vigor Apex"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 135118,
+    "score": 1
+   },
+   {
+    "team_id": 139272,
+    "score": 2
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859768,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-12-11T08:48:27Z",
+  "scheduled_at": "2026-12-11T08:45:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139723,
+     "name": "Saigon Phantom"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139724,
+     "name": "3V Esports"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139723,
+    "score": 2
+   },
+   {
+    "team_id": 139724,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859767,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-12-11T06:18:28Z",
+  "scheduled_at": "2026-12-11T06:20:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139725,
+     "name": "Team Falcons Academy"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139722,
+     "name": "189 Esports"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139725,
+    "score": 2
+   },
+   {
+    "team_id": 139722,
+    "score": 1
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859766,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-12-10T13:42:49Z",
+  "scheduled_at": "2026-12-10T13:45:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139726,
+     "name": "Bigetron Academy"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139727,
+     "name": "SRG Academy"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139726,
+    "score": 2
+   },
+   {
+    "team_id": 139727,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859765,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-12-10T11:59:22Z",
+  "scheduled_at": "2026-12-10T11:55:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139725,
+     "name": "Team Falcons Academy"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139727,
+     "name": "SRG Academy"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139725,
+    "score": 2
+   },
+   {
+    "team_id": 139727,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859764,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-12-10T09:33:20Z",
+  "scheduled_at": "2026-12-10T09:30:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139725,
+     "name": "Team Falcons Academy"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139726,
+     "name": "Bigetron Academy"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139725,
+    "score": 2
+   },
+   {
+    "team_id": 139726,
+    "score": 1
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859779,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 1,
+  "begin_at": "2026-12-10T08:20:54Z",
+  "scheduled_at": "2026-12-10T08:20:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139724,
+     "name": "3V Esports"
+    }
+   },
+   {
+    "opponent": {
+     "id": 138601,
+     "name": "Bacon Time"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139724,
+    "score": 1
+   },
+   {
+    "team_id": 138601,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859778,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 1,
+  "begin_at": "2026-12-10T07:19:27Z",
+  "scheduled_at": "2026-12-10T07:10:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139721,
+     "name": "ESB Titans"
+    }
+   },
+   {
+    "opponent": {
+     "id": 138601,
+     "name": "Bacon Time"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139721,
+    "score": 1
+   },
+   {
+    "team_id": 138601,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": false,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859777,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 1,
+  "begin_at": "2026-12-10T06:17:52Z",
+  "scheduled_at": "2026-12-10T06:10:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139721,
+     "name": "ESB Titans"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139724,
+     "name": "3V Esports"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139721,
+    "score": 0
+   },
+   {
+    "team_id": 139724,
+    "score": 1
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": false,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859759,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 1,
+  "begin_at": "2026-12-09T14:29:03Z",
+  "scheduled_at": "2026-12-09T14:30:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 138601,
+     "name": "Bacon Time"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139272,
+     "name": " Vigor Apex"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 138601,
+    "score": 0
+   },
+   {
+    "team_id": 139272,
+    "score": 1
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859756,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 1,
+  "begin_at": "2026-12-09T13:28:29Z",
+  "scheduled_at": "2026-12-09T13:20:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 135118,
+     "name": "Evil"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139724,
+     "name": "3V Esports"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 135118,
+    "score": 1
+   },
+   {
+    "team_id": 139724,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859749,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 1,
+  "begin_at": "2026-12-09T12:29:32Z",
+  "scheduled_at": "2026-12-09T12:30:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139722,
+     "name": "189 Esports"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139723,
+     "name": "Saigon Phantom"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139722,
+    "score": 0
+   },
+   {
+    "team_id": 139723,
+    "score": 1
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859758,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 1,
+  "begin_at": "2026-12-09T11:36:08Z",
+  "scheduled_at": "2026-12-09T11:30:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 135144,
+     "name": "Falcon Esports"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139272,
+     "name": " Vigor Apex"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 135144,
+    "score": 1
+   },
+   {
+    "team_id": 139272,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859755,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 1,
+  "begin_at": "2026-12-09T10:27:08Z",
+  "scheduled_at": "2026-12-09T10:25:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 138595,
+     "name": "Tenacity"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139724,
+     "name": "3V Esports"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 138595,
+    "score": 1
+   },
+   {
+    "team_id": 139724,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859748,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 1,
+  "begin_at": "2026-12-09T09:31:32Z",
+  "scheduled_at": "2026-12-09T09:30:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139721,
+     "name": "ESB Titans"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139723,
+     "name": "Saigon Phantom"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139721,
+    "score": 0
+   },
+   {
+    "team_id": 139723,
+    "score": 1
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859757,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 1,
+  "begin_at": "2026-12-09T08:32:58Z",
+  "scheduled_at": "2026-12-09T08:25:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 135144,
+     "name": "Falcon Esports"
+    }
+   },
+   {
+    "opponent": {
+     "id": 138601,
+     "name": "Bacon Time"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 135144,
+    "score": 1
+   },
+   {
+    "team_id": 138601,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859754,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 1,
+  "begin_at": "2026-12-09T07:33:03Z",
+  "scheduled_at": "2026-12-09T07:30:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 138595,
+     "name": "Tenacity"
+    }
+   },
+   {
+    "opponent": {
+     "id": 135118,
+     "name": "Evil"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 138595,
+    "score": 0
+   },
+   {
+    "team_id": 135118,
+    "score": 1
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859747,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 1,
+  "begin_at": "2026-12-09T06:11:30Z",
+  "scheduled_at": "2026-12-09T06:10:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139721,
+     "name": "ESB Titans"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139722,
+     "name": "189 Esports"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139721,
+    "score": 0
+   },
+   {
+    "team_id": 139722,
+    "score": 1
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": false,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1809214,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 7,
+  "begin_at": "2026-11-15T16:42:15Z",
+  "scheduled_at": "2026-11-15T16:45:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 138521,
+     "name": "Team Yandex"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139223,
+     "name": "Aurevia Team"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 138521,
+    "score": 4
+   },
+   {
+    "team_id": 139223,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1809215,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-11-15T14:58:41Z",
+  "scheduled_at": "2026-11-15T15:00:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 138876,
+     "name": "FUT Esports"
+    }
+   },
+   {
+    "opponent": {
+     "id": 135707,
+     "name": "Rakuzan"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 138876,
+    "score": 3
+   },
+   {
+    "team_id": 135707,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1809213,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-11-15T12:54:32Z",
+  "scheduled_at": "2026-11-15T13:00:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139223,
+     "name": "Aurevia Team"
+    }
+   },
+   {
+    "opponent": {
+     "id": 135707,
+     "name": "Rakuzan"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139223,
+    "score": 3
+   },
+   {
+    "team_id": 135707,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1809212,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-11-15T10:15:59Z",
+  "scheduled_at": "2026-11-15T10:15:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 138521,
+     "name": "Team Yandex"
+    }
+   },
+   {
+    "opponent": {
+     "id": 138876,
+     "name": "FUT Esports"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 138521,
+    "score": 3
+   },
+   {
+    "team_id": 138876,
+    "score": 2
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1793311,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 7,
+  "begin_at": "2026-11-15T07:15:43Z",
+  "scheduled_at": "2026-11-15T07:10:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139272,
+     "name": " Vigor Apex"
+    }
+   },
+   {
+    "opponent": {
+     "id": 135444,
+     "name": "Team Flash KH"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139272,
+    "score": 4
+   },
+   {
+    "team_id": 135444,
+    "score": 2
+   }
+  ],
+  "league": {
+   "name": "MPL Cambodia"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1809211,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-11-14T15:26:08Z",
+  "scheduled_at": "2026-11-14T15:30:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139494,
+     "name": "Nice Try"
+    }
+   },
+   {
+    "opponent": {
+     "id": 135707,
+     "name": "Rakuzan"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139494,
+    "score": 1
+   },
+   {
+    "team_id": 135707,
+    "score": 3
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1809210,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-11-14T13:43:39Z",
+  "scheduled_at": "2026-11-14T13:45:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 136538,
+     "name": "Cyber Hero"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139223,
+     "name": "Aurevia Team"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 136538,
+    "score": 0
+   },
+   {
+    "team_id": 139223,
+    "score": 3
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1809209,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-11-14T11:57:09Z",
+  "scheduled_at": "2026-11-14T12:00:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 138876,
+     "name": "FUT Esports"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139497,
+     "name": "Chempiki"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 138876,
+    "score": 3
+   },
+   {
+    "team_id": 139497,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1793310,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-11-14T10:16:07Z",
+  "scheduled_at": "2026-11-14T10:10:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139273,
+     "name": "TNR Esports"
+    }
+   },
+   {
+    "opponent": {
+     "id": 135444,
+     "name": "Team Flash KH"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139273,
+    "score": 0
+   },
+   {
+    "team_id": 135444,
+    "score": 3
+   }
+  ],
+  "league": {
+   "name": "MPL Cambodia"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1809208,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-11-14T10:08:51Z",
+  "scheduled_at": "2026-11-14T10:00:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 138521,
+     "name": "Team Yandex"
+    }
+   },
+   {
+    "opponent": {
+     "id": 138661,
+     "name": "Omnix"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 138521,
+    "score": 3
+   },
+   {
+    "team_id": 138661,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1793309,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-11-14T06:12:20Z",
+  "scheduled_at": "2026-11-14T06:10:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139272,
+     "name": " Vigor Apex"
+    }
+   },
+   {
+    "opponent": {
+     "id": 135444,
+     "name": "Team Flash KH"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139272,
+    "score": 3
+   },
+   {
+    "team_id": 135444,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "MPL Cambodia"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1808083,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-11-13T15:15:25Z",
+  "scheduled_at": "2026-11-13T15:15:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 138661,
+     "name": "Omnix"
+    }
+   },
+   {
+    "opponent": {
+     "id": 138632,
+     "name": "HARD GRIND"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 138661,
+    "score": 1
+   },
+   {
+    "team_id": 138632,
+    "score": 2
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1808082,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-11-13T13:52:36Z",
+  "scheduled_at": "2026-11-13T14:00:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 138633,
+     "name": "The Soulless Team"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139023,
+     "name": "Bushido Wildcats"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 138633,
+    "score": 0
+   },
+   {
+    "team_id": 139023,
+    "score": 2
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1808081,
+  "status": "canceled",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": null,
+  "scheduled_at": "2026-11-13T13:30:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139223,
+     "name": "Aurevia Team"
+    }
+   },
+   {
+    "opponent": {
+     "id": 135706,
+     "name": "Dark Phoenix"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139223,
+    "score": 0
+   },
+   {
+    "team_id": 135706,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": true,
+  "draw": false,
+  "rescheduled": false,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1793308,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-11-13T12:19:51Z",
+  "scheduled_at": "2026-11-13T12:20:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139273,
+     "name": "TNR Esports"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139275,
+     "name": "Team RVZ"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139273,
+    "score": 3
+   },
+   {
+    "team_id": 139275,
+    "score": 1
+   }
+  ],
+  "league": {
+   "name": "MPL Cambodia"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1808080,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-11-13T12:11:11Z",
+  "scheduled_at": "2026-11-13T12:10:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 135707,
+     "name": "Rakuzan"
+    }
+   },
+   {
+    "opponent": {
+     "id": 138520,
+     "name": "Aura Farmers"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 135707,
+    "score": 2
+   },
+   {
+    "team_id": 138520,
+    "score": 1
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1793307,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-11-13T08:38:11Z",
+  "scheduled_at": "2026-11-13T08:30:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139275,
+     "name": "Team RVZ"
+    }
+   },
+   {
+    "opponent": {
+     "id": 135444,
+     "name": "Team Flash KH"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139275,
+    "score": 1
+   },
+   {
+    "team_id": 135444,
+    "score": 3
+   }
+  ],
+  "league": {
+   "name": "MPL Cambodia"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1793306,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-11-13T05:06:31Z",
+  "scheduled_at": "2026-11-13T05:00:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139272,
+     "name": " Vigor Apex"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139273,
+     "name": "TNR Esports"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139272,
+    "score": 3
+   },
+   {
+    "team_id": 139273,
+    "score": 0
+   }
+  ],
+  "league": {
+   "name": "MPL Cambodia"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1808079,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-11-12T15:31:05Z",
+  "scheduled_at": "2026-11-12T15:30:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139498,
+     "name": "Never maind"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139494,
+     "name": "Nice Try"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139498,
+    "score": 1
+   },
+   {
+    "team_id": 139494,
+    "score": 2
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1808078,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-11-12T14:20:27Z",
+  "scheduled_at": "2026-11-12T14:20:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139497,
+     "name": "Chempiki"
+    }
+   },
+   {
+    "opponent": {
+     "id": 136538,
+     "name": "Cyber Hero"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139497,
+    "score": 0
+   },
+   {
+    "team_id": 136538,
+    "score": 2
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1808077,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-11-12T13:16:14Z",
+  "scheduled_at": "2026-11-12T13:15:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139496,
+     "name": "Team Oblivion"
+    }
+   },
+   {
+    "opponent": {
+     "id": 138876,
+     "name": "FUT Esports"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139496,
+    "score": 0
+   },
+   {
+    "team_id": 138876,
+    "score": 2
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1808076,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-11-12T12:06:27Z",
+  "scheduled_at": "2026-11-12T12:00:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 137627,
+     "name": "The World"
+    }
+   },
+   {
+    "opponent": {
+     "id": 138521,
+     "name": "Team Yandex"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 137627,
+    "score": 0
+   },
+   {
+    "team_id": 138521,
+    "score": 2
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": false,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1793305,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-11-12T10:11:38Z",
+  "scheduled_at": "2026-11-12T10:10:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 135444,
+     "name": "Team Flash KH"
+    }
+   },
+   {
+    "opponent": {
+     "id": 136668,
+     "name": "Valhalla"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 135444,
+    "score": 3
+   },
+   {
+    "team_id": 136668,
+    "score": 2
+   }
+  ],
+  "league": {
+   "name": "MPL Cambodia"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1793304,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-11-12T06:11:10Z",
+  "scheduled_at": "2026-11-12T06:10:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 135447,
+     "name": "PRO Esports"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139273,
+     "name": "TNR Esports"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 135447,
+    "score": 2
+   },
+   {
+    "team_id": 139273,
+    "score": 3
+   }
+  ],
+  "league": {
+   "name": "MPL Cambodia"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1802899,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-11-11T17:41:48Z",
+  "scheduled_at": "2026-11-11T17:40:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139498,
+     "name": "Never maind"
+    }
+   },
+   {
+    "opponent": {
+     "id": 138632,
+     "name": "HARD GRIND"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139498,
+    "score": 0
+   },
+   {
+    "team_id": 138632,
+    "score": 2
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1802900,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-11-11T15:42:11Z",
+  "scheduled_at": "2026-11-11T15:40:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139497,
+     "name": "Chempiki"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139023,
+     "name": "Bushido Wildcats"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139497,
+    "score": 2
+   },
+   {
+    "team_id": 139023,
+    "score": 1
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": true,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1802901,
+  "status": "finished",
+  "match_type": "best_of",
+  "number_of_games": 3,
+  "begin_at": "2026-11-11T13:34:29Z",
+  "scheduled_at": "2026-11-11T13:30:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139496,
+     "name": "Team Oblivion"
+    }
+   },
+   {
+    "opponent": {
+     "id": 135706,
+     "name": "Dark Phoenix"
+    }
+   }
+  ],
+  "results": [
+   {
+    "team_id": 139496,
+    "score": 2
+   },
+   {
+    "team_id": 135706,
+    "score": 1
+   }
+  ],
+  "league": {
+   "name": "BetBoom Rise of Legends"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": false,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ }
+]

@@ -1,0 +1,9 @@
+{
+ "subscriptions": [
+  {
+   "plan": "free",
+   "request_limit": 250,
+   "request_count": 0
+  }
+ ]
+}

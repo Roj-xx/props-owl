@@ -4,7 +4,7 @@ Do them in order. At any step you can ask me to walk you through it.
 Never paste a key or password into the chat.
 
 **Where things stand:** the site, bet builder, guides, track record, admin page and refresh job are built.
-It shows **no real picks yet**: the sports data connections need your free keys.
+The data connections work with your keys: NBA, Dota 2 and MLBB give picks. **Football does not** (see 5).
 
 ## 1. Get the free API keys (about 20 minutes)
 
@@ -15,8 +15,8 @@ It shows **no real picks yet**: the sports data connections need your free keys.
 | Sign up at | Line in `.env` | What it unlocks |
 |---|---|---|
 | the-odds-api.com | `ODDS_API_KEY` | NBA and football odds |
-| dashboard.api-football.com/register | `API_FOOTBALL_KEY` | football results and player stats |
-| app.balldontlie.io | `BALLDONTLIE_KEY` | NBA results and player stats (NBA's own site did not answer from this PC) |
+| dashboard.api-football.com/register | `API_FOOTBALL_KEY` | football results (free plan: old seasons only) |
+| app.balldontlie.io | `BALLDONTLIE_KEY` | NBA results (free plan: no player stats, so no NBA props) |
 | app.pandascore.co/signup | `PANDASCORE_TOKEN` | MLBB matches and results |
 | oddspapi.io | `ODDSPAPI_KEY` | Dota 2 upcoming matches and odds |
 
@@ -54,3 +54,4 @@ The first real data run comes right after, once parts 1 and 2 are done.
 | The admin page shows "Visits", because Cloudflare does not count unique people. | Stays. |
 | The colour theme follows the phone's setting, with no switch. | Stays. |
 | Design direction in `site\DESIGN.md`. | Stays. |
+| Football: the free API-Football plan has no current season. Pay for it, or have me try another free results source? | No football picks or props. |

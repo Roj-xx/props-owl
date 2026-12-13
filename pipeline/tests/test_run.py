@@ -1,7 +1,12 @@
 import json
+import re
 from datetime import date, datetime, timedelta, timezone
 
+from pathlib import Path
+
+import httpx
 import pytest
+import respx
 
 from propsowl import config, run
 from propsowl.schema import EloFile, Meta, PendingFile, PicksFile, PropsFile, RecordFile
@@ -22,7 +27,7 @@ STATS = {
     "football": {"anytime_goal": 1},
     "dota2": {"kills": 7},
 }
-KEYS = ("ODDS_API_KEY", "API_FOOTBALL_KEY", "PANDASCORE_TOKEN", "ODDSPAPI_KEY")
+KEYS = ("ODDS_API_KEY", "API_FOOTBALL_KEY", "PANDASCORE_TOKEN", "ODDSPAPI_KEY", "BALLDONTLIE_KEY")
 
 
 def event(sport, at=SOON, n=1):
@@ -74,7 +79,7 @@ class Fakes:
             outcomes |= {"draw": 3.4}
         return [MarketQuote(f"{sport}-1", "h2h", outcomes, None, NOW)], self.remaining
 
-    def nba(self, client, since):
+    def nba(self, client, key, since):
         self.calls.append(("nba", since))
         return history("nba")
 
@@ -140,9 +145,82 @@ def test_full_football_slot_writes_valid_files(tmp_path, fakes):
     assert not list(tmp_path.rglob("*.tmp"))
 
 
-@pytest.mark.skip(reason="pending recorded fixtures for the keyed sources (Task 1 keyed probes)")
-def test_full_football_slot_from_recorded_fixtures():
-    pass
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def answer(name, **kwargs):
+    body = json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8"))
+    return httpx.Response(200, json=body, **kwargs)
+
+
+def recorded(router):
+    """Every source as the free plans answered on 2026-12-13."""
+    left = {"x-requests-remaining": "496"}
+    for key, short in (("basketball_nba", "nba"), ("soccer_epl", "epl"), ("soccer_uefa_champs_league", "ucl")):
+        router.get(url__regex=rf".*/sports/{key}/events").mock(return_value=answer(f"odds_api/events_{short}"))
+        if short != "ucl":
+            router.get(url__regex=rf".*/sports/{key}/odds").mock(
+                return_value=answer(f"odds_api/odds_{short}", headers=left))
+    router.get(url__regex=r".*balldontlie.*").mock(return_value=httpx.Response(200, json={
+        "data": json.loads((FIXTURES / "nba_stats/balldontlie_games.json").read_text(encoding="utf-8"))["data"],
+        "meta": {}}))
+    refused = {"errors": {"plan": "Free plans do not have access to this season, try from 2022 to 2024."},
+               "response": []}
+    router.get(url__regex=r".*api-sports.io/fixtures.*").respond(json=refused)
+    old = {"match_id": 1, "start_time": 0, "leagueid": 0, "series_id": 1, "radiant_win": True}
+
+    def pro_matches(request):  # the second page reaches past the window
+        older = "less_than_match_id" in request.url.params
+        return httpx.Response(200, json=[old]) if older else answer("opendota/pro_matches")
+
+    router.get(url__regex=r".*proMatches.*").mock(side_effect=pro_matches)
+    router.get(url__regex=r".*api/leagues").mock(return_value=answer("opendota/leagues"))
+    router.get(url__regex=r".*api/matches/\d+").mock(return_value=answer("opendota/match"))
+    router.get(url__regex=r".*oddspapi.io/v4/fixtures.*").mock(return_value=answer("oddspapi/fixtures_dota"))
+    router.get(url__regex=r".*odds-by-tournaments.*").mock(return_value=answer("oddspapi/odds_dota"))
+    router.get(url__regex=r".*mlbb/matches/upcoming.*").mock(return_value=answer("pandascore/mlbb_upcoming"))
+    router.get(url__regex=r".*mlbb/matches/past.*").mock(return_value=answer("pandascore/mlbb_past"))
+
+
+def test_full_slots_from_recorded_fixtures(tmp_path, monkeypatch):
+    for name in KEYS:
+        monkeypatch.setenv(name, "test-key")
+    monkeypatch.setattr(run, "make_client", httpx.Client)  # no pacing against recorded answers
+    now = datetime(2026, 12, 13, 5, 7, tzinfo=timezone.utc)  # before the recorded MLBB final
+    with respx.mock(assert_all_called=False) as router:
+        recorded(router)
+        go(tmp_path, "--slot", config.CRON_FOOTBALL_ODDS, now=now)
+        assert not [c for c in router.calls if re.search(r"soccer_\w+/odds", str(c.request.url))]  # not paid
+        go(tmp_path, "--slot", config.CRON_NBA_ODDS, now=now + timedelta(minutes=1))
+
+    meta = read(tmp_path, "meta", Meta)
+    assert {s: m.status for s, m in meta.sports.items()} == {
+        "nba": "ok", "football": "error", "dota2": "ok", "mlbb": "ok"}
+    assert meta.odds_credits_remaining == 496
+    picks = read(tmp_path, "picks", PicksFile).picks
+    assert not of("football", picks)
+    assert [p for p in of("nba", picks) if p.market == "winner" and p.odds]
+    assert [p for p in of("nba", picks) if p.market == "total"]
+    assert [p for p in of("dota2", picks) if p.home == "Team Liquid" and p.odds == 1.568]
+    assert of("mlbb", picks)
+
+
+def test_dota_odds_are_fetched_at_most_every_few_hours(tmp_path, fakes, monkeypatch):
+    seen = []
+    monkeypatch.setattr(oddspapi, "fetch_dota", lambda c, k: (seen.append(1), fakes.dota_odds(c, k))[1])
+    for hours in (0, 3, 6, 9):
+        go(tmp_path, "--tasks", "stats:dota2", now=NOW + timedelta(hours=hours))
+    assert len(seen) == 2
+    assert of("dota2", read(tmp_path, "picks", PicksFile).picks)  # stored odds still used
+    meta = read(tmp_path, "meta", Meta)
+    assert meta.sports["dota2"].odds_updated_at == NOW + timedelta(hours=9)
+
+
+def test_no_paid_odds_for_a_sport_that_never_had_results(tmp_path, fakes, monkeypatch):
+    monkeypatch.setattr(football_stats, "fetch_recent", boom)
+    go(tmp_path, "--slot", config.CRON_FOOTBALL_ODDS)
+    assert not [c for c in fakes.calls if c[0] in ("events", "odds")]
+    assert read(tmp_path, "meta", Meta).sports["football"].status == "error"
 
 
 def test_stats_run_keeps_the_stored_odds(tmp_path, fakes):
@@ -226,7 +304,7 @@ def test_started_pick_is_frozen_and_graded(tmp_path, fakes, monkeypatch):
     go(tmp_path, "--tasks", "odds:nba,stats:nba")
     after_game = SOON + timedelta(hours=3)
     final = TeamResult("nba-1", "nba", "League", SOON, *TEAMS["nba"], 110, 100, "final")
-    monkeypatch.setattr(nba_stats, "fetch_recent", lambda client, since: ([final], []))
+    monkeypatch.setattr(nba_stats, "fetch_recent", lambda client, key, since: ([final], []))
     go(tmp_path, "--tasks", "stats:nba", now=after_game)
 
     record = read(tmp_path, "record", RecordFile)
@@ -253,7 +331,7 @@ def test_history_is_capped_per_team(tmp_path, fakes, monkeypatch):
     results = [TeamResult(e, "nba", "L", at, home, away, 2, 1, "final") for e, at in ats]
     games = [PlayerGame(f"P{t}", t, away if t == home else home, e, at, t == home, 30.0, STATS["nba"])
              for e, at in ats for t in (home, away)]
-    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, s: (results, games))
+    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, k, s: (results, games))
     go(tmp_path, "--tasks", "stats:nba")
     state = json.loads((tmp_path / "state" / "nba.json").read_text(encoding="utf-8"))
     assert (len(state["results"]), len(state["games"])) == (20, 40)
@@ -275,7 +353,7 @@ def test_backfill_widens_the_window(tmp_path, fakes):
 
 
 def test_first_run_with_nothing_available(tmp_path, monkeypatch):
-    """The real stubs and no keys: every source fails, the run still publishes."""
+    """The real clients and no keys: every source fails, the run still publishes."""
     for name in KEYS:
         monkeypatch.delenv(name, raising=False)
     go(tmp_path, "--tasks", "odds:nba,stats:football")
@@ -315,7 +393,7 @@ def state_of(data, sport):
 def test_a_bad_source_value_fails_only_that_sport(tmp_path, fakes, monkeypatch, bad):
     go(tmp_path, "--tasks", "stats:nba")
     stored = state_of(tmp_path, "nba")
-    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, s: ([bad()], []))
+    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, k, s: ([bad()], []))
     go(tmp_path, "--tasks", "stats:nba")
     assert read(tmp_path, "meta", Meta).sports["nba"].status == "error"
     assert state_of(tmp_path, "nba") == stored
@@ -373,12 +451,12 @@ def test_a_capped_football_fetch_resumes_where_it_stopped(tmp_path, fakes, monke
 
 
 def test_unknown_team_names_are_warned(tmp_path, fakes, monkeypatch, capsys):
-    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, s: ([], []))
+    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, k, s: ([], []))
     go(tmp_path, "--tasks", "odds:nba,stats:nba")
     err = capsys.readouterr().err
     assert all(f"nba: no rating or results for {team!r}" in err for team in TEAMS["nba"])
 
-    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, s: history("nba"))
+    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, k, s: history("nba"))
     go(tmp_path, "--tasks", "odds:nba,stats:nba")
     assert "no rating" not in capsys.readouterr().err
 

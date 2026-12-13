@@ -1,34 +1,72 @@
 # Data sources
 
-Probed 2026-12-13 from the owner's Windows machine with `pipeline/scripts/probe_sources.py`.
-Only the keyless sources have been called; everything else is pending a key.
-Existing fixtures are kept on a rerun (tests pin their contents); `--overwrite` replaces them.
+Probed 2026-12-13 from the owner's Windows machine with `pipeline/scripts/probe_sources.py`, with keys.
+Saved fixtures are never fetched again (quotas are small); `--overwrite` replaces them.
 
-| Source | Used for | Status |
-|---|---|---|
-| OpenDota | Dota 2 results, player kills | works, client built |
-| stats.nba.com (`nba_api` source) | NBA results, box scores | did not answer; NBA source not decided |
-| BALLDONTLIE | NBA alternative | pending key |
-| The Odds API | NBA and football odds, schedules | pending key |
-| API-Football | EPL and UCL results, player stats | pending key |
-| OddsPapi | Dota 2 schedule and odds | pending key |
-| PandaScore | MLBB schedule and results | pending key |
+| Source | Used for | Free plan, as observed | Decision |
+|---|---|---|---|
+| The Odds API | NBA and EPL/UCL schedules and odds | 500 credits a month; odds cost 2, events 0 | used |
+| BALLDONTLIE | NBA results | games only, 5 calls a minute; `/stats` is 401 (paid) | used for results; **no NBA props** |
+| API-Football | EPL/UCL results and player goals | 100 a day, 10 a minute; **seasons 2022-2024 only** | **football is off** until there is a current source |
+| OddsPapi | Tier 1 Dota 2 schedule and winner odds | **250 requests a month** | used, at most 3 fetches a day |
+| OpenDota | Dota 2 results, player kills | 60 a minute, 3,000 a day | used |
+| PandaScore | MLBB schedule and results | 1,000 an hour | used; no odds, no player stats |
+| stats.nba.com, cdn.nba.com | (NBA alternatives) | refused: disconnect, and HTTP 403 | not used |
+
+## What this means for the site
+
+- **Football: no picks and no props.** The current season is refused, so there are no results to rate
+  teams with or to grade picks with. The client is built and tested on 2024 responses; each football stats
+  run spends one request, gets the refusal and marks football `error`. No odds credits are spent on a
+  sport that never had a result. Options, all the owner's call: a paid API-Football plan (breaks the
+  zero-cost rule), or a new client for another free results source such as football-data.org
+  (current EPL and UCL results, no player goals on the free plan; not probed).
+- **NBA: winner and totals only, no player props.** Box scores need BALLDONTLIE's paid plan.
+- **MLBB: ratings-only winner and series picks** (no odds source), no props.
+- **Dota 2: picks only for Tier 1 matches that OddsPapi lists.** The series length comes from the odds'
+  maps total (2.5 = best of 3, 3.5 or 4.5 = best of 5), so a match without one gets no winner pick.
 
 ## Client requirements
 
-Each stub in `pipeline/propsowl/sources/` lists its own; these hold for all of them.
+- **Bad values:** parsing errors become `SourceError` (`http.readable`).
+- **Team names:** sources are joined on exact equality. The Odds API's spelling is the reference; the
+  differences seen are mapped in `pipeline/propsowl/sources/teams.py` (BALLDONTLIE "LA Clippers", four
+  API-Football clubs). OddsPapi and OpenDota agreed on every name seen. A new mismatch fails silently
+  (default rating, pick never graded); the job warns about upcoming teams it has no data for. UCL names
+  could not be checked: there are no current UCL results.
+- **Start times:** `played_at` is the real start time with a UTC offset.
 
-- **Bad values:** turn parsing errors (`KeyError`, `TypeError`, `ValueError`, `AttributeError`) into
-  `SourceError`, as `opendota.py` does.
-- **Team names:** sources are joined on exact equality. Map stats sources to the spelling of the odds
-  source (The Odds API: "Los Angeles Clippers", not "LA Clippers"). A mismatch fails silently: default
-  rating, no player history, picks pending forever. The job warns about upcoming teams it has no data for.
-  Dota is the exception: OddsPapi names are mapped to OpenDota's.
-- **Start times:** `played_at` is the real start time with a UTC offset. A bare date misses the 12 h
-  match window for US evening games.
-- **Odds API:** always return `x-requests-remaining`.
-- **API-Football:** request cap, resume date and stored box scores, see `football_stats.py`. Four stats
-  runs a day at 25 requests is the whole free day, so stop at the remaining-requests header.
+## The Odds API
+
+- `regions=eu`, `markets=h2h,totals`, decimal. Headers `x-requests-remaining`, `x-requests-last`.
+- One quote per event and market: the median across bookmakers; totals at the most usual line.
+  Books with a price of 1 or less are left out.
+
+## BALLDONTLIE
+
+- `/v1/games` with `start_date`, `end_date`, `per_page=100`, cursor paging; key in `Authorization`.
+  Fields: `datetime` (UTC), `status_state`, `postponed`, team `full_name`, scores.
+- 12.5 s between calls. A 30-day first fetch is 3 calls; a year's backfill about 3 minutes.
+
+## API-Football
+
+- `/fixtures?league=39|2&season&from&to`, `/fixtures/players?fixture=`; key in `x-apisports-key`.
+  A refused query is HTTP 200 with an `errors` object.
+- Scores are the 90-minute `score.fulltime`, as winner and totals bets settle.
+- At most 25 requests a run, stopping when `x-ratelimit-requests-remaining` is 0.
+
+## OddsPapi
+
+- `/v4/fixtures?sportId=16&from&to` then one `/v4/odds-by-tournaments` (`bookmaker=pinnacle+30`, up to
+  5 Tier 1 tournaments). Winner is market `161`; outcome `161` is participant 1, `162` participant 2.
+- 2 requests a fetch. The job's ~13 runs a day would need up to 800 a month, over the 250 free, so
+  `ODDSPAPI_MIN_HOURS` (7.5) limits it to 3 fetches a day: at most about 200 a month. `/v4/account`
+  is free and shows the count.
+
+## PandaScore
+
+- `/mlbb/matches/upcoming` and `/past`; token as `Bearer`. One result per series, in maps won.
+  Forfeits and cancellations are `cancelled` (picks void). Team names carry stray spaces; trimmed.
 
 ## OpenDota
 
@@ -51,22 +89,7 @@ Each stub in `pipeline/propsowl/sources/` lists its own; these hold for all of t
 - **Cost of a long window:** one call per series for kills, so 90 series take about 100 s.
 - Players with no registered pro name are left out.
 
-## stats.nba.com
+## NBA sites (not used)
 
-- `leaguegamelog` with plain httpx and the usual `nba_api` headers: the server closed the
-  connection without a response (`RemoteProtocolError`), twice, with two header sets.
-- No fixture and no `nba_stats.py`.
-- Still open: try it from a GitHub Actions runner (planned in Task 1; cloud addresses are often
-  blocked harder), or use BALLDONTLIE once there is a key.
-
-## Keyed sources (pending key)
-
-The probe script has a first version of each call. None has been run, so paths, fields and limits
-are unverified. Add the key to `.env`, then run:
-
-```
-uv run --project pipeline python pipeline/scripts/probe_sources.py --only odds_api
-```
-
-Names: `odds_api` (spends 4 credits), `balldontlie`, `api_football`, `oddspapi`, `pandascore`.
-Without `--only`, every source that has a key is called.
+- `stats.nba.com` closed the connection without a response; `cdn.nba.com` (schedule, scoreboard, box
+  score) answered 403. Not tried from a GitHub Actions runner.

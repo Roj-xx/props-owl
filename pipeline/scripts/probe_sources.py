@@ -62,8 +62,12 @@ class Probe:
         self.rows = []
 
     def get(self, source, name, url, shape=lambda d: d, **kwargs):
-        """One call. Returns the untrimmed body, or None if it failed."""
-        time.sleep(1.5)  # well inside every free tier's per-minute limit
+        """One call. Returns the body, or None if it failed. A saved fixture means no call at all."""
+        path = FIXTURES / source / f"{name}.json"
+        if path.exists() and not self.overwrite:  # quotas are small: never pay twice
+            self.rows.append((source, name, "saved", "-", ""))
+            return json.loads(path.read_text(encoding="utf-8"))
+        time.sleep(13 if "balldontlie" in url else 1.5)  # free tiers: balldontlie is 5 a minute  # well inside every free tier's per-minute limit
         try:
             r = self.client.get(url, **kwargs)
         except httpx.HTTPError as e:
@@ -76,17 +80,16 @@ class Probe:
             body = r.json()
         except ValueError:
             body = None
-        if body is None or not r.is_success:
+        # API-Football answers 200 with an "errors" object when the plan refuses the query
+        errors = body.get("errors") if isinstance(body, dict) else None
+        if errors:
+            print(f"{source}/{name}: {scrub(json.dumps(errors))[:300]}")
+        if body is None or not r.is_success or errors:
             self.rows.append((source, name, r.status_code, "-", limits))
             print(f"{source}/{name}: {scrub(r.text[:300])}")
             return None
         rows = body if isinstance(body, list) else next((v for v in body.values() if isinstance(v, list)), [])
-        path = FIXTURES / source / f"{name}.json"
-        # tests pin what is in a fixture: a rerun must not replace it unasked
-        keep = path.exists() and not self.overwrite
-        self.rows.append((source, name, f"{r.status_code} kept" if keep else r.status_code, len(rows), limits))
-        if keep:
-            return body
+        self.rows.append((source, name, r.status_code, len(rows), limits))
         path.parent.mkdir(parents=True, exist_ok=True)
         text = json.dumps(trim(shape(body)), ensure_ascii=False, indent=1)
         path.write_text(scrub(text) + "\n", encoding="utf-8")
@@ -96,10 +99,15 @@ class Probe:
 def odds_api(p, key):
     base = "https://api.the-odds-api.com/v4/sports"
     p.get("odds_api", "sports", base, params={"apiKey": key})
-    p.get("odds_api", "events_nba", f"{base}/basketball_nba/events", params={"apiKey": key})
-    for sport, name in (("basketball_nba", "odds_nba"), ("soccer_epl", "odds_epl")):
-        params = {"apiKey": key, "regions": "eu", "markets": "h2h,totals", "oddsFormat": "decimal"}
-        p.get("odds_api", name, f"{base}/{sport}/odds", params=params)
+    events = {
+        short: p.get("odds_api", f"events_{short}", f"{base}/{sport}/events", params={"apiKey": key})
+        for short, sport in (("nba", "basketball_nba"), ("epl", "soccer_epl"),
+                             ("ucl", "soccer_uefa_champs_league"))
+    }
+    for sport, short in (("basketball_nba", "nba"), ("soccer_epl", "epl")):
+        if events[short]:
+            params = {"apiKey": key, "regions": "eu", "markets": "h2h,totals", "oddsFormat": "decimal"}
+            p.get("odds_api", f"odds_{short}", f"{base}/{sport}/odds", params=params)
 
 
 def balldontlie(p, key):
@@ -113,26 +121,60 @@ def balldontlie(p, key):
 
 def api_football(p, key):
     base, headers = "https://v3.football.api-sports.io", {"x-apisports-key": key}
+    # /status does not count against the day; it names the account holder, which is not saved
+    p.get("football_stats", "status", f"{base}/status", headers=headers,
+          shape=lambda b: {**b, "response": {k: v for k, v in b["response"].items() if k != "account"}})
     season = date.today().year - (date.today().month < 7)
-    fixtures = p.get(
-        "football_stats", "fixtures", f"{base}/fixtures", headers=headers,
-        params={"league": 39, "season": season, "from": (date.today() - timedelta(days=7)).isoformat(),
-                "to": date.today().isoformat()},
-    )
+    window = {"from": (date.today() - timedelta(days=7)).isoformat(), "to": date.today().isoformat()}
+    fixtures = p.get("football_stats", "fixtures", f"{base}/fixtures", headers=headers,
+                     params={"league": 39, "season": season, **window})
+    if fixtures is None:  # refused: which season does the free plan still give?
+        fixtures = p.get("football_stats", "fixtures_old", f"{base}/fixtures", headers=headers,
+                         params={"league": 39, "season": 2024, "from": "2024-12-01", "to": "2024-12-09"})
     done = [f for f in (fixtures or {}).get("response", []) if f["fixture"]["status"]["short"] == "FT"]
     if done:
         p.get("football_stats", "players", f"{base}/fixtures/players", headers=headers,
               params={"fixture": done[0]["fixture"]["id"]})
 
 
+def nba_cdn(p, _key):
+    base = "https://cdn.nba.com/static/json"
+    headers = {"User-Agent": BROWSER, "Referer": "https://www.nba.com/", "Origin": "https://www.nba.com"}
+    today = date.today().isoformat()
+
+    def around_today(body):
+        days = body["leagueSchedule"]["gameDates"]
+        def iso(day):
+            month, dom, year = day["gameDate"].split()[0].split("/")
+            return f"{year}-{int(month):02}-{int(dom):02}"
+        past = [d for d in days if iso(d) < today][-3:]
+        coming = [d for d in days if iso(d) >= today][:2]
+        return {"leagueSchedule": {**body["leagueSchedule"], "gameDates": past + coming}}
+
+    schedule = p.get("nba_stats", "schedule", f"{base}/staticData/scheduleLeagueV2.json",
+                     headers=headers, shape=around_today)
+    if not schedule:
+        return
+    done = [g for d in schedule["leagueSchedule"]["gameDates"] for g in d["games"] if g["gameStatus"] == 3]
+    if done:
+        p.get("nba_stats", "boxscore", f"{base}/liveData/boxscore/boxscore_{done[-1]['gameId']}.json",
+              headers=headers)
+
+
 def oddspapi(p, key):
     base = "https://api.oddspapi.io/v4"
-    window = {"from": date.today().isoformat(), "to": (date.today() + timedelta(days=7)).isoformat()}
+    # /account is free of quota; it echoes the key, which is not saved
+    p.get("oddspapi", "account", f"{base}/account", params={"apiKey": key},
+          shape=lambda b: {"subscriptions": b["subscriptions"]})
+    window = {"from": date.today().isoformat(), "to": (date.today() + timedelta(days=9)).isoformat()}
     fixtures = p.get("oddspapi", "fixtures_dota", f"{base}/fixtures",
-                     params={"apiKey": key, "sportId": 16, "hasOdds": "true", **window})
-    if fixtures:
-        first = fixtures[0]["fixtureId"]
-        p.get("oddspapi", "odds_dota", f"{base}/odds", params={"apiKey": key, "fixtureId": first})
+                     params={"apiKey": key, "sportId": 16, **window})
+    soon = sorted((f for f in fixtures or [] if f.get("hasOdds") and f.get("statusId") == 0),
+                  key=lambda f: f["startTime"])
+    if soon:
+        leagues = list(dict.fromkeys(str(f["tournamentId"]) for f in soon))[:5]
+        p.get("oddspapi", "odds_dota", f"{base}/odds-by-tournaments",
+              params={"apiKey": key, "tournamentIds": ",".join(leagues), "bookmaker": "pinnacle+30"})
 
 
 def pandascore(p, token):
@@ -206,6 +248,7 @@ SOURCES = {
     "pandascore": (pandascore, "PANDASCORE_TOKEN"),
     "opendota": (opendota, None),
     "nba_stats": (nba_stats, None),
+    "nba_cdn": (nba_cdn, None),
 }
 
 

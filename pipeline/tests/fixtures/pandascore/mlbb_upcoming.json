@@ -1,0 +1,74 @@
+[
+ {
+  "id": 1859775,
+  "status": "not_started",
+  "match_type": "best_of",
+  "number_of_games": 5,
+  "begin_at": "2026-12-13T06:10:00Z",
+  "scheduled_at": "2026-12-13T06:10:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 139272,
+     "name": " Vigor Apex"
+    }
+   },
+   {
+    "opponent": {
+     "id": 139725,
+     "name": "Team Falcons Academy"
+    }
+   }
+  ],
+  "results": [
+   {
+    "score": 0,
+    "team_id": 139272
+   },
+   {
+    "score": 0,
+    "team_id": 139725
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": false,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ },
+ {
+  "id": 1859776,
+  "status": "not_started",
+  "match_type": "best_of",
+  "number_of_games": 7,
+  "begin_at": "2026-12-13T10:00:00Z",
+  "scheduled_at": "2026-12-13T10:00:00Z",
+  "opponents": [
+   {
+    "opponent": {
+     "id": 135144,
+     "name": "Falcon Esports"
+    }
+   }
+  ],
+  "results": [
+   {
+    "score": 0,
+    "team_id": 135144
+   }
+  ],
+  "league": {
+   "name": "MLBB Championship Tour"
+  },
+  "forfeit": false,
+  "draw": false,
+  "rescheduled": false,
+  "videogame": {
+   "slug": "mlbb"
+  }
+ }
+]

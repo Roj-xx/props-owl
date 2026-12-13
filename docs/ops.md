@@ -50,7 +50,7 @@ Versions: Python 3.12 (installed by uv), Node 24 (wrangler needs 22.19 or newer)
     | `API_FOOTBALL_KEY` | API-Football key |
     | `PANDASCORE_TOKEN` | PandaScore token |
     | `ODDSPAPI_KEY` | OddsPapi key |
-    | `BALLDONTLIE_KEY` | BALLDONTLIE key (only if the project uses it) |
+    | `BALLDONTLIE_KEY` | BALLDONTLIE key |
     | `CLOUDFLARE_API_TOKEN` | token 1 (deploy) |
     | `CLOUDFLARE_ACCOUNT_ID` | your Account ID |
 
@@ -66,22 +66,22 @@ Versions: Python 3.12 (installed by uv), Node 24 (wrangler needs 22.19 or newer)
 Without this, ratings start from only the last 7 to 60 days, and winner picks mostly copy the market.
 It must happen **before** the first refresh: ratings depend on the order games are applied, and a game
 already counted is never replayed. It runs on your own computer, because the workflow stops after
-10 minutes. It needs that sport's data client to exist (see `docs/data-sources.md`, "Client requirements").
+10 minutes. Football has no past results on the free plan (see `docs/data-sources.md`): skip it.
 
 In PowerShell, in the project folder (`Read-Host` keeps the keys out of your command history):
 
     $env:ODDSPAPI_KEY = Read-Host 'ODDSPAPI_KEY'
     $env:API_FOOTBALL_KEY = Read-Host 'API_FOOTBALL_KEY'
     $env:PANDASCORE_TOKEN = Read-Host 'PANDASCORE_TOKEN'
+    $env:BALLDONTLIE_KEY = Read-Host 'BALLDONTLIE_KEY'
     uv run --frozen --project pipeline python -m propsowl.run --tasks stats:dota2 --backfill-elo 365
 
-Then run the last line again with `stats:football`, `stats:mlbb` and `stats:nba`, one at a time.
+Then run the last line again with `stats:mlbb` and `stats:nba`, one at a time. A Dota run also spends
+up to 2 of the 250 monthly OddsPapi requests.
 
 - A run can take a long time (Dota makes one slow call per series).
 - A failed source prints a line such as `dota2: stats: ...` and the command still finishes. Nothing is
   stored for a failed fetch: run it again, with fewer days if it fails the same way.
-- Football player stats are limited to 25 requests a run. One run rates all the teams; the scheduled
-  runs then fill in the player stats of the last 60 days over the next days.
 
 Then save the result:
 
@@ -93,9 +93,8 @@ Then save the result:
 
 First turn the workflow back on: Actions > **refresh** > **Enable workflow**.
 
-Until a sport's data clients are built, its run shows `error`, the site has no picks for it and the
-banner has no "Stats updated" time. Today that is every sport (Dota too: its schedule client is missing),
-so do steps 12 and 13 once the clients are in.
+Football shows `error` and has no picks: the free API-Football plan has no current season
+(`docs/data-sources.md`).
 
 12. Repository > Actions > **refresh** > Run workflow. Branch `main`, tasks
     `stats:nba,stats:dota2,stats:mlbb` (statistics only, so no odds credits are spent).
@@ -166,7 +165,10 @@ so do steps 12 and 13 once the clients are in.
 | Football odds and all stats | `odds:football,stats:nba,stats:football,stats:dota2,stats:mlbb` | yes |
 | Statistics only | `stats:nba,stats:dota2,stats:mlbb` | no |
 
-Add `stats:football` sparingly: its free API allows about 100 requests a day.
+Add `stats:football` sparingly: its free API allows about 100 requests a day, and no current season.
+
+**OddsPapi requests.** 250 a month. The job fetches Dota odds at most once per 7.5 hours, however often
+it runs.
 
 **When do changes go live?** Pushing to `main` does not deploy. Code changes, a new QR image or a changed
 `HELPLINE_NUMBER` go live on the next refresh run, or at once if you run the workflow by hand.

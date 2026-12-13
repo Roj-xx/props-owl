@@ -1,20 +1,41 @@
-"""NBA results and box scores.
+"""NBA results from BALLDONTLIE (free plan: games only, 5 calls a minute).
 
-No client yet: it needs recorded fixtures first.
-
-The client must:
-- turn KeyError, TypeError, ValueError and AttributeError from parsing into SourceError (see opendota.py);
-- spell team names as The Odds API does, in events, results and box scores (the join is exact equality);
-- put the real start time, with a UTC offset, in played_at: a bare date misses the 12 h match window;
-- give a row for every player who played, or their props are graded void.
+Box scores are a paid endpoint and stats.nba.com / cdn.nba.com refuse us, so there are no player rows
+and no NBA props.
 """
 
-from datetime import date
+from datetime import date, datetime, timedelta
 
 import httpx
 
+from propsowl.sources.http import get, readable
+from propsowl.sources.teams import NBA
 from propsowl.sources.types import PlayerGame, SourceError, TeamResult
 
+API = "https://api.balldontlie.io/v1/games"
+MAX_PAGES = 20  # 100 games a page: more than a whole season
 
-def fetch_recent(client: httpx.Client, since: date) -> tuple[list[TeamResult], list[PlayerGame]]:
-    raise SourceError("no client yet")
+
+@readable("BALLDONTLIE")
+def fetch_recent(client: httpx.Client, api_key: str, since: date) -> tuple[list[TeamResult], list[PlayerGame]]:
+    # start_date is the US calendar date: a day earlier so no late game is missed
+    params = {"start_date": (since - timedelta(days=1)).isoformat(),
+              "end_date": (date.today() + timedelta(days=1)).isoformat(), "per_page": 100}
+    results = []
+    for _ in range(MAX_PAGES):
+        body = get(client, API, params=params, headers={"Authorization": api_key}).json()
+        for g in body["data"]:
+            status = "postponed" if g["postponed"] else "final" if g["status_state"] == "final" else None
+            if status is None:
+                continue  # not played yet
+            home, away = (g[s]["full_name"] for s in ("home_team", "visitor_team"))
+            score = (g["home_team_score"], g["visitor_team_score"]) if status == "final" else (None, None)
+            results.append(TeamResult(
+                f"nba-{g['id']}", "nba", "NBA", datetime.fromisoformat(g["datetime"]),
+                NBA.get(home, home), NBA.get(away, away), *score, status,
+            ))
+        cursor = body["meta"].get("next_cursor")
+        if not cursor:
+            return results, []
+        params["cursor"] = cursor
+    raise SourceError("BALLDONTLIE: more pages than expected")

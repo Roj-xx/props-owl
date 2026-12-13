@@ -1,5 +1,6 @@
 """Shared HTTP for every source: timeout, retries, per-host pacing, one error type."""
 
+import functools
 import time
 
 import httpx
@@ -8,7 +9,12 @@ from propsowl.sources.types import SourceError
 
 TIMEOUT = 20
 RETRIES = 2
-MIN_INTERVAL = {"api.opendota.com": 1.05}  # seconds between calls; free tier is 60 a minute
+MIN_INTERVAL = {  # seconds between calls, from each free tier's limit
+    "api.opendota.com": 1.05,  # 60 a minute
+    "api.balldontlie.io": 12.5,  # 5 a minute
+    "v3.football.api-sports.io": 6.5,  # 10 a minute
+    "api.oddspapi.io": 0.6,
+}
 
 
 class _Polite(httpx.HTTPTransport):
@@ -29,6 +35,22 @@ class _Polite(httpx.HTTPTransport):
                 return response
             response.close()
             time.sleep(2**attempt)
+
+
+def readable(source: str):
+    """A body that does not have the expected shape is that source's error, not a crash."""
+
+    def wrap(fetch):
+        @functools.wraps(fetch)
+        def safe(*args, **kwargs):
+            try:
+                return fetch(*args, **kwargs)
+            except (KeyError, IndexError, TypeError, ValueError, AttributeError) as e:
+                raise SourceError(f"{source}: unreadable body ({type(e).__name__}: {e})") from None
+
+        return safe
+
+    return wrap
 
 
 def make_client() -> httpx.Client:
