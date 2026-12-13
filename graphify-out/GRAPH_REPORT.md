@@ -1,17 +1,17 @@
 # Graph Report - props-owl  (2026-12-13)
 
 ## Corpus Check
-- 157 files · ~55,673 words
+- 165 files · ~61,531 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: .woff2 3, (none) 2, .example 1)
 
 ## Summary
-- 887 nodes · 1988 edges · 57 communities (43 shown, 14 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 35 edges (avg confidence: 0.92)
+- 1014 nodes · 2449 edges · 56 communities (41 shown, 15 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 119 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fe26602d`
+- Built from commit: `bd129cfe`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,18 +20,18 @@
 - CLAUDE.md
 - .claude/CLAUDE.md
 - BuilderApp.ts
-- schedule.py
+- run.py
 - test_record.py
 - package.json
 - PropsOwl — design
 - propsowl
-- GuidePage.astro
+- t
 - PropsOwl design direction
-- schema.py
-- probe_sources.py
-- format.ts
+- picks.py
+- i18n.ts
+- RecordPage.astro
 - test_picks.py
-- test_sources_opendota.py
+- PlayerGame
 - en/how-data-refreshes.md
 - PropsOwl Implementation Plan
 - tsconfig.json
@@ -55,65 +55,62 @@
 - PicksHome.astro
 - PropPage.astro
 - env
-- i18n.ts
-- astro
+- t
+- SourceError
 - with
-- picks.py
+- astro
 - PropsOwl: setup and operations
 - builder.spec.ts
-- TeamResult
-- pytest
+- test_run.py
+- httpx
 - gen-types.mjs
 - scripts
-- Layout.astro
+- schedule.py
 - ref_node_fs
 - formatPHT
-- _event_picks
-- blend
-- config.py
-- .set
+- test_sources_opendota.py
 - picks.spec.ts
 
 ## God Nodes (most connected - your core abstractions)
-1. `t()` - 34 edges
-2. `event()` - 28 edges
-3. `build_game_picks()` - 25 edges
-4. `TeamResult` - 24 edges
-5. `Lang` - 23 edges
-6. `_event_picks()` - 22 edges
-7. `build_props()` - 21 edges
-8. `pick()` - 21 edges
-9. `graded()` - 18 edges
-10. `PropsOwl — design` - 18 edges
+1. `TeamResult` - 38 edges
+2. `SourceError` - 35 edges
+3. `t()` - 34 edges
+4. `refresh()` - 31 edges
+5. `PlayerGame` - 28 edges
+6. `event()` - 28 edges
+7. `build_game_picks()` - 27 edges
+8. `go()` - 25 edges
+9. `Event` - 24 edges
+10. `Lang` - 23 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Task 6: Source clients against recorded fixtures` --references--> `SourceError`  [INFERRED]
-  docs/superpowers/plans/2026-12-13-propsowl.md → pipeline/propsowl/sources/types.py
 - `Task 3: Odds math, Elo, series probabilities` --references--> `TeamResult`  [INFERRED]
+  docs/superpowers/plans/2026-12-13-propsowl.md → pipeline/propsowl/sources/types.py
+- `Client requirements` --references--> `SourceError`  [INFERRED]
+  docs/data-sources.md → pipeline/propsowl/sources/types.py
+- `Task 6: Source clients against recorded fixtures` --references--> `SourceError`  [INFERRED]
   docs/superpowers/plans/2026-12-13-propsowl.md → pipeline/propsowl/sources/types.py
 - `Task 9: Job orchestration (`run.py`)` --references--> `SourceError`  [INFERRED]
   docs/superpowers/plans/2026-12-13-propsowl.md → pipeline/propsowl/sources/types.py
-- `Task 7: Assemble picks and props` --references--> `is_value()`  [INFERRED]
-  docs/superpowers/plans/2026-12-13-propsowl.md → pipeline/propsowl/model/confidence.py
-- `Keyed sources (pending key)` --references--> `api_football()`  [INFERRED]
-  docs/data-sources.md → pipeline/scripts/probe_sources.py
+- `Task 9: Job orchestration (`run.py`)` --references--> `next_run()`  [INFERRED]
+  docs/superpowers/plans/2026-12-13-propsowl.md → pipeline/propsowl/schedule.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (57 total, 14 thin omitted)
+## Communities (56 total, 15 thin omitted)
 
 ### Community 3 - "BuilderApp.ts"
-Cohesion: 0.11
-Nodes (31): BuilderApp, find(), readStake(), render(), reveal(), row(), showError(), update() (+23 more)
+Cohesion: 0.09
+Nodes (41): vitest, Props, timers, BuilderApp, find(), readStake(), render(), reveal() (+33 more)
 
-### Community 4 - "schedule.py"
-Cohesion: 0.24
-Nodes (9): Task 9: Job orchestration (`run.py`), next_run(), parse_manual(), Plan, plan_for(), test_next_run(), test_parse_manual(), test_plan_for() (+1 more)
+### Community 4 - "run.py"
+Cohesion: 0.15
+Nodes (17): _apply_elo(), Credits, _fetch_dota_odds(), _fetch_odds(), _fetch_stats(), _key(), _load(), _merge() (+9 more)
 
 ### Community 5 - "test_record.py"
 Cohesion: 0.09
-Nodes (51): _with_pra(), _find_result(), freeze_started(), grade(), _label(), load_history(), merge_pending(), _outcome() (+43 more)
+Nodes (52): _with_pra(), _find_result(), freeze_started(), grade(), _label(), load_history(), merge_pending(), _outcome() (+44 more)
 
 ### Community 6 - "package.json"
 Cohesion: 0.16
@@ -123,33 +120,33 @@ Nodes (15): @astrojs/check, motion, @types/node, typescript, dependencies, motio
 Cohesion: 0.11
 Nodes (18): 10. Architecture, 10b. Analytics and admin page, 11. Constraints, 12. Left to the builder, 13. Calls made while writing this up (owner to check), 14. Owner decisions recorded, 1. Intent, 2. Goals, non-goals, anti-goals (+10 more)
 
-### Community 9 - "GuidePage.astro"
-Cohesion: 0.14
-Nodes (10): Props, guides, Props, Props, refresh(), show(), tabs, guidePaths() (+2 more)
+### Community 9 - "t"
+Cohesion: 0.11
+Nodes (12): Props, types, Props, guides, Props, Props, refresh(), show() (+4 more)
 
 ### Community 10 - "PropsOwl design direction"
 Cohesion: 0.22
 Nodes (8): 1. Type, 2. Palette, 3. Space, radius, layout, 4. Card anatomy (win pick), 5. Owl mark, 6. Motion, 7. Voice, PropsOwl design direction
 
-### Community 11 - "schema.py"
-Cohesion: 0.15
-Nodes (18): Task 7: Assemble picks and props, football_lams(), nba_total(), p_btts(), p_over_goals(), Contract, EloFile, HistoryLine (+10 more)
+### Community 11 - "picks.py"
+Cohesion: 0.05
+Nodes (56): Task 2: JSON contract (Python models, JSON Schema, TS types, sample data), Task 7: Assemble picks and props, build(), main(), confidence(), is_value(), expected(), series_probs() (+48 more)
 
-### Community 12 - "probe_sources.py"
-Cohesion: 0.11
-Nodes (19): Data sources, Keyed sources (pending key), OpenDota, stats.nba.com, api_football(), balldontlie(), game_log(), load_env() (+11 more)
+### Community 12 - "i18n.ts"
+Cohesion: 0.18
+Nodes (8): Task 12: Picks home — banner, pick cards, props of the day, leg, Props, teams, title, dictionaries, reasonText(), Reason
 
-### Community 13 - "format.ts"
-Cohesion: 0.19
-Nodes (10): vitest, day, locales, parseDecimal(), peso(), pesos, signed, signedPeso() (+2 more)
+### Community 13 - "RecordPage.astro"
+Cohesion: 0.14
+Nodes (10): items, Props, { record }, day, locales, pesos, signed, signedPeso() (+2 more)
 
 ### Community 14 - "test_picks.py"
-Cohesion: 0.16
-Nodes (42): build_game_picks(), build_props(), _normalised(), props_of_day(), _upcoming(), Event, MarketQuote, event() (+34 more)
+Cohesion: 0.17
+Nodes (39): build_game_picks(), build_props(), props_of_day(), _upcoming(), event(), game(), make_prop(), picks_by_market() (+31 more)
 
-### Community 15 - "test_sources_opendota.py"
-Cohesion: 0.10
-Nodes (26): get(), get_json(), make_client(), _Polite, _fetch(), fetch_recent(), _player_games(), _recent_matches() (+18 more)
+### Community 15 - "PlayerGame"
+Cohesion: 0.30
+Nodes (6): _fetch(), fetch_recent(), _player_games(), _recent_matches(), _tier1_leagues(), PlayerGame
 
 ### Community 16 - "en/how-data-refreshes.md"
 Cohesion: 0.40
@@ -157,7 +154,7 @@ Nodes (4): Late updates, Odds, Stats and results, Why an odds time can be older
 
 ### Community 17 - "PropsOwl Implementation Plan"
 Cohesion: 0.07
-Nodes (27): Execution rules (owner's instructions, every task), File structure (per-task **Files** lists are authoritative), Global Constraints, Owner checklist (blocks the tasks named), Phase 0 — Setup, Phase 1 — Data pipeline, Phase 2 — Site, Phase 3 — Automation and launch (+19 more)
+Nodes (29): Execution rules (owner's instructions, every task), File structure (per-task **Files** lists are authoritative), Global Constraints, Owner checklist (blocks the tasks named), Phase 0 — Setup, Phase 1 — Data pipeline, Phase 2 — Site, Phase 3 — Automation and launch (+21 more)
 
 ### Community 18 - "tsconfig.json"
 Cohesion: 0.40
@@ -173,7 +170,7 @@ Nodes (3): @playwright/test, SLUGS, ROUTES
 
 ### Community 21 - "track.ts"
 Cohesion: 0.06
-Nodes (38): collect(), Env, Group, onRequestGet(), Rum, rum(), rumQuery(), share() (+30 more)
+Nodes (40): collect(), Env, Group, onRequestGet(), Rum, rum(), rumQuery(), share() (+32 more)
 
 ### Community 22 - "tl/how-data-refreshes.md"
 Cohesion: 0.40
@@ -204,48 +201,48 @@ Cohesion: 0.50
 Nodes (3): System 2/3, Trixie, Yankee
 
 ### Community 35 - "data.ts"
-Cohesion: 0.16
-Nodes (12): data, picks, Props, props, loadData(), getStaticPaths(), getStaticPaths(), getStaticPaths() (+4 more)
+Cohesion: 0.20
+Nodes (9): data, picks, Props, props, loadData(), getStaticPaths(), getStaticPaths(), getStaticPaths() (+1 more)
 
 ### Community 36 - "PicksHome.astro"
-Cohesion: 0.09
-Nodes (16): Props, time(), Props, byStart, day, emptyText(), { meta, picks, props, propsOfDay }, Props (+8 more)
+Cohesion: 0.12
+Nodes (10): Props, Props, byStart, day, emptyText(), { meta, picks, props, propsOfDay }, Props, texts (+2 more)
 
 ### Community 37 - "PropPage.astro"
-Cohesion: 0.14
-Nodes (25): Task 12: Picks home — banner, pick cards, props of the day, leg, Props, teams, title, PropDetail, find(), showError() (+17 more)
+Cohesion: 0.19
+Nodes (19): PropDetail, find(), showError(), update(), hit(), leg, prob, Props (+11 more)
 
 ### Community 38 - "env"
 Cohesion: 0.04
 Nodes (47): concurrency, cancel-in-progress, group, API_FOOTBALL_KEY, BALLDONTLIE_KEY, CF_BEACON_TOKEN, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (+39 more)
 
-### Community 39 - "i18n.ts"
-Cohesion: 0.16
-Nodes (8): Props, Props, assertHelpline(), CF_BEACON_TOKEN, HELPLINE_NUMBER, SITE_NAME, dictionaries, Reason
+### Community 39 - "t"
+Cohesion: 0.13
+Nodes (13): Props, Props, Props, alt, Props, route, assertHelpline(), CF_BEACON_TOKEN (+5 more)
 
-### Community 40 - "astro"
-Cohesion: 0.40
-Nodes (4): astro, astro@^5.18.2, collections, guides
+### Community 40 - "SourceError"
+Cohesion: 0.12
+Nodes (10): fetch_recent(), fetch_recent(), fetch_events(), fetch_odds(), fetch_dota(), fetch_mlbb(), Event, MarketQuote (+2 more)
 
 ### Community 41 - "with"
 Cohesion: 0.08
 Nodes (23): concurrency, cancel-in-progress, group, jobs, test, name, on, permissions (+15 more)
 
-### Community 42 - "picks.py"
-Cohesion: 0.14
-Nodes (11): default_line(), make_dist(), p_over(), project(), _prop(), _prop_id(), _slug(), test_default_line() (+3 more)
+### Community 42 - "astro"
+Cohesion: 0.40
+Nodes (4): astro, astro@^5.18.2, collections, guides
 
 ### Community 43 - "PropsOwl: setup and operations"
-Cohesion: 0.20
-Nodes (9): A. GitHub, B. Cloudflare: project, tokens, analytics, C. GitHub secrets and variables, D. First run, E. Protect the admin page, Everyday tasks, F. GitHub Actions minutes, G. Custom domain (after you own it) (+1 more)
+Cohesion: 0.11
+Nodes (16): A. GitHub, B. Cloudflare: project, tokens, analytics, C2. Load past results (once, before the first run), C. GitHub secrets and variables, D. First run, E. Protect the admin page, Everyday tasks, F. GitHub Actions minutes (+8 more)
 
-### Community 45 - "TeamResult"
-Cohesion: 0.23
-Nodes (11): expected(), series_probs(), update(), TeamResult, result(), test_expected(), test_series_probs(), test_series_probs_rejects_even_best_of() (+3 more)
+### Community 45 - "test_run.py"
+Cohesion: 0.05
+Nodes (63): Client requirements, Data sources, Keyed sources (pending key), OpenDota, stats.nba.com, Contract, EloFile, Meta (+55 more)
 
-### Community 46 - "pytest"
-Cohesion: 0.29
-Nodes (10): Task 2: JSON contract (Python models, JSON Schema, TS types, sample data), build(), main(), Prop, test_assignment_is_validated(), test_datetimes_are_utc_with_z(), test_prop_dist_discriminator(), test_prop_reasons_capped() (+2 more)
+### Community 46 - "httpx"
+Cohesion: 0.16
+Nodes (9): get(), get_json(), make_client(), _Polite, sleeps(), test_500_after_retries_is_a_source_error_without_the_query(), test_bad_answers_are_source_errors(), test_paces_calls_to_a_rate_limited_host() (+1 more)
 
 ### Community 47 - "gen-types.mjs"
 Cohesion: 0.25
@@ -255,45 +252,37 @@ Nodes (7): json-schema-to-typescript, json-schema-to-typescript@^16.0.0, $defs, 
 Cohesion: 0.25
 Nodes (8): scripts, build, check, dev, gen:types, preview, test:e2e, test:unit
 
-### Community 49 - "Layout.astro"
-Cohesion: 0.13
-Nodes (14): Props, timers, Props, types, Props, alt, Props, route (+6 more)
+### Community 49 - "schedule.py"
+Cohesion: 0.23
+Nodes (11): main(), next_run(), parse_manual(), Plan, plan_for(), test_late_football_stats_slot_still_runs_football(), test_next_run(), test_next_run_rejects_naive_datetimes() (+3 more)
 
 ### Community 51 - "formatPHT"
-Cohesion: 0.13
-Nodes (15): { oddsAt, statsAt, nextAt }, Props, freshness(), erfc(), pOver(), Contract, EloFile, HistoryLine (+7 more)
+Cohesion: 0.10
+Nodes (21): { oddsAt, statsAt, nextAt }, Props, time(), formatPHT(), freshness(), erfc(), pOver(), when() (+13 more)
 
-### Community 52 - "_event_picks"
-Cohesion: 0.27
-Nodes (9): confidence(), is_value(), _event_picks(), pick(), _games_of(), Pick, Reason, test_confidence() (+1 more)
-
-### Community 53 - "blend"
-Cohesion: 0.42
-Nodes (6): blend(), devig(), implied(), test_blend(), test_devig(), test_implied()
-
-### Community 55 - ".set"
-Cohesion: 0.47
-Nodes (4): NumberTicker, show(), step(), text()
+### Community 52 - "test_sources_opendota.py"
+Cohesion: 0.41
+Nodes (14): fetch(), load(), mock_api(), test_empty_page_before_the_cutoff_raises(), test_http_failure_raises(), test_match_without_a_series_uses_the_match_id(), test_non_latin_names_survive_and_unnamed_players_are_left_out(), test_one_result_per_tier1_series_scored_in_maps() (+6 more)
 
 ## Knowledge Gaps
 - **2 isolated node(s):** `astro/tsconfigs/strict`, `propsowl`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 345 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 380 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Phase 2 — Site` connect `PropsOwl Implementation Plan` to `PropPage.astro`?**
-  _High betweenness centrality (0.327) - this node is a cross-community bridge._
+- **Why does `Phase 2 — Site` connect `PropsOwl Implementation Plan` to `i18n.ts`?**
+  _High betweenness centrality (0.328) - this node is a cross-community bridge._
+- **Are the 6 inferred relationships involving `TeamResult` (e.g. with `Task 3: Odds math, Elo, series probabilities` and `_apply_elo()`) actually correct?**
+  _`TeamResult` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `astro/tsconfigs/strict`, `propsowl` to the rest of the system?**
   _2 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `BuilderApp.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.11470985155195682 - nodes in this community are weakly interconnected._
-- **Why does `Task 12: Picks home — banner, pick cards, props of the day` connect `PropPage.astro` to `PropsOwl Implementation Plan`?**
-  _High betweenness centrality (0.321) - this node is a cross-community bridge._
+  _Cohesion score 0.08552188552188553 - nodes in this community are weakly interconnected._
+- **Why does `Task 12: Picks home — banner, pick cards, props of the day` connect `i18n.ts` to `PropsOwl Implementation Plan`, `PropPage.astro`?**
+  _High betweenness centrality (0.320) - this node is a cross-community bridge._
+- **Are the 4 inferred relationships involving `SourceError` (e.g. with `Client requirements` and `Task 6: Source clients against recorded fixtures`) actually correct?**
+  _`SourceError` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Should `test_record.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.09233954451345756 - nodes in this community are weakly interconnected._
-- **Should `PropsOwl — design` be split into smaller, more focused modules?**
-  _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
-- **Should `GuidePage.astro` be split into smaller, more focused modules?**
-  _Cohesion score 0.13852813852813853 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08985507246376812 - nodes in this community are weakly interconnected._
