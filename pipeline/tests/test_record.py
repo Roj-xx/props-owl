@@ -48,14 +48,14 @@ def empty():
     return PendingFile(picks=[], props=[])
 
 
-def graded(frozen, results=None, games=()):
+def graded(frozen, results=None, games=(), now=START + timedelta(hours=13)):
     pending = PendingFile(
         picks=[frozen] if isinstance(frozen, Pick) else [],
         props=[frozen] if isinstance(frozen, Prop) else [],
     )
     objs, items = freeze_started(pending, LATER)
     by_id = {o.id: o for o in objs}
-    [item] = grade(items, by_id, [result()] if results is None else results, list(games))
+    [item] = grade(items, by_id, [result()] if results is None else results, list(games), now)
     return item
 
 
@@ -196,7 +196,7 @@ def test_prop_waits_for_a_final_result():
 
 def test_graded_items_are_not_regraded():
     item = graded(pick())
-    assert grade([item], {pick().id: pick()}, [result(0, 9)], []) == [item]
+    assert grade([item], {pick().id: pick()}, [result(0, 9)], [], LATER) == [item]
 
 
 # --- history and summary ----------------------------------------------------
@@ -254,3 +254,47 @@ def test_summarize_counts_the_last_30_days():
     assert summary.model_dump() == {
         "picks": 3, "won": 1, "lost": 1, "void": 1, "hit_rate": 0.5, "profit_100": -45.0,
     }
+
+
+@pytest.mark.parametrize("hours, expected", [(3, "pending"), (12, "pending"), (13, "void")])
+def test_player_missing_from_a_box_score_waits_12_hours(hours, expected):
+    item = graded(prop(), games=[played("Bo")], now=START + timedelta(hours=hours))
+    assert item.result == expected
+
+
+REPLAY = START + timedelta(days=7)
+
+
+@pytest.mark.parametrize("first_results", [[result(None, None, "postponed")], []])
+def test_replay_under_the_same_id_is_a_new_entry(tmp_path, first_results):
+    path = tmp_path / "history.jsonl"
+    run(path, first_results, [pick()])
+    replay = pick(odds=2.0, starts_at=REPLAY)
+    # the source still lists the postponement: it must not void the replay
+    after = run(path, first_results, [replay], now=REPLAY + timedelta(hours=1))
+    assert [(i.starts_at, i.result) for i in after.items] == [(REPLAY, "pending"), (START, "void")]
+    final = run(path, [result(played_at=REPLAY)], [replay], now=REPLAY + timedelta(hours=4))
+    assert [(i.odds, i.result) for i in final.items] == [(2.0, "won"), (1.55, "void")]
+    assert len(load_history(path)) == 2
+
+
+def test_a_graded_pick_is_not_recorded_again(tmp_path):
+    path = tmp_path / "history.jsonl"
+    run(path, [result()], [pick()])
+    after = run(path, [], [pick(starts_at=REPLAY)], now=REPLAY)
+    assert [(i.starts_at, i.result) for i in after.items] == [(START, "won")]
+
+
+def test_summarize_boundary_is_inclusive():
+    edge = item("won", 55.0, days_ago=30)
+    assert summarize([edge], LATER).won == 1
+    assert summarize([edge], LATER + timedelta(seconds=1)).won == 0
+
+
+def test_winner_with_home_and_away_swapped_in_the_result():
+    assert graded(pick(), [result(90, 100, home="Away", away="Home")]).result == "won"
+
+
+def test_pick_dropped_from_a_later_run_stays_pending():
+    pending = merge_pending(empty(), [pick()], [], set(), at(13, 4))
+    assert merge_pending(pending, [], [], set(), at(13, 7)).picks == [pick()]

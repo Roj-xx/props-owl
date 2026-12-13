@@ -16,6 +16,8 @@ from propsowl.sources.types import PlayerGame, TeamResult
 # shortcut: a source that only gives a game date needs a wider window, but over 12 h risks grading
 # yesterday's game between the same two teams; revisit when the source clients exist.
 MATCH_WINDOW = timedelta(hours=12)
+# a box score can arrive with some players still missing
+BOX_SCORE_WAIT = timedelta(hours=12)
 STAT_LABELS = {"threes": "threes", "pra": "points+rebounds+assists"}
 
 
@@ -82,11 +84,12 @@ def grade(
     frozen: dict[str, Pick | Prop],
     results: list[TeamResult],
     games: list[PlayerGame],
+    now: datetime,
 ) -> list[RecordItem]:
     """Grades pending items only. Anything without enough data to decide stays pending."""
     graded = []
     for item in items:
-        outcome = _outcome(frozen[item.pick_id], results, games) if item.result == "pending" else None
+        outcome = _outcome(frozen[item.pick_id], results, games, now) if item.result == "pending" else None
         if outcome is None:
             graded.append(item)
             continue
@@ -104,20 +107,23 @@ def _find_result(p: Pick | Prop, results: list[TeamResult]) -> TeamResult | None
     """By event id, else (odds and stats sources number games differently) by teams and start time."""
     teams = {p.home, p.away} if isinstance(p, Pick) else {p.team, p.opponent}
     same = [r for r in results if r.sport == p.sport and {r.home, r.away} == teams]
-    near = [r for r in same if r.event_id == p.event_id] or [
+    # an earlier result under this id is the postponed original of a replayed game
+    near = [r for r in same if r.event_id == p.event_id and r.played_at >= p.starts_at - MATCH_WINDOW] or [
         r for r in same if abs(r.played_at - p.starts_at) <= MATCH_WINDOW
     ]
     return min(near, key=lambda r: (abs(r.played_at - p.starts_at), r.status != "final"), default=None)
 
 
-def _outcome(p: Pick | Prop, results: list[TeamResult], games: list[PlayerGame]) -> str | None:
+def _outcome(
+    p: Pick | Prop, results: list[TeamResult], games: list[PlayerGame], now: datetime
+) -> str | None:
     result = _find_result(p, results)
     if result is None:
         return None
     if result.status != "final":
         return "void"
     if isinstance(p, Prop):
-        return _prop_outcome(p, result, games)
+        return _prop_outcome(p, result, games, now)
     home, away = result.home_score, result.away_score
     if home is None or away is None:
         return None
@@ -136,12 +142,14 @@ def _outcome(p: Pick | Prop, results: list[TeamResult], games: list[PlayerGame])
     return "won" if won else "lost"
 
 
-def _prop_outcome(p: Prop, result: TeamResult, games: list[PlayerGame]) -> str | None:
+def _prop_outcome(p: Prop, result: TeamResult, games: list[PlayerGame], now: datetime) -> str | None:
     team = [g for g in games if g.event_id == result.event_id and g.team == p.team]
     if not team:
         return None  # box score not in yet
     mine = [g for g in team if g.player == p.player]
-    if not mine or (len(mine) == 1 and mine[0].minutes == 0):
+    if not mine:
+        return "void" if now - result.played_at > BOX_SCORE_WAIT else None  # did not play
+    if len(mine) == 1 and mine[0].minutes == 0:
         return "void"  # did not play
     if len(mine) > 1:
         return None  # several rows for one game: a guess could be wrong
@@ -185,18 +193,28 @@ def update_history(
     games: list[PlayerGame],
     now: datetime,
 ) -> RecordFile:
-    """Adds newly frozen picks (one line per id), grades what is pending, returns record.json's content."""
-    history = {h.item.pick_id: h for h in load_history(path)}
+    """Adds newly frozen picks, grades what is pending, returns record.json's content.
+
+    One line per id and start time. A later start under the same id is a replay: it gets its own line
+    unless the pick was already won or lost, and the line it replaces can no longer grade (void).
+    """
+    history = load_history(path)
+    latest = {h.item.pick_id: h for h in history}
     for pick, item in zip(frozen, items, strict=True):
-        history.setdefault(item.pick_id, HistoryLine(item=item, frozen=pick))
-    graded = grade(
-        [h.item for h in history.values()], {i: h.frozen for i, h in history.items()}, results, games
-    )
-    for item in graded:
-        history[item.pick_id].item = item
+        old = latest.get(item.pick_id)
+        if old:
+            if old.item.result not in ("void", "pending") or item.starts_at <= old.item.starts_at:
+                continue
+            if old.item.result == "pending":
+                old.item = old.item.model_copy(update={"result": "void", "profit_100": 0.0})
+        latest[item.pick_id] = HistoryLine(item=item, frozen=pick)
+        history.append(latest[item.pick_id])
+    for h in history:
+        [h.item] = grade([h.item], {h.item.pick_id: h.frozen}, results, games, now)
+    graded = [h.item for h in history]
     temp = path.with_name(path.name + ".tmp")
     temp.write_text(
-        "".join(h.model_dump_json() + "\n" for h in history.values()), encoding="utf-8", newline="\n"
+        "".join(h.model_dump_json() + "\n" for h in history), encoding="utf-8", newline="\n"
     )
     temp.replace(path)
     newest_first = sorted(graded, key=lambda i: i.starts_at, reverse=True)
