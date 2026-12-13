@@ -89,6 +89,8 @@ Versions: Python 3.12 (installed by uv), Node 24 (wrangler needs 22.19 or newer)
     | `CF_ACCOUNT_ID` | your Account ID |
     | `CF_SITE_TAG` | optional: the Web Analytics site tag (in the dashboard address bar after `siteTag` when the site is selected). Without it, every site on your account is counted. |
 
+    If the dashboard will not accept one, run this in the `site` folder for that name instead:
+    `npx wrangler pages secret put NAME --project-name propsowl`
 19. Secrets only apply to new deployments: run the refresh workflow once more (step 12).
 20. Test in a private window: `/` and `/record` open without a login; `/admin` and `/admin/api/stats`
     both ask for one. After logging in with your email, `/admin` shows numbers.
@@ -129,6 +131,9 @@ Versions: Python 3.12 (installed by uv), Node 24 (wrangler needs 22.19 or newer)
 | Statistics only | `stats:nba,stats:dota2,stats:mlbb` | no |
 
 Add `stats:football` sparingly: its free API allows about 100 requests a day.
+
+**When do changes go live?** Pushing to `main` does not deploy. Code changes, a new QR image or a changed
+`HELPLINE_NUMBER` go live on the next refresh run, or at once if you run the workflow by hand.
 
 **A run is red.** Open it and read the failed step. If only the deploy failed, the data is already saved;
 the next run deploys it.
