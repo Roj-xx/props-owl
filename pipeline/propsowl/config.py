@@ -32,6 +32,8 @@ STALE_AFTER_MINUTES = 60
 # OddsPapi's free plan is 250 requests a month and one fetch is up to 2: at most 3 fetches a day
 ODDSPAPI_MIN_HOURS = 7.5
 
+BOX_STALE_DAYS = 3  # NBA box scores arrive about a day after the game
+
 # Model
 MARKET_WEIGHT = 0.7
 VALUE_MARGIN = 0.03

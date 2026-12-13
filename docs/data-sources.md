@@ -6,7 +6,8 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
 | Source | Used for | Free plan, as observed | Decision |
 |---|---|---|---|
 | The Odds API | NBA and EPL/UCL schedules and odds | 500 credits a month; odds cost 2, events 0 | used |
-| BALLDONTLIE | NBA results | games only, 5 calls a minute; `/stats` is 401 (paid) | used for results; **no NBA props** |
+| BALLDONTLIE | NBA results | games only, 5 calls a minute; `/stats` is 401 (paid) | used for results and schedule |
+| SportsDataverse (CC BY 4.0) | NBA player box scores | one CSV a season on GitHub, no key, about daily | used |
 | API-Football | EPL/UCL results and player goals | 100 a day, 10 a minute; **seasons 2022-2024 only** | **football is off** until there is a current source |
 | OddsPapi | Tier 1 Dota 2 schedule and winner odds | **250 requests a month** | used, at most 3 fetches a day |
 | OpenDota | Dota 2 results, player kills | 60 a minute, 3,000 a day | used |
@@ -21,7 +22,7 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
   sport that never had a result. Options, all the owner's call: a paid API-Football plan (breaks the
   zero-cost rule), or a new client for another free results source such as football-data.org
   (current EPL and UCL results, no player goals on the free plan; not probed).
-- **NBA: winner and totals only, no player props.** Box scores need BALLDONTLIE's paid plan.
+- **NBA: winner, totals and player props.** Box scores come from SportsDataverse, about a day late.
 - **MLBB: ratings-only winner and series picks** (no odds source), no props.
 - **Dota 2: picks only for Tier 1 matches that OddsPapi lists.** The series length comes from the odds'
   maps total (2.5 = best of 3, 3.5 or 4.5 = best of 5), so a match without one gets no winner pick.
@@ -47,6 +48,20 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
 - `/v1/games` with `start_date`, `end_date`, `per_page=100`, cursor paging; key in `Authorization`.
   Fields: `datetime` (UTC), `status_state`, `postponed`, team `full_name`, scores.
 - 12.5 s between calls. A 30-day first fetch is 3 calls; a year's backfill about 3 minutes.
+
+## SportsDataverse
+
+- Data: [sportsdataverse-data](https://github.com/sportsdataverse/sportsdataverse-data), release
+  `espn_nba_player_boxscores`, `player_box_{season}.csv` (season = the year it ends in), licensed
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credited on the "How our data refreshes" guide.
+- About 5 MB for 2026-27 (up to about 18 MB for a full season). Read in memory, never stored; downloaded only
+  when a finished game still has no box score. The previous season's file is not used.
+- Rows are attached to BALLDONTLIE games by the two teams and the tip-off time (`game_date_time`, US
+  Eastern with its offset). "LA Clippers" is mapped; the other 29 names match. Player names are kept as given.
+- `did_not_play` rows are stored with 0 minutes and no stats, so that player's props void.
+- A missing box score keeps the pick pending and is asked for again. If finished games older than 3 days
+  are all newer than the last box score, NBA shows status `error` and the run log says so.
+- It is a community mirror of ESPN data with no uptime promise. We do not call ESPN or NBA.com.
 
 ## API-Football
 

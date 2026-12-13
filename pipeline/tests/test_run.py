@@ -79,9 +79,9 @@ class Fakes:
             outcomes |= {"draw": 3.4}
         return [MarketQuote(f"{sport}-1", "h2h", outcomes, None, NOW)], self.remaining
 
-    def nba(self, client, key, since):
+    def nba(self, client, key, since, have=frozenset()):
         self.calls.append(("nba", since))
-        return history("nba")
+        return *history("nba"), None
 
     def football(self, client, key, since, max_requests, have):
         self.calls.append(("football", since, max_requests))
@@ -173,6 +173,8 @@ def recorded(router):
         "meta": {}}))
     refused = {"errors": {"plan": "Free plans do not have access to this season, try from 2022 to 2024."},
                "response": []}
+    router.get(url__regex=r".*player_box_2027.csv").respond(
+        text=(FIXTURES / "nba_stats/player_box.csv").read_text(encoding="utf-8"))
     router.get(url__regex=r".*api-sports.io/fixtures.*").respond(json=refused)
     old = {"match_id": 1, "start_time": 0, "leagueid": 0, "series_id": 1, "radiant_win": True}
 
@@ -208,6 +210,7 @@ def test_full_slots_from_recorded_fixtures(tmp_path, monkeypatch):
     assert not of("football", picks)
     assert [p for p in of("nba", picks) if p.market == "winner" and p.odds]
     assert [p for p in of("nba", picks) if p.market == "total"]
+    assert of("nba", read(tmp_path, "props", PropsFile).props)
     assert [p for p in of("dota2", picks) if p.home == "Team Liquid" and p.odds == 1.568]
     assert of("mlbb", picks)
 
@@ -312,7 +315,7 @@ def test_started_pick_is_frozen_and_graded(tmp_path, fakes, monkeypatch):
     go(tmp_path, "--tasks", "odds:nba,stats:nba")
     after_game = SOON + timedelta(hours=3)
     final = TeamResult("nba-1", "nba", "League", SOON, *TEAMS["nba"], 110, 100, "final")
-    monkeypatch.setattr(nba_stats, "fetch_recent", lambda client, key, since: ([final], []))
+    monkeypatch.setattr(nba_stats, "fetch_recent", lambda client, key, since, have: ([final], [], None))
     go(tmp_path, "--tasks", "stats:nba", now=after_game)
 
     record = read(tmp_path, "record", RecordFile)
@@ -339,7 +342,7 @@ def test_history_is_capped_per_team(tmp_path, fakes, monkeypatch):
     results = [TeamResult(e, "nba", "L", at, home, away, 2, 1, "final") for e, at in ats]
     games = [PlayerGame(f"P{t}", t, away if t == home else home, e, at, t == home, 30.0, STATS["nba"])
              for e, at in ats for t in (home, away)]
-    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, k, s: (results, games))
+    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, k, s, have: (results, games, None))
     go(tmp_path, "--tasks", "stats:nba")
     state = json.loads((tmp_path / "state" / "nba.json").read_text(encoding="utf-8"))
     assert (len(state["results"]), len(state["games"])) == (20, 40)
@@ -401,7 +404,7 @@ def state_of(data, sport):
 def test_a_bad_source_value_fails_only_that_sport(tmp_path, fakes, monkeypatch, bad):
     go(tmp_path, "--tasks", "stats:nba")
     stored = state_of(tmp_path, "nba")
-    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, k, s: ([bad()], []))
+    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, k, s, have: ([bad()], [], None))
     go(tmp_path, "--tasks", "stats:nba")
     assert read(tmp_path, "meta", Meta).sports["nba"].status == "error"
     assert state_of(tmp_path, "nba") == stored
@@ -461,12 +464,12 @@ def test_a_capped_football_fetch_resumes_where_it_stopped(tmp_path, fakes, monke
 
 
 def test_unknown_team_names_are_warned(tmp_path, fakes, monkeypatch, capsys):
-    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, k, s: ([], []))
+    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, k, s, have: ([], [], None))
     go(tmp_path, "--tasks", "odds:nba,stats:nba")
     err = capsys.readouterr().err
     assert all(f"nba: no rating or results for {team!r}" in err for team in TEAMS["nba"])
 
-    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, k, s: history("nba"))
+    monkeypatch.setattr(nba_stats, "fetch_recent", lambda c, k, s, have: (*history("nba"), None))
     go(tmp_path, "--tasks", "odds:nba,stats:nba")
     assert "no rating" not in capsys.readouterr().err
 
@@ -566,3 +569,42 @@ def test_a_manual_odds_run_never_pays_without_results(tmp_path, fakes):
     go(tmp_path, "--tasks", "odds:football")
     assert not [c for c in fakes.calls if c[0] in ("events", "odds")]
     assert read(tmp_path, "meta", Meta).sports["football"].status == "error"
+
+
+def test_a_missing_nba_box_score_stays_pending_and_a_stale_file_shows(tmp_path, fakes, monkeypatch):
+    results, games = history("nba")
+    seen = []
+
+    def nba(client, key, since, have=frozenset()):
+        seen.append(since)
+        return results, games, None
+
+    monkeypatch.setattr(nba_stats, "fetch_recent", nba)
+    go(tmp_path, "--tasks", "odds:nba,stats:nba")
+    assert read(tmp_path, "meta", Meta).sports["nba"].status == "ok"
+
+    # the game is played, but the box score file does not move for days
+    final = TeamResult("nba-1", "nba", "League", SOON, *TEAMS["nba"], 110, 100, "final")
+    results.append(final)
+    monkeypatch.setattr(nba_stats, "fetch_recent", lambda *a, **k: (results, games, SOON.date()))
+    later = SOON + timedelta(days=1)
+    go(tmp_path, "--tasks", "stats:nba", now=later)
+    assert read(tmp_path, "meta", Meta).sports["nba"].status == "ok"  # a day late is normal
+    assert {i.result for i in read(tmp_path, "record", RecordFile).items if i.kind == "prop"} == {"pending"}
+
+    go(tmp_path, "--tasks", "stats:nba", now=SOON + timedelta(days=4))
+    assert read(tmp_path, "meta", Meta).sports["nba"].status == "error"
+    assert {i.result for i in read(tmp_path, "record", RecordFile).items if i.kind == "prop"} == {"pending"}
+
+
+def test_a_late_box_score_is_asked_for_again(tmp_path, fakes, monkeypatch):
+    seen = []
+
+    def nba(client, key, since, have=frozenset()):
+        seen.append(since)
+        return *history("nba"), date(2026, 12, 3)
+
+    monkeypatch.setattr(nba_stats, "fetch_recent", nba)
+    go(tmp_path, "--tasks", "stats:nba")
+    go(tmp_path, "--tasks", "stats:nba", now=NOW + timedelta(hours=3))
+    assert seen[1] == date(2026, 12, 3)  # not just the usual two days

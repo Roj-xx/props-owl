@@ -19,6 +19,7 @@ AF = "https://v3.football.api-sports.io"
 PAPI = "https://api.oddspapi.io/v4"
 PANDA = "https://api.pandascore.co/mlbb/matches"
 BDL = "https://api.balldontlie.io/v1/games"
+BOX = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/"
 
 
 def load(path):
@@ -106,8 +107,8 @@ def test_nba_results(client):
         httpx.Response(200, json={"data": body["data"], "meta": {"next_cursor": 7}}),
         httpx.Response(200, json={"data": [postponed], "meta": {}}),
     ])
-    results, games = nba_stats.fetch_recent(client, "k", date(2026, 12, 7))
-    assert games == []  # box scores are a paid endpoint
+    box()
+    results, games, _ = nba_stats.fetch_recent(client, "k", date(2026, 12, 7))
     assert route.calls[1].request.url.params["cursor"] == "7"
     assert route.calls[0].request.headers["Authorization"] == "k"
     finals = [r for r in results if r.status == "final"]
@@ -125,6 +126,56 @@ def test_nba_names_match_the_odds_source():
     mapped = {NBA.get(n, n) for n in stats}
     odds = {e[k] for e in load("odds_api/events_nba") for k in ("home_team", "away_team")}
     assert odds <= mapped, odds - mapped
+
+
+def box(**answer):
+    text = (FIXTURES / "nba_stats/player_box.csv").read_text(encoding="utf-8")
+    return respx.get(url__startswith=BOX).respond(**(answer or {"text": text}))
+
+
+def bdl_fixture():
+    respx.get(BDL).respond(json={"data": load("nba_stats/balldontlie_games")["data"], "meta": {}})
+
+
+@respx.mock
+def test_nba_box_scores_join_their_game(client):
+    bdl_fixture()
+    route = box()
+    results, games, resume = nba_stats.fetch_recent(client, "k", date(2026, 12, 7))
+    assert route.calls[0].request.url.path.endswith("/player_box_2027.csv")
+    by_id = {r.event_id: r for r in results}
+    assert len({g.event_id for g in games}) == 2 and len(games) == 22
+    for g in games:  # ids, start time and sides are the schedule's, though the file dates games in US time
+        r = by_id[g.event_id]
+        assert (g.played_at, g.team, g.opponent) == (
+            r.played_at, r.home if g.home else r.away, r.away if g.home else r.home)
+    ingram = next(g for g in games if g.player == "Brandon Ingram")
+    assert (ingram.team, ingram.minutes) == ("Los Angeles Clippers", 35)
+    assert ingram.stats == {"points": 18, "rebounds": 4, "assists": 8, "threes": 2}
+    out = next(g for g in games if g.player == "Jalen Pickett")
+    assert (out.minutes, out.stats) == (0, {})  # did not play: his props void, his history is untouched
+    boxed = {g.event_id for g in games}
+    missing = [r for r in results if r.event_id not in boxed and r.played_at >= min(g.played_at for g in games)]
+    assert resume == min(r.played_at for r in missing).date()
+
+
+@respx.mock
+def test_nba_box_scores_already_stored_are_not_downloaded(client):
+    bdl_fixture()
+    route = box()
+    have = {f"nba-{g['id']}" for g in load("nba_stats/balldontlie_games")["data"]}
+    _, games, resume = nba_stats.fetch_recent(client, "k", date(2026, 12, 7), have=have)
+    assert (route.call_count, games, resume) == (0, [], None)
+
+
+@respx.mock
+@pytest.mark.parametrize("answer", [dict(status_code=404), dict(text="<html>no</html>")])
+def test_nba_results_survive_a_broken_box_score_file(client, answer, capsys):
+    bdl_fixture()
+    box(**answer)
+    results, games, resume = nba_stats.fetch_recent(client, "k", date(2026, 12, 7))
+    assert results and games == [] and resume is not None
+    assert "sportsdataverse" in capsys.readouterr().err.lower()
 
 
 # --- API-Football -----------------------------------------------------------
@@ -276,7 +327,8 @@ def test_mlbb_error(client):
 def test_nba_game_without_a_time_uses_its_date(client):
     game = {**load("nba_stats/balldontlie_games")["data"][0], "datetime": None}
     respx.get(BDL).respond(json={"data": [game], "meta": {}})
-    [result], _ = nba_stats.fetch_recent(client, "k", date(2026, 12, 1))
+    box()
+    [result], _, _ = nba_stats.fetch_recent(client, "k", date(2026, 12, 1))
     assert result.played_at == utc(2026, 12, 6, 23)
 
 

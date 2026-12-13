@@ -18,6 +18,17 @@ Hindi live ang site na ito. May job na kumukuha ng data sa mga takdang oras. Phi
 - **NBA, Dota 2 at MLBB:** 12:07 AM, 2:07 AM, 5:07 AM, 7:07 AM, 8:07 AM, 11:07 AM, 2:07 PM, 4:07 PM, 5:07 PM, 8:07 PM, 9:07 PM, 10:07 PM at 11:07 PM.
 - **Football:** 5:07 AM, 8:07 AM, 4:07 PM at 10:07 PM.
 
+## Saan galing ang NBA player stats
+
+NBA player box scores: SportsDataverse (CC BY 4.0).
+
+- [SportsDataverse](https://github.com/sportsdataverse/sportsdataverse-data)
+- [CC BY 4.0 lisensya](https://creativecommons.org/licenses/by/4.0/)
+
+Ilang column lang ang ginagamit namin at sarili naming kinukwenta ang projections. Dumarating ito mga isang araw pagkatapos ng laro, kaya puwedeng wala pang grade ang NBA props hanggang doon.
+
+Wala pang football sa ngayon.
+
 ## Bakit minsan luma ang odds
 
 Libreng data na may buwanang limit ang gamit namin. Hindi kami kumukuha ng odds kapag walang laro sa loob ng 36 oras, o kapag paubos na ang limit. Nananatili ang lumang odds, kasama ang orihinal na oras nito.

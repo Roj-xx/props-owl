@@ -116,25 +116,29 @@ def _fetch_dota_odds(client, state: SportState) -> None:
 def _since(sport: Sport, state: SportState, now: datetime, backfill: int | None):
     if backfill:
         return (now - timedelta(days=backfill)).date()
-    if state.resume_from:  # not clamped by REFETCH_DAYS, or the gap would be skipped
+    first = (now - timedelta(days=config.FIRST_FETCH_DAYS[sport])).date()
+    since = first
+    if state.fetched_at is not None:
+        least, most = (timedelta(days=d) for d in config.REFETCH_DAYS)
+        since = (now - min(max(now - state.fetched_at + timedelta(days=1), least), most)).date()
+    if state.resume_from:  # further back than usual if need be, or the gap would be skipped
         # but never past the first-fetch window: a capped backfill would crawl a year of box scores
-        return max(state.resume_from, (now - timedelta(days=config.FIRST_FETCH_DAYS[sport])).date())
-    if state.fetched_at is None:
-        return (now - timedelta(days=config.FIRST_FETCH_DAYS[sport])).date()
-    least, most = (timedelta(days=d) for d in config.REFETCH_DAYS)
-    return (now - min(max(now - state.fetched_at + timedelta(days=1), least), most)).date()
+        since = min(since, max(state.resume_from, first))
+    return since
 
 
 def _fetch_stats(client, sport: Sport, state: SportState, now: datetime, backfill: int | None) -> None:
     since = _since(sport, state, now, backfill)
     games: list[PlayerGame] = []
+    have = {g.event_id for g in state.games}
     if sport == "nba":
-        results, games = nba_stats.fetch_recent(client, _key("BALLDONTLIE_KEY"), since)
+        results, games, resume_from = nba_stats.fetch_recent(client, _key("BALLDONTLIE_KEY"), since, have=have)
+        state.resume_from = resume_from
     elif sport == "football":
         results, games, resume_from = football_stats.fetch_recent(
             client, _key("API_FOOTBALL_KEY"), since,
             max_requests=config.API_FOOTBALL_MAX_REQUESTS_PER_RUN,
-            have={g.event_id for g in state.games},
+            have=have,
         )
         state.resume_from = resume_from  # first: a bad value must leave the stored data as it was
     elif sport == "dota2":
@@ -147,6 +151,16 @@ def _fetch_stats(client, sport: Sport, state: SportState, now: datetime, backfil
     refreshed = {g.event_id for g in games}
     state.games = [g for g in state.games if g.event_id not in refreshed] + games
     state.fetched_at = now
+
+
+def _box_scores_stale(state: SportState, now: datetime) -> bool:
+    """Games finished days ago, all newer than the last box score: the file has stopped moving."""
+    newest = max((g.played_at for g in state.games), default=None)
+    overdue = now - timedelta(days=config.BOX_STALE_DAYS)
+    return any(
+        r.status == "final" and r.played_at < overdue and (newest is None or r.played_at > newest)
+        for r in state.results
+    )
 
 
 def _prune(state: SportState, now: datetime) -> None:
@@ -249,6 +263,7 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
     failed: set[Sport] = set()
     skipped: dict[Sport, str] = {}
     odds_fetched: set[Sport] = set()
+    stale: set[Sport] = set()  # shown as an error, but the picks are still rebuilt
 
     def attempt(sport, what, fetch) -> bool:
         try:
@@ -263,6 +278,9 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
         state = states[sport]
         if sport in plan.stats:
             attempt(sport, "stats", lambda: _fetch_stats(client, sport, state, now, backfill))
+            if sport == "nba" and sport not in failed and _box_scores_stale(state, now):
+                print("nba: stats: no box score for games finished days ago", file=sys.stderr)
+                stale.add(sport)
         # without a single result nothing can be modelled or graded: never pay for its odds
         if sport in plan.odds and sport in ODDS_SPORT_KEYS and state.fetched_at is None:
             failed.add(sport)
@@ -324,7 +342,7 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
     sports = {}
     for sport in ORDER:
         old = meta.sports.get(sport) if meta else None
-        if sport in failed:
+        if sport in failed | stale:
             status = "error"
         elif sport in skipped:
             status = skipped[sport]

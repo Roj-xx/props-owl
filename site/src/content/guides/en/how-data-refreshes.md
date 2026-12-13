@@ -18,6 +18,17 @@ This site is not live. A job fetches data at set times. All times below are Phil
 - **NBA, Dota 2 and MLBB:** 12:07 AM, 2:07 AM, 5:07 AM, 7:07 AM, 8:07 AM, 11:07 AM, 2:07 PM, 4:07 PM, 5:07 PM, 8:07 PM, 9:07 PM, 10:07 PM and 11:07 PM.
 - **Football:** 5:07 AM, 8:07 AM, 4:07 PM and 10:07 PM.
 
+## Where the NBA player stats come from
+
+NBA player box scores: SportsDataverse (CC BY 4.0).
+
+- [SportsDataverse](https://github.com/sportsdataverse/sportsdataverse-data)
+- [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/)
+
+We use a few of the columns and work out our own projections from them. They arrive about a day after a game, so NBA props can stay ungraded that long.
+
+Football isn't available yet.
+
 ## Why an odds time can be older
 
 We use free data with a monthly limit. We skip an odds fetch when no game starts within 36 hours, or when the limit is running low. The old odds stay, with their original time beside them.

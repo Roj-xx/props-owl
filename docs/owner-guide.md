@@ -16,12 +16,15 @@ The data connections work with your keys: NBA, Dota 2 and MLBB give picks. **Foo
 |---|---|---|
 | the-odds-api.com | `ODDS_API_KEY` | NBA and football odds |
 | dashboard.api-football.com/register | `API_FOOTBALL_KEY` | football results (free plan: old seasons only) |
-| app.balldontlie.io | `BALLDONTLIE_KEY` | NBA results (free plan: no player stats, so no NBA props) |
+| app.balldontlie.io | `BALLDONTLIE_KEY` | NBA results (player stats come from SportsDataverse, no key) |
 | app.pandascore.co/signup | `PANDASCORE_TOKEN` | MLBB matches and results |
 | oddspapi.io | `ODDSPAPI_KEY` | Dota 2 upcoming matches and odds |
 
 4. Tell me **"keys are in"**. I then test each source and connect it. If one free plan turns out not to
    cover what we need, I will tell you and drop only that part.
+
+NBA player stats come from [SportsDataverse](https://github.com/sportsdataverse/sportsdataverse-data)
+(CC BY 4.0). No sign-up. The licence requires the credit that is on the site: keep it.
 
 ## 2. Create the GitHub repository (about 5 minutes)
 

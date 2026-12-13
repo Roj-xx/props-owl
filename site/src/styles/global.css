@@ -145,6 +145,7 @@ a.btn { text-decoration: none; }
   .tabbar a:hover { color: var(--c-text); }
 }
 
+article li > a { display: inline-flex; align-items: center; min-height: 44px; }
 .guide-link { display: grid; gap: var(--s-1); min-height: 44px; color: var(--c-text); text-decoration: none; }
 .summary :is(h2, p) { margin: 0 0 var(--s-2); }
 .summary dl { display: grid; gap: var(--s-2); margin: 0 0 var(--s-2); }

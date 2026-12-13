@@ -1,0 +1,23 @@
+game_id,game_date,game_date_time,athlete_display_name,team_display_name,opponent_team_display_name,home_away,minutes,points,rebounds,assists,three_point_field_goals_made,did_not_play
+401937117,2026-12-10,2026-12-10T22:30:00.000000-0500,Brandon Ingram,LA Clippers,Houston Rockets,home,35.0,18,4,8,2,false
+401937117,2026-12-10,2026-12-10T22:30:00.000000-0500,Derrick Jones Jr.,LA Clippers,Houston Rockets,home,25.0,6,6,3,0,false
+401937117,2026-12-10,2026-12-10T22:30:00.000000-0500,Rui Hachimura,LA Clippers,Houston Rockets,home,30.0,16,11,0,3,false
+401937117,2026-12-10,2026-12-10T22:30:00.000000-0500,Brook Lopez,LA Clippers,Houston Rockets,home,23.0,7,2,1,0,false
+401937117,2026-12-10,2026-12-10T22:30:00.000000-0500,Darius Garland,LA Clippers,Houston Rockets,home,34.0,22,1,7,3,false
+401937117,2026-12-10,2026-12-10T22:30:00.000000-0500,Jalen Pickett,LA Clippers,Houston Rockets,home,,,,,,true
+401937117,2026-12-10,2026-12-10T22:30:00.000000-0500,Kevin Durant,Houston Rockets,LA Clippers,away,34.0,33,3,8,5,false
+401937117,2026-12-10,2026-12-10T22:30:00.000000-0500,Jabari Smith Jr.,Houston Rockets,LA Clippers,away,30.0,17,5,1,5,false
+401937117,2026-12-10,2026-12-10T22:30:00.000000-0500,Alperen Sengun,Houston Rockets,LA Clippers,away,33.0,21,10,11,0,false
+401937117,2026-12-10,2026-12-10T22:30:00.000000-0500,Fred VanVleet,Houston Rockets,LA Clippers,away,29.0,8,3,6,2,false
+401937117,2026-12-10,2026-12-10T22:30:00.000000-0500,Amen Thompson,Houston Rockets,LA Clippers,away,27.0,12,8,1,0,false
+401909456,2026-12-11,2026-12-11T20:00:00.000000-0500,Paul George,Boston Celtics,San Antonio Spurs,home,37.0,22,6,5,4,false
+401909456,2026-12-11,2026-12-11T20:00:00.000000-0500,Jayson Tatum,Boston Celtics,San Antonio Spurs,home,41.0,14,18,7,0,false
+401909456,2026-12-11,2026-12-11T20:00:00.000000-0500,Neemias Queta,Boston Celtics,San Antonio Spurs,home,22.0,7,5,3,1,false
+401909456,2026-12-11,2026-12-11T20:00:00.000000-0500,Derrick White,Boston Celtics,San Antonio Spurs,home,36.0,19,4,2,4,false
+401909456,2026-12-11,2026-12-11T20:00:00.000000-0500,Jordan Walsh,Boston Celtics,San Antonio Spurs,home,9.0,3,0,1,1,false
+401909456,2026-12-11,2026-12-11T20:00:00.000000-0500,Chris Cenac Jr.,Boston Celtics,San Antonio Spurs,home,,,,,,true
+401909456,2026-12-11,2026-12-11T20:00:00.000000-0500,Victor Wembanyama,San Antonio Spurs,Boston Celtics,away,39.0,30,14,1,2,false
+401909456,2026-12-11,2026-12-11T20:00:00.000000-0500,De'Aaron Fox,San Antonio Spurs,Boston Celtics,away,20.0,3,5,5,1,false
+401909456,2026-12-11,2026-12-11T20:00:00.000000-0500,Devin Vassell,San Antonio Spurs,Boston Celtics,away,32.0,13,6,3,3,false
+401909456,2026-12-11,2026-12-11T20:00:00.000000-0500,Stephon Castle,San Antonio Spurs,Boston Celtics,away,36.0,15,5,5,3,false
+401909456,2026-12-11,2026-12-11T20:00:00.000000-0500,Dylan Harper,San Antonio Spurs,Boston Celtics,away,32.0,11,4,7,0,false
