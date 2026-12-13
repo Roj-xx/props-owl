@@ -51,7 +51,7 @@ def test_paces_calls_to_a_rate_limited_host(sleeps):
     with http.make_client() as client:
         for _ in range(2):
             http.get_json(client, "https://api.opendota.com/api/x")
-    assert len(sleeps) == 1 and 0 < sleeps[0] <= http.MIN_INTERVAL["api.opendota.com"]
+    assert len(sleeps) == 1 and 0 < sleeps[0] <= http.MIN_INTERVAL["api.opendota.com"] + 1e-6  # float clock maths
 
 
 @respx.mock
