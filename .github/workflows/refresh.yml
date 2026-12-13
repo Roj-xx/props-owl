@@ -50,6 +50,7 @@ jobs:
 
       - name: Commit and push data
         id: data
+        if: ${{ !cancelled() }} # also after a failed run, which may have saved an odds charge
         env:
           SLOT: ${{ github.event.schedule }}
           TASKS: ${{ inputs.tasks }}

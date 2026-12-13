@@ -4,13 +4,14 @@ Validated when built: a value that could not be read back from data/state/ raise
 inside the fetch, so only that sport fails and nothing bad is stored.
 """
 
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, ConfigDict
+from pydantic import AwareDatetime, ConfigDict, Field
 from pydantic.dataclasses import dataclass
 
 from propsowl.schema import Sport
 
+Price = Annotated[float, Field(gt=1)]  # decimal odds; 0 would divide by zero in devig
 _record = dataclass(frozen=True, config=ConfigDict(allow_inf_nan=False))  # NaN is written as null
 
 
@@ -29,7 +30,7 @@ class Event:
 class MarketQuote:
     event_id: str
     market: Literal["h2h", "totals"]
-    outcomes: dict[str, float]
+    outcomes: dict[str, Price]
     line: float | None
     fetched_at: AwareDatetime
 

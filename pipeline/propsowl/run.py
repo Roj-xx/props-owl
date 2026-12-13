@@ -11,7 +11,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 from propsowl import config
 from propsowl.budget import can_spend
@@ -35,6 +35,8 @@ ODDS_SPORT_KEYS = {
 
 class SportState(BaseModel):
     """data/state/{sport}.json: what the sources said, pruned."""
+
+    model_config = ConfigDict(validate_assignment=True)  # never write what cannot be loaded
 
     events: list[Event] = []
     quotes: list[MarketQuote] = []
@@ -125,7 +127,6 @@ def _since(sport: Sport, state: SportState, now: datetime, backfill: int | None)
 def _fetch_stats(client, sport: Sport, state: SportState, now: datetime, backfill: int | None) -> None:
     since = _since(sport, state, now, backfill)
     games: list[PlayerGame] = []
-    resume_from = None
     if sport == "nba":
         results, games = nba_stats.fetch_recent(client, since)
     elif sport == "football":
@@ -134,6 +135,7 @@ def _fetch_stats(client, sport: Sport, state: SportState, now: datetime, backfil
             max_requests=config.API_FOOTBALL_MAX_REQUESTS_PER_RUN,
             have={g.event_id for g in state.games},
         )
+        state.resume_from = resume_from  # first: a bad value must leave the stored data as it was
     elif sport == "dota2":
         _, results, games = opendota.fetch_recent(client, since)  # finished series only
     else:
@@ -143,7 +145,7 @@ def _fetch_stats(client, sport: Sport, state: SportState, now: datetime, backfil
     # a box score is replaced whole, so namesakes within a game stay two rows
     refreshed = {g.event_id for g in games}
     state.games = [g for g in state.games if g.event_id not in refreshed] + games
-    state.fetched_at, state.resume_from = now, resume_from
+    state.fetched_at = now
 
 
 def _prune(state: SportState, now: datetime) -> None:
@@ -266,6 +268,11 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
                 if state.paid_at == now:
                     odds_fetched.add(sport)
             attempt(sport, "odds", odds)
+            if state.paid_at == now:  # saved at once: a later crash must not forget the charge
+                _write(data / "state" / f"{sport}.json", state)
+                if meta:
+                    charged = {"odds_credits_remaining": credits.remaining}
+                    _write(data / "meta.json", meta.model_copy(update=charged))
         # Dota's schedule and odds have no slot of their own, so they come with either task
         if sport == "dota2" and attempt(sport, "odds", lambda: _fetch_dota_odds(client, state)):
             odds_fetched.add(sport)

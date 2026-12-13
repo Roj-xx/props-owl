@@ -7,6 +7,7 @@ The client must:
 - always return the x-requests-remaining header from fetch_odds, and test for it: without it
   paid calls stop after config.ODDS_BLIND_CALLS;
 - use this source's team names as the reference spelling: stats clients map to it;
+- drop suspended markets: a price of 1 or less fails the whole sport;
 - give the real start time, with a UTC offset.
 """
 

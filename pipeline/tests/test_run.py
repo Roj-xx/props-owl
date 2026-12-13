@@ -419,3 +419,44 @@ def test_each_sports_blind_calls_reset_with_its_own_month(tmp_path, fakes, monke
     tried.clear()
     go(tmp_path, "--tasks", "odds:nba", now=new_month + timedelta(hours=13))
     assert tried == [config.SPORT_KEY_NBA]
+
+
+@pytest.mark.parametrize("price", [0.0, 1.0, -2.0, float("inf")])
+def test_a_price_that_cannot_be_devigged_is_rejected(price):
+    with pytest.raises(ValueError):
+        MarketQuote("nba-1", "h2h", {"home": price, "away": 2.0}, None, NOW)
+
+
+def test_the_odds_charge_survives_a_later_crash(tmp_path, fakes, monkeypatch):
+    go(tmp_path, "--tasks", "odds:nba")
+    fakes.remaining = 398
+
+    def crash(*args):
+        raise RuntimeError("bug")
+
+    monkeypatch.setattr(run, "build_game_picks", crash)
+    later = NOW + timedelta(hours=1)
+    with pytest.raises(RuntimeError):
+        go(tmp_path, "--tasks", "odds:nba", now=later)
+    assert read(tmp_path, "meta", Meta).odds_credits_remaining == 398
+    assert datetime.fromisoformat(state_of(tmp_path, "nba")["paid_at"]) == later
+
+
+@pytest.mark.parametrize("value, stored", [
+    (datetime(2026, 10, 24), "2026-10-24"),
+    (datetime(2026, 10, 24, 19, 45, tzinfo=timezone.utc), None),  # rejected: the sport fails
+    ("soon", None),
+])
+def test_resume_from_is_validated_within_the_sport(tmp_path, fakes, monkeypatch, value, stored):
+    go(tmp_path, "--tasks", "stats:football")
+    before = state_of(tmp_path, "football")
+    monkeypatch.setattr(football_stats, "fetch_recent", lambda *a, **k: (*history("football"), value))
+    later = NOW + timedelta(hours=1)
+    go(tmp_path, "--tasks", "stats:football", now=later)
+    after = state_of(tmp_path, "football")
+    status = read(tmp_path, "meta", Meta).sports["football"].status
+    if stored:
+        assert (after["resume_from"], status) == (stored, "ok")
+    else:
+        assert (after, status) == (before, "error")
+    go(tmp_path, "--tasks", "stats:football", now=later)  # the file still loads

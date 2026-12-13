@@ -5,6 +5,7 @@ No client yet: it needs recorded fixtures first.
 The client must:
 - turn KeyError, TypeError, ValueError and AttributeError from parsing into SourceError (see opendota.py);
 - spell team names as OpenDota does (the join is exact equality);
+- drop suspended markets: a price of 1 or less fails the whole sport;
 - give the real start time, with a UTC offset.
 """
 
