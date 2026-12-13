@@ -1,6 +1,6 @@
 // Owner-only numbers for /admin. Cloudflare Access guards the path; verifyAccess checks again.
 // The token stays on the server, and no request value is ever put into a query.
-import { BET_TYPES, EVENT_NAMES } from '../../../src/lib/track';
+import { BET_TYPES, EVENT_NAMES, SPORTS } from '../../../src/lib/track';
 import { verifyAccess } from '../../lib/access';
 
 type Env = {
@@ -87,10 +87,10 @@ async function collect(env: Env, days: number) {
 
   const [windows, sql] = await Promise.all([
     Promise.all(spans.map(([start, end]) => rum(env, start, end))),
-    // Column order is set by functions/api/e.ts: blob1 = event, blob3 = bet type.
+    // Column order is set by functions/api/e.ts: blob1 = event, blob2 = sport, blob3 = bet type.
     upstream(env, `${API}/accounts/${env.CF_ACCOUNT_ID}/analytics_engine/sql`,
-      `SELECT blob1 AS event, blob3 AS bet_type, SUM(_sample_interval) AS n FROM propsowl_events ` +
-      `WHERE timestamp > NOW() - INTERVAL '${days}' DAY GROUP BY event, bet_type FORMAT JSON`, 'text/plain'),
+      `SELECT blob1 AS event, blob2 AS sport, blob3 AS bet_type, SUM(_sample_interval) AS n FROM propsowl_events ` +
+      `WHERE timestamp > NOW() - INTERVAL '${days}' DAY GROUP BY event, sport, bet_type FORMAT JSON`, 'text/plain'),
   ]);
 
   const daily = new Map(Array.from({ length: days }, (_, i) => {
@@ -108,9 +108,11 @@ async function collect(env: Env, days: number) {
 
   const events = Object.fromEntries(EVENT_NAMES.map((name) => [name, 0]));
   const bets = new Map<string, number>();
-  for (const row of sql.data as { event: string; bet_type: string; n: string | number }[]) {
+  const sports = new Map<string, number>();
+  for (const row of sql.data as { event: string; sport: string; bet_type: string; n: string | number }[]) {
     if (!(EVENT_NAMES as readonly string[]).includes(row.event)) continue;
     events[row.event] += Number(row.n);
+    if ((SPORTS as readonly string[]).includes(row.sport)) sports.set(row.sport, (sports.get(row.sport) ?? 0) + Number(row.n));
     if (row.event === 'bet_type' && (BET_TYPES as readonly string[]).includes(row.bet_type)) {
       bets.set(row.bet_type, (bets.get(row.bet_type) ?? 0) + Number(row.n));
     }
@@ -132,6 +134,7 @@ async function collect(env: Env, days: number) {
       .slice(0, 10)
       .map(([host, visits]) => ({ host, visits })),
     events,
+    top_sports: [...sports].sort((a, b) => b[1] - a[1]).map(([sport, count]) => ({ sport, count })),
     top_bet_type: [...bets].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null,
   };
 }

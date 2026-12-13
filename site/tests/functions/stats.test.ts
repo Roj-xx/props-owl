@@ -33,7 +33,10 @@ const rows = {
     { event: 'donate_click', bet_type: '', n: '3' },
     { event: 'bet_type', bet_type: 'parlay', n: '7' },
     { event: 'bet_type', bet_type: 'single', n: 2 },
-    { event: 'add_to_builder', bet_type: '', n: 11 },
+    { event: 'add_to_builder', bet_type: '', sport: 'nba', n: 5 },
+    { event: 'add_to_builder', bet_type: '', sport: 'dota2', n: 6 },
+    { event: 'line_edit', bet_type: '', sport: 'dota2', n: 2 },
+    { event: 'line_edit', bet_type: '', sport: 'curling', n: 1 },
     { event: 'made_up', bet_type: '', n: 99 },
   ],
 };
@@ -100,9 +103,10 @@ describe('GET /admin/api/stats', () => {
     expect(body.top_pages).toEqual([{ path: '/', views: 28 }, { path: '/builder/', views: 12 }]);
     expect(body.top_referrers).toEqual([{ host: 'google.com', visits: 3 }]);
     expect(body.events).toEqual({
-      pick_view: 0, prop_open: 0, line_edit: 0, add_to_builder: 11, bet_type: 9, guide_read: 0, lang_toggle: 0, donate_click: 3,
+      pick_view: 0, prop_open: 0, line_edit: 3, add_to_builder: 11, bet_type: 9, guide_read: 0, lang_toggle: 0, donate_click: 3,
     });
     expect(body.top_bet_type).toBe('parlay');
+    expect(body.top_sports).toEqual([{ sport: 'dota2', count: 8 }, { sport: 'nba', count: 5 }]);
   });
 
   it('uses the server token upstream and counts sampled events', async () => {
@@ -113,6 +117,7 @@ describe('GET /admin/api/stats', () => {
     const query = sent(SQL)[0].body as string;
     expect(query).toContain('SUM(_sample_interval)');
     expect(query).toContain('propsowl_events');
+    expect(query).toContain('blob2 AS sport');
     expect(query).toContain("INTERVAL '30' DAY");
     const { variables } = JSON.parse(sent(GRAPHQL)[0].body as string);
     expect(variables).toEqual({ account: 'acct', start: '2026-11-13T16:00:00.000Z', end: '2026-12-13T04:00:00.000Z' });

@@ -54,6 +54,11 @@ const tiles = [['visitors', 'Visits'], ['pageviews', 'Page views'], ['ph', 'Phil
           </ul>
         </section>
         <section class="card">
+          <h2>Top sports</h2>
+          <ol class="rows num" data-list="sports"></ol>
+          <ul class="rows num"><li class="prop-row"><span>Props opened</span><strong data-event="prop_open">—</strong></li></ul>
+        </section>
+        <section class="card">
           <h2>Donations</h2>
           <ul class="rows num"><li class="prop-row"><span>Donate clicks</span><strong data-event="donate_click">—</strong></li></ul>
         </section>
@@ -93,6 +98,7 @@ const tiles = [['visitors', 'Visits'], ['pageviews', 'Page views'], ['ph', 'Phil
     top_referrers: { host: string; visits: number }[];
     events: Record<string, number>;
     top_bet_type: string | null;
+    top_sports: { sport: string; count: number }[];
   };
 
   const $ = <T extends Element = HTMLElement>(selector: string) => document.querySelector<T & HTMLElement>(selector)!;
@@ -152,6 +158,7 @@ const tiles = [['visitors', 'Visits'], ['pageviews', 'Page views'], ['ph', 'Phil
     );
     ranked('pages', s.top_pages.map((p) => [p.path, p.views]));
     ranked('referrers', s.top_referrers.map((r) => [r.host, r.visits]));
+    ranked('sports', s.top_sports.map((x) => [t('en', `sport.${x.sport}`), x.count]));
     for (const node of document.querySelectorAll<HTMLElement>('[data-event]')) {
       if (node.dataset.event! in s.events) node.textContent = num(s.events[node.dataset.event!]);
     }

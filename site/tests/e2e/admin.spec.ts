@@ -19,6 +19,7 @@ function stats(range: '30d' | '90d') {
     top_referrers: [{ host: HOSTILE, visits: 7 }],
     events: { pick_view: 1, prop_open: 2, line_edit: 3, add_to_builder: 44, bet_type: 12, guide_read: 4, lang_toggle: 5, donate_click: 9 },
     top_bet_type: 'system_2_3',
+    top_sports: [{ sport: 'dota2', count: 31 }, { sport: 'nba', count: 8 }],
   };
 }
 
@@ -38,6 +39,8 @@ test('tiles, lists, builder use and data health show', async ({ page }) => {
   await expect(page.locator('[data-list="pages"]')).toContainText('/builder/');
   await expect(page.locator('[data-event="add_to_builder"]')).toHaveText('44');
   await expect(page.locator('[data-event="donate_click"]')).toHaveText('9');
+  await expect(page.locator('[data-event="prop_open"]')).toHaveText('2');
+  await expect(page.locator('[data-list="sports"] li')).toHaveText(['Dota 231', 'NBA8']);
   await expect(page.locator('[data-top-bet]')).toHaveText('System 2/3');
   await expect(page.locator('[data-health]')).toContainText('412');
   await expect(page.locator('[data-health] tbody tr')).toHaveCount(4);
