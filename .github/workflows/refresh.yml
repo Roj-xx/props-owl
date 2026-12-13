@@ -1,0 +1,94 @@
+name: refresh
+
+on:
+  schedule:
+    # Must match CRON_* in pipeline/propsowl/config.py character for character. UTC; PHT = UTC+8.
+    - cron: '7 13,16,23 * * *' # NBA odds + NBA/Dota/MLBB stats
+    - cron: '7 0,8,14 * * *' # football odds + all stats
+    - cron: '7 3,6,9,12,15,18,21 * * *' # stats only
+  workflow_dispatch:
+    inputs:
+      tasks:
+        description: 'Comma list of odds:SPORT / stats:SPORT (nba, football, dota2, mlbb). odds:* spends API credits.'
+        required: true
+        default: 'stats:dota2'
+
+permissions:
+  contents: write # push the data commit
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The branch head, not the triggering commit: a queued run must see the previous run's data.
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+
+      - name: Fetch data and build picks
+        env:
+          SLOT: ${{ github.event.schedule }}
+          TASKS: ${{ inputs.tasks }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          PANDASCORE_TOKEN: ${{ secrets.PANDASCORE_TOKEN }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}
+        run: |
+          if [ -n "$SLOT" ]; then args=(--slot "$SLOT"); else args=(--tasks "$TASKS"); fi
+          uv run --frozen --no-dev --project pipeline python -m propsowl.run "${args[@]}" --data-dir data
+
+      - name: Commit and push data
+        id: data
+        env:
+          SLOT: ${{ github.event.schedule }}
+          TASKS: ${{ inputs.tasks }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain data)" ]; then
+            echo "No data change."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data
+          git commit -m "data: refresh ${SLOT:-$TASKS}"
+          gh auth setup-git
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - if: steps.data.outputs.changed == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Build site
+        if: steps.data.outputs.changed == 'true'
+        env:
+          HELPLINE_NUMBER: ${{ vars.HELPLINE_NUMBER }} # no fallback: the build fails if unset
+          CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
+        run: |
+          npm --prefix site ci
+          npm --prefix site run build
+
+      # From site/, so wrangler picks up wrangler.toml and functions/.
+      - name: Deploy to Cloudflare Pages
+        if: steps.data.outputs.changed == 'true'
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.173.1 pages deploy dist --project-name propsowl --branch "$GITHUB_REF_NAME"

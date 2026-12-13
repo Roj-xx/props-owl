@@ -1,0 +1,41 @@
+name: ci
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: uv run --frozen --project pipeline pytest pipeline/tests -q
+      - run: npm --prefix site ci
+      - name: Contract drift check
+        run: |
+          npm --prefix site run gen:types
+          git diff --exit-code site/src/types data/schema
+      - run: npm --prefix site run check
+      - run: npm --prefix site run test:unit
+      - name: Install Chromium
+        working-directory: site
+        run: npx playwright install --with-deps chromium
+      # Playwright builds the site itself, with the sample data and a fake helpline (playwright.config.ts).
+      - run: npm --prefix site run test:e2e

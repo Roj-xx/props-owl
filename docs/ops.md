@@ -1,0 +1,134 @@
+# PropsOwl: setup and operations
+
+Do the steps in order. Never paste a key or token into a chat or into a file that git tracks.
+Cloudflare and GitHub rename menus now and then; if a label differs, look for the closest one.
+
+Versions: Python 3.12 (installed by uv), Node 24 (wrangler needs 22.19 or newer).
+
+## A. GitHub
+
+1. Create a GitHub repository (public or private, see section F). Push this project to it.
+2. Make sure the finished work is on the `main` branch and `main` is the default branch.
+   Scheduled runs only work from the default branch.
+3. Do not add a branch rule that requires pull requests on `main`: the refresh job pushes data to it.
+   Before you edit files on your own computer, run `git pull` (the job commits to `data/` all day).
+
+## B. Cloudflare: project, tokens, analytics
+
+4. Create a free Cloudflare account. Copy your **Account ID** (shown on the Workers & Pages overview page).
+5. Create the Pages project. In PowerShell, inside the `site` folder:
+
+       npx wrangler login
+       npx wrangler pages project create propsowl --production-branch main
+
+   Your site will be `https://propsowl.pages.dev` (use the address Cloudflare prints if it differs,
+   everywhere below).
+6. Create token 1, for **deploying**: My Profile > API Tokens > Create Token > Custom token,
+   permission **Account > Cloudflare Pages > Edit**.
+7. Create token 2, for the **admin page numbers**: a second custom token with only
+   **Account > Account Analytics > Read**. Keep the two separate.
+8. Web Analytics (visitor counts). Choose **one** of these, never both, or visits are counted twice:
+   - **Recommended:** Analytics & Logs > Web Analytics > Add a site > `propsowl.pages.dev`.
+     From the snippet it shows, copy only the `token` value. That is `CF_BEACON_TOKEN`.
+     This way the `/admin` page is not counted.
+   - Or: Workers & Pages > propsowl > Metrics > Enable Web Analytics, and do not set `CF_BEACON_TOKEN`.
+     Cloudflare then adds the script to every page, including `/admin`.
+9. Analytics Engine (tap counts) needs no dataset setup: `propsowl_events` is created on the first event.
+   If a deploy fails saying Analytics Engine is not enabled, enable it under Workers & Pages > Analytics Engine
+   and run the refresh again.
+
+## C. GitHub secrets and variables
+
+10. In the repository: Settings > Secrets and variables > Actions > **Secrets** > New repository secret.
+    Add each one:
+
+    | Secret | Value |
+    |---|---|
+    | `ODDS_API_KEY` | The Odds API key |
+    | `API_FOOTBALL_KEY` | API-Football key |
+    | `PANDASCORE_TOKEN` | PandaScore token |
+    | `ODDSPAPI_KEY` | OddsPapi key |
+    | `BALLDONTLIE_KEY` | BALLDONTLIE key (only if the project uses it) |
+    | `CLOUDFLARE_API_TOKEN` | token 1 (deploy) |
+    | `CLOUDFLARE_ACCOUNT_ID` | your Account ID |
+
+11. Same page, **Variables** tab > New repository variable:
+
+    | Variable | Value |
+    |---|---|
+    | `HELPLINE_NUMBER` | the current PAGCOR 24/7 helpline number. Check it yourself. The build fails if it is empty. |
+    | `CF_BEACON_TOKEN` | from step 8, recommended option only |
+
+## D. First run
+
+12. Repository > Actions > **refresh** > Run workflow. Branch `main`, tasks
+    `stats:nba,stats:dota2,stats:mlbb` (statistics only, so no odds credits are spent).
+13. When it is green, open `https://propsowl.pages.dev` and check the "Stats updated" time in the banner.
+    The run should take under 3 minutes.
+
+## E. Protect the admin page
+
+14. Cloudflare > Workers & Pages > propsowl > Settings > **Enable access policy**. This turns on Zero Trust
+    (choose the free plan) and creates an Access application for preview addresses.
+15. Zero Trust > Access controls > Applications > open that application > Configure. Under Public hostname:
+    delete the `*` from the subdomain, set the path to `admin`, then add a second hostname entry that is the
+    same with path `admin/*`. **Without a path, the whole site would ask for a login.**
+16. In the same application, set the policy to **Allow > Emails > your email only**. Save.
+    Then repeat step 14 if you also want preview addresses protected.
+17. Note two values:
+    - **Application Audience (AUD) Tag**, in that application's settings. This is `ACCESS_AUD`.
+    - Your **team domain**, `yourteam.cloudflareaccess.com` (Zero Trust > Settings). This is `ACCESS_TEAM_DOMAIN`.
+18. Workers & Pages > propsowl > Settings > Variables and Secrets > Add, for **Production**.
+    Choose type **Secret** (encrypted) for every one:
+
+    | Name | Value |
+    |---|---|
+    | `ACCESS_TEAM_DOMAIN` | step 17 |
+    | `ACCESS_AUD` | step 17 |
+    | `CF_API_TOKEN` | token 2 (analytics read), not the deploy token |
+    | `CF_ACCOUNT_ID` | your Account ID |
+    | `CF_SITE_TAG` | optional: the Web Analytics site tag (in the dashboard address bar after `siteTag` when the site is selected). Without it, every site on your account is counted. |
+
+19. Secrets only apply to new deployments: run the refresh workflow once more (step 12).
+20. Test in a private window: `/` and `/record` open without a login; `/admin` and `/admin/api/stats`
+    both ask for one. After logging in with your email, `/admin` shows numbers.
+
+## F. GitHub Actions minutes
+
+21. Public repository: standard runners are free.
+    Private repository on GitHub Free: about 2,000 Linux minutes a month (GitHub words it as $12 of usage;
+    checked 2026-12-13, verify at
+    https://docs.github.com/en/billing/concepts/product-billing/github-actions).
+    The refresh runs 13 times a day; at 3 minutes or less that is at most about 1,170 minutes a month.
+    Test runs (`ci`) on your pushes use minutes too. Keep your Actions spending budget at $0.
+22. In a public repository GitHub switches scheduled workflows off after 60 days without activity.
+    If the banner turns "Outdated", look at the Actions tab first.
+
+## G. Custom domain (after you own it)
+
+23. Add the domain to Cloudflare, then Workers & Pages > propsowl > Custom domains > Set up a domain.
+24. **Protect admin on the new domain too:** in the Access application from step 15, add the domain with
+    path `admin`, and again with path `admin/*`. Repeat the step 20 test on the new domain.
+25. If you use the recommended analytics option, add the new domain in Web Analytics and update
+    `CF_BEACON_TOKEN` (and `CF_SITE_TAG`).
+26. Rate limit for the event endpoint (only possible on your own domain, not on `pages.dev`):
+    your domain > Security > WAF > Rate limiting rules > Create rule. If **URI Path equals** `/api/e`,
+    count by IP, **50 requests per 10 seconds**, action Block for 10 seconds. The free plan allows one rule.
+
+## Everyday tasks
+
+**Odds credits.** Open `/admin`: "Odds credits remaining", as of the last data update. The free plan has
+500 a month; the job stops paying for odds before fewer than 100 would remain.
+
+**Run a slot again.** Actions > refresh > Run workflow, and type the tasks:
+
+| You want | Tasks | Spends odds credits |
+|---|---|---|
+| NBA odds and stats | `odds:nba,stats:nba,stats:dota2,stats:mlbb` | yes |
+| Football odds and all stats | `odds:football,stats:nba,stats:football,stats:dota2,stats:mlbb` | yes |
+| Statistics only | `stats:nba,stats:dota2,stats:mlbb` | no |
+
+Add `stats:football` sparingly: its free API allows about 100 requests a day.
+
+**A run is red.** Open it and read the failed step. If only the deploy failed, the data is already saved;
+the next run deploys it.
