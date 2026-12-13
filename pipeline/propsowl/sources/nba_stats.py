@@ -11,6 +11,7 @@ oldest final whose box score has not arrived, so the next run asks again.
 
 import csv
 import io
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 
@@ -25,6 +26,9 @@ BOX = ("https://github.com/sportsdataverse/sportsdataverse-data/releases/downloa
        "espn_nba_player_boxscores/player_box_{season}.csv")
 STATS = {"points": "points", "rebounds": "rebounds", "assists": "assists",
          "threes": "three_point_field_goals_made"}  # ours: the file's
+COLUMNS = {"game_date", "game_date_time", "athlete_display_name", "team_display_name",
+           "opponent_team_display_name", "minutes", "did_not_play", *STATS.values()}
+ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 MATCH = timedelta(hours=12)
 MAX_PAGES = 20  # 100 games a page: more than a whole season
 
@@ -62,34 +66,54 @@ def _results(client: httpx.Client, api_key: str, since: date) -> list[TeamResult
 
 
 @readable("SportsDataverse")
-def _box_scores(client: httpx.Client, finals: list[TeamResult]) -> tuple[list[PlayerGame], datetime | None]:
-    """Rows of the given games, and the earliest tip-off in the file."""
+def _box_scores(client: httpx.Client, finals: list[TeamResult]) -> tuple[list[PlayerGame], date | None]:
+    """Rows of the given games, and the first date in the file.
+
+    The file is untrusted: a bad row is skipped (that player's props then void, as if he had not played).
+    """
     newest = max(r.played_at for r in finals)
     season = newest.year + (newest.month >= 9)  # a season is named by the year it ends in
     text = get(client, BOX.format(season=season), follow_redirects=True).text
     by_teams = {}
     for r in finals:
         by_teams.setdefault(frozenset((r.home, r.away)), []).append(r)
-    games, first = [], None
     reader = csv.DictReader(io.StringIO(text))
-    if "athlete_display_name" not in (reader.fieldnames or ()):
+    if not COLUMNS <= set(reader.fieldnames or ()):
         raise SourceError("SportsDataverse: not the expected file")
+    games, dates, bad = [], [], 0
     for row in reader:
-        tip = datetime.fromisoformat(row["game_date_time"])
-        first = tip if first is None else min(first, tip)
+        dates.append(row["game_date"] or "")
         team, other = (NBA.get(row[c], row[c]) for c in ("team_display_name", "opponent_team_display_name"))
-        result = next(
-            (r for r in by_teams.get(frozenset((team, other)), []) if abs(r.played_at - tip) <= MATCH), None)
-        if result is None:
+        candidates = by_teams.get(frozenset((team, other)))
+        if not candidates:
             continue
-        played = row["did_not_play"] != "true" and row["points"] != ""
-        games.append(PlayerGame(
-            row["athlete_display_name"], team, other, result.event_id, result.played_at, team == result.home,
-            # 0 voids his props; a few seconds on court is not "did not play"
-            (float(row["minutes"] or 0) or None) if played else 0,
-            {ours: float(row[theirs]) for ours, theirs in STATS.items()} if played else {},
-        ))
-    return games, first
+        try:
+            game = _player_game(row, team, other, candidates)
+        except (TypeError, ValueError):  # a bad date or number; pydantic's error is a ValueError
+            bad += 1
+            continue
+        if game:
+            games.append(game)
+    if bad:
+        if not games:
+            raise SourceError(f"SportsDataverse: all {bad} matching rows are bad")
+        print(f"nba: stats: SportsDataverse: skipped {bad} bad row(s)", file=sys.stderr)
+    first = min((d for d in dates if ISO_DATE.fullmatch(d)), default=None)
+    return games, first and date.fromisoformat(first)
+
+
+def _player_game(row: dict, team: str, other: str, candidates: list[TeamResult]) -> PlayerGame | None:
+    tip = datetime.fromisoformat(row["game_date_time"])
+    result = next((r for r in candidates if abs(r.played_at - tip) <= MATCH), None)
+    if result is None:
+        return None
+    played = row["did_not_play"] != "true"
+    return PlayerGame(
+        row["athlete_display_name"], team, other, result.event_id, result.played_at, team == result.home,
+        # 0 voids his props; a few seconds on court is not "did not play"
+        (float(row["minutes"] or 0) or None) if played else 0,
+        {ours: float(row[theirs]) for ours, theirs in STATS.items()} if played else {},
+    )
 
 
 def fetch_recent(
@@ -106,5 +130,5 @@ def fetch_recent(
         games, first = [], None
     boxed = {g.event_id for g in games}
     # games before the file's first one (preseason) will never be in it
-    missing = [r.played_at for r in wanted if r.event_id not in boxed and (first is None or r.played_at >= first)]
+    missing = [r.played_at for r in wanted if r.event_id not in boxed and (first is None or r.played_at.date() >= first)]
     return results, games, min(missing, default=None) and min(missing).date()

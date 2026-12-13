@@ -1,5 +1,7 @@
 """The keyed clients against the recorded responses (respx: no live calls, no real keys)."""
 
+import csv
+import io
 import json
 import re
 from datetime import date, datetime, timedelta, timezone
@@ -158,7 +160,7 @@ def test_nba_box_scores_join_their_game(client):
     out = next(g for g in games if g.player == "Jalen Pickett")
     assert (out.minutes, out.stats) == (0, {})  # did not play: his props void, his history is untouched
     boxed = {g.event_id for g in games}
-    missing = [r for r in results if r.event_id not in boxed and r.played_at >= min(g.played_at for g in games)]
+    missing = [r for r in results if r.event_id not in boxed and r.played_at.date() >= date(2026, 12, 10)]  # the slice starts then
     assert resume == min(r.played_at for r in missing).date()
 
 
@@ -368,3 +370,51 @@ def test_nba_props_grade_against_the_downloaded_box_score(client):
     objs, items = freeze_started(PendingFile(picks=[], props=frozen), now)
     graded = grade(items, {o.id: o for o in objs}, results, games, now)
     assert [i.result for i in graded] == ["won", "lost", "void", "pending"]
+
+
+def box_csv(change):
+    rows = list(csv.DictReader(io.StringIO((FIXTURES / "nba_stats/player_box.csv").read_text(encoding="utf-8"))))
+    change(rows)
+    out = io.StringIO()
+    writer = csv.DictWriter(out, list(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return out.getvalue()
+
+
+@respx.mock
+@pytest.mark.parametrize("column, value", [
+    ("game_date_time", "soon"), ("game_date_time", "2026-12-10T22:30:00"),
+    ("points", ""), ("rebounds", "--"), ("assists", "NaN"), ("minutes", "nan"),
+])
+def test_a_bad_box_score_row_is_skipped_alone(client, capsys, column, value):
+    bdl_fixture()
+    box(text=box_csv(lambda rows: rows[0].update({column: value})))  # row 0 is Brandon Ingram
+    _, games, _ = nba_stats.fetch_recent(client, "k", date(2026, 12, 7))
+    assert len(games) == 21 and "Brandon Ingram" not in {g.player for g in games}
+    assert "skipped 1 bad row" in capsys.readouterr().err
+
+
+@respx.mock
+def test_junk_in_a_row_that_matches_no_game_is_ignored(client, capsys):
+    bdl_fixture()
+
+    def stray(rows):
+        rows.append(rows[0] | {"team_display_name": "East All-Stars", "game_date_time": "soon", "points": "--"})
+
+    box(text=box_csv(stray))
+    _, games, _ = nba_stats.fetch_recent(client, "k", date(2026, 12, 7))
+    assert len(games) == 22 and capsys.readouterr().err == ""
+
+
+@respx.mock
+@pytest.mark.parametrize("change", [
+    lambda rows: [r.pop("rebounds") for r in rows],
+    lambda rows: [r.update(game_date_time="soon") for r in rows],
+])
+def test_an_unreadable_box_score_file_gives_no_games(client, capsys, change):
+    bdl_fixture()
+    box(text=box_csv(change))
+    results, games, resume = nba_stats.fetch_recent(client, "k", date(2026, 12, 7))
+    assert results and games == [] and resume is not None
+    assert "SportsDataverse" in capsys.readouterr().err
