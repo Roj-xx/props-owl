@@ -291,3 +291,12 @@ def test_first_run_with_nothing_available(tmp_path, monkeypatch):
 def test_bad_arguments(args, tmp_path):
     with pytest.raises(SystemExit):
         run.main([*args, "--data-dir", str(tmp_path)])
+
+
+def test_carried_over_picks_drop_started_games(tmp_path, fakes, monkeypatch):
+    go(tmp_path, "--tasks", "odds:nba,stats:nba")
+    monkeypatch.setattr(nba_stats, "fetch_recent", boom)
+    for tasks in ("stats:dota2", "stats:nba"):  # not planned, then failing
+        go(tmp_path, "--tasks", tasks, now=SOON + timedelta(minutes=1))
+        assert of("nba", read(tmp_path, "picks", PicksFile).picks) == []
+        assert of("nba", read(tmp_path, "props", PropsFile).props) == []

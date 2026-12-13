@@ -241,7 +241,7 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
         _prune(state, now)
 
     picks, props = [], []
-    for sport in ORDER:
+    for sport in ORDER:  # carried-over lists shed started games, like fresh ones
         if sport in planned and sport not in failed:
             state = states[sport]
             built = build_game_picks(
@@ -250,8 +250,8 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
             picks += sorted(built, key=lambda p: (p.starts_at, p.id))
             props += sorted(build_props(state.events, state.games, now), key=lambda p: (p.starts_at, p.id))
         else:
-            picks += [p for p in old_picks if p.sport == sport]
-            props += [p for p in old_props if p.sport == sport]
+            picks += [p for p in old_picks if p.sport == sport and p.starts_at > now]
+            props += [p for p in old_props if p.sport == sport and p.starts_at > now]
     of_day = props_of_day([p for p in props if p.starts_at > now])
 
     data.mkdir(parents=True, exist_ok=True)
