@@ -25,6 +25,7 @@ const leg = { id: prop.id, label: title, eventId: prop.event_id, odds: null, pro
   <a class="match-link" href={getRelativeLocaleUrl(lang, `match/${prop.event_id}`)}>{t(lang, 'card.vs', { home: prop.team, away: prop.opponent })}</a>
 
   <prop-detail class="stack" data-lang={lang} data-max={max} data-prop={JSON.stringify(prop)}>
+    <h2 class="sr-only">{t(lang, 'detail.projection')}</h2>
     <div class="card pick">
       <div class="spread">
         <span class="muted">{t(lang, 'detail.projection')}: <strong class="num">{oneDecimal(prop.projection)}</strong></span>

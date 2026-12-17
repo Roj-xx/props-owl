@@ -20,8 +20,5 @@
     "json-schema-to-typescript": "^16.0.0",
     "typescript": "^5.9.3",
     "vitest": "^3.2.7"
-  },
-  "dependencies": {
-    "motion": "^15.0.2"
   }
 }

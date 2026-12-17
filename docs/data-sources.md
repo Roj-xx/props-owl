@@ -71,6 +71,13 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
   and listed nobody for that day's games. One observation; check again before relying on it.
 - It is derived from the NBA's official injury report. NBA.com's terms bar using NBA statistics in connection
   with gambling; the owner chose this file knowing that (2026-12-13). Drop `nba_injuries` to stop using it.
+- 2026-12-17: the current season's file (`injury_report_2027.csv`) returned HTTP 404; only seasons up to 2026
+  were listed. The run carries on without absences; add known ones to `data/out.json`.
+- Alternatives researched 2026-12-17 (nothing adopted): the NBA's own report PDFs
+  (`ak-static.cms.nba.com/referee/injury/Injury-Report_YYYY-MM-DD_HH_MMAM.pdf`, every 15 minutes, no key, but PDF
+  parsing needs a library such as `nbainjuries` that needs Java, and the same NBA.com terms bar gambling use);
+  BALLDONTLIE injuries and lineups are paid tiers only; ESPN's public JSON refused one test request (403) and its
+  terms were not read; stats.nba.com blocks cloud IPs. No free source of expected starters was found.
 
 ## API-Football
 

@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-const SLUGS = ['single', 'parlay', 'system', 'same-game', 'how-picks-work', 'how-data-refreshes', 'bet-responsibly', 'privacy'];
+const SLUGS = ['single', 'parlay', 'system', 'same-game', 'how-picks-work', 'how-accurate-are-we', 'how-data-refreshes', 'bet-responsibly', 'privacy'];
 
-test('all eight guides exist in both languages and are linked from the index', async ({ page }) => {
+test('all nine guides exist in both languages and are linked from the index', async ({ page }) => {
   for (const base of ['', '/tl']) {
     await page.goto(`${base}/guides/`);
     const hrefs = await page.locator('main a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
@@ -66,6 +66,7 @@ test('record chips hide other sports', async ({ page }) => {
 });
 
 test('guides and record fit 320px with 44px targets', async ({ page }) => {
+  test.setTimeout(90_000); // it visits every guide twice, and each new guide adds to it
   await page.setViewportSize({ width: 320, height: 640 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const routes = ['/record/', '/guides/', ...SLUGS.map((s) => `/guides/${s}/`)];
