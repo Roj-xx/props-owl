@@ -80,6 +80,11 @@ describe('computeSlip', () => {
     expect(r).toMatchObject({ bets: 1, bestPayout: 60, warning: 'dependent_legs' });
   });
 
+  it('a parlay with two legs from one match also warns', () => {
+    expect(ok(legs([2, 3], [], ['g', 'g']), 'parlay', 10).warning).toBe('dependent_legs');
+    expect(ok(legs([2, 3], [], ['a', 'b']), 'parlay', 10).warning).toBeNull();
+  });
+
   it('errors', () => {
     expect(computeSlip(legs([2, 2, 2]), 'yankee', 10)).toEqual({ error: 'need_legs', need: 4 });
     expect(computeSlip(legs([2, 2, 2, 2]), 'trixie', 10)).toEqual({ error: 'need_legs', need: 3 });

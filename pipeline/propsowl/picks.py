@@ -14,7 +14,7 @@ from statistics import mean
 from propsowl import config
 from propsowl.model import nba
 from propsowl.model.confidence import confidence, is_value
-from propsowl.model.elo import expected, series_probs
+from propsowl.model.elo import expected, map_prob, series_probs
 from propsowl.model.odds_math import blend, devig
 from propsowl.model.props import calibrate, default_line, make_dist, p_over, project
 from propsowl.model.totals import football_lams, nba_total, p_btts
@@ -151,8 +151,8 @@ def _event_picks(
     # Winner. Football needs the market's draw price to split three ways.
     if (sport != "football" or market_p) and not unrated:
         if sport in ESPORTS:
-            # p_map is home's chance, so the score keys read home-first
-            series = series_probs(p_home, event.best_of)
+            # Elo rates whole series, so p_home is the series chance: turn it into a map chance first
+            series = series_probs(map_prob(p_home, event.best_of), event.best_of)
             model = {"home": series.pop("win")}
             model["away"] = 1 - model["home"]
         elif sport == "football":

@@ -89,6 +89,6 @@ export function computeSlip(legs: Leg[], type: BetType, stake: number): SlipResu
     pAllWin: known ? probs.reduce((a, b) => a * b, 1) : null,
     minWins,
     pMinWins: known && minWins !== null ? pAtLeast(probs, minWins) : null,
-    warning: type === 'same_game' ? 'dependent_legs' : null,
+    warning: type === 'same_game' || new Set(legs.map((l) => l.eventId)).size < legs.length ? 'dependent_legs' : null,
   };
 }

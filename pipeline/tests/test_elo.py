@@ -50,3 +50,11 @@ def test_series_probs():
 def test_series_probs_rejects_even_best_of():
     with pytest.raises(ValueError):
         series_probs(0.6, 2)
+
+
+def test_map_prob_makes_the_series_win_match_elo():
+    from propsowl.model.elo import map_prob
+
+    for p in (0.5, 0.64, 0.8):
+        for bo in (1, 3, 5):
+            assert abs(series_probs(map_prob(p, bo), bo)["win"] - p) < 1e-9

@@ -54,14 +54,14 @@ def test_nba_winner_blends_market_and_elo():
 
 
 def test_mlbb_bo3_without_odds():
-    ratings = {"Home": 1500 + 70.4365, "Away": 1500}  # p_map 0.6
+    ratings = {"Home": 1500 + 70.4365, "Away": 1500}  # Elo says home wins the series 60% of the time
     picks = picks_by_market(build_game_picks([event("mlbb", 3)], [], ratings, [], NOW))
     score = picks["series_score"]
     assert score.selection == "2-0"
-    assert score.our_prob == pytest.approx(0.36, abs=1e-4)
+    assert score.our_prob == pytest.approx(0.3216, abs=1e-3)  # a 57% map chance gives a 60% series
     assert (score.odds, score.implied_prob, score.value) == (None, None, False)
     assert picks["winner"].selection == "Home"
-    assert picks["winner"].our_prob == pytest.approx(0.648, abs=1e-4)
+    assert picks["winner"].our_prob == pytest.approx(0.6, abs=1e-4)
 
 
 def test_no_odds_and_an_unrated_team_means_no_pick():

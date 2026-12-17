@@ -20,6 +20,18 @@ def update(ratings: dict[str, float], result: TeamResult, k: float, home_adv: fl
     ratings[result.away] = r_a - delta
 
 
+def map_prob(p_series: float, best_of: int) -> float:
+    """The one-map chance that makes a best_of series win at p_series (Elo here rates whole series)."""
+    lo, hi = 0.0, 1.0
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        if series_probs(mid, best_of)["win"] < p_series:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
 def series_probs(p_map: float, best_of: int) -> dict[str, float]:
     """p_map is the favourite's chance to win one map; scores are favourite-first."""
     if best_of % 2 == 0:
