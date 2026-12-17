@@ -142,14 +142,38 @@ Football shows `error` and has no picks: the free API-Football plan has no curre
 22. In a public repository GitHub switches scheduled workflows off after 60 days without activity.
     If the banner turns "Outdated", look at the Actions tab first.
 
-## G. Custom domain (after you own it)
+## G. Suggestions inbox
 
-23. Add the domain to Cloudflare, then Workers & Pages > propsowl > Custom domains > Set up a domain.
-24. **Protect admin on the new domain too:** in the Access application from step 15, add the domain with
+Visitors can send you ideas and problems from the feedback page. They are kept 90 days, and only the message,
+its type and the language are stored. No IP address, no headers. Run these in PowerShell, in the `site` folder.
+
+23. Create the storage: `npx wrangler kv namespace create FEEDBACK`. It prints an `id`. Copy it.
+24. Open `site/wrangler.toml`, remove the `# ` at the start of the three `FEEDBACK` lines, and paste the id
+    in place of the `<paste ...>` text. (`FEEDBACK` is a binding, not a secret, so it is not in the
+    step 18 table.)
+25. Commit and push the change.
+26. Deploy again: run the refresh workflow (step 12), or in the `site` folder run
+    `npm run build` then `npx wrangler pages deploy`.
+27. Test: send a suggestion from the feedback page, then open `/admin` and look under Suggestions.
+    Until step 24 is done, the form shows an error and `/admin` shows a hint pointing here.
+
+The free KV plan allows about 1,000 writes a day. A flood of spam could use them up for that day, and the form
+then shows an error until the next day. Delete spam from `/admin` (the delete button next to each message).
+
+### How to open the admin page
+
+The address is `https://<your-site>/admin`, for example `https://propsowl.pages.dev/admin`. Sign in with your
+email: Cloudflare Access sends you a one-time code. It only works after section E is done. The page shows
+Analytics and Suggestions.
+
+## H. Custom domain (after you own it)
+
+28. Add the domain to Cloudflare, then Workers & Pages > propsowl > Custom domains > Set up a domain.
+29. **Protect admin on the new domain too:** in the Access application from step 15, add the domain with
     path `admin`, and again with path `admin/*`. Repeat the step 20 test on the new domain.
-25. If you use the recommended analytics option, add the new domain in Web Analytics and update
+30. If you use the recommended analytics option, add the new domain in Web Analytics and update
     `CF_BEACON_TOKEN` (and `CF_SITE_TAG`).
-26. Rate limit for the event endpoint (only possible on your own domain, not on `pages.dev`):
+31. Rate limit for the event endpoint (only possible on your own domain, not on `pages.dev`):
     your domain > Security > WAF > Rate limiting rules > Create rule. If **URI Path equals** `/api/e`,
     count by IP, **50 requests per 10 seconds**, action Block for 10 seconds. The free plan allows one rule.
 

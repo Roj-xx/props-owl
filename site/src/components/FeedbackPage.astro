@@ -1,0 +1,80 @@
+---
+import { t, type Lang } from '../lib/i18n';
+import Layout from './Layout.astro';
+import '../styles/feedback.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const types = ['idea', 'problem', 'other'];
+---
+<Layout lang={lang} title={t(lang, 'feedback.title')}>
+  <h1>{t(lang, 'feedback.title')}</h1>
+  <p class="muted">{t(lang, 'feedback.intro')}</p>
+
+  <form class="fb" data-fb novalidate
+    data-short={t(lang, 'feedback.short')} data-error={t(lang, 'feedback.error')} data-wait={t(lang, 'feedback.wait')} data-counter={t(lang, 'feedback.counter', { n: '{n}' })}>
+    <fieldset>
+      <legend>{t(lang, 'feedback.type')}</legend>
+      <div class="fb-types">
+        {types.map((k, i) => (
+          <><input type="radio" name="t" id={`fb-t-${k}`} value={k} checked={i === 0} /><label for={`fb-t-${k}`}>{t(lang, `feedback.type.${k}`)}</label></>
+        ))}
+      </div>
+    </fieldset>
+    <div class="line-field">
+      <label for="fb-m">{t(lang, 'feedback.label')}</label>
+      <textarea id="fb-m" name="m" rows="5" aria-describedby="fb-count fb-msg"></textarea>
+      <span class="fb-count num" id="fb-count">{t(lang, 'feedback.counter', { n: 0 })}</span>
+    </div>
+    <div class="fb-hp" aria-hidden="true"><input type="text" name="h" tabindex="-1" autocomplete="off" /></div>
+    <p class="field-error" id="fb-msg" aria-live="polite"></p>
+    <button type="submit" class="btn fb-send">{t(lang, 'feedback.send')}</button>
+  </form>
+  <p class="card fb-done" data-fb-done role="status" tabindex="-1" hidden>{t(lang, 'feedback.done')}</p>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-fb]')!;
+  const ta = form.querySelector('textarea')!;
+  const msg = form.querySelector<HTMLElement>('#fb-msg')!;
+  const count = form.querySelector<HTMLElement>('#fb-count')!;
+  const btn = form.querySelector('button')!;
+  const KEY = 'propsowl.feedback.at';
+  const len = () => [...ta.value.trim()].length;
+  const fail = (text: string) => { msg.textContent = text; ta.setAttribute('aria-invalid', 'true'); };
+  ta.addEventListener('input', () => {
+    count.textContent = form.dataset.counter!.replace('{n}', String([...ta.value].length));
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.textContent = '';
+    ta.removeAttribute('aria-invalid');
+    const n = len();
+    if (n < 3 || n > 600) return fail(form.dataset.short!);
+    let last = 0;
+    try { last = Number(localStorage.getItem(KEY)) || 0; } catch {}
+    if (Date.now() - last < 60_000) return fail(form.dataset.wait!);
+    btn.disabled = true;
+    try {
+      const res = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          m: ta.value.trim(),
+          t: form.querySelector<HTMLInputElement>('input[name="t"]:checked')!.value,
+          l: document.documentElement.lang,
+          h: form.querySelector<HTMLInputElement>('input[name="h"]')!.value,
+        }),
+      });
+      if (res.status !== 204) throw new Error(String(res.status));
+      try { localStorage.setItem(KEY, String(Date.now())); } catch {}
+      const done = document.querySelector<HTMLElement>('[data-fb-done]')!;
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } catch {
+      msg.textContent = form.dataset.error!;
+      btn.disabled = false;
+    }
+  });
+</script>

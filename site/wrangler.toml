@@ -6,3 +6,9 @@ compatibility_date = "2026-12-13"
 [[analytics_engine_datasets]]
 binding = "EVENTS"
 dataset = "propsowl_events"
+
+# Suggestions inbox. Create the namespace first (see docs/ops.md, section G), then remove the leading "# " below
+# and paste the id it prints. An uncommented placeholder id would break deploys.
+# [[kv_namespaces]]
+# binding = "FEEDBACK"
+# id = "<paste the namespace id printed by: npx wrangler kv namespace create FEEDBACK>"

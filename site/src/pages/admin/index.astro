@@ -78,6 +78,25 @@ const tiles = [['visitors', 'Visits'], ['pageviews', 'Page views'], ['ph', 'Phil
       <p class="muted">Odds credits remaining: <strong class="num">{meta.odds_credits_remaining ?? 'unknown'}</strong> (as of {when(meta.generated_at)} PHT)</p>
     </section>
 
+    <section class="card stack" data-feedback>
+      <div class="spread">
+        <h2>Suggestions</h2>
+        <span class="meta-line num" data-fb-count></span>
+        <button type="button" class="btn" data-fb-refresh>Refresh</button>
+      </div>
+      <p class="meta-line">Messages are anonymous and are kept for 90 days.</p>
+      <div class="chips" role="group" aria-label="Type">
+        <button type="button" class="btn" data-fb-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="btn" data-fb-filter="idea" aria-pressed="false">Ideas</button>
+        <button type="button" class="btn" data-fb-filter="problem" aria-pressed="false">Problems</button>
+        <button type="button" class="btn" data-fb-filter="other" aria-pressed="false">Other</button>
+      </div>
+      <p class="meta-line" data-fb-status aria-live="polite">Loading…</p>
+      <p class="lost" role="alert" data-fb-error hidden>Suggestions unavailable, try again later.</p>
+      <p class="muted" data-fb-hint hidden>Suggestions are not set up yet. Follow section G in docs/ops.md.</p>
+      <ul class="rows" data-fb-list></ul>
+    </section>
+
     <div class="seg">
       <button type="button" class="btn" data-csv disabled>Export CSV</button>
       <button type="button" class="btn" data-print>Print summary</button>
@@ -201,6 +220,83 @@ const tiles = [['visitors', 'Visits'], ['pageviews', 'Page views'], ['ph', 'Phil
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   });
   load('30d');
+
+  // Suggestions inbox: independent of analytics, so a failure here changes nothing above.
+  type Item = { id: string; m: string; t: string; l: string; at: string };
+  const TYPES: Record<string, string> = { idea: 'Idea', problem: 'Problem', other: 'Other' };
+  let items: Item[] = [];
+  let filter = 'all';
+
+  const fbError = (on: boolean) => ($('[data-fb-error]').hidden = !on);
+
+  function renderFeedback() {
+    const visible = items.filter((i) => filter === 'all' || i.t === filter);
+    $('[data-fb-count]').textContent = `${items.length} message${items.length === 1 ? '' : 's'}`;
+    $('[data-fb-status]').textContent = visible.length ? '' : 'No suggestions yet.';
+    $('[data-fb-list]').replaceChildren(
+      ...visible.map((item) => {
+        const row = el('li', '', 'card stack');
+        const when = new Date(item.at);
+        const time = isNaN(+when) ? '' : when.toLocaleString('en-PH', { timeZone: 'Asia/Manila', dateStyle: 'medium', timeStyle: 'short' });
+        const head = el('p', [TYPES[item.t] ?? 'Other', item.l === 'tl' ? 'Taglish' : 'English', time].filter(Boolean).join(' · '), 'meta-line');
+        const body = el('p', item.m);
+        body.style.whiteSpace = 'pre-wrap';
+        body.style.overflowWrap = 'anywhere';
+        const del = el('button', 'Delete', 'btn');
+        del.setAttribute('type', 'button');
+        del.style.minHeight = '44px';
+        del.addEventListener('click', async () => {
+          if (!confirm('Delete this suggestion?')) return;
+          let ok = false;
+          try {
+            ok = (await fetch(`/admin/api/feedback?id=${encodeURIComponent(item.id)}`, { method: 'DELETE' })).status === 204;
+          } catch {
+            // Offline: falls through to the alert.
+          }
+          fbError(!ok);
+          if (ok) {
+            items = items.filter((i) => i.id !== item.id);
+            renderFeedback();
+          }
+        });
+        row.append(head, body, del);
+        return row;
+      }),
+    );
+  }
+
+  async function loadFeedback() {
+    $('[data-fb-status]').textContent = 'Loading…';
+    fbError(false);
+    $('[data-fb-hint]').hidden = true;
+    try {
+      const response = await fetch('/admin/api/feedback');
+      if (response.ok) {
+        items = (await response.json()).items ?? [];
+        renderFeedback();
+        return;
+      }
+      if (response.status === 503 && (await response.json().catch(() => null))?.error === 'not_configured') {
+        $('[data-fb-hint]').hidden = false;
+        $('[data-fb-status]').textContent = '';
+        return;
+      }
+    } catch {
+      // Network error or an expired Access session: same alert as a failed response.
+    }
+    $('[data-fb-status]').textContent = '';
+    fbError(true);
+  }
+
+  for (const button of document.querySelectorAll<HTMLElement>('[data-fb-filter]')) {
+    button.addEventListener('click', () => {
+      filter = button.dataset.fbFilter!;
+      for (const b of document.querySelectorAll<HTMLElement>('[data-fb-filter]')) b.setAttribute('aria-pressed', String(b === button));
+      renderFeedback();
+    });
+  }
+  $('[data-fb-refresh]').addEventListener('click', loadFeedback);
+  loadFeedback();
 </script>
 
 <style is:global>
@@ -221,7 +317,7 @@ const tiles = [['visitors', 'Visits'], ['pageviews', 'Page views'], ['ph', 'Phil
     /* Paper is white: without this, dark mode prints pale text. */
     :root:has(.admin) { --c-bg: #fff; --c-surface: #fff; --c-line: #ccc; --c-text: #000; --c-muted: #444; --c-accent: #000; --c-lost: #000; }
     body { padding: 0; font-size: 11px; }
-    .site-header, .banner, .site-footer, .tabbar, dialog, .admin :is(.seg, details) { display: none !important; }
+    .site-header, .banner, .site-footer, .tabbar, dialog, .admin :is(.seg, details, [data-feedback]) { display: none !important; }
     .admin.stack, .admin .stack { gap: var(--s-2); }
     .admin .card { padding: var(--s-2); break-inside: avoid; }
     .admin .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }

@@ -227,5 +227,19 @@
   "thanks.cta": "Show your thanks",
   "card.top": "Top pick",
   "rail.close": "Close slip",
-  "footer.privacy": "Privacy"
+  "footer.privacy": "Privacy",
+  "footer.feedback": "Feedback",
+  "feedback.title": "Send a suggestion",
+  "feedback.intro": "Tell us what would make PropsOwl better, or what looks wrong. It is anonymous: please do not include your name, phone number or other personal details. We read every message, but we cannot reply.",
+  "feedback.type": "What is it about?",
+  "feedback.type.idea": "An idea",
+  "feedback.type.problem": "Something is wrong",
+  "feedback.type.other": "Something else",
+  "feedback.label": "Your message",
+  "feedback.counter": "{n} / 600",
+  "feedback.send": "Send",
+  "feedback.short": "Please write at least 3 characters, up to 600.",
+  "feedback.wait": "You just sent a message. Please wait a minute before sending another.",
+  "feedback.done": "Thank you. Your message was sent.",
+  "feedback.error": "Could not send right now. Please try again later."
 }

@@ -17,3 +17,7 @@ We count visits and taps (for example, which guides get read) without names. We 
 ## Donations
 
 Donating is optional. It happens in your own e-wallet, so we do not see your account details.
+
+## Suggestions you send
+
+If you use the Send a suggestion page, we store the message text, its type and its language for up to 90 days. We do not store your name, IP address or contact details. Only the owner reads these messages. Please do not write personal details in them.

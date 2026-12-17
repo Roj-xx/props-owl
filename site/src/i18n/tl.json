@@ -227,5 +227,19 @@
   "thanks.cta": "Magpasalamat",
   "card.top": "Nangungunang pick",
   "rail.close": "Isara ang slip",
-  "footer.privacy": "Privacy"
+  "footer.privacy": "Privacy",
+  "footer.feedback": "Feedback",
+  "feedback.title": "Magpadala ng suhestiyon",
+  "feedback.intro": "Sabihin sa amin kung ano ang makakapagpaganda sa PropsOwl, o kung ano ang mukhang mali. Anonymous ito: huwag ilagay ang pangalan, numero ng telepono o iba pang personal na detalye. Binabasa namin ang bawat mensahe, pero hindi kami makakasagot.",
+  "feedback.type": "Tungkol saan ito?",
+  "feedback.type.idea": "Isang ideya",
+  "feedback.type.problem": "May mali",
+  "feedback.type.other": "Iba pa",
+  "feedback.label": "Ang mensahe mo",
+  "feedback.counter": "{n} / 600",
+  "feedback.send": "Ipadala",
+  "feedback.short": "Magsulat ng hindi bababa sa 3 character, hanggang 600.",
+  "feedback.wait": "Kakapadala mo lang ng mensahe. Maghintay ng isang minuto bago magpadala ulit.",
+  "feedback.done": "Salamat. Naipadala na ang mensahe mo.",
+  "feedback.error": "Hindi maipadala ngayon. Pakisubukan ulit mamaya."
 }

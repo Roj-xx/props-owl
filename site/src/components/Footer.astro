@@ -9,5 +9,5 @@ const { lang } = Astro.props;
 <footer class="site-footer wrap">
   <p>{t(lang, 'footer.age')} · {t(lang, 'footer.disclaimer')}</p>
   <Helpline lang={lang} />
-  <p><a class="tap" href={getRelativeLocaleUrl(lang, 'guides/privacy')}>{t(lang, 'footer.privacy')}</a></p>
+  <p><a class="tap" href={getRelativeLocaleUrl(lang, 'guides/privacy')}>{t(lang, 'footer.privacy')}</a> · <a class="tap" href={getRelativeLocaleUrl(lang, 'feedback')}>{t(lang, 'footer.feedback')}</a></p>
 </footer>
