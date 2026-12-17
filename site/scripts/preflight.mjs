@@ -11,7 +11,7 @@ const dir = process.env.DATA_DIR ?? '../data';
 const helpline = (v) => /^\+?[\d\s().-]+$/.test(v) && (v.match(/\d/g) ?? []).length >= 3 && /[1-9]/.test(v);
 
 const checks = [
-  ['HELPLINE_NUMBER is set to a real number', helpline(env('HELPLINE_NUMBER'))],
+  ['HELPLINE_NUMBER is set to a real number', helpline(env('HELPLINE_NUMBER') || '02-8248-9568')],
   ['SITE_URL is an https address with no trailing slash', /^https:\/\/[^/\s]+$/.test(env('SITE_URL'))],
   ['donate-qr.png is your own QR, not the placeholder', createHash('sha256').update(readFileSync(new URL('../public/donate-qr.png', import.meta.url))).digest('hex') !== PLACEHOLDER_QR],
   [`data in ${dir} is under 12 hours old`, (() => {

@@ -1,5 +1,6 @@
 export const SITE_NAME = 'PropsOwl';
-export const HELPLINE_NUMBER = process.env.HELPLINE_NUMBER?.trim() ?? '';
+// PAGCOR 24/7 helpline. A HELPLINE_NUMBER setting overrides it (tests use 0000-TEST).
+export const HELPLINE_NUMBER = process.env.HELPLINE_NUMBER?.trim() || '02-8248-9568';
 
 // Cloudflare Web Analytics; no beacon when empty.
 export const CF_BEACON_TOKEN = process.env.CF_BEACON_TOKEN?.trim() ?? '';

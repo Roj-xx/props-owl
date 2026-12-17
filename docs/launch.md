@@ -37,7 +37,7 @@ The odds run spends credits (see `/admin`), so do it once or twice a day, not ev
 2. [ ] Free API keys in `.env` (owner-guide.md, part 1), then as GitHub secrets (ops.md, section C).
 3. [ ] Cloudflare: Pages project, deploy token, analytics, admin login (ops.md, sections B and E).
 4. [ ] Load past results once, before the first refresh (ops.md, section C2).
-5. [ ] Your own values: `HELPLINE_NUMBER` (check the current PAGCOR number yourself), `SITE_URL`,
+5. [ ] Your own values: `HELPLINE_NUMBER` `SITE_URL`,
        `CF_BEACON_TOKEN` (unless you chose the Pages-wide Web Analytics, ops.md step 8), and your e-wallet QR saved over `site/public/donate-qr.png`.
 6. [ ] `npm run preflight` (in `site`) shows no FIX line, with the same values the build gets.
 7. [ ] Enable the refresh workflow and run it once (ops.md, section D).

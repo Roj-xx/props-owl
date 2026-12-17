@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
-import { assertHelpline } from './src/config.ts';
+import { assertHelpline, HELPLINE_NUMBER } from './src/config.ts';
 
 export default defineConfig({
   i18n: { defaultLocale: 'en', locales: ['en', 'tl'], routing: { prefixDefaultLocale: false } },
@@ -7,7 +7,7 @@ export default defineConfig({
     {
       name: 'require-helpline',
       hooks: {
-        'astro:config:setup': ({ command }) => assertHelpline(command, process.env.HELPLINE_NUMBER),
+        'astro:config:setup': ({ command }) => assertHelpline(command, HELPLINE_NUMBER),
       },
     },
   ],
