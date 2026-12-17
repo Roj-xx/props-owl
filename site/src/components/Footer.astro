@@ -1,4 +1,5 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import { t, type Lang } from '../lib/i18n';
 import Helpline from './Helpline.astro';
 
@@ -8,5 +9,6 @@ const { lang } = Astro.props;
 <footer class="site-footer wrap">
   <p>{t(lang, 'footer.age')} · {t(lang, 'footer.disclaimer')}</p>
   <Helpline lang={lang} />
+  <p><a class="tap" href={getRelativeLocaleUrl(lang, 'guides/privacy')}>{t(lang, 'footer.privacy')}</a></p>
   <button type="button" class="btn" data-donate aria-haspopup="dialog">{t(lang, 'footer.donate')}</button>
 </footer>

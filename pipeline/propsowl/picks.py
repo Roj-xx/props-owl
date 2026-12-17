@@ -145,8 +145,11 @@ def _event_picks(
     if h2h and all(k in h2h.outcomes for k in keys):
         market_p = devig({k: h2h.outcomes[k] for k in keys})
 
+    # No odds and a team the ratings have never seen (a name that does not match, or a new team):
+    # both would start at 1500, so the "pick" would only be the home edge.
+    unrated = market_p is None and not all(t in ratings for t in (event.home, event.away))
     # Winner. Football needs the market's draw price to split three ways.
-    if sport != "football" or market_p:
+    if (sport != "football" or market_p) and not unrated:
         if sport in ESPORTS:
             # p_map is home's chance, so the score keys read home-first
             series = series_probs(p_home, event.best_of)

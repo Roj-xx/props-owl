@@ -1,5 +1,7 @@
 # PropsOwl: your steps
 
+Ready to launch? Use [launch.md](launch.md): it lists what blocks you now and what is left.
+
 Do them in order. At any step you can ask me to walk you through it.
 Never paste a key or password into the chat.
 
@@ -55,6 +57,5 @@ The first real data run comes right after, once parts 1 and 2 are done.
 | The planned Astro 5 and test tools have 3 "critical" npm warnings. Upgrade to Astro 7? | Stays on Astro 5. Low risk for a static site. |
 | "Good value" compares against odds with the bookmaker's margin removed, so a tagged pick can be only break-even at the real odds. Tighten it? | Stays as written in the spec. |
 | The admin page shows "Visits", because Cloudflare does not count unique people. | Stays. |
-| The colour theme follows the phone's setting, with no switch. | Stays. |
 | Design direction in `site\DESIGN.md`. | Stays. |
 | Football: the free API-Football plan has no current season. Pay for it, or have me try another free results source? | No football picks or props. |

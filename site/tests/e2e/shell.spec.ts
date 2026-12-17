@@ -184,3 +184,11 @@ test('a phone keeps the bottom tabs and no side slip', async ({ page }) => {
   await expect(page.locator('[data-rail]')).toBeHidden();
   await expect(page.getByRole('button', { name: 'Sort and filter' })).toBeVisible();
 });
+
+test('the footer links to a privacy page that is not blocked from search', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Privacy' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
+  const robots = await page.request.get('/robots.txt');
+  expect(await robots.text()).toContain('Disallow: /admin');
+});

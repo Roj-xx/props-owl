@@ -32,8 +32,9 @@ const leg = { id: prop.id, label: title, eventId: prop.event_id, odds: null, pro
       </div>
       <label class="line-field">
         <span>{t(lang, 'detail.line')}</span>
-        <input class="num" type="text" inputmode="decimal" autocomplete="off" value={line} aria-describedby="line-error" />
+        <input class="num" type="text" inputmode="decimal" autocomplete="off" value={line} aria-describedby="line-note line-error" />
       </label>
+      <p id="line-note" class="meta-line">{t(lang, 'detail.lineNote')}</p>
       <p id="line-error" class="field-error" data-error role="alert" hidden>{t(lang, 'detail.lineError')}</p>
       <div id="prop-summary" class="spread" aria-live="polite">
         <span>{t(lang, `detail.chance_${prop.side}`)}</span>

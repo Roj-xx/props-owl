@@ -64,8 +64,15 @@ def test_mlbb_bo3_without_odds():
     assert picks["winner"].our_prob == pytest.approx(0.648, abs=1e-4)
 
 
+def test_no_odds_and_an_unrated_team_means_no_pick():
+    assert build_game_picks([event("mlbb", 3)], [], {"Home": 1600.0}, [], NOW) == []
+    # with odds the market still speaks for a team we have not rated
+    [p] = build_game_picks([event()], [quote("h2h", {"home": 1.55, "away": 2.50})], {}, [], NOW)
+    assert p.market == "winner"
+
+
 def test_away_favourite_score_is_home_first():
-    picks = picks_by_market(build_game_picks([event("mlbb", 3)], [], {"Away": 1700}, [], NOW))
+    picks = picks_by_market(build_game_picks([event("mlbb", 3)], [], {"Away": 1700, "Home": 1500}, [], NOW))
     assert picks["series_score"].selection == "0-2"
     assert picks["winner"].selection == "Away"
 
@@ -132,7 +139,7 @@ def test_reasons_and_ids():
     assert winner.reasons[0].params == {"edge_pct": round((winner.our_prob - winner.implied_prob) * 100, 1)}
     assert winner.reasons[1].params == {"team": "Home", "wins": 10, "n": 10}
     assert winner.reasons[2].params == {"team": "Home", "diff": 400}
-    [plain] = build_game_picks([event()], [], {}, [], NOW)
+    [plain] = build_game_picks([event()], [], {"Home": 1500, "Away": 1500}, [], NOW)
     assert [r.params for r in plain.reasons] == [{"team": "Home"}]  # home_advantage
 
 
@@ -282,7 +289,7 @@ def test_anytime_goal_is_over_only():
 @pytest.mark.parametrize("rating, expected_confidence", [(1500, "low"), (1800, "high")])
 def test_series_score_reuses_winner_confidence(rating, expected_confidence):
     history = [result(i, "Home", "Away", 2, 0, "mlbb") for i in range(6)]
-    picks = picks_by_market(build_game_picks([event("mlbb", 3)], [], {"Home": rating}, history, NOW))
+    picks = picks_by_market(build_game_picks([event("mlbb", 3)], [], {"Home": rating, "Away": 1500}, history, NOW))
     assert picks["winner"].confidence == expected_confidence
     assert picks["series_score"].confidence == expected_confidence
 

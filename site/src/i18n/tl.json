@@ -199,7 +199,7 @@
   "why.unlikely": "Mas malamang matalo kaysa manalo",
   "why.needsGoals": "Maka-{count} o higit pang goal si {player}",
   "why.needsSeries": "Manalo ang {team} sa match",
-  "list.rankedProps": "Pinakamaganda muna: confidence, tapos chance.",
+  "list.rankedProps": "Pinakamaganda muna: confidence, tapos chance. Sariling tantiya namin ang mga line dito: buksan ang isang manlalaro at ilagay ang line ng sportsbook mo.",
   "filter.active": "Sort at filter (may binago)",
   "theme.label": "Theme",
   "theme.light": "Light",
@@ -209,5 +209,7 @@
   "rail.title": "Slip mo",
   "rail.empty": "Pindutin ang + sa isang pick para magsimula ng slip. Mananatili ito rito habang tumitingin ka.",
   "rail.open": "Buksan ang builder",
-  "rail.missingOdds": "Buksan ang builder para ilagay ang kulang na odds."
+  "rail.missingOdds": "Buksan ang builder para ilagay ang kulang na odds.",
+  "detail.lineNote": "Nagsisimula kami sa sarili naming tantiya ng line. Iba-iba ang line ng bawat sportsbook, kaya ilagay ang sa iyo para tama ang %.",
+  "footer.privacy": "Privacy"
 }

@@ -199,7 +199,7 @@
   "why.unlikely": "More likely to lose than win",
   "why.needsGoals": "{player} scores {count} or more goals",
   "why.needsSeries": "{team} wins the match",
-  "list.rankedProps": "Best first: our confidence, then our chance.",
+  "list.rankedProps": "Best first: our confidence, then our chance. Lines here are our own estimates: open a player and enter your sportsbook's line.",
   "filter.active": "Sort and filter (changed)",
   "theme.label": "Theme",
   "theme.light": "Light",
@@ -209,5 +209,7 @@
   "rail.title": "Your slip",
   "rail.empty": "Press + on a pick to start a slip. It stays here while you look around.",
   "rail.open": "Open builder",
-  "rail.missingOdds": "Open the builder to add the missing odds."
+  "rail.missingOdds": "Open the builder to add the missing odds.",
+  "detail.lineNote": "We start from our own estimate of the line. Sportsbooks set theirs differently, so enter yours to get the right %.",
+  "footer.privacy": "Privacy"
 }

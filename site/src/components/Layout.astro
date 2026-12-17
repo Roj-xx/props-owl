@@ -69,6 +69,9 @@ const active = admin ? undefined : section === 'builder' || section === 'guides'
       } catch {}
     </script>
     <title>{title} · {SITE_NAME}</title>
+    {SITE_URL && !admin && !notFound && <link rel="canonical" href={`${SITE_URL}${Astro.url.pathname}`} />}
+    {SITE_URL && !admin && !notFound && <link rel="alternate" hreflang={lang} href={`${SITE_URL}${Astro.url.pathname}`} />}
+    {SITE_URL && !admin && !notFound && <link rel="alternate" hreflang={other} href={`${SITE_URL}${alt}`} />}
     <meta name="description" content={t(lang, 'meta.description')} />
     <link rel="icon" href="/owl.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

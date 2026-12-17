@@ -9,7 +9,8 @@
     "check": "astro check",
     "build": "astro build",
     "dev": "astro dev",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "preflight": "node scripts/preflight.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
