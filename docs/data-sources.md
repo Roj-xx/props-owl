@@ -78,6 +78,7 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
   parsing needs a library such as `nbainjuries` that needs Java, and the same NBA.com terms bar gambling use);
   BALLDONTLIE injuries and lineups are paid tiers only; ESPN's public JSON refused one test request (403) and its
   terms were not read; stats.nba.com blocks cloud IPs. No free source of expected starters was found.
+- The owner decided on 2026-12-17 not to read the NBA report PDFs (terms bar gambling use).
 
 ## API-Football
 
