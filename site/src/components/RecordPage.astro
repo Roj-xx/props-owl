@@ -6,6 +6,7 @@ import EmptyState from './EmptyState.astro';
 import Icon from './Icon.astro';
 import Layout from './Layout.astro';
 import SportChips from './SportChips.astro';
+import ThanksCard from './ThanksCard.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -61,6 +62,7 @@ const tone = (n: number) => (!settled || n === 0 ? '' : n < 0 ? 'lost' : 'won');
     ))}
   </ul>
   <EmptyState text={t(lang, items.length ? 'record.emptySport' : 'record.empty')} hidden={items.length > 0} />
+  <ThanksCard lang={lang} />
 </Layout>
 
 <script>

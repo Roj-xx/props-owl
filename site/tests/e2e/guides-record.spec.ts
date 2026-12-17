@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-const SLUGS = ['single', 'parlay', 'system', 'same-game', 'how-picks-work', 'how-accurate-are-we', 'how-data-refreshes', 'bet-responsibly', 'privacy'];
+const SLUGS = ['start-here', 'single', 'parlay', 'system', 'same-game', 'how-picks-work', 'how-accurate-are-we', 'how-data-refreshes', 'bet-responsibly', 'privacy'];
 
-test('all nine guides exist in both languages and are linked from the index', async ({ page }) => {
+test('all ten guides exist in both languages and are linked from the index', async ({ page }) => {
   for (const base of ['', '/tl']) {
     await page.goto(`${base}/guides/`);
     const hrefs = await page.locator('main a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));

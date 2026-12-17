@@ -4,6 +4,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { t, type Lang } from '../lib/i18n';
 import Helpline from './Helpline.astro';
 import Layout from './Layout.astro';
+import ThanksCard from './ThanksCard.astro';
 
 interface Props { lang: Lang; guide: CollectionEntry<'guides'> }
 const { lang, guide } = Astro.props;
@@ -16,4 +17,5 @@ const { Content } = await render(guide);
     <Content />
     {guide.id.endsWith('/bet-responsibly') && <div class="card"><Helpline lang={lang} /></div>}
   </article>
+  {!guide.id.endsWith('/bet-responsibly') && <ThanksCard lang={lang} />}
 </Layout>

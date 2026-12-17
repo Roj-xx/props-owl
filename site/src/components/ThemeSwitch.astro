@@ -9,8 +9,8 @@ const icons = {
   dark: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z',
 };
 ---
-{/* Hidden until the script runs: without it the buttons could not do anything. */}
-<div class="theme" role="group" aria-label={t(lang, 'theme.label')} data-theme-switch hidden>
+{/* Invisible until the script runs (it keeps its room, so nothing shifts): without it the buttons could not do anything. */}
+<div class="theme" role="group" aria-label={t(lang, 'theme.label')} data-theme-switch>
   {(['light', 'dark'] as const).map((theme) => (
     <button type="button" data-theme-choice={theme} aria-pressed="false">
       <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[theme]} /></svg>
@@ -36,7 +36,7 @@ const icons = {
     const current = root.dataset.theme ?? (system.matches ? 'dark' : 'light');
     const change = () => {
       root.dataset.theme = theme;
-      for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = theme === 'dark' ? '#0B1020' : '#F2F2F7';
+      for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = theme === 'dark' ? '#0B1020' : '#EDF0F5';
       try { localStorage.setItem('propsowl.theme', theme); } catch {}
       show();
     };
@@ -60,6 +60,6 @@ const icons = {
     transition.finished.finally(() => latest === transition && root.classList.remove('theme-wipe'));
   });
   system.addEventListener('change', show);
-  group.hidden = false;
+  group.dataset.ready = '';
   show();
 </script>

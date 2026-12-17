@@ -1,0 +1,35 @@
+.hero.card {
+  display: grid;
+  gap: 0.625rem;
+  padding: 1rem;
+  margin-block: 0.5rem 1rem;
+  border-inline-start: 3px solid var(--c-accent-fill);
+  overflow-wrap: anywhere;
+}
+.hero-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.25rem, 4.6vw, 1.625rem);
+  line-height: 1.2;
+  text-wrap: balance;
+  color: var(--c-text);
+}
+.hero-line { margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.45; color: var(--c-muted); max-width: 52ch; }
+.hero-points { display: grid; gap: 0.25rem; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; }
+.hero-points li { display: flex; align-items: center; gap: 0.5rem; line-height: 1.3; }
+.hero-ico {
+  flex: none; display: inline-grid; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: 50%;
+  color: var(--c-accent); background: color-mix(in srgb, var(--c-accent-fill) 14%, transparent);
+}
+.hero-cta {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: 1.25rem;
+  justify-self: start; white-space: nowrap; border-radius: 999px; font-weight: 600; text-decoration: none; color: var(--c-on-accent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c-accent-fill), white 22%), var(--c-accent-fill));
+  box-shadow: var(--shadow);
+}
+@media (min-width: 900px) {
+  .hero.card { grid-template-columns: 1fr auto; align-items: center; column-gap: 1.5rem; padding: 1.25rem 1.5rem; }
+  .hero-points { grid-column: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .hero-cta { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+}
+@media (max-width: 899.98px) { .hero-points { display: none; } }

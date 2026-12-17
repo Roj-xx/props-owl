@@ -169,6 +169,6 @@ test('the dial and the result stay beside a long label', async ({ page }) => {
 
 test('the browser toolbar follows the theme', async ({ page }) => {
   await open(page);
-  await expect(page.locator('meta[name="theme-color"][media*="light"]')).toHaveAttribute('content', '#F2F2F7');
+  await expect(page.locator('meta[name="theme-color"][media*="light"]')).toHaveAttribute('content', '#EDF0F5');
   await expect(page.locator('meta[name="theme-color"][media*="dark"]')).toHaveAttribute('content', '#0B1020');
 });

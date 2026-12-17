@@ -1,13 +1,23 @@
 ---
-// Desktop only: the bet slip stays beside the lists, so picks can be added without leaving them.
+// Desktop only: the bet slip is a dock in the corner. It is an icon until opened, so it never takes room from the lists.
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { t, type Lang } from '../lib/i18n';
+import Icon from './Icon.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
-<aside class="rail" aria-labelledby="rail-title" data-rail data-lang={lang} data-remove-label={t(lang, 'builder.removeLeg', { label: '{label}' })}>
-  <h2 id="rail-title" tabindex="-1">{t(lang, 'rail.title')}</h2>
+<aside class="rail" data-rail data-lang={lang} data-remove-label={t(lang, 'builder.removeLeg', { label: '{label}' })}>
+  <button type="button" class="rail-toggle" aria-expanded="false" aria-controls="rail-panel" data-rail-toggle>
+    <Icon name="builder" size={26} />
+    <span class="sr-only">{t(lang, 'rail.title')}</span>
+    <span class="badge num" data-rail-count hidden></span>
+  </button>
+  <section class="rail-panel" id="rail-panel" aria-labelledby="rail-title" hidden>
+  <div class="spread keep rail-head">
+    <h2 id="rail-title" tabindex="-1">{t(lang, 'rail.title')}</h2>
+    <button type="button" class="btn plain" data-rail-close aria-label={t(lang, 'rail.close')}>×</button>
+  </div>
   <p class="muted" data-rail-empty>{t(lang, 'rail.empty')}</p>
   <div class="rail-body" data-rail-body hidden>
     <ul class="group" data-rail-legs></ul>
@@ -22,6 +32,7 @@ const { lang } = Astro.props;
     <p class="muted" role="status" data-rail-status></p>
     <a class="btn tap rail-open" href={getRelativeLocaleUrl(lang, 'builder')}>{t(lang, 'rail.open')}</a>
   </div>
+  </section>
 </aside>
 
 <script>
@@ -34,13 +45,34 @@ const { lang } = Astro.props;
   const rail = document.querySelector<HTMLElement>('[data-rail]')!;
   const find = <T extends HTMLElement = HTMLElement>(selector: string) => rail.querySelector<T>(selector)!;
   const lang = rail.dataset.lang as Lang;
-  const desktop = matchMedia('(min-width: 75rem)');
+  const desktop = matchMedia('(min-width: 64rem)');
+  const toggle = find<HTMLButtonElement>('[data-rail-toggle]');
+  const panel = find('#rail-panel');
+  const count = find('[data-rail-count]');
+  const KEY = 'propsowl.rail.v1';
+
+  function setOpen(open: boolean, remember = true) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (remember) try { localStorage.setItem(KEY, open ? 'open' : 'closed'); } catch {}
+  }
+  toggle.addEventListener('click', () => setOpen(panel.hidden));
+  find('[data-rail-close]').addEventListener('click', () => { setOpen(false); toggle.focus(); });
+  rail.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) { setOpen(false); toggle.focus(); }
+  });
+  try { setOpen(localStorage.getItem(KEY) === 'open', false); } catch {}
   const stakeInput = find<HTMLInputElement>('[data-rail-stake]');
   let known: Set<string> | null = null; // ids already on screen, so only new legs animate in
 
   function show() {
     if (!desktop.matches) return; // on a phone the builder tab is the slip
     const legs = loadSlip();
+    count.textContent = String(legs.length);
+    count.hidden = legs.length === 0;
+    if (known && legs.length > known.size && panel.hidden && !still()) {
+      toggle.animate({ transform: ['scale(1)', 'scale(1.18)', 'scale(1)'] }, { duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    }
     find('[data-rail-empty]').hidden = legs.length > 0;
     find('[data-rail-body]').hidden = legs.length === 0;
     const rows = legs.map((leg) => {

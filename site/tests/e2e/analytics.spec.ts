@@ -30,7 +30,7 @@ test('every event is sent from a real interaction', async ({ page }) => {
 
   await page.goto('/guides/parlay/');
   await expect.poll(last).toMatchObject({ n: 'guide_read' });
-  await page.locator('[data-donate]').click();
+  await page.locator('[data-donate]:visible').first().click();
   await expect.poll(last).toMatchObject({ n: 'donate_click' });
   await page.locator('#donate button').click();
   await page.locator('a[data-set-lang]').click();

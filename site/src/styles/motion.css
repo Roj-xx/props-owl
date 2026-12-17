@@ -48,6 +48,14 @@
   main > :nth-child(n + 4) { animation-delay: 135ms; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 
+  /* the slip panel grows out of its button, and closes back along the same path */
+  .rail-panel:not([hidden]) { transform-origin: bottom right; animation: dock-in var(--dur-base) var(--ease-out); }
+  @keyframes dock-in { from { opacity: 0; transform: translateY(10px) scale(0.94); } }
+  .rail-toggle { transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast); }
+  .rail-toggle:active { transform: scale(0.92); }
+  .support, .lang { transition: background-color var(--dur-fast), transform var(--dur-fast) var(--ease-out); }
+  .support:active, .lang:active { transform: scale(0.96); }
+
   .owl[data-state="blink"] :is(.owl-eyes, .owl-pupils) {
     transform-origin: center 15px;
     animation: owl-blink 160ms var(--ease-in-out);

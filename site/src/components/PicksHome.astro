@@ -5,9 +5,11 @@ import { emptyText, hasNoFootball } from '../lib/empty';
 import { t, type Lang } from '../lib/i18n';
 import EmptyState from './EmptyState.astro';
 import FilterSheet from './FilterSheet.astro';
+import Hero from './Hero.astro';
 import Layout from './Layout.astro';
 import RankRow from './RankRow.astro';
 import SportChips from './SportChips.astro';
+import ThanksCard from './ThanksCard.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -24,6 +26,7 @@ const views = [
 ];
 ---
 <Layout lang={lang} title={t(lang, 'nav.picks')}>
+  <Hero lang={lang} />
   <div class="title-row">
     <h1>{t(lang, 'home.title')}</h1>
     <button type="button" class="btn icon-btn" data-filter data-active={t(lang, 'filter.active')} data-idle={t(lang, 'filter.button')} aria-haspopup="dialog">
@@ -45,6 +48,7 @@ const views = [
       <EmptyState text={v.text} hidden={v.items.length > 0} />
     </section>
   ))}
+  <ThanksCard lang={lang} />
 </Layout>
 
 <script>

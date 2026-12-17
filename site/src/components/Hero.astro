@@ -1,0 +1,20 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { t, type Lang } from '../lib/i18n';
+import '../styles/hero.css';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const points = [['picks', 'hero.p1'], ['record', 'hero.p2'], ['builder', 'hero.p3']] as const;
+---
+<section class="hero card" aria-label={t(lang, 'hero.title')}>
+  <div class="hero-copy">
+    <p class="hero-title">{t(lang, 'hero.title')}</p>
+    <p class="hero-line">{t(lang, 'hero.line')}</p>
+  </div>
+  <ul class="hero-points">
+    {points.map(([icon, key]) => <li><span class="hero-ico"><Icon name={icon} size={18} /></span>{t(lang, key)}</li>)}
+  </ul>
+  <a class="hero-cta" href={getRelativeLocaleUrl(lang, 'guides/start-here')}>{t(lang, 'hero.cta')}<span aria-hidden="true">&nbsp;&rarr;</span></a>
+</section>

@@ -22,7 +22,7 @@ test('footer carries the responsible-play lines', async ({ page }) => {
 
 test('Donate opens a dialog with the QR', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Donate' }).click();
+  await page.getByRole('button', { name: 'Show your thanks' }).click();
   const img = page.locator('dialog[open] img');
   await expect(img).toBeVisible();
   await expect(img).toHaveAttribute('alt', /donation/);
@@ -63,7 +63,7 @@ test('reduced motion means no running animations', async ({ page }) => {
 
 test('language toggle mirrors the route and is remembered', async ({ page }) => {
   await page.goto('/builder/');
-  await page.getByRole('link', { name: 'Taglish' }).click();
+  await page.getByRole('link', { name: 'Switch to Taglish' }).click();
   await expect(page).toHaveURL('/tl/builder/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'tl');
   expect(await page.evaluate(() => localStorage.getItem('propsowl.lang'))).toBe('tl');
@@ -126,7 +126,7 @@ test('a page whose mirror is its own address does not redirect forever', async (
 
 test('opening the language toggle in a new tab does not change the stored language', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Taglish' }).click({ button: 'middle' });
+  await page.getByRole('link', { name: 'Switch to Taglish' }).click({ button: 'middle' });
   expect(await page.evaluate(() => localStorage.getItem('propsowl.lang'))).toBeNull();
 });
 
@@ -156,27 +156,35 @@ test('the theme switch overrides the device setting and is remembered', async ({
   await expect(page.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#0B1020');
   await page.getByRole('button', { name: 'Light' }).click();
-  await expect.poll(background).toBe('rgb(242, 242, 247)');
+  await expect.poll(background).toBe('rgb(237, 240, 245)');
 });
 
-test('a wide screen gets a sidebar, open filters and a slip beside the list', async ({ page }) => {
+test('a wide screen gets a top bar, open filters and a slip that folds into a button', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto('/');
   const nav = page.getByRole('navigation');
-  expect((await nav.boundingBox())!.width).toBeLessThan(260);
+  expect((await nav.boundingBox())!.y).toBeLessThan(40); // in the top bar, not down a side
   await expect(page.getByRole('radio', { name: 'Soonest' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sort and filter' })).toBeHidden();
-  const slip = page.getByRole('complementary', { name: 'Your slip' });
-  await expect(slip.getByText('Press + on a pick')).toBeVisible();
+  const toggle = page.getByRole('button', { name: 'Your slip' });
+  const slip = page.getByRole('region', { name: 'Your slip' });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(slip).toBeHidden(); // closed: nothing but the button takes room
   await page.locator('[data-view=picks] [data-add]').first().click();
+  await expect(toggle).toContainText('1');
+  await toggle.click();
   await expect(slip.getByRole('listitem')).toHaveCount(1);
   // the stake carries over to the builder
   await slip.getByRole('textbox', { name: /^Stake/ }).fill('500');
   await slip.getByRole('link', { name: 'Open builder' }).click();
   await expect(page.getByRole('textbox', { name: /^Stake/ })).toHaveValue('500');
   await page.goto('/');
+  await expect(slip).toBeVisible(); // it stays open once opened
   await slip.getByRole('button', { name: /^Remove/ }).click();
   await expect(slip.getByRole('listitem')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(slip).toBeHidden();
+  await expect(toggle).toBeFocused();
 });
 
 test('a phone keeps the bottom tabs and no side slip', async ({ page }) => {

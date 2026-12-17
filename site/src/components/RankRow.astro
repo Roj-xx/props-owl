@@ -38,6 +38,7 @@ const leg = isProp(item)
       <span class="row-sub">{sub}</span>
       <span class="row-meta">
         <span class={`conf ${item.confidence}`}><span class="sr-only">{t(lang, 'confidence.label')}: </span>{t(lang, `confidence.${item.confidence}`)}</span>
+        {rank === 1 && <span class="tag top">{t(lang, 'card.top')}</span>}
         {!isProp(item) && item.value && <span class="tag">{t(lang, 'card.value')}</span>}
       </span>
     </span>
