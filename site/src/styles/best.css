@@ -1,11 +1,11 @@
-.best { margin-block: 0 var(--s-5); min-width: 0; contain: inline-size; }
+.best { margin-block: 0 var(--s-5); min-width: 0 }
 .best-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); margin-bottom: var(--s-2); }
 .best-head h2 { margin: 0; font-size: var(--fs-xl); }
 .best-head p { margin: 0; font-size: var(--fs-sm); }
 .best-grid { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
 /* on a phone the short list is a swipeable strip, so it does not push the main list off the screen */
 @media (max-width: 899.98px) {
-  .best-grid { grid-auto-flow: column; grid-auto-columns: min(80%, 18rem); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--s-2); margin-inline: calc(var(--s-4) * -1); padding-inline: var(--s-4); scroll-padding-inline: var(--s-4); }
+  .best-grid { grid-auto-flow: column; grid-auto-columns: min(80%, 18rem); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--s-2); }
   .best-grid li { scroll-snap-align: start; }
   .best-card { height: 100%; }
 }
