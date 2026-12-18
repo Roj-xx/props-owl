@@ -6,6 +6,11 @@ on:
     - cron: '7 13,16,23 * * *' # NBA odds + NBA/Dota/MLBB stats
     - cron: '7 0,8,14 * * *' # football odds + all stats
     - cron: '7 3,6,9,12,15,18,21 * * *' # stats only
+  # A code change goes live without waiting for a slot. The job's own data commits use GITHUB_TOKEN, which
+  # never starts another workflow, so this cannot loop. Data and docs changes do not match these paths.
+  push:
+    branches: [main]
+    paths: ['site/**', 'pipeline/**']
   workflow_dispatch:
     inputs:
       tasks:
@@ -38,7 +43,7 @@ jobs:
       - name: Fetch data and build picks
         env:
           SLOT: ${{ github.event.schedule }}
-          TASKS: ${{ inputs.tasks }}
+          TASKS: ${{ inputs.tasks || 'stats:nba,stats:dota2,stats:mlbb' }} # a push runs statistics only: no odds credits
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           PANDASCORE_TOKEN: ${{ secrets.PANDASCORE_TOKEN }}
@@ -53,7 +58,7 @@ jobs:
         if: ${{ !cancelled() }} # also after a failed run, which may have saved an odds charge
         env:
           SLOT: ${{ github.event.schedule }}
-          TASKS: ${{ inputs.tasks }}
+          TASKS: ${{ inputs.tasks || 'stats:nba,stats:dota2,stats:mlbb' }} # a push runs statistics only: no odds credits
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$(git status --porcelain data)" ]; then
@@ -69,7 +74,7 @@ jobs:
           git push origin "HEAD:$GITHUB_REF_NAME"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - if: steps.data.outputs.changed == 'true'
+      - if: steps.data.outputs.changed == 'true' || github.event_name == 'push'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -77,7 +82,7 @@ jobs:
           cache-dependency-path: site/package-lock.json
 
       - name: Build site
-        if: steps.data.outputs.changed == 'true'
+        if: steps.data.outputs.changed == 'true' || github.event_name == 'push'
         env:
           HELPLINE_NUMBER: ${{ vars.HELPLINE_NUMBER }} # optional: the site has the PAGCOR number built in
           CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
@@ -88,7 +93,7 @@ jobs:
 
       # From site/, so wrangler picks up wrangler.toml and functions/.
       - name: Deploy to Cloudflare Pages
-        if: steps.data.outputs.changed == 'true'
+        if: steps.data.outputs.changed == 'true' || github.event_name == 'push'
         working-directory: site
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

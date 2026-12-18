@@ -210,8 +210,11 @@ Add `stats:football` sparingly: its free API allows about 100 requests a day, an
 **OddsPapi requests.** 250 a month. The job fetches Dota odds at most once per 7.5 hours, however often
 it runs.
 
-**When do changes go live?** Pushing to `main` does not deploy. Code changes, a new QR image or a changed
-`HELPLINE_NUMBER` go live on the next refresh run, or at once if you run the workflow by hand.
+**When do changes go live?** A push to `main` that changes `site/` or `pipeline/` runs the refresh job with
+statistics only (no odds credits), which builds and deploys. It also runs the tests (`ci`) in parallel, but the
+deploy does not wait for them: a failing build stops the deploy, a failing test does not. A new QR image or a
+changed `HELPLINE_NUMBER` variable goes live on the next push of that kind, the next scheduled run, or when you
+run the workflow by hand.
 
 **Odds stay "skipped_budget" although credits are left.** Until an odds call reports the balance
 (a new month, or the first run), the job tries at most 2 paid calls per sport and then waits for the next
