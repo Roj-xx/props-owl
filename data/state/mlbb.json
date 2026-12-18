@@ -3,17 +3,6 @@
  "quotes": [],
  "results": [
   {
-   "event_id": "mlbb-1282567",
-   "sport": "mlbb",
-   "league": "Games of the Future",
-   "played_at": "2025-12-18T15:50:08Z",
-   "home": "Team Max",
-   "away": "ZETA DIVISION",
-   "home_score": 2.0,
-   "away_score": 0.0,
-   "status": "final"
-  },
-  {
    "event_id": "mlbb-1282563",
    "sport": "mlbb",
    "league": "Games of the Future",
@@ -9967,10 +9956,21 @@
    "home_score": 1.0,
    "away_score": 0.0,
    "status": "final"
+  },
+  {
+   "event_id": "mlbb-1875291",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "played_at": "2026-12-18T15:23:19Z",
+   "home": "FUT Esports",
+   "away": "Aurevia Team",
+   "home_score": 0.0,
+   "away_score": 1.0,
+   "status": "final"
   }
  ],
  "games": [],
- "fetched_at": "2026-12-18T15:33:46.395458Z",
+ "fetched_at": "2026-12-18T15:55:46.226907Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,
