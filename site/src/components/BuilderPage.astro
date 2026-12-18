@@ -4,6 +4,7 @@ import { t, type Lang } from '../lib/i18n';
 import type { BetType } from '../lib/odds';
 import EmptyState from './EmptyState.astro';
 import Layout from './Layout.astro';
+import ThanksCard from './ThanksCard.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -60,6 +61,7 @@ const types: BetType[] = ['single', 'parlay', 'system_2_3', 'trixie', 'yankee', 
       </template>
     </div>
   </builder-app>
+  <ThanksCard lang={lang} />
 </Layout>
 
 <script>

@@ -32,7 +32,7 @@ describe('parseFeedback', () => {
 describe('POST /api/feedback', () => {
   const call = (text: string, put?: ReturnType<typeof vi.fn>) =>
     onRequestPost({
-      request: new Request('https://x.test/api/feedback', { method: 'POST', body: text }),
+      request: new Request('https://x.test/api/feedback', { method: 'POST', body: text, headers: { Origin: 'https://x.test', 'Content-Type': 'application/json' } }),
       env: put ? { FEEDBACK: { put } } : {},
     });
 
@@ -44,6 +44,15 @@ describe('POST /api/feedback', () => {
     expect(key).toMatch(/^f:\d{13}:[a-z0-9]{6}$/);
     expect(options).toEqual({ expirationTtl: 90 * 86_400 });
     expect(Object.keys(JSON.parse(value)).sort()).toEqual(['at', 'l', 'm', 't']);
+  });
+  it('refuses another origin and a non-JSON post', async () => {
+    const put = vi.fn(async () => {});
+    const post = (headers: Record<string, string>) =>
+      onRequestPost({ request: new Request('https://x.test/api/feedback', { method: 'POST', body: body({}), headers }), env: { FEEDBACK: { put } } });
+    expect((await post({ Origin: 'https://evil.test', 'Content-Type': 'application/json' })).status).toBe(403);
+    expect((await post({ Origin: 'https://x.test', 'Content-Type': 'text/plain' })).status).toBe(403);
+    expect((await post({ 'Content-Type': 'application/json' })).status).toBe(403);
+    expect(put).not.toHaveBeenCalled();
   });
   it('answers 503 without the binding', async () => {
     expect((await call(body({}))).status).toBe(503);

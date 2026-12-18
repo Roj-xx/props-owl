@@ -50,6 +50,10 @@ export function parseFeedback(text: string): Parsed | null {
 
 export async function onRequestPost({ request, env }: { request: Request; env: Env }): Promise<Response> {
   if (!env.FEEDBACK) return new Response(null, { status: 503 });
+  // A browser always sends Origin on a POST: refuse other sites and plain-text cross-site posts.
+  if (request.headers.get('Origin') !== new URL(request.url).origin || !request.headers.get('Content-Type')?.startsWith('application/json')) {
+    return new Response(null, { status: 403 });
+  }
   let parsed: Parsed | null;
   try {
     parsed = parseFeedback(await readBody(request));
@@ -59,7 +63,8 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   if (!parsed) return new Response(null, { status: 400 });
   if (parsed.honeypot) return new Response(null, { status: 204 });
   const rand = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => (b % 36).toString(36)).join('');
-  const key = `f:${String(Date.now()).padStart(13, '0')}:${rand}`;
+  // Inverted time, so KV's ascending key order is newest first and the inbox never has to read every key.
+  const key = `f:${String(9_999_999_999_999 - Date.now()).padStart(13, '0')}:${rand}`;
   const value = JSON.stringify({ m: parsed.m, t: parsed.t, l: parsed.l, at: new Date().toISOString() });
   try {
     await env.FEEDBACK.put(key, value, { expirationTtl: TTL });

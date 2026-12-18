@@ -91,7 +91,7 @@ const active = admin ? undefined : section === 'builder' || section === 'guides'
       <div class="header-actions">
         {!admin && !notFound && <button type="button" class="support" data-donate aria-haspopup="dialog"><Icon name="heart" size={16} />{t(lang, 'support.nav')}</button>}
         <div class="cluster">
-          {!admin && !notFound && <a class="lang" href={alt} hreflang={other} lang={other} data-set-lang={other}><Icon name="globe" size={18} /><span class="lang-full" aria-hidden="true">{t(lang, 'lang.current')}</span><span class="lang-short" aria-hidden="true">{t(lang, 'lang.short')}</span><span class="sr-only">{t(lang, 'lang.switch')}</span></a>}
+          {!admin && !notFound && <a class="lang" href={alt} hreflang={other} data-set-lang={other}><Icon name="globe" size={18} /><span class="lang-full" aria-hidden="true">{t(lang, 'lang.current')}</span><span class="lang-short" aria-hidden="true">{t(lang, 'lang.short')}</span><span class="sr-only">{t(lang, 'lang.switch')}</span></a>}
           <ThemeSwitch lang={lang} />
         </div>
       </div>

@@ -159,6 +159,9 @@ its type and the language are stored. No IP address, no headers. Run these in Po
 
 The free KV plan allows about 1,000 writes a day. A flood of spam could use them up for that day, and the form
 then shows an error until the next day. Delete spam from `/admin` (the delete button next to each message).
+The endpoint only accepts posts from your own site, but a script can still fake that. To cap it, add a free
+Cloudflare rate-limiting rule: Security > WAF > Rate limiting rules > path equals `/api/feedback`, 5 requests per
+10 seconds per IP, action Block. Optional, and only possible once the site has its own domain on Cloudflare.
 
 ### How to open the admin page
 

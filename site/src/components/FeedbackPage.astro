@@ -40,7 +40,9 @@ const types = ['idea', 'problem', 'other'];
   const count = form.querySelector<HTMLElement>('#fb-count')!;
   const btn = form.querySelector('button')!;
   const KEY = 'propsowl.feedback.at';
-  const len = () => [...ta.value.trim()].length;
+  // The server refuses control characters; a pasted tab would otherwise fail with a vague error.
+  const clean = (v: string) => v.replace(/\t/g, ' ').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim();
+  const len = () => [...clean(ta.value)].length;
   const fail = (text: string) => { msg.textContent = text; ta.setAttribute('aria-invalid', 'true'); };
   ta.addEventListener('input', () => {
     count.textContent = form.dataset.counter!.replace('{n}', String([...ta.value].length));
@@ -60,7 +62,7 @@ const types = ['idea', 'problem', 'other'];
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          m: ta.value.trim(),
+          m: clean(ta.value),
           t: form.querySelector<HTMLInputElement>('input[name="t"]:checked')!.value,
           l: document.documentElement.lang,
           h: form.querySelector<HTMLInputElement>('input[name="h"]')!.value,

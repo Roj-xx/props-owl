@@ -4,6 +4,7 @@
 @media screen and (min-width: 64rem) {
   :root { --bar: 4.5rem; --tabbar-h: 0px; }
   .wrap { max-width: 60rem; padding-inline: var(--s-6); }
+  html { scroll-padding-top: calc(var(--bar) + var(--s-2)); }
 
   /* one top bar: brand on the left, the sections in the middle, language, theme and support on the right */
   .site-header { max-width: none; height: var(--bar); padding-block: 0; padding-inline: max(var(--s-6), calc(50% - 36rem)); border-bottom: 0.5px solid var(--c-line); }
@@ -12,7 +13,7 @@
   .tabbar ul { display: flex; gap: 2px; max-width: none; margin: 0; padding: 3px; background: var(--c-fill); border-radius: var(--r-pill); }
   .tabbar a { position: relative; flex-direction: row; gap: var(--s-2); height: 44px; padding-inline: var(--s-4); border-radius: var(--r-pill); font-size: var(--fs-sm); }
   .tabbar a[aria-current="page"] { background: var(--c-thumb); color: var(--c-text); box-shadow: 0 1px 4px rgb(0 0 0 / .14); }
-  .tabbar .badge { position: absolute; top: 3px; right: 3px; }
+  .tabbar .badge { position: absolute; top: -3px; right: -3px; }
   h1 { margin: var(--s-6) 0 var(--s-4); font-size: 2.75rem; letter-spacing: -0.03em; }
 
   /* sort and filter sit open above the list */

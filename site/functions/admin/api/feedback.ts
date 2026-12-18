@@ -10,7 +10,6 @@ type Env = { ACCESS_TEAM_DOMAIN: string; ACCESS_AUD: string; FEEDBACK?: Kv };
 
 const headers = { 'Cache-Control': 'no-store' };
 const ID = /^f:\d{13}:[a-z0-9]{6}$/;
-const MAX_KEYS = 1000;
 const MAX_ITEMS = 200;
 const BATCH = 20;
 
@@ -32,9 +31,9 @@ export async function onRequestGet(ctx: Ctx): Promise<Response> {
     const page = await kv.list({ prefix: 'f:', cursor });
     names.push(...page.keys.map((k) => k.name));
     cursor = page.list_complete ? undefined : page.cursor;
-  } while (cursor && names.length < MAX_KEYS);
-  // Keys start with a fixed-width timestamp, so a reverse sort is newest first.
-  const newest = names.sort().reverse().slice(0, MAX_ITEMS);
+  } while (cursor && names.length < MAX_ITEMS);
+  // Keys hold an inverted time, so the list already comes newest first.
+  const newest = names.slice(0, MAX_ITEMS);
   const items: { id: string; m: string; t: string; l: string; at: string }[] = [];
   for (let i = 0; i < newest.length; i += BATCH) {
     const chunk = newest.slice(i, i + BATCH);

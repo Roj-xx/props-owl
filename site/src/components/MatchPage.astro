@@ -6,6 +6,7 @@ import { t, type Lang } from '../lib/i18n';
 import Layout from './Layout.astro';
 import PickCard from './PickCard.astro';
 import RankRow from './RankRow.astro';
+import ThanksCard from './ThanksCard.astro';
 
 interface Props { lang: Lang; eventId: string }
 const { lang, eventId } = Astro.props;
@@ -27,4 +28,5 @@ const title = picks[0]
   {props.length
     ? <ol class="group ranked">{props.map((prop, i) => <RankRow lang={lang} item={prop} rank={i + 1} />)}</ol>
     : <p class="muted">{t(lang, 'match.noProps')}</p>}
+  <ThanksCard lang={lang} />
 </Layout>
