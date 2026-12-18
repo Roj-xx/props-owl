@@ -12,9 +12,9 @@
   "footer.age": "21+ lang",
   "footer.disclaimer": "Hindi garantisado ang picks",
   "footer.helpline": "PAGCOR 24/7 helpline",
-  "donate.title": "Salamat sa suporta",
-  "donate.body": "Libre ang PropsOwl, walang ads at walang sign-up. Kung nakatulong ang mga pick sa pagpapasya mo, ang maliit na tip ay pasasalamat at nagpapatuloy sa site.",
-  "donate.note": "Hindi ito kailangan, at hindi nito binabago ang mga pick.",
+  "donate.title": "Bakit hindi pa live ang PropsOwl",
+  "donate.body": "May bayad buwan-buwan ang live na odds at stats, at walang ads ang site. Kung nakakatulong sa iyo ang PropsOwl, makakatulong ang tip para sa mas magandang data.",
+  "donate.note": "Hindi kailangan. Hindi nito binabago ang mga pick.",
   "donate.alt": "QR code para sa tip sa may-ari ng PropsOwl",
   "donate.close": "Isara",
   "reason.form_last10": "Nanalo ang {team} ng {wins} sa huling {n}",
@@ -248,5 +248,9 @@
   "feedback.short": "Magsulat ng hindi bababa sa 3 character, hanggang 600.",
   "feedback.wait": "Kakapadala mo lang ng mensahe. Maghintay ng isang minuto bago magpadala ulit.",
   "feedback.done": "Salamat. Naipadala na ang mensahe mo.",
-  "feedback.error": "Hindi maipadala ngayon. Pakisubukan ulit mamaya."
+  "feedback.error": "Hindi maipadala ngayon. Pakisubukan ulit mamaya.",
+  "donate.bubble": "Hi. Isang tao lang ang gumagawa ng PropsOwl, gamit ang libreng data.",
+  "banner.why": "Bakit?",
+  "banner.why_label": "Bakit hindi live ang data?",
+  "footer.contact": "Contact"
 }

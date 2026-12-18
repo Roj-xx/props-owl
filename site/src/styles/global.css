@@ -81,8 +81,10 @@ dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { background: rgb(0 0 0 / .6); overflow: hidden; overscroll-behavior: contain; }
 
 /* Both messages share one cell, so the box keeps the taller height and nothing below it moves when it turns stale. */
-.banner { display: grid; margin: var(--s-2) 0 0; font-size: var(--fs-xs); line-height: 1.45; }
+.banner { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--s-3); margin: var(--s-2) 0 0; font-size: var(--fs-xs); line-height: 1.45; }
 .banner > * { grid-area: 1 / 1; }
+/* Small pill, full 44px tap area (the padding is transparent). */
+.banner > .banner-why { grid-area: 1 / 2; min-width: 44px; min-height: 44px; padding: 0 var(--s-1); background: none; border: 0; color: var(--c-accent); font: 600 var(--fs-xs) var(--font-ui); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .when-live { color: var(--c-muted); }
 .when-stale { color: var(--c-lost); font-weight: 600; }
 .banner .when-stale, .banner.stale .when-live { visibility: hidden; }

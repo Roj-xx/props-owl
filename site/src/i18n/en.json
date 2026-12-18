@@ -12,9 +12,9 @@
   "footer.age": "21+ only",
   "footer.disclaimer": "Picks are not guarantees",
   "footer.helpline": "PAGCOR 24/7 helpline",
-  "donate.title": "Thank you for the support",
-  "donate.body": "PropsOwl is free, with no ads and no sign-up. If the picks helped you decide, a small tip shows your thanks and keeps it going.",
-  "donate.note": "It is never required, and it does not change the picks.",
+  "donate.title": "Why PropsOwl is not live yet",
+  "donate.body": "Live odds and stats cost money every month, and the site has no ads. If PropsOwl helps you, a tip helps pay for better data.",
+  "donate.note": "Never required. It does not change the picks.",
   "donate.alt": "QR code for a donation to the owner of PropsOwl",
   "donate.close": "Close",
   "reason.form_last10": "{team} won {wins} of last {n}",
@@ -248,5 +248,9 @@
   "feedback.short": "Please write at least 3 characters, up to 600.",
   "feedback.wait": "You just sent a message. Please wait a minute before sending another.",
   "feedback.done": "Thank you. Your message was sent.",
-  "feedback.error": "Could not send right now. Please try again later."
+  "feedback.error": "Could not send right now. Please try again later.",
+  "donate.bubble": "Hi. One person makes PropsOwl, on free data.",
+  "banner.why": "Why?",
+  "banner.why_label": "Why is the data not live?",
+  "footer.contact": "Contact"
 }

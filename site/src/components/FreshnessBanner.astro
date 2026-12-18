@@ -13,6 +13,8 @@ const time = (iso: string | null) => (iso ? `${formatPHT(iso, lang, 'time')} PHT
   <span class="when-live">{t(lang, 'banner.live', { odds: time(oddsAt), stats: time(statsAt), next: time(nextAt) })}</span>
   {/* 24 stands in until the script knows the age: the hidden text must already take its space. */}
   <span class="when-stale">{t(lang, 'banner.stale', { n: 24 })}</span>
+  {/* Outside the two spans: the script rewrites their text every minute. */}
+  <button type="button" class="banner-why" data-donate aria-haspopup="dialog" aria-label={t(lang, 'banner.why_label')}>{t(lang, 'banner.why')}</button>
 </p>
 <script type="application/json" id="meta" set:html={JSON.stringify(meta).replace(/</g, '\\u003c')} />
 

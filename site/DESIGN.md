@@ -84,7 +84,7 @@ Stale banner: `--c-lost` text on `--c-surface` with a 4 px left rule in `--c-los
 
 ## 5. Owl mark
 
-Flat geometric: one body silhouette, two amber eyes, beak. Body uses `currentColor` (text colour), eyes use the accent fill, pupils use the page bg so it reads on both themes. Sizes: 24 px header, 64 px empty states. Never on cards. `site/public/owl.svg` = this file with literal colours (`#17223A` body, `#F5B83D` eyes/beak, `#0E1626` pupils) for the favicon.
+Flat geometric: one body silhouette, two amber eyes, beak. Body uses `currentColor` (text colour), eyes use the accent fill, pupils use the page bg so it reads on both themes. Sizes: 24 px header, 64 px empty states and the donate dialog (bobbing, blinking, with an amber-tinted speech bubble; motion only while open). Never on cards. `site/public/owl.svg` = this file with literal colours (`#17223A` body, `#F5B83D` eyes/beak, `#0E1626` pupils) for the favicon.
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="PropsOwl">
