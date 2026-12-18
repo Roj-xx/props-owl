@@ -1,0 +1,36 @@
+{
+ "generated_at": "2026-12-18T15:19:41.173373Z",
+ "timezone": "Asia/Manila",
+ "sports": {
+  "nba": {
+   "odds_updated_at": null,
+   "stats_updated_at": "2026-12-18T15:16:14.392132Z",
+   "next_odds_at": "2026-12-18T16:07:00Z",
+   "next_stats_at": "2026-12-18T16:07:00Z",
+   "status": "error"
+  },
+  "football": {
+   "odds_updated_at": null,
+   "stats_updated_at": null,
+   "next_odds_at": null,
+   "next_stats_at": null,
+   "status": "unavailable"
+  },
+  "dota2": {
+   "odds_updated_at": null,
+   "stats_updated_at": "2026-12-18T14:54:13.516950Z",
+   "next_odds_at": null,
+   "next_stats_at": "2026-12-18T15:07:00Z",
+   "status": "ok"
+  },
+  "mlbb": {
+   "odds_updated_at": null,
+   "stats_updated_at": "2026-12-18T15:15:19.892407Z",
+   "next_odds_at": null,
+   "next_stats_at": "2026-12-18T16:07:00Z",
+   "status": "ok"
+  }
+ },
+ "odds_credits_remaining": null,
+ "odds_credits_used_this_run": 0
+}
