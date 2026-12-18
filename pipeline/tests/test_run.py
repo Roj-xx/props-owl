@@ -14,7 +14,7 @@ from propsowl.sources import (
     nba_injuries,
     football_stats, nba_stats, odds_api, oddspapi, opendota, pandascore,
 )
-from propsowl.sources.types import Event, MarketQuote, PlayerGame, SourceError, TeamResult
+from propsowl.sources.types import Event, MarketQuote, PlanLimit, PlayerGame, SourceError, TeamResult
 
 NOW = datetime(2026, 12, 13, 14, 7, tzinfo=timezone.utc)
 SOON = NOW + timedelta(hours=10)
@@ -208,7 +208,8 @@ def test_full_slots_from_recorded_fixtures(tmp_path, monkeypatch):
 
     meta = read(tmp_path, "meta", Meta)
     assert {s: m.status for s, m in meta.sports.items()} == {
-        "nba": "ok", "football": "error", "dota2": "ok", "mlbb": "ok"}
+        "nba": "ok", "football": "unavailable", "dota2": "ok", "mlbb": "ok"}
+    assert meta.sports["football"].next_odds_at is None and meta.sports["football"].next_stats_at is None
     assert meta.odds_credits_remaining == 496
     picks = read(tmp_path, "picks", PicksFile).picks
     assert not of("football", picks)
@@ -235,6 +236,20 @@ def test_no_paid_odds_for_a_sport_that_never_had_results(tmp_path, fakes, monkey
     go(tmp_path, "--slot", config.CRON_FOOTBALL_ODDS)
     assert not [c for c in fakes.calls if c[0] in ("events", "odds")]
     assert read(tmp_path, "meta", Meta).sports["football"].status == "error"
+
+
+def test_a_plan_limit_is_unavailable_not_an_error_and_never_pays(tmp_path, fakes, monkeypatch):
+    def limited(*args, **kwargs):
+        raise PlanLimit("API-Football: {'plan': 'Free plans do not have access to this season'}")
+
+    monkeypatch.setattr(football_stats, "fetch_recent", limited)
+    go(tmp_path, "--tasks", "stats:football")
+    meta = read(tmp_path, "meta", Meta).sports["football"]
+    assert meta.status == "unavailable" and meta.next_odds_at is None and meta.next_stats_at is None
+    assert meta.stats_updated_at is None  # nothing was fetched
+    go(tmp_path, "--tasks", "odds:football", now=NOW + timedelta(hours=1))  # no stats this time: still not an error
+    assert not [c for c in fakes.calls if c[0] in ("events", "odds")]
+    assert read(tmp_path, "meta", Meta).sports["football"].status == "unavailable"
 
 
 def test_stats_run_keeps_the_stored_odds(tmp_path, fakes):

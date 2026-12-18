@@ -123,8 +123,8 @@ export interface SportMeta {
   odds_updated_at: string | null;
   stats_updated_at: string | null;
   next_odds_at: string | null;
-  next_stats_at: string;
-  status: "ok" | "skipped_budget" | "skipped_no_games" | "error";
+  next_stats_at: string | null;
+  status: "ok" | "skipped_budget" | "skipped_no_games" | "unavailable" | "error";
 }
 export interface PendingFile {
   picks: Pick[];

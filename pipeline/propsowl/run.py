@@ -26,7 +26,7 @@ from propsowl.sources import (
     football_stats, nba_injuries, nba_stats, odds_api, oddspapi, opendota, pandascore,
 )
 from propsowl.sources.http import make_client
-from propsowl.sources.types import Event, MarketQuote, PlayerGame, SourceError, TeamResult
+from propsowl.sources.types import Event, MarketQuote, PlanLimit, PlayerGame, SourceError, TeamResult
 
 ORDER: tuple[Sport, ...] = ("nba", "football", "dota2", "mlbb")
 ODDS_SPORT_KEYS = {
@@ -297,6 +297,7 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
 
     planned = [s for s in ORDER if s in plan.odds | plan.stats]
     failed: set[Sport] = set()
+    unavailable: set[Sport] = set()  # the free plan does not cover it: shown as such, never as an error
     skipped: dict[Sport, str] = {}
     odds_fetched: set[Sport] = set()
     stale: set[Sport] = set()  # shown as an error, but the picks are still rebuilt
@@ -305,6 +306,10 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
         try:
             fetch()
             return True
+        except PlanLimit as e:
+            print(f"{sport}: {what}: {e}", file=sys.stderr)
+            unavailable.add(sport)
+            return False
         except (SourceError, ValidationError) as e:  # ValidationError: a bad value from a source
             print(f"{sport}: {what}: {e}", file=sys.stderr)
             failed.add(sport)
@@ -319,7 +324,9 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
                 stale.add(sport)
         # without a single result nothing can be modelled or graded: never pay for its odds
         if sport in plan.odds and sport in ODDS_SPORT_KEYS and state.fetched_at is None:
-            failed.add(sport)
+            old_meta = meta.sports.get(sport) if meta else None
+            # a sport the plan cannot serve stays "unavailable" on a run that only asked for its odds
+            (unavailable if sport in unavailable or (old_meta and old_meta.status == "unavailable") else failed).add(sport)
         elif sport in plan.odds and sport in ODDS_SPORT_KEYS:
             def odds():
                 status = _fetch_odds(client, sport, state, credits, now)
@@ -387,6 +394,8 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
         old = meta.sports.get(sport) if meta else None
         if sport in failed | stale:
             status = "error"
+        elif sport in unavailable:
+            status = "unavailable"
         elif sport in skipped:
             status = skipped[sport]
         elif sport not in planned:
@@ -398,13 +407,14 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
             status = old.status  # a stats run says nothing about why the odds are old
         else:
             status = "ok"
-        good = sport not in failed
+        good = sport not in failed | unavailable
         sports[sport] = SportMeta(
             odds_updated_at=now if good and sport in odds_fetched else old and old.odds_updated_at,
             stats_updated_at=now if good and sport in plan.stats else old and old.stats_updated_at,
             # carried over unless due now, so a missed slot turns the site's banner stale
-            next_odds_at=_next(sport, "odds", now) if sport in plan.odds or not old else old.next_odds_at,
-            next_stats_at=_next(sport, "stats", now) if sport in plan.stats or not old else old.next_stats_at,
+            # nothing is due for a sport the plan cannot serve, so it cannot make the site's banner stale
+            next_odds_at=None if status == "unavailable" else _next(sport, "odds", now) if sport in plan.odds or not old else old.next_odds_at,
+            next_stats_at=None if status == "unavailable" else _next(sport, "stats", now) if sport in plan.stats or not old else old.next_stats_at,
             status=status,
         )
     _write(data / "meta.json", Meta(

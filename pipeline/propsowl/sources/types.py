@@ -62,3 +62,7 @@ class PlayerGame:
 
 class SourceError(Exception):
     pass
+
+
+class PlanLimit(SourceError):
+    """The provider's plan does not cover what we asked for: not a fault, so not an error on the site."""

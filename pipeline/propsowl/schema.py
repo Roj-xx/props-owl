@@ -91,8 +91,8 @@ class SportMeta(Contract):
     odds_updated_at: UtcDatetime | None
     stats_updated_at: UtcDatetime | None
     next_odds_at: UtcDatetime | None
-    next_stats_at: UtcDatetime
-    status: Literal["ok", "skipped_budget", "skipped_no_games", "error"]
+    next_stats_at: UtcDatetime | None
+    status: Literal["ok", "skipped_budget", "skipped_no_games", "unavailable", "error"]
 
 
 class Meta(Contract):

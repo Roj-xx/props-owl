@@ -39,15 +39,23 @@
           "title": "Next Odds At"
         },
         "next_stats_at": {
-          "format": "date-time",
-          "title": "Next Stats At",
-          "type": "string"
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Stats At"
         },
         "status": {
           "enum": [
             "ok",
             "skipped_budget",
             "skipped_no_games",
+            "unavailable",
             "error"
           ],
           "title": "Status",

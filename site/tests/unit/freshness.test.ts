@@ -32,6 +32,11 @@ describe('freshness', () => {
     expect(freshness(m, new Date('2026-12-13T17:08:00Z')).state).toBe('stale');
   });
 
+  it('ignores a sport the plan cannot serve: nothing is due, so it cannot make the data look late', () => {
+    const m = meta({ nba: sport(), football: sport({ status: 'unavailable', next_odds_at: null, next_stats_at: null }) });
+    expect(freshness(m, new Date('2026-12-13T16:07:00Z')).state).toBe('ok');
+  });
+
   it('takes the latest update and the earliest future refresh across sports', () => {
     const m = meta({
       nba: sport(),

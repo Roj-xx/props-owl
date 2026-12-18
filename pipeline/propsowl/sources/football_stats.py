@@ -13,7 +13,7 @@ import httpx
 
 from propsowl.sources.http import get, readable
 from propsowl.sources.teams import FOOTBALL
-from propsowl.sources.types import PlayerGame, SourceError, TeamResult
+from propsowl.sources.types import PlanLimit, PlayerGame, SourceError, TeamResult
 
 API = "https://v3.football.api-sports.io"
 LEAGUES = (39, 2)  # Premier League, Champions League
@@ -32,6 +32,8 @@ def fetch_recent(
         response = get(client, f"{API}/{path}", params=params, headers={"x-apisports-key": api_key})
         body = response.json()
         if body["errors"]:  # a refused query is a 200
+            if "plan" in body["errors"]:  # the free plan does not serve this season
+                raise PlanLimit(f"API-Football: {body['errors']}")
             raise SourceError(f"API-Football: {body['errors']}")
         used += 1
         left = response.headers.get("x-ratelimit-requests-remaining")
