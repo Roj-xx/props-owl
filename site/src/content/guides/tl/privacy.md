@@ -24,4 +24,6 @@ Kung gagamitin mo ang pahinang Magpadala ng suhestiyon, iniimbak namin ang tekst
 
 ## Contact
 
-May tanong, o gusto mong mabura agad ang suhestiyon mo? Mag-email sa [roj.laguna@gmail.com](mailto:roj.laguna@gmail.com).
+May tanong, o gusto mong mabura agad ang suhestiyon mo? Mag-email sa:
+
+- [roj.laguna@gmail.com](mailto:roj.laguna@gmail.com)

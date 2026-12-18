@@ -3,8 +3,11 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { assertHelpline, HELPLINE_NUMBER } from './src/config.ts';
 
 // Each "## heading" section of a guide becomes a tap-to-open <details>; text before the first heading stays visible.
+// Safety and privacy stay fully open: nobody should have to tap to read them.
+const ALWAYS_OPEN = /[\\/](bet-responsibly|privacy)\.md$/;
 function guideSections() {
-  return (tree) => {
+  return (tree, file) => {
+    if (ALWAYS_OPEN.test(file.path ?? file.history?.[0] ?? '')) return;
     const out = [];
     let open = null;
     for (const node of tree.children) {

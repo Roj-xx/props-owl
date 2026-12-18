@@ -91,3 +91,10 @@ test('guide sections open on tap, and the parlay box multiplies the legs', async
   await demo.locator('[data-legs]').fill('5');
   await expect(demo.locator('[data-all]')).toHaveText('17%');
 });
+
+test('safety and privacy guides are never folded away', async ({ page }) => {
+  for (const slug of ['bet-responsibly', 'privacy']) {
+    await page.goto(`/guides/${slug}/`);
+    await expect(page.locator('article details.section')).toHaveCount(0);
+  }
+});

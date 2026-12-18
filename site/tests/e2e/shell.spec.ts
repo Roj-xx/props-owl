@@ -14,7 +14,7 @@ test('every route renders the shell with its tab marked', async ({ page }) => {
 test('the content security policy blocks nothing of our own, and blocks an injected script', async ({ page }) => {
   const blocked: string[] = [];
   page.on('console', (m) => m.text().includes('Content Security Policy') && blocked.push(m.text()));
-  for (const route of [...ROUTES, '/feedback/', '/admin/']) await page.goto(route);
+  for (const route of [...ROUTES, '/feedback/', '/admin/', '/guides/parlay/', '/tl/guides/parlay/']) await page.goto(route);
   expect(blocked).toEqual([]);
   // The confidence rings use style="--p:…", which 'unsafe-inline' must still allow.
   await page.goto('/');

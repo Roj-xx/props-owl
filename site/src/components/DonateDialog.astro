@@ -40,7 +40,8 @@ const { lang } = Astro.props;
 
   for (const button of document.querySelectorAll('[data-donate]')) {
     button.addEventListener('click', () => {
-      track('donate_click');
+      // The banner's Why? opens an explanation: counting it would inflate donate intent on /admin.
+      if (!button.matches('.banner-why')) track('donate_click');
       document.querySelector<HTMLDialogElement>('#donate')?.showModal();
     });
   }

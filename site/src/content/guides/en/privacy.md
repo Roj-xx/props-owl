@@ -24,4 +24,6 @@ If you use the Send a suggestion page, we store the message text, its type and i
 
 ## Contact
 
-Questions, or want your suggestions removed sooner? Email [roj.laguna@gmail.com](mailto:roj.laguna@gmail.com).
+Questions, or want your suggestions removed sooner? Email us:
+
+- [roj.laguna@gmail.com](mailto:roj.laguna@gmail.com)

@@ -30,7 +30,7 @@ test('every event is sent from a real interaction', async ({ page }) => {
 
   await page.goto('/guides/parlay/');
   await expect.poll(last).toMatchObject({ n: 'guide_read' });
-  await page.locator('[data-donate]:visible').first().click();
+  await page.locator('[data-donate]:not(.banner-why):visible').first().click();
   await expect.poll(last).toMatchObject({ n: 'donate_click' });
   await page.locator('#donate button').click();
   await page.locator('a[data-set-lang]').click();
@@ -38,4 +38,17 @@ test('every event is sent from a real interaction', async ({ page }) => {
   await expect.poll(async () => (await events()).map((e) => e.n)).toContain('lang_toggle');
 
   expect(new Set((await events()).map((e) => e.n)).size).toBe(8);
+});
+
+test('the banner Why? opens the dialog without counting a donate click', async ({ page }) => {
+  const sent: string[] = [];
+  await page.route('**/api/e', (route) => {
+    sent.push(route.request().postData() ?? '');
+    return route.fulfill({ status: 204 });
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Why is the data not live?' }).click();
+  await expect(page.locator('#donate')).toBeVisible();
+  await page.waitForTimeout(300);
+  expect(sent.join()).not.toContain('donate_click');
 });
