@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import en from '../../src/i18n/en.json';
 import tl from '../../src/i18n/tl.json';
-import { breakdown, compareRank, winningCount } from '../../src/lib/analysis';
+import { bestOfDay, breakdown, compareRank, winningCount } from '../../src/lib/analysis';
 import type { Pick, Prop } from '../../src/types/contract';
 
 const pick = (over: Partial<Pick>): Pick => ({
@@ -82,4 +82,33 @@ describe('breakdown', () => {
 
 it('has every string in both languages', () => {
   expect(Object.keys(tl).sort()).toEqual(Object.keys(en).sort());
+});
+
+describe('best of the day', () => {
+  const NOW = Date.parse('2026-12-13T00:00:00Z');
+  const good = (id: string, event: string, over: Partial<Pick> = {}) => pick({ id, event_id: event, confidence: 'medium', our_prob: 0.56, implied_prob: 0.51, ...over });
+  it('keeps only picks that beat the odds by 3+ points at medium confidence or better, one per game', () => {
+    const picks = [
+      good('a', '1'), good('a2', '1', { our_prob: 0.6 }), // same game: the better one only
+      good('thin', '2', { our_prob: 0.53 }), // 2-point edge
+      good('low', '3', { confidence: 'low' }),
+      good('noodds', '4', { implied_prob: null, odds: null }),
+      good('started', '5', { starts_at: '2026-12-12T00:00:00Z' }),
+    ];
+    expect(bestOfDay(picks, [], [], NOW).picks.map((p) => p.id)).toEqual(['a2']);
+  });
+  it('caps matches and props, takes one prop per player and only those the pipeline chose', () => {
+    const picks = [1, 2, 3, 4, 5].map((n) => good(`g${n}`, String(n)));
+    const props = [
+      { ...prop, id: 'p1', player: 'Ann', p_side: 0.7 }, { ...prop, id: 'p2', player: 'Ann', p_side: 0.69 },
+      { ...prop, id: 'p3', player: 'Bo', p_side: 0.68 }, { ...prop, id: 'p4', player: 'Cy', p_side: 0.67 },
+      { ...prop, id: 'p5', player: 'Di', p_side: 0.66 }, { ...prop, id: 'p6', player: 'Ed', p_side: 0.9 },
+    ];
+    const out = bestOfDay(picks, props, ['p1', 'p2', 'p3', 'p4', 'p5'], NOW);
+    expect(out.picks).toHaveLength(3);
+    expect(out.props.map((p) => p.id)).toEqual(['p1', 'p3', 'p4']);
+  });
+  it('can be empty', () => {
+    expect(bestOfDay([good('low', '1', { confidence: 'low' })], [], [], NOW)).toEqual({ picks: [], props: [] });
+  });
 });

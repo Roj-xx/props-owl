@@ -20,6 +20,30 @@ export function compareRank(a: Item, b: Item): number {
   return TIER[b.confidence] - TIER[a.confidence] || edge(b) - edge(a) || chanceOf(b) - chanceOf(a) || Date.parse(a.starts_at) - Date.parse(b.starts_at);
 }
 
+/** A match pick must beat the odds by at least this to be called one of the best (the pipeline's value margin). */
+export const BEST_MIN_EDGE = 0.03;
+
+/**
+ * The short list: matches that beat the odds by 3+ points at medium confidence or better, one per game, and the
+ * day's best player props (already capped per sport by the pipeline). Fewer is fine, and none is fine too.
+ */
+export function bestOfDay(picks: Pick[], props: Prop[], propIds: string[], now: number, caps = { picks: 3, props: 3 }): { picks: Pick[]; props: Prop[] } {
+  const seen = new Set<string>();
+  const games = picks
+    .filter((p) => Date.parse(p.starts_at) > now && p.confidence !== 'low' && (edgeOf(p) ?? -1) >= BEST_MIN_EDGE)
+    .sort(compareRank)
+    .filter((p) => !seen.has(p.event_id) && seen.add(p.event_id))
+    .slice(0, caps.picks);
+  const ids = new Set(propIds);
+  const players = new Set<string>();
+  const chosen = props
+    .filter((p) => ids.has(p.id) && p.confidence !== 'low' && Date.parse(p.starts_at) > now)
+    .sort((a, b) => b.p_side - a.p_side || a.id.localeCompare(b.id))
+    .filter((p) => !players.has(p.player) && players.add(p.player))
+    .slice(0, caps.props);
+  return { picks: games, props: chosen };
+}
+
 /** The count that settles the bet: the least that wins an over, the most that wins an under. */
 export const winningCount = (line: number, side: string): number => (side === 'under' ? Math.ceil(line) - 1 : Math.floor(line) + 1);
 

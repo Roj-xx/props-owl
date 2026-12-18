@@ -129,7 +129,8 @@ test('long names do not overflow', async ({ page }) => {
     for (const view of ['picks', 'props']) {
       await page.locator(`[data-view-button="${view}"]`).click();
       const wide = await page.evaluate(() =>
-        [...document.querySelectorAll('body *:not(.sr-only):not(.sr-only *)')]
+        // .best-grid is the one deliberate sideways scroller (the phone strip)
+        [...document.querySelectorAll('body *:not(.sr-only):not(.sr-only *):not(.best-grid)')]
           .filter((el) => el.scrollWidth > el.clientWidth && el.clientWidth > 0)
           .map((el) => `${el.tagName}.${el.getAttribute('class')}`),
       );

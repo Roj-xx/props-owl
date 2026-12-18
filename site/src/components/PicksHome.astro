@@ -5,6 +5,7 @@ import { emptyText, hasNoFootball } from '../lib/empty';
 import { t, type Lang } from '../lib/i18n';
 import EmptyState from './EmptyState.astro';
 import FilterSheet from './FilterSheet.astro';
+import BestOfDay from './BestOfDay.astro';
 import Hero from './Hero.astro';
 import Layout from './Layout.astro';
 import RankRow from './RankRow.astro';
@@ -27,6 +28,7 @@ const views = [
 ---
 <Layout lang={lang} title={t(lang, 'nav.picks')}>
   <Hero lang={lang} />
+  <BestOfDay lang={lang} />
   <div class="title-row">
     <h1>{t(lang, 'home.title')}</h1>
     <button type="button" class="btn icon-btn" data-filter data-active={t(lang, 'filter.active')} data-idle={t(lang, 'filter.button')} aria-haspopup="dialog">
