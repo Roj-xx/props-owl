@@ -734,6 +734,150 @@
      }
     }
    ]
+  },
+  {
+   "id": "mlbb-mlbb-1875342-series_score",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "event_id": "mlbb-1875342",
+   "starts_at": "2026-12-19T08:15:00Z",
+   "home": "Saigon Phantom",
+   "away": "Leon Esports TH",
+   "best_of": 5,
+   "market": "series_score",
+   "selection": "3-1",
+   "line": null,
+   "our_prob": 0.19227401786742243,
+   "odds": null,
+   "odds_at": null,
+   "implied_prob": null,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Saigon Phantom",
+      "wins": 5,
+      "n": 9
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Saigon Phantom",
+      "diff": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "mlbb-mlbb-1875342-winner",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "event_id": "mlbb-1875342",
+   "starts_at": "2026-12-19T08:15:00Z",
+   "home": "Saigon Phantom",
+   "away": "Leon Esports TH",
+   "best_of": 5,
+   "market": "winner",
+   "selection": "Saigon Phantom",
+   "line": null,
+   "our_prob": 0.5119357021429402,
+   "odds": null,
+   "odds_at": null,
+   "implied_prob": null,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Saigon Phantom",
+      "wins": 5,
+      "n": 9
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Saigon Phantom",
+      "diff": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "mlbb-mlbb-1875343-series_score",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "event_id": "mlbb-1875343",
+   "starts_at": "2026-12-19T12:25:00Z",
+   "home": "FUT Esports",
+   "away": "Titan Esports Club AR",
+   "best_of": 5,
+   "market": "series_score",
+   "selection": "3-1",
+   "line": null,
+   "our_prob": 0.237240390609953,
+   "odds": null,
+   "odds_at": null,
+   "implied_prob": null,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "FUT Esports",
+      "wins": 8,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "FUT Esports",
+      "diff": 89
+     }
+    }
+   ]
+  },
+  {
+   "id": "mlbb-mlbb-1875343-winner",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "event_id": "mlbb-1875343",
+   "starts_at": "2026-12-19T12:25:00Z",
+   "home": "FUT Esports",
+   "away": "Titan Esports Club AR",
+   "best_of": 5,
+   "market": "winner",
+   "selection": "FUT Esports",
+   "line": null,
+   "our_prob": 0.6252902232844143,
+   "odds": null,
+   "odds_at": null,
+   "implied_prob": null,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "FUT Esports",
+      "wins": 8,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "FUT Esports",
+      "diff": 89
+     }
+    }
+   ]
   }
  ]
 }

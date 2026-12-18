@@ -1,18 +1,26 @@
 {
- "events": [],
+ "events": [
+  {
+   "id": "mlbb-1875342",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "starts_at": "2026-12-19T08:15:00Z",
+   "home": "Saigon Phantom",
+   "away": "Leon Esports TH",
+   "best_of": 5
+  },
+  {
+   "id": "mlbb-1875343",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "starts_at": "2026-12-19T12:25:00Z",
+   "home": "FUT Esports",
+   "away": "Titan Esports Club AR",
+   "best_of": 5
+  }
+ ],
  "quotes": [],
  "results": [
-  {
-   "event_id": "mlbb-1282563",
-   "sport": "mlbb",
-   "league": "Games of the Future",
-   "played_at": "2025-12-18T16:22:19Z",
-   "home": "Team Falcons",
-   "away": "The MongolZ",
-   "home_score": 2.0,
-   "away_score": 1.0,
-   "status": "final"
-  },
   {
    "event_id": "mlbb-1282506",
    "sport": "mlbb",
@@ -9970,7 +9978,7 @@
   }
  ],
  "games": [],
- "fetched_at": "2026-12-18T16:03:12.447400Z",
+ "fetched_at": "2026-12-18T17:25:56.310469Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,
