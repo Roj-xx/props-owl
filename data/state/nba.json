@@ -1,6 +1,356 @@
 {
- "events": [],
- "quotes": [],
+ "events": [
+  {
+   "id": "nba-337a082604acb078e9485c194fca3c0f",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "home": "Miami Heat",
+   "away": "Los Angeles Clippers",
+   "best_of": null
+  },
+  {
+   "id": "nba-3cecb31c2f804bcfeccaa6922b5fee91",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "home": "Toronto Raptors",
+   "away": "Golden State Warriors",
+   "best_of": null
+  },
+  {
+   "id": "nba-a62f407f6e1208dcff81d624346911e9",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "home": "Charlotte Hornets",
+   "away": "Oklahoma City Thunder",
+   "best_of": null
+  },
+  {
+   "id": "nba-ce2e98943ea5c6540da03670737b9fd1",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "home": "Washington Wizards",
+   "away": "New York Knicks",
+   "best_of": null
+  },
+  {
+   "id": "nba-43cc55052c7a57745a18e19876ab6a5c",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "home": "Brooklyn Nets",
+   "away": "Orlando Magic",
+   "best_of": null
+  },
+  {
+   "id": "nba-99a611bb567a29c81d1817f281674209",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "home": "Detroit Pistons",
+   "away": "Cleveland Cavaliers",
+   "best_of": null
+  },
+  {
+   "id": "nba-f8d1f260b9ff6b176b16106428da0105",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "home": "Boston Celtics",
+   "away": "Utah Jazz",
+   "best_of": null
+  },
+  {
+   "id": "nba-23950bc108c9b904ab75e600724a82b9",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "Minnesota Timberwolves",
+   "away": "Los Angeles Lakers",
+   "best_of": null
+  },
+  {
+   "id": "nba-289f751f39fdc169b7f561f73c13c116",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "Memphis Grizzlies",
+   "away": "Houston Rockets",
+   "best_of": null
+  },
+  {
+   "id": "nba-29e4766ce10a58ce47c86c23243d6916",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "San Antonio Spurs",
+   "away": "Chicago Bulls",
+   "best_of": null
+  },
+  {
+   "id": "nba-d635602acc416b9ef25bd0c0fa032440",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "Milwaukee Bucks",
+   "away": "Phoenix Suns",
+   "best_of": null
+  },
+  {
+   "id": "nba-ec59d150632cfc9bad431464a3499e16",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "New Orleans Pelicans",
+   "away": "Sacramento Kings",
+   "best_of": null
+  }
+ ],
+ "quotes": [
+  {
+   "event_id": "nba-23950bc108c9b904ab75e600724a82b9",
+   "market": "h2h",
+   "outcomes": {
+    "home": 1.71,
+    "away": 2.15
+   },
+   "line": null,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-23950bc108c9b904ab75e600724a82b9",
+   "market": "totals",
+   "outcomes": {
+    "over": 1.91,
+    "under": 1.875
+   },
+   "line": 225.5,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-289f751f39fdc169b7f561f73c13c116",
+   "market": "h2h",
+   "outcomes": {
+    "home": 2.6,
+    "away": 1.51
+   },
+   "line": null,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-289f751f39fdc169b7f561f73c13c116",
+   "market": "totals",
+   "outcomes": {
+    "over": 1.91,
+    "under": 1.91
+   },
+   "line": 222.5,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-29e4766ce10a58ce47c86c23243d6916",
+   "market": "h2h",
+   "outcomes": {
+    "home": 1.16,
+    "away": 5.35
+   },
+   "line": null,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-29e4766ce10a58ce47c86c23243d6916",
+   "market": "totals",
+   "outcomes": {
+    "over": 1.91,
+    "under": 1.91
+   },
+   "line": 223.5,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-337a082604acb078e9485c194fca3c0f",
+   "market": "h2h",
+   "outcomes": {
+    "home": 1.18,
+    "away": 4.85
+   },
+   "line": null,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-337a082604acb078e9485c194fca3c0f",
+   "market": "totals",
+   "outcomes": {
+    "over": 1.91,
+    "under": 1.91
+   },
+   "line": 229.5,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-3cecb31c2f804bcfeccaa6922b5fee91",
+   "market": "h2h",
+   "outcomes": {
+    "home": 1.88,
+    "away": 1.94
+   },
+   "line": null,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-3cecb31c2f804bcfeccaa6922b5fee91",
+   "market": "totals",
+   "outcomes": {
+    "over": 1.91,
+    "under": 1.91
+   },
+   "line": 223.5,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-43cc55052c7a57745a18e19876ab6a5c",
+   "market": "h2h",
+   "outcomes": {
+    "home": 2.5,
+    "away": 1.54
+   },
+   "line": null,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-43cc55052c7a57745a18e19876ab6a5c",
+   "market": "totals",
+   "outcomes": {
+    "over": 1.9,
+    "under": 1.88
+   },
+   "line": 213.5,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-99a611bb567a29c81d1817f281674209",
+   "market": "h2h",
+   "outcomes": {
+    "home": 1.88,
+    "away": 1.94
+   },
+   "line": null,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-99a611bb567a29c81d1817f281674209",
+   "market": "totals",
+   "outcomes": {
+    "over": 1.91,
+    "under": 1.91
+   },
+   "line": 222.5,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-a62f407f6e1208dcff81d624346911e9",
+   "market": "h2h",
+   "outcomes": {
+    "home": 2.45,
+    "away": 1.56
+   },
+   "line": null,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-a62f407f6e1208dcff81d624346911e9",
+   "market": "totals",
+   "outcomes": {
+    "over": 1.91,
+    "under": 1.86
+   },
+   "line": 212.5,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-ce2e98943ea5c6540da03670737b9fd1",
+   "market": "h2h",
+   "outcomes": {
+    "home": 3.1,
+    "away": 1.38
+   },
+   "line": null,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-ce2e98943ea5c6540da03670737b9fd1",
+   "market": "totals",
+   "outcomes": {
+    "over": 1.91,
+    "under": 1.91
+   },
+   "line": 219.5,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-d635602acc416b9ef25bd0c0fa032440",
+   "market": "h2h",
+   "outcomes": {
+    "home": 2.95,
+    "away": 1.4
+   },
+   "line": null,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-d635602acc416b9ef25bd0c0fa032440",
+   "market": "totals",
+   "outcomes": {
+    "over": 1.9,
+    "under": 1.88
+   },
+   "line": 227.5,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-ec59d150632cfc9bad431464a3499e16",
+   "market": "h2h",
+   "outcomes": {
+    "home": 1.3,
+    "away": 3.55
+   },
+   "line": null,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-ec59d150632cfc9bad431464a3499e16",
+   "market": "totals",
+   "outcomes": {
+    "over": 1.905,
+    "under": 1.91
+   },
+   "line": 232.5,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-f8d1f260b9ff6b176b16106428da0105",
+   "market": "h2h",
+   "outcomes": {
+    "home": 1.15,
+    "away": 5.5
+   },
+   "line": null,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  },
+  {
+   "event_id": "nba-f8d1f260b9ff6b176b16106428da0105",
+   "market": "totals",
+   "outcomes": {
+    "over": 1.91,
+    "under": 1.91
+   },
+   "line": 223.5,
+   "fetched_at": "2026-12-18T15:33:47.035234Z"
+  }
+ ],
  "results": [
   {
    "event_id": "nba-21717990",
@@ -114098,10 +114448,116 @@
    "stats": {}
   }
  ],
- "fetched_at": "2026-12-18T15:28:01.621508Z",
- "paid_at": null,
+ "fetched_at": "2026-12-18T15:33:46.395458Z",
+ "paid_at": "2026-12-18T15:33:46.395458Z",
  "blind_calls": 0,
  "resume_from": null,
  "odds_tried_at": null,
- "out": {}
+ "out": {
+  "2026-12-19": [
+   "AJ Johnson",
+   "Aaron Gordon",
+   "Alex Caruso",
+   "Alex Karaban",
+   "Amari Williams",
+   "Anthony Edwards",
+   "Ben Saraf",
+   "Ben Simmons",
+   "Bennedict Mathurin",
+   "Bogoljub Markovic",
+   "Bradley Beal",
+   "Bronny James",
+   "Bruce Thornton",
+   "Cade Cunningham",
+   "Caleb Wilson",
+   "Cameron Boozer",
+   "Cason Wallace",
+   "Chaney Johnson",
+   "Chet Holmgren",
+   "Christopher Cenac Jr.",
+   "Coby White",
+   "Collin Gillespie",
+   "Cormac Ryan",
+   "Dailyn Swain",
+   "Darryn Peterson",
+   "De'Aaron Fox",
+   "Devin Carter",
+   "Dillon Mitchell",
+   "Donte DiVincenzo",
+   "Drake Powell",
+   "Drew Peterson",
+   "Ernest Udeh Jr.",
+   "Felix Okpara",
+   "Franz Wagner",
+   "GG Jackson",
+   "Hannes Steinbach",
+   "Harrison Ingram",
+   "Isaiah Evans",
+   "Izaiyah Nelson",
+   "Jaden Bradley",
+   "Jaime Jaquez Jr.",
+   "Jalen Williams",
+   "Jamir Watkins",
+   "Jaron Pierre Jr.",
+   "Javonte Green",
+   "Jayden Quaintance",
+   "Jaylin Sellers",
+   "Jimmy Butler III",
+   "Joan Beringer",
+   "John Ukomadu",
+   "Jonas Aidoo",
+   "Jonathan Isaac",
+   "Jonathan Mogbo",
+   "Jordan Clarkson",
+   "Jordan Miller",
+   "Josh Green",
+   "Joshua Jefferson",
+   "Julian Phillips",
+   "Julian Reese",
+   "Justin Champagnie",
+   "Kam Jones",
+   "Karim Lopez",
+   "Karlo Matkovic",
+   "Kawhi Leonard",
+   "Keegan Murray",
+   "Keldon Johnson",
+   "Kevin McCullar Jr.",
+   "Khalifa Diop",
+   "Koa Peat",
+   "Kobe Bufkin",
+   "Kon Knueppel",
+   "Kristaps Porzingis",
+   "Kylan Boswell",
+   "Liam McNeeley",
+   "Malik Dia",
+   "Maliq Brown",
+   "Mark Williams",
+   "Michael Ajayi",
+   "Miles McBride",
+   "Mohamed Diawara",
+   "Moses Moody",
+   "Myles Turner",
+   "Nae'Qwan Tomlin",
+   "Nate Ament",
+   "Noah Penda",
+   "Nolan Traore",
+   "PJ Hall",
+   "Paolo Banchero",
+   "Paul Reed",
+   "Quadir Copeland",
+   "Quinten Post",
+   "Richie Saunders",
+   "Scottie Barnes",
+   "Sean Pedulla",
+   "Taurean Prince",
+   "Thomas Sorber",
+   "Tobe Awaka",
+   "Trayce Jackson-Davis",
+   "Tristan Vukcevic",
+   "Ty Jerome",
+   "Ugonna Onyenso",
+   "Zack Austin",
+   "Zeke Nnaji"
+  ]
+ }
 }

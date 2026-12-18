@@ -1,4 +1,1204 @@
 {
- "picks": [],
- "props": []
+ "picks": [
+  {
+   "id": "nba-nba-337a082604acb078e9485c194fca3c0f-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-337a082604acb078e9485c194fca3c0f",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "home": "Miami Heat",
+   "away": "Los Angeles Clippers",
+   "best_of": null,
+   "market": "total",
+   "selection": "under",
+   "line": 229.5,
+   "our_prob": 0.5550787430981743,
+   "odds": 1.91,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.5,
+   "confidence": "medium",
+   "value": true,
+   "reasons": [
+    {
+     "code": "market_value",
+     "params": {
+      "edge_pct": 5.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-337a082604acb078e9485c194fca3c0f-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-337a082604acb078e9485c194fca3c0f",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "home": "Miami Heat",
+   "away": "Los Angeles Clippers",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Miami Heat",
+   "line": null,
+   "our_prob": 0.7952099200047746,
+   "odds": 1.18,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.8043117744610282,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Miami Heat",
+      "wins": 7,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Miami Heat",
+      "diff": 154
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Miami Heat"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-3cecb31c2f804bcfeccaa6922b5fee91-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-3cecb31c2f804bcfeccaa6922b5fee91",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "home": "Toronto Raptors",
+   "away": "Golden State Warriors",
+   "best_of": null,
+   "market": "total",
+   "selection": "over",
+   "line": 223.5,
+   "our_prob": 0.5172275715235918,
+   "odds": 1.91,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.5,
+   "confidence": "low",
+   "value": false,
+   "reasons": []
+  },
+  {
+   "id": "nba-nba-3cecb31c2f804bcfeccaa6922b5fee91-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-3cecb31c2f804bcfeccaa6922b5fee91",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "home": "Toronto Raptors",
+   "away": "Golden State Warriors",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Toronto Raptors",
+   "line": null,
+   "our_prob": 0.5329327840690454,
+   "odds": 1.88,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.5078534031413613,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Toronto Raptors",
+      "wins": 4,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Toronto Raptors",
+      "diff": 4
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Toronto Raptors"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-a62f407f6e1208dcff81d624346911e9-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-a62f407f6e1208dcff81d624346911e9",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "home": "Charlotte Hornets",
+   "away": "Oklahoma City Thunder",
+   "best_of": null,
+   "market": "total",
+   "selection": "over",
+   "line": 212.5,
+   "our_prob": 0.5435147679565271,
+   "odds": 1.91,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.49336870026525204,
+   "confidence": "medium",
+   "value": true,
+   "reasons": [
+    {
+     "code": "market_value",
+     "params": {
+      "edge_pct": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-a62f407f6e1208dcff81d624346911e9-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-a62f407f6e1208dcff81d624346911e9",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "home": "Charlotte Hornets",
+   "away": "Oklahoma City Thunder",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Oklahoma City Thunder",
+   "line": null,
+   "our_prob": 0.6050800832983955,
+   "odds": 1.56,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.6109725685785536,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Oklahoma City Thunder",
+      "wins": 4,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Oklahoma City Thunder",
+      "diff": 124
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-ce2e98943ea5c6540da03670737b9fd1-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-ce2e98943ea5c6540da03670737b9fd1",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "home": "Washington Wizards",
+   "away": "New York Knicks",
+   "best_of": null,
+   "market": "total",
+   "selection": "over",
+   "line": 219.5,
+   "our_prob": 0.5198551497832711,
+   "odds": 1.91,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.5,
+   "confidence": "low",
+   "value": false,
+   "reasons": []
+  },
+  {
+   "id": "nba-nba-ce2e98943ea5c6540da03670737b9fd1-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-ce2e98943ea5c6540da03670737b9fd1",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "home": "Washington Wizards",
+   "away": "New York Knicks",
+   "best_of": null,
+   "market": "winner",
+   "selection": "New York Knicks",
+   "line": null,
+   "our_prob": 0.7198155125356551,
+   "odds": 1.38,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.6919642857142858,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "New York Knicks",
+      "wins": 4,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "New York Knicks",
+      "diff": 285
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-43cc55052c7a57745a18e19876ab6a5c-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-43cc55052c7a57745a18e19876ab6a5c",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "home": "Brooklyn Nets",
+   "away": "Orlando Magic",
+   "best_of": null,
+   "market": "total",
+   "selection": "over",
+   "line": 213.5,
+   "our_prob": 0.5287256987249871,
+   "odds": 1.9,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.4973544973544974,
+   "confidence": "medium",
+   "value": true,
+   "reasons": [
+    {
+     "code": "market_value",
+     "params": {
+      "edge_pct": 3.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-43cc55052c7a57745a18e19876ab6a5c-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-43cc55052c7a57745a18e19876ab6a5c",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "home": "Brooklyn Nets",
+   "away": "Orlando Magic",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Orlando Magic",
+   "line": null,
+   "our_prob": 0.6298695878099233,
+   "odds": 1.54,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.6188118811881189,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Orlando Magic",
+      "wins": 6,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Orlando Magic",
+      "diff": 172
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-99a611bb567a29c81d1817f281674209-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-99a611bb567a29c81d1817f281674209",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "home": "Detroit Pistons",
+   "away": "Cleveland Cavaliers",
+   "best_of": null,
+   "market": "total",
+   "selection": "under",
+   "line": 222.5,
+   "our_prob": 0.5185424960147902,
+   "odds": 1.91,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.5,
+   "confidence": "low",
+   "value": false,
+   "reasons": []
+  },
+  {
+   "id": "nba-nba-99a611bb567a29c81d1817f281674209-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-99a611bb567a29c81d1817f281674209",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "home": "Detroit Pistons",
+   "away": "Cleveland Cavaliers",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Detroit Pistons",
+   "line": null,
+   "our_prob": 0.5598375627786476,
+   "odds": 1.88,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.5078534031413613,
+   "confidence": "medium",
+   "value": true,
+   "reasons": [
+    {
+     "code": "market_value",
+     "params": {
+      "edge_pct": 5.2
+     }
+    },
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Detroit Pistons",
+      "wins": 5,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Detroit Pistons",
+      "diff": 72
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-f8d1f260b9ff6b176b16106428da0105-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-f8d1f260b9ff6b176b16106428da0105",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "home": "Boston Celtics",
+   "away": "Utah Jazz",
+   "best_of": null,
+   "market": "total",
+   "selection": "under",
+   "line": 223.5,
+   "our_prob": 0.5122790986080302,
+   "odds": 1.91,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.5,
+   "confidence": "low",
+   "value": false,
+   "reasons": []
+  },
+  {
+   "id": "nba-nba-f8d1f260b9ff6b176b16106428da0105-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-f8d1f260b9ff6b176b16106428da0105",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "home": "Boston Celtics",
+   "away": "Utah Jazz",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Boston Celtics",
+   "line": null,
+   "our_prob": 0.8500154610458214,
+   "odds": 1.15,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.8270676691729323,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Boston Celtics",
+      "wins": 8,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Boston Celtics",
+      "diff": 329
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Boston Celtics"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-23950bc108c9b904ab75e600724a82b9-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-23950bc108c9b904ab75e600724a82b9",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "Minnesota Timberwolves",
+   "away": "Los Angeles Lakers",
+   "best_of": null,
+   "market": "total",
+   "selection": "under",
+   "line": 225.5,
+   "our_prob": 0.5194764431274208,
+   "odds": 1.875,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.5046235138705416,
+   "confidence": "low",
+   "value": false,
+   "reasons": []
+  },
+  {
+   "id": "nba-nba-23950bc108c9b904ab75e600724a82b9-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-23950bc108c9b904ab75e600724a82b9",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "Minnesota Timberwolves",
+   "away": "Los Angeles Lakers",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Minnesota Timberwolves",
+   "line": null,
+   "our_prob": 0.5551907572830759,
+   "odds": 1.71,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.5569948186528497,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Minnesota Timberwolves",
+      "wins": 7,
+      "n": 10
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Minnesota Timberwolves"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-289f751f39fdc169b7f561f73c13c116-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-289f751f39fdc169b7f561f73c13c116",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "Memphis Grizzlies",
+   "away": "Houston Rockets",
+   "best_of": null,
+   "market": "total",
+   "selection": "under",
+   "line": 222.5,
+   "our_prob": 0.5201829399085679,
+   "odds": 1.91,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.5,
+   "confidence": "low",
+   "value": false,
+   "reasons": []
+  },
+  {
+   "id": "nba-nba-289f751f39fdc169b7f561f73c13c116-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-289f751f39fdc169b7f561f73c13c116",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "Memphis Grizzlies",
+   "away": "Houston Rockets",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Houston Rockets",
+   "line": null,
+   "our_prob": 0.6245629486363258,
+   "odds": 1.51,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.6326034063260341,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Houston Rockets",
+      "wins": 8,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Houston Rockets",
+      "diff": 135
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-29e4766ce10a58ce47c86c23243d6916-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-29e4766ce10a58ce47c86c23243d6916",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "San Antonio Spurs",
+   "away": "Chicago Bulls",
+   "best_of": null,
+   "market": "total",
+   "selection": "under",
+   "line": 223.5,
+   "our_prob": 0.5185424960147902,
+   "odds": 1.91,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.5,
+   "confidence": "low",
+   "value": false,
+   "reasons": []
+  },
+  {
+   "id": "nba-nba-29e4766ce10a58ce47c86c23243d6916-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-29e4766ce10a58ce47c86c23243d6916",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "San Antonio Spurs",
+   "away": "Chicago Bulls",
+   "best_of": null,
+   "market": "winner",
+   "selection": "San Antonio Spurs",
+   "line": null,
+   "our_prob": 0.8362877444163723,
+   "odds": 1.16,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.8218125960061443,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "San Antonio Spurs",
+      "wins": 8,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "San Antonio Spurs",
+      "diff": 270
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "San Antonio Spurs"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-d635602acc416b9ef25bd0c0fa032440-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-d635602acc416b9ef25bd0c0fa032440",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "Milwaukee Bucks",
+   "away": "Phoenix Suns",
+   "best_of": null,
+   "market": "total",
+   "selection": "under",
+   "line": 227.5,
+   "our_prob": 0.5035140579130858,
+   "odds": 1.88,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.5026455026455027,
+   "confidence": "low",
+   "value": false,
+   "reasons": []
+  },
+  {
+   "id": "nba-nba-d635602acc416b9ef25bd0c0fa032440-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-d635602acc416b9ef25bd0c0fa032440",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "Milwaukee Bucks",
+   "away": "Phoenix Suns",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Phoenix Suns",
+   "line": null,
+   "our_prob": 0.6561524099446463,
+   "odds": 1.4,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.6781609195402298,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Phoenix Suns",
+      "wins": 3,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Phoenix Suns",
+      "diff": 134
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-ec59d150632cfc9bad431464a3499e16-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-ec59d150632cfc9bad431464a3499e16",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "New Orleans Pelicans",
+   "away": "Sacramento Kings",
+   "best_of": null,
+   "market": "total",
+   "selection": "under",
+   "line": 232.5,
+   "our_prob": 0.5537284864441268,
+   "odds": 1.91,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.49934469200524245,
+   "confidence": "medium",
+   "value": true,
+   "reasons": [
+    {
+     "code": "market_value",
+     "params": {
+      "edge_pct": 5.4
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-ec59d150632cfc9bad431464a3499e16-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-ec59d150632cfc9bad431464a3499e16",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "New Orleans Pelicans",
+   "away": "Sacramento Kings",
+   "best_of": null,
+   "market": "winner",
+   "selection": "New Orleans Pelicans",
+   "line": null,
+   "our_prob": 0.7137924753093778,
+   "odds": 1.3,
+   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "implied_prob": 0.7319587628865979,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "New Orleans Pelicans",
+      "wins": 3,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "New Orleans Pelicans",
+      "diff": 64
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "New Orleans Pelicans"
+     }
+    }
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "nba-nba-a62f407f6e1208dcff81d624346911e9-jared-mccain-assists",
+   "sport": "nba",
+   "event_id": "nba-a62f407f6e1208dcff81d624346911e9",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "player": "Jared McCain",
+   "team": "Oklahoma City Thunder",
+   "opponent": "Charlotte Hornets",
+   "stat": "assists",
+   "projection": 1.558621293935261,
+   "line": 0.5,
+   "side": "over",
+   "p_side": 0.7313584121278687,
+   "dist": {
+    "kind": "poisson",
+    "lam": 1.558621293935261
+   },
+   "cal": {
+    "a": -0.1,
+    "b": 0.833
+   },
+   "last10": [
+    3.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    3.0,
+    1.0,
+    3.0,
+    1.0
+   ],
+   "sample": 20,
+   "confidence": "medium",
+   "reasons": [
+    {
+     "code": "teammates_out",
+     "params": {
+      "players": "Alex Caruso",
+      "shift": 0.1
+     }
+    },
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 1.5
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Charlotte Hornets",
+      "rank": 9
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-ce2e98943ea5c6540da03670737b9fd1-josh-hart-threes",
+   "sport": "nba",
+   "event_id": "nba-ce2e98943ea5c6540da03670737b9fd1",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "player": "Josh Hart",
+   "team": "New York Knicks",
+   "opponent": "Washington Wizards",
+   "stat": "threes",
+   "projection": 1.5288131542422434,
+   "line": 0.5,
+   "side": "over",
+   "p_side": 0.7251097573777523,
+   "dist": {
+    "kind": "poisson",
+    "lam": 1.5288131542422434
+   },
+   "cal": {
+    "a": -0.1,
+    "b": 0.833
+   },
+   "last10": [
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    5.0,
+    3.0,
+    1.0,
+    0.0,
+    0.0,
+    5.0
+   ],
+   "sample": 15,
+   "confidence": "medium",
+   "reasons": [
+    {
+     "code": "teammates_out",
+     "params": {
+      "players": "Miles McBride",
+      "shift": 0.0
+     }
+    },
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 1.6
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Washington Wizards",
+      "rank": 23
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-f8d1f260b9ff6b176b16106428da0105-baylor-scheierman-rebounds",
+   "sport": "nba",
+   "event_id": "nba-f8d1f260b9ff6b176b16106428da0105",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "player": "Baylor Scheierman",
+   "team": "Boston Celtics",
+   "opponent": "Utah Jazz",
+   "stat": "rebounds",
+   "projection": 5.491133079803446,
+   "line": 3.5,
+   "side": "over",
+   "p_side": 0.7389977070952829,
+   "dist": {
+    "kind": "poisson",
+    "lam": 5.491133079803446
+   },
+   "cal": {
+    "a": -0.1,
+    "b": 0.833
+   },
+   "last10": [
+    3.0,
+    2.0,
+    6.0,
+    3.0,
+    5.0,
+    2.0,
+    10.0,
+    5.0,
+    14.0,
+    7.0
+   ],
+   "sample": 20,
+   "confidence": "medium",
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 5.7
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Utah Jazz",
+      "rank": 18
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 26.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-23950bc108c9b904ab75e600724a82b9-terrence-shannon-jr-threes",
+   "sport": "nba",
+   "event_id": "nba-23950bc108c9b904ab75e600724a82b9",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "player": "Terrence Shannon Jr.",
+   "team": "Minnesota Timberwolves",
+   "opponent": "Los Angeles Lakers",
+   "stat": "threes",
+   "projection": 1.5329672781379657,
+   "line": 0.5,
+   "side": "over",
+   "p_side": 0.7259890419341483,
+   "dist": {
+    "kind": "poisson",
+    "lam": 1.5329672781379657
+   },
+   "cal": {
+    "a": -0.1,
+    "b": 0.833
+   },
+   "last10": [
+    0.0,
+    3.0,
+    2.0,
+    0.0,
+    0.0,
+    1.0,
+    3.0,
+    3.0,
+    2.0,
+    3.0
+   ],
+   "sample": 15,
+   "confidence": "medium",
+   "reasons": [
+    {
+     "code": "teammates_out",
+     "params": {
+      "players": "Joan Beringer",
+      "shift": 0.0
+     }
+    },
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 1.7
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Los Angeles Lakers",
+      "rank": 16
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-23950bc108c9b904ab75e600724a82b9-trey-lyles-threes",
+   "sport": "nba",
+   "event_id": "nba-23950bc108c9b904ab75e600724a82b9",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "player": "Trey Lyles",
+   "team": "Minnesota Timberwolves",
+   "opponent": "Los Angeles Lakers",
+   "stat": "threes",
+   "projection": 1.6622788506772115,
+   "line": 0.5,
+   "side": "over",
+   "p_side": 0.7520265186006182,
+   "dist": {
+    "kind": "poisson",
+    "lam": 1.6622788506772115
+   },
+   "cal": {
+    "a": -0.1,
+    "b": 0.833
+   },
+   "last10": [
+    3.0,
+    1.0,
+    1.0,
+    3.0,
+    1.0,
+    3.0,
+    2.0,
+    0.0,
+    2.0,
+    4.0
+   ],
+   "sample": 20,
+   "confidence": "medium",
+   "reasons": [
+    {
+     "code": "teammates_out",
+     "params": {
+      "players": "Joan Beringer",
+      "shift": 0.0
+     }
+    },
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 2.0
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Los Angeles Lakers",
+      "rank": 16
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-289f751f39fdc169b7f561f73c13c116-jaylen-wells-assists",
+   "sport": "nba",
+   "event_id": "nba-289f751f39fdc169b7f561f73c13c116",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "player": "Jaylen Wells",
+   "team": "Memphis Grizzlies",
+   "opponent": "Houston Rockets",
+   "stat": "assists",
+   "projection": 1.492879581995571,
+   "line": 0.5,
+   "side": "over",
+   "p_side": 0.717387490999651,
+   "dist": {
+    "kind": "poisson",
+    "lam": 1.492879581995571
+   },
+   "cal": {
+    "a": -0.1,
+    "b": 0.833
+   },
+   "last10": [
+    1.0,
+    2.0,
+    1.0,
+    0.0,
+    2.0,
+    1.0,
+    1.0,
+    3.0,
+    2.0,
+    2.0
+   ],
+   "sample": 20,
+   "confidence": "medium",
+   "reasons": [
+    {
+     "code": "teammates_out",
+     "params": {
+      "players": "Ty Jerome",
+      "shift": 0.1
+     }
+    },
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 1.5
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Houston Rockets",
+      "rank": 13
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-289f751f39fdc169b7f561f73c13c116-kris-murray-rebounds",
+   "sport": "nba",
+   "event_id": "nba-289f751f39fdc169b7f561f73c13c116",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "player": "Kris Murray",
+   "team": "Memphis Grizzlies",
+   "opponent": "Houston Rockets",
+   "stat": "rebounds",
+   "projection": 4.127939912290872,
+   "line": 2.5,
+   "side": "over",
+   "p_side": 0.7220279439182412,
+   "dist": {
+    "kind": "poisson",
+    "lam": 4.127939912290872
+   },
+   "cal": {
+    "a": -0.1,
+    "b": 0.833
+   },
+   "last10": [
+    4.0,
+    6.0,
+    1.0,
+    7.0,
+    7.0,
+    7.0,
+    1.0,
+    9.0,
+    5.0,
+    6.0
+   ],
+   "sample": 19,
+   "confidence": "medium",
+   "reasons": [
+    {
+     "code": "teammates_out",
+     "params": {
+      "players": "Ty Jerome",
+      "shift": 0.1
+     }
+    },
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 5.3
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Houston Rockets",
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-d635602acc416b9ef25bd0c0fa032440-pete-nance-threes",
+   "sport": "nba",
+   "event_id": "nba-d635602acc416b9ef25bd0c0fa032440",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "player": "Pete Nance",
+   "team": "Milwaukee Bucks",
+   "opponent": "Phoenix Suns",
+   "stat": "threes",
+   "projection": 1.5997781672101974,
+   "line": 0.5,
+   "side": "over",
+   "p_side": 0.7397583178174164,
+   "dist": {
+    "kind": "poisson",
+    "lam": 1.5997781672101974
+   },
+   "cal": {
+    "a": -0.1,
+    "b": 0.833
+   },
+   "last10": [
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    2.0,
+    1.0,
+    2.0,
+    4.0,
+    1.0,
+    2.0
+   ],
+   "sample": 11,
+   "confidence": "medium",
+   "reasons": [
+    {
+     "code": "teammates_out",
+     "params": {
+      "players": "Jaime Jaquez Jr., Myles Turner +1",
+      "shift": 0.0
+     }
+    },
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 1.5
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Phoenix Suns",
+      "rank": 12
+     }
+    }
+   ]
+  }
+ ]
 }
