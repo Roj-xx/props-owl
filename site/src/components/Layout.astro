@@ -8,6 +8,7 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/motion.css';
 import '../styles/desktop.css';
+import '../styles/splash.css';
 import DonateDialog from './DonateDialog.astro';
 import Footer from './Footer.astro';
 import FreshnessBanner from './FreshnessBanner.astro';
@@ -59,6 +60,16 @@ const active = admin ? undefined : section === 'builder' || section === 'guides'
         if (link) try { localStorage.setItem('propsowl.lang', link.dataset.setLang); } catch {}
       });
     </script>
+    <!-- Once per session, before paint, and never on admin pages. -->
+    {!admin && !notFound && <script is:inline>
+      try {
+        if (!sessionStorage.getItem('propsowl.splash') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          sessionStorage.setItem('propsowl.splash', '1');
+          document.documentElement.classList.add('splash-on');
+          setTimeout(() => document.documentElement.classList.remove('splash-on'), 2100);
+        }
+      } catch {}
+    </script>}
     <!-- Before paint too, so a chosen theme never flashes the other one. -->
     <script is:inline>
       try {
@@ -87,6 +98,7 @@ const active = admin ? undefined : section === 'builder' || section === 'guides'
     <link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body class={rail ? 'has-rail' : undefined} data-event={event} data-track-sport={sport}>
+    {!admin && !notFound && <div class="splash" aria-hidden="true"><Owl size={88} /><p class="splash-name">{SITE_NAME}</p><p class="splash-line">{t(lang, 'hero.title')}</p><p class="splash-pill">{t(lang, 'splash.pill')}</p></div>}
     <header class="site-header wrap">
       <a class="brand" href={getRelativeLocaleUrl(lang, '')}><Owl />{SITE_NAME}</a>
       <div class="header-actions">
