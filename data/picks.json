@@ -1,75 +1,6 @@
 {
  "picks": [
   {
-   "id": "nba-nba-337a082604acb078e9485c194fca3c0f-total",
-   "sport": "nba",
-   "league": "NBA",
-   "event_id": "nba-337a082604acb078e9485c194fca3c0f",
-   "starts_at": "2026-12-19T00:10:00Z",
-   "home": "Miami Heat",
-   "away": "Los Angeles Clippers",
-   "best_of": null,
-   "market": "total",
-   "selection": "under",
-   "line": 229.5,
-   "our_prob": 0.5550787430981743,
-   "odds": 1.91,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.5,
-   "confidence": "medium",
-   "value": true,
-   "reasons": [
-    {
-     "code": "market_value",
-     "params": {
-      "edge_pct": 5.5
-     }
-    }
-   ]
-  },
-  {
-   "id": "nba-nba-337a082604acb078e9485c194fca3c0f-winner",
-   "sport": "nba",
-   "league": "NBA",
-   "event_id": "nba-337a082604acb078e9485c194fca3c0f",
-   "starts_at": "2026-12-19T00:10:00Z",
-   "home": "Miami Heat",
-   "away": "Los Angeles Clippers",
-   "best_of": null,
-   "market": "winner",
-   "selection": "Miami Heat",
-   "line": null,
-   "our_prob": 0.7952099200047746,
-   "odds": 1.18,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.8043117744610282,
-   "confidence": "low",
-   "value": false,
-   "reasons": [
-    {
-     "code": "form_last10",
-     "params": {
-      "team": "Miami Heat",
-      "wins": 7,
-      "n": 10
-     }
-    },
-    {
-     "code": "rating_edge",
-     "params": {
-      "team": "Miami Heat",
-      "diff": 154
-     }
-    },
-    {
-     "code": "home_advantage",
-     "params": {
-      "team": "Miami Heat"
-     }
-    }
-   ]
-  },
-  {
    "id": "nba-nba-3cecb31c2f804bcfeccaa6922b5fee91-total",
    "sport": "nba",
    "league": "NBA",
@@ -80,10 +11,10 @@
    "best_of": null,
    "market": "total",
    "selection": "over",
-   "line": 223.5,
-   "our_prob": 0.5172275715235918,
+   "line": 224.5,
+   "our_prob": 0.510624467903228,
    "odds": 1.91,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "odds_at": "2026-12-18T20:27:45.611725Z",
    "implied_prob": 0.5,
    "confidence": "low",
    "value": false,
@@ -99,34 +30,21 @@
    "away": "Golden State Warriors",
    "best_of": null,
    "market": "winner",
-   "selection": "Toronto Raptors",
+   "selection": "Golden State Warriors",
    "line": null,
-   "our_prob": 0.5329327840690454,
-   "odds": 1.88,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.5078534031413613,
+   "our_prob": 0.5132622725485122,
+   "odds": 1.71,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.5581395348837209,
    "confidence": "low",
    "value": false,
    "reasons": [
     {
      "code": "form_last10",
      "params": {
-      "team": "Toronto Raptors",
-      "wins": 4,
+      "team": "Golden State Warriors",
+      "wins": 6,
       "n": 10
-     }
-    },
-    {
-     "code": "rating_edge",
-     "params": {
-      "team": "Toronto Raptors",
-      "diff": 4
-     }
-    },
-    {
-     "code": "home_advantage",
-     "params": {
-      "team": "Toronto Raptors"
      }
     }
    ]
@@ -143,17 +61,17 @@
    "market": "total",
    "selection": "over",
    "line": 212.5,
-   "our_prob": 0.5435147679565271,
+   "our_prob": 0.542571571387872,
    "odds": 1.91,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.49336870026525204,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.49202127659574474,
    "confidence": "medium",
    "value": true,
    "reasons": [
     {
      "code": "market_value",
      "params": {
-      "edge_pct": 5.0
+      "edge_pct": 5.1
      }
     }
    ]
@@ -170,10 +88,10 @@
    "market": "winner",
    "selection": "Oklahoma City Thunder",
    "line": null,
-   "our_prob": 0.6050800832983955,
-   "odds": 1.56,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.6109725685785536,
+   "our_prob": 0.5984519168723553,
+   "odds": 1.59,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.6015037593984962,
    "confidence": "low",
    "value": false,
    "reasons": [
@@ -208,7 +126,7 @@
    "line": 219.5,
    "our_prob": 0.5198551497832711,
    "odds": 1.91,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "odds_at": "2026-12-18T20:27:45.611725Z",
    "implied_prob": 0.5,
    "confidence": "low",
    "value": false,
@@ -226,10 +144,10 @@
    "market": "winner",
    "selection": "New York Knicks",
    "line": null,
-   "our_prob": 0.7198155125356551,
+   "our_prob": 0.7207738458689884,
    "odds": 1.38,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.6919642857142858,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.6933333333333334,
    "confidence": "low",
    "value": false,
    "reasons": [
@@ -261,10 +179,10 @@
    "best_of": null,
    "market": "total",
    "selection": "over",
-   "line": 213.5,
-   "our_prob": 0.5287256987249871,
+   "line": 212.5,
+   "our_prob": 0.5351073337082782,
    "odds": 1.9,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "odds_at": "2026-12-18T20:27:45.611725Z",
    "implied_prob": 0.4973544973544974,
    "confidence": "medium",
    "value": true,
@@ -272,7 +190,7 @@
     {
      "code": "market_value",
      "params": {
-      "edge_pct": 3.1
+      "edge_pct": 3.8
      }
     }
    ]
@@ -289,10 +207,10 @@
    "market": "winner",
    "selection": "Orlando Magic",
    "line": null,
-   "our_prob": 0.6298695878099233,
-   "odds": 1.54,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.6188118811881189,
+   "our_prob": 0.6270716413486104,
+   "odds": 1.56,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.6148148148148148,
    "confidence": "low",
    "value": false,
    "reasons": [
@@ -327,7 +245,7 @@
    "line": 222.5,
    "our_prob": 0.5185424960147902,
    "odds": 1.91,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "odds_at": "2026-12-18T20:27:45.611725Z",
    "implied_prob": 0.5,
    "confidence": "low",
    "value": false,
@@ -345,10 +263,10 @@
    "market": "winner",
    "selection": "Detroit Pistons",
    "line": null,
-   "our_prob": 0.5598375627786476,
-   "odds": 1.88,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.5078534031413613,
+   "our_prob": 0.5589093711802169,
+   "odds": 1.89,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.5065274151436031,
    "confidence": "medium",
    "value": true,
    "reasons": [
@@ -389,7 +307,7 @@
    "line": 223.5,
    "our_prob": 0.5122790986080302,
    "odds": 1.91,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "odds_at": "2026-12-18T20:27:45.611725Z",
    "implied_prob": 0.5,
    "confidence": "low",
    "value": false,
@@ -409,7 +327,7 @@
    "line": null,
    "our_prob": 0.8500154610458214,
    "odds": 1.15,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "odds_at": "2026-12-18T20:27:45.611725Z",
    "implied_prob": 0.8270676691729323,
    "confidence": "low",
    "value": false,
@@ -448,11 +366,11 @@
    "best_of": null,
    "market": "total",
    "selection": "under",
-   "line": 225.5,
-   "our_prob": 0.5194764431274208,
-   "odds": 1.875,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.5046235138705416,
+   "line": 224.5,
+   "our_prob": 0.5096306880788839,
+   "odds": 1.91,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.5,
    "confidence": "low",
    "value": false,
    "reasons": []
@@ -469,10 +387,10 @@
    "market": "winner",
    "selection": "Minnesota Timberwolves",
    "line": null,
-   "our_prob": 0.5551907572830759,
+   "our_prob": 0.5559920586446858,
    "odds": 1.71,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.5569948186528497,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.5581395348837209,
    "confidence": "low",
    "value": false,
    "reasons": [
@@ -506,7 +424,7 @@
    "line": 222.5,
    "our_prob": 0.5201829399085679,
    "odds": 1.91,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
+   "odds_at": "2026-12-18T20:27:45.611725Z",
    "implied_prob": 0.5,
    "confidence": "low",
    "value": false,
@@ -524,10 +442,10 @@
    "market": "winner",
    "selection": "Houston Rockets",
    "line": null,
-   "our_prob": 0.6245629486363258,
-   "odds": 1.51,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.6326034063260341,
+   "our_prob": 0.6298081970583436,
+   "odds": 1.49,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.6400966183574879,
    "confidence": "low",
    "value": false,
    "reasons": [
@@ -560,10 +478,10 @@
    "market": "total",
    "selection": "under",
    "line": 223.5,
-   "our_prob": 0.5185424960147902,
-   "odds": 1.91,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.5,
+   "our_prob": 0.5213129445636028,
+   "odds": 1.88,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.503957783641161,
    "confidence": "low",
    "value": false,
    "reasons": []
@@ -580,10 +498,10 @@
    "market": "winner",
    "selection": "San Antonio Spurs",
    "line": null,
-   "our_prob": 0.8362877444163723,
+   "our_prob": 0.8353223327848266,
    "odds": 1.16,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.8218125960061443,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.8204334365325077,
    "confidence": "low",
    "value": false,
    "reasons": [
@@ -611,6 +529,75 @@
    ]
   },
   {
+   "id": "nba-nba-337a082604acb078e9485c194fca3c0f-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-337a082604acb078e9485c194fca3c0f",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "Miami Heat",
+   "away": "Los Angeles Clippers",
+   "best_of": null,
+   "market": "total",
+   "selection": "under",
+   "line": 229.5,
+   "our_prob": 0.5550787430981743,
+   "odds": 1.91,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.5,
+   "confidence": "medium",
+   "value": true,
+   "reasons": [
+    {
+     "code": "market_value",
+     "params": {
+      "edge_pct": 5.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-337a082604acb078e9485c194fca3c0f-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-337a082604acb078e9485c194fca3c0f",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "home": "Miami Heat",
+   "away": "Los Angeles Clippers",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Miami Heat",
+   "line": null,
+   "our_prob": 0.775074889560887,
+   "odds": 1.23,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.7755474452554744,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Miami Heat",
+      "wins": 7,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Miami Heat",
+      "diff": 154
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Miami Heat"
+     }
+    }
+   ]
+  },
+  {
    "id": "nba-nba-d635602acc416b9ef25bd0c0fa032440-total",
    "sport": "nba",
    "league": "NBA",
@@ -620,12 +607,12 @@
    "away": "Phoenix Suns",
    "best_of": null,
    "market": "total",
-   "selection": "under",
-   "line": 227.5,
-   "our_prob": 0.5035140579130858,
-   "odds": 1.88,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.5026455026455027,
+   "selection": "over",
+   "line": 226.5,
+   "our_prob": 0.504985335947109,
+   "odds": 1.91,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.5,
    "confidence": "low",
    "value": false,
    "reasons": []
@@ -642,10 +629,10 @@
    "market": "winner",
    "selection": "Phoenix Suns",
    "line": null,
-   "our_prob": 0.6561524099446463,
+   "our_prob": 0.6587124935392126,
    "odds": 1.4,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.6781609195402298,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.6818181818181818,
    "confidence": "low",
    "value": false,
    "reasons": [
@@ -677,18 +664,18 @@
    "best_of": null,
    "market": "total",
    "selection": "under",
-   "line": 232.5,
-   "our_prob": 0.5537284864441268,
+   "line": 231.5,
+   "our_prob": 0.5481566777708506,
    "odds": 1.91,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.49934469200524245,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.5,
    "confidence": "medium",
    "value": true,
    "reasons": [
     {
      "code": "market_value",
      "params": {
-      "edge_pct": 5.4
+      "edge_pct": 4.8
      }
     }
    ]
@@ -705,10 +692,10 @@
    "market": "winner",
    "selection": "New Orleans Pelicans",
    "line": null,
-   "our_prob": 0.7137924753093778,
-   "odds": 1.3,
-   "odds_at": "2026-12-18T15:33:47.035234Z",
-   "implied_prob": 0.7319587628865979,
+   "our_prob": 0.7107768506442687,
+   "odds": 1.31,
+   "odds_at": "2026-12-18T20:27:45.611725Z",
+   "implied_prob": 0.7276507276507277,
    "confidence": "low",
    "value": false,
    "reasons": [
