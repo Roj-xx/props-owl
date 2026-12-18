@@ -1,5 +1,6 @@
 // Public and unauthenticated, same-origin only: stores the message, its type and the language, never the IP or headers.
 // The message text is never logged.
+import { readBody } from '../lib/body';
 
 // shortcut: hand-written binding type; use `wrangler types` once wrangler is a dependency.
 type Env = { FEEDBACK?: { put(key: string, value: string, options: { expirationTtl: number }): Promise<void> } };
@@ -10,24 +11,6 @@ const TYPES = ['idea', 'problem', 'other'];
 const LANGS = ['en', 'tl'];
 // Everything below space except newline, plus DEL.
 const CONTROL = /[\u0000-\u0009\u000b-\u001f\u007f]/;
-
-// Counted while reading: a declared length can lie, and request.text() would buffer any size.
-async function readBody(request: Request): Promise<string> {
-  const reader = request.body!.getReader();
-  const bytes = new Uint8Array(MAX_BYTES);
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (size + value.length > MAX_BYTES) {
-      await reader.cancel();
-      throw new RangeError('body too large');
-    }
-    bytes.set(value, size);
-    size += value.length;
-  }
-  return new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, size));
-}
 
 export type Parsed = { m: string; t: string; l: string; honeypot: boolean };
 
@@ -56,7 +39,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   }
   let parsed: Parsed | null;
   try {
-    parsed = parseFeedback(await readBody(request));
+    parsed = parseFeedback(await readBody(request, MAX_BYTES));
   } catch {
     return new Response(null, { status: 400 });
   }

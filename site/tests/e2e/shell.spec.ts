@@ -11,6 +11,23 @@ test('every route renders the shell with its tab marked', async ({ page }) => {
   }
 });
 
+test('the content security policy blocks nothing of our own, and blocks an injected script', async ({ page }) => {
+  const blocked: string[] = [];
+  page.on('console', (m) => m.text().includes('Content Security Policy') && blocked.push(m.text()));
+  for (const route of [...ROUTES, '/feedback/', '/admin/']) await page.goto(route);
+  expect(blocked).toEqual([]);
+  // The confidence rings use style="--p:…", which 'unsafe-inline' must still allow.
+  await page.goto('/');
+  await expect(page.locator('[style*="--p"]').first()).toHaveCSS('--p', /\d/);
+  const ran = await page.evaluate(async () => {
+    const s = document.createElement('script');
+    s.textContent = 'window.__injected = true';
+    document.body.append(s);
+    return (window as { __injected?: boolean }).__injected ?? false;
+  });
+  expect(ran).toBe(false);
+});
+
 test('footer carries the responsible-play lines', async ({ page }) => {
   await page.goto('/');
   const footer = page.locator('footer');
