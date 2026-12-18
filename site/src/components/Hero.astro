@@ -1,20 +1,41 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import { compareRank, edgeOf } from '../lib/analysis';
+import { loadData } from '../lib/data';
 import { t, type Lang } from '../lib/i18n';
+import { pickTitle } from '../lib/labels';
 import '../styles/hero.css';
 import Icon from './Icon.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const points = [['picks', 'hero.p1'], ['record', 'hero.p2'], ['builder', 'hero.p3']] as const;
+// The site's whole idea in one real example: our chance next to the chance the odds imply.
+const top = [...loadData().picks].filter((p) => p.implied_prob !== null && (edgeOf(p) ?? 0) > 0).sort(compareRank)[0];
+const pct = (x: number) => `${Math.round(x * 100)}%`;
 ---
-<section class="hero card" aria-label={t(lang, 'hero.title')}>
+<section class="hero" aria-label={t(lang, 'hero.title')}>
   <div class="hero-copy">
     <p class="hero-title">{t(lang, 'hero.title')}</p>
     <p class="hero-line">{t(lang, 'hero.line')}</p>
+    <a class="hero-cta" href={getRelativeLocaleUrl(lang, 'guides/start-here')}>{t(lang, 'hero.cta')}<span aria-hidden="true">&nbsp;&rarr;</span></a>
+    <ul class="hero-points">
+      {points.map(([icon, key]) => <li><span class="hero-ico"><Icon name={icon} size={16} /></span>{t(lang, key)}</li>)}
+    </ul>
   </div>
-  <ul class="hero-points">
-    {points.map(([icon, key]) => <li><span class="hero-ico"><Icon name={icon} size={18} /></span>{t(lang, key)}</li>)}
-  </ul>
-  <a class="hero-cta" href={getRelativeLocaleUrl(lang, 'guides/start-here')}>{t(lang, 'hero.cta')}<span aria-hidden="true">&nbsp;&rarr;</span></a>
+  {top && (
+    <div class="hero-demo">
+      <p class="hero-demo-label">{t(lang, 'hero.example')}</p>
+      <p class="hero-demo-pick">{pickTitle(lang, top)}</p>
+      <p class="hero-demo-match">{t(lang, 'card.vs', { home: top.home, away: top.away })}</p>
+      <div class="hero-bars">
+        <div class="hero-bar ours" style={`--w:${Math.round(top.our_prob * 100)}%`}>
+          <span>{t(lang, 'hero.ours')}</span><b class="num">{pct(top.our_prob)}</b><i></i>
+        </div>
+        <div class="hero-bar market" style={`--w:${Math.round(top.implied_prob! * 100)}%`}>
+          <span>{t(lang, 'hero.market')}</span><b class="num">{pct(top.implied_prob!)}</b><i></i>
+        </div>
+      </div>
+    </div>
+  )}
 </section>

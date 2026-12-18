@@ -54,7 +54,7 @@ test('chips filter by sport and the switch shows every prop, ranked', async ({ p
   await expect(cards(page)).toHaveCount(5);
   await page.getByRole('button', { name: 'Dota 2' }).click();
   await expect(cards(page)).toHaveCount(1);
-  await expect(page.getByText('Miami Heat').first()).toBeHidden();
+  await expect(page.locator('[data-view=picks]').getByText('Miami Heat').first()).toBeHidden();
   await expect(page.getByRole('button', { name: 'Dota 2' })).toHaveAttribute('aria-pressed', 'true');
 
   await page.getByRole('button', { name: 'All', exact: true }).click();

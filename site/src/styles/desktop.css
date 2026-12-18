@@ -18,10 +18,15 @@
 
   /* sort and filter sit open above the list */
   [data-filter], .sheet-head .btn { display: none; }
-  dialog.sheet:not(:modal) { display: block; position: static; width: auto; max-height: none; margin: 0 0 var(--s-4); padding: var(--s-4); background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-md); transform: none; box-shadow: var(--shadow); }
+  dialog.sheet:not(:modal) { display: block; position: static; width: auto; max-height: none; margin: 0 0 var(--s-3); padding: var(--s-2) var(--s-2); background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-md); transform: none; }
   dialog.sheet:not(:modal) .sheet-head { display: none; }
-  dialog.sheet:not(:modal) form { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
-  dialog.sheet:not(:modal) fieldset { margin: 0; }
+  /* one slim row: each group's name sits in front of its chips instead of above them */
+  dialog.sheet:not(:modal) form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4); }
+  dialog.sheet:not(:modal) fieldset { display: flex; align-items: center; gap: var(--s-2); margin: 0; }
+  dialog.sheet:not(:modal) fieldset[hidden] { display: none; }
+  dialog.sheet:not(:modal) legend { float: left; margin: 0; padding: 0; }
+  dialog.sheet:not(:modal) .options { gap: var(--s-1); }
+  dialog.sheet:not(:modal) .options span { min-height: 34px; padding-inline: 0.625rem; }
   dialog.sheet:not(:modal) .options span { background: var(--c-fill); }
   dialog.sheet:not(:modal) .options input:checked + span { background: var(--c-text); }
   .seg { max-width: 22rem; width: 100%; }

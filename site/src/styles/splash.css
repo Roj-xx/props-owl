@@ -1,7 +1,7 @@
 /* Shown once per browser session, only with motion allowed: reduced motion never sees it. It never takes clicks
    and removes itself, so a slow script or an early tap cannot be blocked by it. */
+.splash { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .splash { display: none; }
   html.splash-on .splash {
     position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: var(--s-3);
     padding: var(--s-6); text-align: center; pointer-events: none; color: #fff;
