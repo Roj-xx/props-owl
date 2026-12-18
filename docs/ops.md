@@ -58,7 +58,7 @@ Versions: Python 3.12 (installed by uv), Node 24 (wrangler needs 22.19 or newer)
 
     | Variable | Value |
     |---|---|
-    | `HELPLINE_NUMBER` | the current PAGCOR 24/7 helpline number. Check it yourself. The build fails if it is empty. |
+    | `HELPLINE_NUMBER` | optional: the site has the PAGCOR number built in. Set this only to override it. |
     | `CF_BEACON_TOKEN` | from step 8, recommended option only |
     | `SITE_URL` | the site address, for example `https://<project>.pages.dev`. Optional: without it, shared links show no picture. |
 
