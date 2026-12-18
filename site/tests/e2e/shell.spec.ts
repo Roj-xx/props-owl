@@ -200,3 +200,10 @@ test('the footer links to a privacy page that is not blocked from search', async
   const robots = await page.request.get('/robots.txt');
   expect(await robots.text()).toContain('Disallow: /admin');
 });
+
+test('share tags: title always, image tags only once SITE_URL is set', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /PropsOwl/);
+  // the e2e build runs without SITE_URL, so no absolute image URL may be emitted
+  await expect(page.locator('meta[property="og:image"], meta[name="twitter:image"], meta[name="twitter:card"]')).toHaveCount(0);
+});
