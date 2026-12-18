@@ -224,3 +224,18 @@ test('share tags: title always, image tags only once SITE_URL is set', async ({ 
   // the e2e build runs without SITE_URL, so no absolute image URL may be emitted
   await expect(page.locator('meta[property="og:image"], meta[name="twitter:image"], meta[name="twitter:card"]')).toHaveCount(0);
 });
+
+test('the donate QR is already loaded when the banner Why? opens it', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForLoadState('load');
+  await page.getByRole('button', { name: 'Why is the data not live?' }).click();
+  const qr = page.locator('#donate img');
+  await expect(qr).toBeVisible();
+  expect(await qr.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  await expect(page.locator('#donate .bubble')).toBeVisible();
+});
+
+test('the footer has a contact email', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('footer a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:roj.laguna@gmail.com');
+});

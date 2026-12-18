@@ -252,5 +252,10 @@
   "donate.bubble": "Hi. Isang tao lang ang gumagawa ng PropsOwl, gamit ang libreng data.",
   "banner.why": "Bakit?",
   "banner.why_label": "Bakit hindi live ang data?",
-  "footer.contact": "Contact"
+  "footer.contact": "Contact",
+  "guides.minutes": "{n} min basahin",
+  "demo.title": "Subukan: gaano kadalas manalo ang parlay?",
+  "demo.legs": "Mga leg",
+  "demo.each": "Chance ng bawat leg",
+  "demo.all": "Panalo lahat ng leg"
 }

@@ -79,3 +79,15 @@ test('guides and record fit 320px with 44px targets', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBeLessThanOrEqual(320);
   }
 });
+
+test('guide sections open on tap, and the parlay box multiplies the legs', async ({ page }) => {
+  await page.goto('/guides/parlay/');
+  const section = page.locator('article details.section').first();
+  await expect(section).not.toHaveAttribute('open');
+  await section.locator('summary').click();
+  await expect(section).toHaveAttribute('open');
+  const demo = page.locator('parlay-demo');
+  await expect(demo.locator('[data-all]')).toHaveText('34%'); // 0.70^3, the guide's own example
+  await demo.locator('[data-legs]').fill('5');
+  await expect(demo.locator('[data-all]')).toHaveText('17%');
+});

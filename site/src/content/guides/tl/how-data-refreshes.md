@@ -4,7 +4,7 @@ description: "Hindi live ang site na ito. Ito ang oras ng mga update."
 order: 6
 ---
 
-Hindi live ang site na ito. May job na kumukuha ng data sa mga takdang oras. Philippine time (PHT) ang lahat ng oras sa ibaba.
+Hindi live ang site na ito. May bayad buwan-buwan ang live na odds at stats, at isang tao lang ang gumagawa ng PropsOwl nang walang ads, kaya libreng data ang gamit nito na nag-a-update sa mga takdang oras. Philippine time (PHT) ang lahat ng oras sa ibaba.
 
 ## Odds
 

@@ -252,5 +252,10 @@
   "donate.bubble": "Hi. One person makes PropsOwl, on free data.",
   "banner.why": "Why?",
   "banner.why_label": "Why is the data not live?",
-  "footer.contact": "Contact"
+  "footer.contact": "Contact",
+  "guides.minutes": "{n} min read",
+  "demo.title": "Try it: how often does a parlay win?",
+  "demo.legs": "Legs",
+  "demo.each": "Chance of each leg",
+  "demo.all": "All legs win"
 }

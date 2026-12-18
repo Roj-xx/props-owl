@@ -16,6 +16,7 @@ const guides = (await getCollection('guides', ({ id }) => id.startsWith(`${lang}
         <a class="card guide-link" href={getRelativeLocaleUrl(lang, `guides/${g.id.split('/')[1]}`)}>
           <strong>{g.data.title}</strong>
           <span class="muted">{g.data.description}</span>
+          <span class="muted num guide-time">{t(lang, 'guides.minutes', { n: Math.max(1, Math.round((g.body ?? '').split(/\s+/).length / 200)) })}</span>
         </a>
       </li>
     ))}

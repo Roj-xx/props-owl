@@ -55,6 +55,7 @@
   .rail-toggle:active { transform: scale(0.92); }
   .support, .lang { transition: background-color var(--dur-fast), transform var(--dur-fast) var(--ease-out); }
   .support:active, .lang:active { transform: scale(0.96); }
+  article details.section > summary::after { transition: transform var(--dur-fast) var(--ease-out); }
 
   .owl[data-state="blink"] :is(.owl-eyes, .owl-pupils) {
     transform-origin: center 15px;

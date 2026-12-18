@@ -237,6 +237,15 @@ a.btn { text-decoration: none; }
 }
 
 article li > a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Guide sections (astro.config.mjs guideSections): one row each, open on tap. */
+article details.section { border-top: 1px solid var(--c-line); }
+article details.section:last-of-type { border-bottom: 1px solid var(--c-line); }
+article details.section > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 52px; cursor: pointer; list-style: none; }
+article details.section > summary::-webkit-details-marker { display: none; }
+article details.section > summary h2 { margin: 0; font-size: var(--fs-md); }
+article details.section > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin-right: 4px; border: solid var(--c-muted); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+article details.section[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+article details.section[open] { padding-bottom: var(--s-3); }
 .guide-link { display: grid; gap: var(--s-1); min-height: 44px; color: var(--c-text); text-decoration: none; }
 .summary :is(h2, p) { margin: 0 0 var(--s-2); }
 .summary dl { display: grid; gap: var(--s-2); margin: 0 0 var(--s-2); }

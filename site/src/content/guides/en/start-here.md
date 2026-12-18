@@ -1,51 +1,31 @@
 ---
 title: "Start here: what PropsOwl is"
-description: "A plain tour of the site for first-time visitors: what it does, how to read a pick, and where the data comes from."
+description: "What the site does, how to read a pick, and where the data comes from."
 order: 0
 ---
 
-PropsOwl is a free site with no account and no ads. It ranks betting picks for NBA, football, Dota 2 and MLBB and shows our estimated chance for each. We do not take bets and we do not hold your money. You must be 21 or older. Picks are estimates, never guarantees.
+PropsOwl ranks betting picks for NBA, football, Dota 2 and MLBB and shows our chance for each. It is free, with no account and no ads. We never take bets or hold money. 21+ only. Picks are estimates, never guarantees.
 
-## What you can do
-
-- Browse **Today's picks**. Use the Matches and Players tabs, the sport chips, and sort or filter.
-- Open a pick to see the reasons and the numbers.
-- On a player page, enter your sportsbook's line to get the right %.
-- Tap **+** to add a pick to your slip. Open the **Builder** to try single, parlay, system and same-game bets. It shows the payout and the chance that all legs win.
-- Switch light or dark, and English or Taglish.
+1. Open **Picks** and tap one to see why.
+2. Tap **+** to add it to your slip, then open the **Builder**.
+3. Check the odds at your sportsbook before you bet.
 
 ## How to read a pick
 
-- The **% ring** is our chance, not the sportsbook's.
-- **Confidence** is High, Medium or Low. Low means we are least sure.
-- **Good value** means our % is at least 3 points above what the odds imply.
-- **Top pick** marks the strongest picks of the day.
-- Read the reasons for and against, and **Wins if**, which says what must happen for the pick to hit.
+- **% ring:** our chance, not the sportsbook's.
+- **Confidence:** High, Medium or Low.
+- **Good value:** our % is 3+ points above what the odds imply.
+- **Wins if:** what must happen for the pick to hit.
 
-## Where the information comes from
+## Where the data comes from
 
-- NBA player box scores: SportsDataverse (CC BY 4.0), about a day late.
-- Odds: a free odds service, with a monthly limit, so odds can be older than the page.
-- Injuries: a daily public injury file. It is not live and late scratches are missing.
-- Esports results: public esports data.
-- Our own model and ratings do the rest.
+Free public sources: NBA box scores from SportsDataverse (CC BY 4.0, about a day late), a free odds service with a monthly limit, a daily injury file, and public esports data. Our own model does the rest.
 
-The site is **not live**. See how our data refreshes and how picks work.
-
-## How we keep score
-
-The Record page shows every graded pick, wins and losses. Picks are frozen before the start, so we cannot change them later. See how accurate are we.
+The site is **not live**. It updates at set times.
 
 ## Limits and safety
 
-Our prop lines are our own estimates, not sportsbook lines. Check the odds and the news at your sportsbook before you bet. Bet only what you can afford to lose. Read bet responsibly. The PAGCOR helpline is in the footer.
-
-## Quick start
-
-1. Open **Picks**.
-2. Tap one to see why.
-3. Add it to your slip and open the **Builder**.
-4. Check the odds at your sportsbook before you bet.
+Our prop lines are our own estimates, not sportsbook lines. Bet only what you can afford to lose. The PAGCOR helpline is in the footer.
 
 ## Keep reading
 

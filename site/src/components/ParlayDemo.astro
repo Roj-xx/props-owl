@@ -1,0 +1,58 @@
+---
+// Try-it box for the parlay guide: the chance that every leg wins is each leg's chance multiplied.
+import { t, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<parlay-demo class="card demo">
+  <h2>{t(lang, 'demo.title')}</h2>
+  <label>
+    <span>{t(lang, 'demo.legs')} <output class="num" data-legs-out>3</output></span>
+    <input type="range" min="1" max="8" value="3" data-legs />
+  </label>
+  <label>
+    <span>{t(lang, 'demo.each')} <output class="num" data-each-out>70%</output></span>
+    <input type="range" min="50" max="95" step="5" value="70" data-each />
+  </label>
+  <p class="demo-result" aria-live="polite">
+    <span class="muted">{t(lang, 'demo.all')}</span>
+    <strong class="big num" data-all>34%</strong>
+  </p>
+  <div class="demo-bar" aria-hidden="true"><span data-bar style="--w:34%"></span></div>
+</parlay-demo>
+
+<style>
+  .demo { display: grid; gap: var(--s-3); margin: var(--s-4) 0; }
+  .demo h2 { margin: 0; font-size: var(--fs-md); }
+  label { display: grid; gap: var(--s-1); font-size: var(--fs-sm); }
+  label span { display: flex; justify-content: space-between; }
+  output { font-weight: 600; }
+  input[type='range'] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--c-accent-fill); }
+  .demo-result { display: flex; align-items: baseline; justify-content: space-between; margin: 0; }
+  .demo-bar { height: 8px; overflow: hidden; background: var(--c-fill); border-radius: var(--r-pill); }
+  .demo-bar span { display: block; width: var(--w); height: 100%; background: var(--c-accent-fill); border-radius: inherit; }
+  @media (prefers-reduced-motion: no-preference) {
+    .demo-bar span { transition: width var(--dur-fast) var(--ease-out); }
+  }
+</style>
+
+<script>
+  class ParlayDemo extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const legs = $<HTMLInputElement>('[data-legs]');
+      const each = $<HTMLInputElement>('[data-each]');
+      const update = () => {
+        const all = Math.round((Number(each.value) / 100) ** Number(legs.value) * 100);
+        $('[data-legs-out]').textContent = legs.value;
+        $('[data-each-out]').textContent = `${each.value}%`;
+        $('[data-all]').textContent = `${all}%`;
+        $<HTMLElement>('[data-bar]').style.setProperty('--w', `${all}%`);
+      };
+      legs.addEventListener('input', update);
+      each.addEventListener('input', update);
+    }
+  }
+  customElements.define('parlay-demo', ParlayDemo);
+</script>

@@ -4,7 +4,7 @@ description: "This site is not live. These are the update times."
 order: 6
 ---
 
-This site is not live. A job fetches data at set times. All times below are Philippine time (PHT).
+This site is not live. Live odds and stats cost money every month, and PropsOwl is made by one person with no ads, so it uses free data that updates at set times. All times below are Philippine time (PHT).
 
 ## Odds
 
