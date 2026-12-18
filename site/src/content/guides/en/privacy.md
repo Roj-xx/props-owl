@@ -21,3 +21,7 @@ Donating is optional. It happens in your own e-wallet, so we do not see your acc
 ## Suggestions you send
 
 If you use the Send a suggestion page, we store the message text, its type and its language for up to 90 days. We do not store your name, IP address or contact details. Only the owner reads these messages. Please do not write personal details in them.
+
+## Contact
+
+Questions, or want your suggestions removed sooner? Email [roj.laguna@gmail.com](mailto:roj.laguna@gmail.com).

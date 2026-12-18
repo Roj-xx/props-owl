@@ -45,7 +45,7 @@ The odds run spends credits (see `/admin`), so do it once or twice a day, not ev
        open a player page and enter a sportsbook line, `/admin` asks for your login, `/tl/` reads well.
 9. [ ] A native speaker reads the Taglish text (`site/src/i18n/tl.json`, `site/src/content/guides/tl/`),
        including the new privacy page.
-10. [ ] A contact method (an email or a social page) in the footer and on the privacy page, before you
+10. [x] A contact method (an email or a social page) in the footer and on the privacy page, before you
         promote the site. The site has none yet.
 
 ## What the site does not do (be honest about it)

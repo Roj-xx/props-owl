@@ -14,3 +14,6 @@ export function assertHelpline(command: string, number: string | undefined): voi
     throw new Error('HELPLINE_NUMBER is empty. Set it to the PAGCOR 24/7 helpline number to build.');
   }
 }
+
+// Shown in the footer and on the privacy page (src/content/guides/*/privacy.md repeats it).
+export const CONTACT_EMAIL = 'roj.laguna@gmail.com';

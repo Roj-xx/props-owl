@@ -1,5 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import { CONTACT_EMAIL } from '../config';
 import { t, type Lang } from '../lib/i18n';
 import Helpline from './Helpline.astro';
 
@@ -9,5 +10,5 @@ const { lang } = Astro.props;
 <footer class="site-footer wrap">
   <p>{t(lang, 'footer.age')} · {t(lang, 'footer.disclaimer')}</p>
   <Helpline lang={lang} />
-  <p><a class="tap" href={getRelativeLocaleUrl(lang, 'guides/privacy')}>{t(lang, 'footer.privacy')}</a> · <a class="tap" href={getRelativeLocaleUrl(lang, 'feedback')}>{t(lang, 'footer.feedback')}</a></p>
+  <p><a class="tap" href={getRelativeLocaleUrl(lang, 'guides/privacy')}>{t(lang, 'footer.privacy')}</a> · <a class="tap" href={getRelativeLocaleUrl(lang, 'feedback')}>{t(lang, 'footer.feedback')}</a> · <a class="tap" href={`mailto:${CONTACT_EMAIL}`}>{t(lang, 'footer.contact')}</a></p>
 </footer>

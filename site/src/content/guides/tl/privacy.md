@@ -21,3 +21,7 @@ Opsyonal ang pagdo-donate. Nangyayari ito sa sarili mong e-wallet, kaya hindi na
 ## Mga suhestiyong ipinadala mo
 
 Kung gagamitin mo ang pahinang Magpadala ng suhestiyon, iniimbak namin ang teksto ng mensahe, ang uri nito at ang wika nito hanggang 90 araw. Hindi namin iniimbak ang pangalan mo, IP address o contact details. Ang may-ari lang ang nagbabasa ng mga mensaheng ito. Pakiusap, huwag magsulat ng personal na detalye.
+
+## Contact
+
+May tanong, o gusto mong mabura agad ang suhestiyon mo? Mag-email sa [roj.laguna@gmail.com](mailto:roj.laguna@gmail.com).
