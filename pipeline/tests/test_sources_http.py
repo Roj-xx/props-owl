@@ -16,12 +16,20 @@ def sleeps(monkeypatch):
 
 
 @respx.mock
-@pytest.mark.parametrize("status", [429, 500])
-def test_retries_then_succeeds(sleeps, status):
-    route = respx.get(URL).mock(side_effect=[httpx.Response(status), httpx.Response(200, json=[1])])
+def test_a_server_error_is_retried_after_a_second(sleeps):
+    route = respx.get(URL).mock(side_effect=[httpx.Response(500), httpx.Response(200, json=[1])])
     with http.make_client() as client:
         assert http.get_json(client, URL) == [1]
     assert route.call_count == 2 and sleeps == [1]
+
+
+@respx.mock
+@pytest.mark.parametrize(("headers", "waited"), [({}, 20), ({"Retry-After": "7"}, 7), ({"Retry-After": "900"}, 65)])
+def test_a_rate_limit_waits_out_the_window(sleeps, headers, waited):
+    route = respx.get(URL).mock(side_effect=[httpx.Response(429, headers=headers), httpx.Response(200, json=[1])])
+    with http.make_client() as client:
+        assert http.get_json(client, URL) == [1]
+    assert route.call_count == 2 and sleeps == [waited]
 
 
 @respx.mock

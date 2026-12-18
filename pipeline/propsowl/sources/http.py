@@ -17,6 +17,15 @@ MIN_INTERVAL = {  # seconds between calls, from each free tier's limit
 }
 
 
+def _rate_limit_wait(response: httpx.Response, attempt: int) -> float:
+    """What the host asks for (Retry-After), else 20 s then 40 s; never more than a minute."""
+    try:
+        asked = float(response.headers["Retry-After"])
+    except (KeyError, ValueError):
+        asked = 20 * (attempt + 1)
+    return min(max(asked, 1), 65)
+
+
 class _Polite(httpx.HTTPTransport):
     def __init__(self):
         super().__init__(retries=RETRIES)  # httpx's own retries cover connection failures only
@@ -37,7 +46,8 @@ class _Polite(httpx.HTTPTransport):
             if not retry or costly or attempt == RETRIES:
                 return response
             response.close()
-            time.sleep(2**attempt)
+            # a rate limit is a window of a minute: waiting a second or two would only be refused again
+            time.sleep(_rate_limit_wait(response, attempt) if response.status_code == 429 else 2**attempt)
 
 
 def readable(source: str):
