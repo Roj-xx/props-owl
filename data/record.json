@@ -9,6 +9,26 @@
  },
  "items": [
   {
+   "pick_id": "mlbb-mlbb-1875342-series_score",
+   "kind": "pick",
+   "sport": "mlbb",
+   "label": "Saigon Phantom vs Leon Esports TH: exact score 3-1",
+   "starts_at": "2026-12-19T08:15:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "mlbb-mlbb-1875342-winner",
+   "kind": "pick",
+   "sport": "mlbb",
+   "label": "Saigon Phantom to beat Leon Esports TH",
+   "starts_at": "2026-12-19T08:15:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
    "pick_id": "nba-nba-337a082604acb078e9485c194fca3c0f-total",
    "kind": "pick",
    "sport": "nba",

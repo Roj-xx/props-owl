@@ -1,15 +1,6 @@
 {
  "events": [
   {
-   "id": "mlbb-1875342",
-   "sport": "mlbb",
-   "league": "World Championship",
-   "starts_at": "2026-12-19T08:15:00Z",
-   "home": "Saigon Phantom",
-   "away": "Leon Esports TH",
-   "best_of": 5
-  },
-  {
    "id": "mlbb-1875343",
    "sport": "mlbb",
    "league": "World Championship",
@@ -9978,7 +9969,7 @@
   }
  ],
  "games": [],
- "fetched_at": "2026-12-19T04:42:52.145042Z",
+ "fetched_at": "2026-12-19T09:03:38.499936Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,
