@@ -1,5 +1,5 @@
 // Re-reads the chart and the numbers when the visitor types their sportsbook's line.
-import { breakdown } from '../lib/analysis';
+import { breakdown, breakEven } from '../lib/analysis';
 import { parseDecimal, percent } from '../lib/format';
 import { t, type Lang } from '../lib/i18n';
 import { hits, propTitle, sideProb } from '../lib/labels';
@@ -44,6 +44,7 @@ class PropDetail extends HTMLElement {
         find(`[data-${list}]`).replaceChildren(...why[list].map((text) => Object.assign(document.createElement('li'), { className: kind, textContent: text })));
       }
       find('[data-pros-section]').hidden = !why.pros.length;
+      find('[data-break-even]').textContent = breakEven(lang, chance);
       // A prop with no history has no hit count, bars or line to move.
       if (prop.last10.length) {
         find('[data-hits]').textContent = t(lang, `detail.hits_${prop.side}`, { n: hits(prop.last10, line, prop.side), m: prop.last10.length });
@@ -53,7 +54,7 @@ class PropDetail extends HTMLElement {
 
       const title = propTitle(lang, prop, line, prop.side);
       find('[data-adds]').textContent = t(lang, 'detail.adds', { title });
-      add.dataset.add = JSON.stringify({ ...JSON.parse(add.dataset.add!), label: title, prob: sideProb(prop.dist, line, prop.side, prop.cal) });
+      add.dataset.add = JSON.stringify({ ...JSON.parse(add.dataset.add!), label: title, prob: chance });
     };
     input.addEventListener('input', update);
     // 'change' fires once per committed edit, not once per keystroke.

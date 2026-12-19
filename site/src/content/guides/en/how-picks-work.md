@@ -1,26 +1,31 @@
 ---
 title: "How our picks work"
-description: "Where the % comes from, and how we keep score."
+description: "How we choose the few picks we post, and how we keep score."
 order: 5
 ---
 
-Our picks come from a simple model and free public data. It is often wrong. It is not inside information.
+We rate every game we have data for, then post only the few we rate highest. It is a model on free public data, not inside information, and it still misses.
+
+## What makes the list
+
+- We give it a **70% chance or more**.
+- It is one of the day's best: at most **2 matches and 3 players**.
+- Nothing good enough? Then we post nothing.
 
 ## Who wins
 
-Each team has a rating (Elo style), updated from results. With odds, we remove the bookmaker's margin and blend: 70% market, 30% our rating. Without odds, as with MLBB, we use the rating only, so type your sportsbook's odds into the builder.
+Each team has a rating that moves with every result. Where there are odds, they count for most of our %. MLBB has none here, so it runs on ratings alone. We skip new teams and very short series.
 
-## Player props
+## Player picks
 
-NBA projections weigh recent games most, then the season average, playing time, the opponent, home or away, and who is out. Other sports mix the last 10 games with the season average. We then turn the projection into a chance of going over the line, and pull NBA chances towards 50% because past tests showed it was too sure of itself.
+NBA regulars only, and only "over". We look at recent games, the season, playing time, the opponent, home or away, and who is out. Then we correct our % by how often it came true before.
 
-Our starting line is our own estimate, not a sportsbook's. Enter your sportsbook's line on the player page to get a % that means something.
+The line is our own estimate. Enter your sportsbook's line on the player page to get the right %.
 
-## Labels
+## Likely is not the same as profitable
 
-- **Confidence** (High, Medium, Low): how many games we have, and how far our % is from the odds (or from 50% without odds).
-- **Good value:** our % is 3+ points above what the odds imply, for example 58% against 55%. It does not mean the pick will win.
+Likely bets pay little. Open a pick to see the lowest odds that pay off in the long run. If yours are lower, skip it.
 
 ## Keeping score
 
-The pick that counts is frozen at the last refresh before the start, then marked Won or Lost. Postponed or cancelled games are Void and left out of the hit rate. Losses are never hidden.
+Every posted pick goes on the record and is marked Won or Lost after the game. Postponed games, and players who sit out, are Void and not counted. Losses are never hidden.

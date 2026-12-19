@@ -1,9 +1,8 @@
 """Upcoming events and odds from The Odds API. Its team names are the reference spelling.
 
-One quote per event and market: the median price across bookmakers, totals at their most usual line.
+One quote per event: the median price across bookmakers.
 """
 
-from collections import Counter
 from datetime import datetime, timezone
 from statistics import median
 
@@ -41,25 +40,17 @@ def fetch_odds(client: httpx.Client, api_key: str, sport_key: str) -> tuple[list
     quotes = []
     for event in response.json():
         event_id = f"{_sport(sport_key)}-{event['id']}"
-        names = {event["home_team"]: "home", event["away_team"]: "away", "Draw": "draw",
-                 "Over": "over", "Under": "under"}
-        h2h, totals = [], []
+        names = {event["home_team"]: "home", event["away_team"]: "away", "Draw": "draw"}
+        h2h = []
         for book in event["bookmakers"]:
             for market in book["markets"]:
+                if market["key"] != "h2h":
+                    continue
                 prices = {names[o["name"]]: o["price"] for o in market["outcomes"]}
-                if not all(p > 1 for p in prices.values()):
-                    continue  # suspended
-                if market["key"] == "h2h":
+                if all(p > 1 for p in prices.values()):  # else suspended
                     h2h.append(prices)
-                elif market["key"] == "totals":
-                    totals.append((market["outcomes"][0]["point"], prices))
         if h2h:
             quotes.append(MarketQuote(event_id, "h2h", _median(h2h), None, now))
-        if totals:
-            usual = Counter(line for line, _ in totals)
-            line = min(usual, key=lambda x: (-usual[x], x))
-            at_line = [prices for x, prices in totals if x == line]
-            quotes.append(MarketQuote(event_id, "totals", _median(at_line), line, now))
     remaining = response.headers.get("x-requests-remaining")
     return quotes, None if remaining is None else int(float(remaining))
 

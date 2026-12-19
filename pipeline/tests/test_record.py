@@ -1,9 +1,10 @@
+import json
 from datetime import datetime, timedelta, timezone
 
 import pytest
 
 from propsowl.record import (
-    freeze_started, grade, load_history, merge_pending, summarize, update_history,
+    freeze_started, grade, load_history, merge_pending, published, summarize, update_history,
 )
 from propsowl.schema import PendingFile, Pick, PoissonDist, Prop, RecordItem
 from propsowl.sources.types import PlayerGame, TeamResult
@@ -17,21 +18,19 @@ START = at(13, 8, 30)
 LATER = at(13, 12)
 
 
-def pick(market="winner", selection="Home", odds=1.55, line=None, sport="nba", id=None, starts_at=START):
+def pick(market="winner", selection="Home", odds=1.55, line=None, sport="nba", id=None, starts_at=START, best=True):
     return Pick(
         id=id or f"{sport}-e1-{market}", sport=sport, league="L", event_id="e1", starts_at=starts_at,
         home="Home", away="Away", best_of=None, market=market, selection=selection, line=line,
-        our_prob=0.6, odds=odds, odds_at=None, implied_prob=None, confidence="low", value=False,
-        reasons=[],
+        our_prob=0.7, odds=odds, odds_at=None, implied_prob=None, reasons=[], best=best,
     )
 
 
-def prop(stat="points", line=29.5, side="over", player="Ann", id=None):
+def prop(stat="points", line=29.5, side="over", player="Ann", id=None, best=True):
     return Prop(
         id=id or f"nba-e1-{player.lower()}-{stat}", sport="nba", event_id="e1", starts_at=START,
         player=player, team="Home", opponent="Away", stat=stat, projection=30, line=line, side=side,
-        p_side=0.6, dist=PoissonDist(kind="poisson", lam=30), last10=[30], sample=10,
-        confidence="high", reasons=[],
+        p_side=0.7, dist=PoissonDist(kind="poisson", lam=30), last10=[30], sample=10, reasons=[], best=best,
     )
 
 
@@ -63,26 +62,21 @@ def graded(frozen, results=None, games=(), now=START + timedelta(hours=13)):
 
 
 def test_frozen_version_is_the_last_one_published_before_start():
-    pending = merge_pending(empty(), [pick(odds=1.40)], [], set(), at(13, 4, 7))
-    pending = merge_pending(pending, [pick(odds=1.55)], [], set(), at(13, 7, 7))
-    pending = merge_pending(pending, [pick(odds=1.20)], [], set(), at(13, 9, 7))  # after start
+    pending = merge_pending(empty(), [pick(odds=1.40)], [], at(13, 4, 7))
+    pending = merge_pending(pending, [pick(odds=1.55)], [], at(13, 7, 7))
+    pending = merge_pending(pending, [pick(odds=1.20)], [], at(13, 9, 7))  # after start
     frozen, [item] = freeze_started(pending, at(13, 9, 7))
     assert (frozen[0].odds, item.odds, item.result, item.profit_100) == (1.55, 1.55, "pending", None)
     assert pending.picks == []
 
 
 def test_started_items_never_enter_pending():
-    assert merge_pending(empty(), [pick()], [prop()], {"nba-e1-ann-points"}, START) == empty()
+    assert merge_pending(empty(), [pick()], [prop()], START) == empty()
 
 
-def test_only_props_of_day_are_tracked_and_stay_tracked():
-    other = prop(player="Bo")
-    pending = merge_pending(empty(), [], [prop(), other], {prop().id}, at(13, 4))
-    assert [p.player for p in pending.props] == ["Ann"]
-    pending = merge_pending(pending, [], [prop(line=30.5)], set(), at(13, 7))  # fell out of the list
-    assert [p.line for p in pending.props] == [30.5]
-    pending = merge_pending(pending, [], [], set(), at(13, 8))  # missing from a run
-    assert [p.line for p in pending.props] == [30.5]
+def test_what_was_published_stays_when_a_later_run_misses_it():
+    pending = merge_pending(empty(), [pick()], [prop()], at(13, 4))
+    assert merge_pending(pending, [], [], at(13, 7)) == PendingFile(picks=[pick()], props=[prop()])
 
 
 def test_unstarted_items_stay_pending():
@@ -220,7 +214,31 @@ def test_history_has_one_line_per_pick_and_keeps_results(tmp_path):
         "nba-e1-winner": ("won", 1.55), "nba-e1-ann-points": ("pending", None),
     }
     assert {type(h.frozen) for h in load_history(path)} == {Pick, Prop}
-    assert last.summary_30d.won == 1
+    assert last.matches_30d.won == 1
+
+
+def test_matches_players_and_older_picks_are_counted_apart(tmp_path):
+    path = tmp_path / "history.jsonl"
+    old = [pick(id="old", odds=2.0, best=False), prop(id="old-prop", best=False)]
+    record = run(path, [result()], [pick(), prop(), *old])
+    assert (record.matches_30d.won, record.matches_30d.profit_100) == (1, 55.0)
+    assert (record.before_30d.won, record.before_30d.profit_100) == (1, 100.0)
+    assert record.players_30d.picks == 0  # both props still wait for the box score
+    assert {i.pick_id: i.best for i in record.items} == {
+        "nba-e1-winner": True, "nba-e1-ann-points": True, "old": False, "old-prop": False}
+    waiting = PendingFile(picks=[pick(id="next", starts_at=REPLAY), pick(id="next-old", starts_at=REPLAY, best=False)], props=[])
+    assert [p.id for p in published(path, waiting)] == ["nba-e1-winner", "nba-e1-ann-points", "next"]
+
+
+def test_a_history_line_from_before_the_best_few_still_loads(tmp_path):
+    path = tmp_path / "history.jsonl"
+    run(path, [], [pick("total", "over", line=220.5)])
+    line = json.loads(path.read_text(encoding="utf-8"))
+    del line["item"]["best"], line["frozen"]["best"]
+    line["frozen"] |= {"confidence": "high", "value": True}
+    path.write_text(json.dumps(line) + "\n", encoding="utf-8")
+    record = run(path, [result(120, 110)])
+    assert (record.before_30d.won, record.matches_30d.picks) == (1, 0)
 
 
 def test_record_is_newest_first_and_keeps_old_items(tmp_path):
@@ -293,11 +311,6 @@ def test_summarize_boundary_is_inclusive():
 
 def test_winner_with_home_and_away_swapped_in_the_result():
     assert graded(pick(), [result(90, 100, home="Away", away="Home")]).result == "won"
-
-
-def test_pick_dropped_from_a_later_run_stays_pending():
-    pending = merge_pending(empty(), [pick()], [], set(), at(13, 4))
-    assert merge_pending(pending, [], [], set(), at(13, 7)).picks == [pick()]
 
 
 @pytest.mark.parametrize("delay", [timedelta(minutes=5), timedelta(hours=12)])

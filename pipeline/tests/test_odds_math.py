@@ -15,5 +15,5 @@ def test_devig():
 
 
 def test_blend():
-    assert blend(0.60, 0.50) == pytest.approx(0.53)
+    assert blend(0.60, 0.50) == pytest.approx(0.515)  # 15% ours, 85% the odds
     assert blend(0.6, None) == 0.6

@@ -7,7 +7,7 @@ export default defineConfig({
   testDir: 'tests/e2e',
   use: { ...devices['Pixel 7'], baseURL: 'http://localhost:4329' },
   // A real production build, so the helpline guard is exercised. The number is deliberately fake.
-  // shortcut: the second server builds the no-football variant; Playwright starts servers one at a time, so the builds never overlap.
+  // shortcut: the second server builds the quiet-day variant; Playwright starts servers one at a time, so the builds never overlap.
   webServer: [{
     command: 'npm run build && npm run preview -- --port 4329',
     url: 'http://localhost:4329',

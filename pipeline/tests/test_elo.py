@@ -1,60 +1,41 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from propsowl.model.elo import expected, series_probs, update
+from propsowl import config
+from propsowl.model.elo import expected, rate
 from propsowl.sources.types import TeamResult
 
 
-def result(status="final", home_score=2.0, away_score=1.0):
-    when = datetime(2026, 12, 13, tzinfo=timezone.utc)
-    return TeamResult("1", "nba", "NBA", when, "H", "A", home_score, away_score, status)
+def result(n=0, home_score=2.0, away_score=1.0, status="final", home="H", away="A"):
+    when = datetime(2026, 12, 1, tzinfo=timezone.utc) + timedelta(days=n)
+    return TeamResult(f"e{n}", "mlbb", "L", when, home, away, home_score, away_score, status)
 
 
 def test_expected():
     assert expected(1500, 1500, 60) == pytest.approx(0.585499, abs=1e-6)
 
 
-def test_update_home_win():
-    r = {"H": 1500.0, "A": 1500.0}
-    update(r, result(), 20, 60)
-    assert r["H"] == pytest.approx(1508.2900, abs=1e-4)
-    assert r["A"] == pytest.approx(1491.7100, abs=1e-4)
+def test_a_win_moves_both_teams_and_twice_as_far_while_they_are_new():
+    k = config.ELO_K["mlbb"]
+    assert rate([result()], "mlbb") == {"H": 1500 + k, "A": 1500 - k}  # half of K, doubled
+    level = [result(n, 1, 1) for n in range(config.ELO_NEW_GAMES)]  # draws between equals change nothing
+    assert rate([*level, result(99)], "mlbb") == {"H": 1500 + k / 2, "A": 1500 - k / 2}
 
 
-def test_update_draw_and_unknown_teams():
-    r = {}
-    update(r, result(home_score=1.0, away_score=1.0), 20, 0)
-    assert r == {"H": 1500, "A": 1500}
+def test_home_advantage_is_expected_not_rewarded():
+    ratings = rate([result()], "nba")
+    assert ratings["H"] - 1500 == pytest.approx(2 * 30 * (1 - expected(1500, 1500, 45)))
 
 
-@pytest.mark.parametrize("res", [result("postponed", None, None), result("cancelled"), result("final", None, None)])
-def test_update_ignores_unplayed(res):
-    r = {}
-    update(r, res, 20, 60)
-    assert r == {}
+def test_the_order_results_arrive_in_does_not_matter():
+    results = [result(n, n % 3, 1, away=f"T{n % 4}") for n in range(12)]
+    assert rate(results[::-1], "mlbb") == rate(results, "mlbb")
 
 
-def test_series_probs():
-    bo3 = series_probs(0.6, 3)
-    assert bo3["win"] == pytest.approx(0.648)
-    assert bo3["2-0"] == pytest.approx(0.36)
-    assert bo3["2-1"] == pytest.approx(0.288)
-    assert set(bo3) == {"win", "2-0", "2-1", "1-2", "0-2"}
-    bo5 = series_probs(0.6, 5)
-    assert bo5["win"] == pytest.approx(0.68256)
-    for probs in (bo3, bo5):
-        assert sum(v for k, v in probs.items() if k != "win") == pytest.approx(1)
-
-
-def test_series_probs_rejects_even_best_of():
-    with pytest.raises(ValueError):
-        series_probs(0.6, 2)
-
-
-def test_map_prob_makes_the_series_win_match_elo():
-    from propsowl.model.elo import map_prob
-
-    for p in (0.5, 0.64, 0.8):
-        for bo in (1, 3, 5):
-            assert abs(series_probs(map_prob(p, bo), bo)["win"] - p) < 1e-9
+@pytest.mark.parametrize("res", [
+    result(home_score=None, away_score=None, status="postponed"), result(status="cancelled"),
+    result(home_score=None, away_score=None),
+])
+def test_unplayed_games_do_not_count(res):
+    assert rate([res], "mlbb") == {}

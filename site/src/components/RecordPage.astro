@@ -11,39 +11,42 @@ import ThanksCard from './ThanksCard.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const { record } = loadData();
-const s = record.summary_30d;
 const items = [...record.items].sort((a, b) => Date.parse(b.starts_at) - Date.parse(a.starts_at));
-// Nothing settled yet: a green ₱0.00 would read as a result.
-const settled = s.won + s.lost > 0;
-const tone = (n: number) => (!settled || n === 0 ? '' : n < 0 ? 'lost' : 'won');
+const groups = [
+  { name: 'matches', s: record.matches_30d },
+  { name: 'players', s: record.players_30d },
+  { name: 'before', s: record.before_30d },
+].filter((g) => g.name !== 'before' || g.s.picks > 0); // gone by itself 30 days after the list was cut
+const tone = (n: number) => (n === 0 ? '' : n < 0 ? 'lost' : 'won');
 ---
 <Layout lang={lang} title={t(lang, 'nav.record')}>
   <h1>{t(lang, 'nav.record')}</h1>
   <p class="muted">{t(lang, 'record.intro')}</p>
 
-  <section class="card summary" data-summary aria-labelledby="summary-title">
-    <h2 id="summary-title">{t(lang, 'record.summary')}</h2>
-    <dl>
-      <div class="spread">
-        <dt>{t(lang, 'record.hitRate')}</dt>
-        <dd class="big num">
-          {s.hit_rate === null
-            ? <><span aria-hidden="true">—</span><span class="sr-only">{t(lang, 'value.none')}</span></>
-            : percent(s.hit_rate)}
-        </dd>
-      </div>
-      <div class="spread">
-        <dt>{t(lang, 'record.profit')}</dt>
-        <dd class={`big num ${tone(s.profit_100)}`} data-profit>
-          {settled
-            ? signedPeso(s.profit_100)
-            : <><span aria-hidden="true">—</span><span class="sr-only">{t(lang, 'value.none')}</span></>}
-        </dd>
-      </div>
-    </dl>
-    <p class="muted num">{t(lang, 'record.counts', { won: s.won, lost: s.lost, void: s.void })}</p>
-    <p class="muted">{t(lang, 'record.note')}</p>
-  </section>
+  <h2>{t(lang, 'record.summary')}</h2>
+  <div class="tally">
+    {groups.map(({ name, s }) => (
+      <section class="card" data-summary={name}>
+        <h3>{t(lang, `record.${name}`)}</h3>
+        {s.picks === 0 ? <p class="muted">{t(lang, 'record.none')}</p> : (
+          <>
+            <p class="big num">
+              {s.hit_rate === null
+                ? <><span aria-hidden="true">—</span><span class="sr-only">{t(lang, 'value.none')}</span></>
+                : t(lang, 'record.hitRate', { rate: percent(s.hit_rate) })}
+            </p>
+            <p class="muted num">{t(lang, 'record.counts', { won: s.won, lost: s.lost, void: s.void })}</p>
+          </>
+        )}
+        {/* Nothing settled yet: a green ₱0.00 would read as a result. */}
+        {name !== 'players' && s.hit_rate !== null && (
+          <p class="num">{t(lang, 'record.profit')} <strong class={tone(s.profit_100)} data-profit>{signedPeso(s.profit_100)}</strong></p>
+        )}
+        {name !== 'matches' && <p class="meta-line">{t(lang, `record.${name}Note`)}</p>}
+      </section>
+    ))}
+  </div>
+  <p class="muted">{t(lang, 'record.note')}</p>
 
   <h2>{t(lang, 'record.list')}</h2>
   <SportChips lang={lang} />
@@ -55,7 +58,7 @@ const tone = (n: number) => (!settled || n === 0 ? '' : n < 0 ? 'lost' : 'won');
           <strong class={item.result === 'won' || item.result === 'lost' ? item.result : 'muted'}>{t(lang, `result.${item.result}`)}</strong>
         </div>
         <div class="spread keep muted num">
-          <span><Icon name={item.sport} size={14} /> {t(lang, `sport.${item.sport}`)} · {formatPHT(item.starts_at, lang, 'datetime')}{item.odds !== null && ` · ${item.odds.toFixed(2)}`}</span>
+          <span><Icon name={item.sport} size={14} /> {t(lang, `sport.${item.sport}`)} · {formatPHT(item.starts_at, lang, 'datetime')}{item.odds !== null && ` · ${item.odds.toFixed(2)}`}{!item.best && ` · ${t(lang, 'record.old')}`}</span>
           {item.profit_100 !== null && <span>{signedPeso(item.profit_100)}</span>}
         </div>
       </li>

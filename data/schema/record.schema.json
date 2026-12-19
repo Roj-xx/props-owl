@@ -64,6 +64,11 @@
             }
           ],
           "title": "Profit 100"
+        },
+        "best": {
+          "default": false,
+          "title": "Best",
+          "type": "boolean"
         }
       },
       "required": [
@@ -125,8 +130,15 @@
       "type": "object"
     }
   },
+  "description": "The last 30 days, split: player picks are graded on our own line, so they must not prop up the rest.",
   "properties": {
-    "summary_30d": {
+    "matches_30d": {
+      "$ref": "#/$defs/RecordSummary"
+    },
+    "players_30d": {
+      "$ref": "#/$defs/RecordSummary"
+    },
+    "before_30d": {
       "$ref": "#/$defs/RecordSummary"
     },
     "items": {
@@ -138,7 +150,9 @@
     }
   },
   "required": [
-    "summary_30d",
+    "matches_30d",
+    "players_30d",
+    "before_30d",
     "items"
   ],
   "title": "RecordFile",

@@ -1,38 +1,27 @@
-from math import floor
-from statistics import mean, pstdev
+from math import floor, sqrt
 
-from scipy.special import expit, logit
-from scipy.stats import norm, poisson
+from scipy.special import expit, logit, ndtr, pdtrc
 
+from propsowl.model.nba import FITTED
 from propsowl.schema import NormalDist, PoissonDist
 
-NORMAL_STATS = {"points", "pra"}
-POISSON_STATS = {"rebounds", "assists", "threes", "kills", "anytime_goal"}
 P_EPS = 1e-6  # logit(0) is infinite; site/src/lib/pover.ts clips the same way
 
 
-def project(
-    last10: list[float], season_mean: float, minutes_factor: float, opp_factor: float, home: bool
-) -> float:
-    season = season_mean * minutes_factor  # not last10: recent minutes are already in it
-    base = 0.6 * mean(last10) + 0.4 * season if last10 else season
-    return base * min(max(opp_factor, 0.85), 1.15) * (1.02 if home else 0.98)
-
-
-def make_dist(stat: str, projection: float, last10: list[float]) -> NormalDist | PoissonDist:
-    if stat in POISSON_STATS:
+def make_dist(stat: str, projection: float, spread: dict[str, list[float]] = FITTED["spread"]) -> NormalDist | PoissonDist:
+    """Points and pra swing more than a plain count does; how much was measured, as a curve of the projection."""
+    if stat not in spread:
         return PoissonDist(kind="poisson", lam=projection)
-    if stat not in NORMAL_STATS:
-        raise ValueError(f"unknown stat: {stat}")
-    spread = pstdev(last10) if last10 else 0.0
-    # 1e-9: an all-zero history would give sd 0, which makes scipy return nan
-    return NormalDist(kind="normal", mean=projection, sd=max(spread, 0.15 * projection, 1e-9))
+    a, b, c = spread[stat]
+    # 1e-9: never an sd of 0
+    variance = max(a + b * projection + c * projection**2, 0.3 * projection, 1e-9)
+    return NormalDist(kind="normal", mean=projection, sd=sqrt(variance))
 
 
 def p_over(dist: NormalDist | PoissonDist, line: float) -> float:
     if dist.kind == "normal":
-        return float(norm.sf(line, dist.mean, dist.sd))
-    return float(poisson.sf(floor(line), dist.lam))
+        return float(ndtr((dist.mean - line) / dist.sd))
+    return float(pdtrc(floor(line), dist.lam))
 
 
 def calibrate(p: float, a: float, b: float) -> float:
@@ -43,5 +32,4 @@ def calibrate(p: float, a: float, b: float) -> float:
 
 
 def default_line(season_mean: float) -> float:
-    """Not for anytime_goal, whose line is always 0.5."""
     return floor(season_mean - 0.5) + 0.5

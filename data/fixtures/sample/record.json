@@ -1,13 +1,40 @@
 {
-  "summary_30d": {
-    "picks": 3,
+  "matches_30d": {
+    "picks": 2,
     "won": 1,
     "lost": 1,
-    "void": 1,
+    "void": 0,
     "hit_rate": 0.5,
     "profit_100": -45.0
   },
+  "players_30d": {
+    "picks": 2,
+    "won": 1,
+    "lost": 0,
+    "void": 1,
+    "hit_rate": 1.0,
+    "profit_100": 0.0
+  },
+  "before_30d": {
+    "picks": 1,
+    "won": 0,
+    "lost": 1,
+    "void": 0,
+    "hit_rate": 0.0,
+    "profit_100": -100.0
+  },
   "items": [
+    {
+      "pick_id": "nba-0906-winner",
+      "kind": "pick",
+      "sport": "nba",
+      "label": "Boston Celtics to beat Miami Heat",
+      "starts_at": "2026-12-13T14:30:00Z",
+      "odds": 1.38,
+      "result": "pending",
+      "profit_100": null,
+      "best": true
+    },
     {
       "pick_id": "nba-0901-winner",
       "kind": "pick",
@@ -16,17 +43,30 @@
       "starts_at": "2026-12-12T00:30:00Z",
       "odds": 1.55,
       "result": "won",
-      "profit_100": 55.0
+      "profit_100": 55.0,
+      "best": true
     },
     {
-      "pick_id": "football-0902-total",
+      "pick_id": "dota2-0904-winner",
       "kind": "pick",
-      "sport": "football",
-      "label": "Liverpool vs Everton: over 2.5 goals",
-      "starts_at": "2026-12-11T20:00:00Z",
-      "odds": 1.9,
+      "sport": "dota2",
+      "label": "Team Falcons to beat Team Liquid",
+      "starts_at": "2026-12-11T15:00:00Z",
+      "odds": 1.4,
       "result": "lost",
-      "profit_100": -100.0
+      "profit_100": -100.0,
+      "best": true
+    },
+    {
+      "pick_id": "nba-0905-nikola-jokic-assists",
+      "kind": "prop",
+      "sport": "nba",
+      "label": "Nikola Jokic over 8.5 assists",
+      "starts_at": "2026-12-11T02:00:00Z",
+      "odds": null,
+      "result": "won",
+      "profit_100": null,
+      "best": true
     },
     {
       "pick_id": "nba-0903-luka-doncic-points",
@@ -36,17 +76,19 @@
       "starts_at": "2026-12-10T01:00:00Z",
       "odds": null,
       "result": "void",
-      "profit_100": 0.0
+      "profit_100": 0.0,
+      "best": true
     },
     {
-      "pick_id": "nba-1001-winner",
+      "pick_id": "football-0902-total",
       "kind": "pick",
-      "sport": "nba",
-      "label": "Boston Celtics to beat Miami Heat",
-      "starts_at": "2026-12-13T16:30:00Z",
-      "odds": 1.55,
-      "result": "pending",
-      "profit_100": null
+      "sport": "football",
+      "label": "Liverpool vs Everton: over 2.5 goals",
+      "starts_at": "2026-12-09T20:00:00Z",
+      "odds": 1.9,
+      "result": "lost",
+      "profit_100": -100.0,
+      "best": false
     }
   ]
 }

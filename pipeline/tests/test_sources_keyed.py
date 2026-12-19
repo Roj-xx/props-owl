@@ -11,6 +11,7 @@ import httpx
 import pytest
 import respx
 
+from propsowl import config
 from propsowl.record import freeze_started, grade
 from propsowl.schema import PendingFile
 from propsowl.sources import football_stats, nba_stats, odds_api, oddspapi, pandascore
@@ -56,37 +57,26 @@ def test_odds_events(client):
 
 
 @respx.mock
-def test_odds_are_one_median_quote_per_market(client):
+def test_odds_are_one_median_quote_per_event(client):
     respx.get(f"{ODDS}/soccer_epl/odds").respond(
         json=load("odds_api/odds_epl"), headers={"x-requests-remaining": "496"})
     quotes, remaining = odds_api.fetch_odds(client, "k", "soccer_epl")
     assert remaining == 496
-    by = {(q.event_id, q.market): q for q in quotes}
-    assert len(by) == len(quotes) and {m for _, m in by} == {"h2h", "totals"}
-    h2h = next(q for q in quotes if q.market == "h2h")
-    assert set(h2h.outcomes) == {"home", "draw", "away"} and all(v > 1 for v in h2h.outcomes.values())
-    totals = next(q for q in quotes if q.market == "totals")
-    assert set(totals.outcomes) == {"over", "under"} and totals.line
-
-
-def book(prices, point=None):
-    outcomes = [{"name": n, "price": p} | ({"point": point} if point else {}) for n, p in prices.items()]
-    return {"markets": [{"key": "totals" if point else "h2h", "outcomes": outcomes}]}
+    assert len({q.event_id for q in quotes}) == len(quotes) and {q.market for q in quotes} == {"h2h"}
+    assert all(set(q.outcomes) == {"home", "draw", "away"} and min(q.outcomes.values()) > 1 for q in quotes)
 
 
 @respx.mock
-def test_odds_take_the_usual_line_and_drop_suspended_prices(client):
-    event = {"id": "e", "home_team": "A", "away_team": "B", "bookmakers": [
-        book({"A": 1.8, "B": 2.0}), book({"A": 2.0, "B": 2.2}), book({"A": 1.0, "B": 9.0}),
-        book({"Over": 1.9, "Under": 1.9}, 220.5), book({"Over": 2.1, "Under": 1.7}, 220.5),
-        book({"Over": 1.5, "Under": 2.5}, 215.5),
-    ]}
-    respx.get(f"{ODDS}/basketball_nba/odds").respond(json=[event])
-    quotes, remaining = odds_api.fetch_odds(client, "k", "basketball_nba")
+def test_odds_drop_suspended_prices_and_ask_for_one_market(client):
+    books = [{"markets": [{"key": "h2h", "outcomes": [{"name": n, "price": p} for n, p in prices.items()]}]}
+             for prices in ({"A": 1.8, "B": 2.0}, {"A": 2.0, "B": 2.2}, {"A": 1.0, "B": 9.0})]
+    route = respx.get(f"{ODDS}/basketball_nba/odds").respond(
+        json=[{"id": "e", "home_team": "A", "away_team": "B", "bookmakers": books}])
+    [quote], remaining = odds_api.fetch_odds(client, "k", "basketball_nba")
     assert remaining is None
-    h2h, totals = quotes
-    assert h2h.outcomes == {"home": 1.9, "away": 2.1}  # the book with a price of 1 is left out whole
-    assert (totals.line, totals.outcomes) == (220.5, {"over": 2.0, "under": 1.8})
+    assert quote.outcomes == {"home": 1.9, "away": 2.1}  # the book with a price of 1 is left out whole
+    sent = route.calls[0].request.url.params  # every market and every region costs a credit
+    assert len(sent["markets"].split(",")) * len(sent["regions"].split(",")) == config.ODDS_REQUEST_COST
 
 
 @respx.mock

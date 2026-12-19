@@ -1,6 +1,41 @@
 {
   "picks": [
     {
+      "id": "dota2-4001-winner",
+      "sport": "dota2",
+      "league": "DreamLeague",
+      "event_id": "4001",
+      "starts_at": "2026-12-13T15:30:00Z",
+      "home": "Team Spirit",
+      "away": "Tundra Esports",
+      "best_of": 3,
+      "market": "winner",
+      "selection": "Team Spirit",
+      "line": null,
+      "our_prob": 0.73,
+      "odds": 1.34,
+      "odds_at": "2026-12-13T13:07:00Z",
+      "implied_prob": 0.72,
+      "reasons": [
+        {
+          "code": "form_last10",
+          "params": {
+            "team": "Team Spirit",
+            "wins": 8,
+            "n": 10
+          }
+        },
+        {
+          "code": "rating_edge",
+          "params": {
+            "team": "Team Spirit",
+            "diff": 148
+          }
+        }
+      ],
+      "best": true
+    },
+    {
       "id": "nba-1001-winner",
       "sport": "nba",
       "league": "NBA",
@@ -13,12 +48,18 @@
       "selection": "Boston Celtics",
       "line": null,
       "our_prob": 0.71,
-      "odds": 1.55,
+      "odds": 1.38,
       "odds_at": "2026-12-13T13:07:00Z",
-      "implied_prob": 0.62,
-      "confidence": "high",
-      "value": true,
+      "implied_prob": 0.7,
       "reasons": [
+        {
+          "code": "form_last10",
+          "params": {
+            "team": "Boston Celtics",
+            "wins": 7,
+            "n": 10
+          }
+        },
         {
           "code": "rating_edge",
           "params": {
@@ -31,127 +72,44 @@
           "params": {
             "team": "Boston Celtics"
           }
-        },
-        {
-          "code": "market_value",
-          "params": {
-            "edge_pct": 9
-          }
         }
-      ]
+      ],
+      "best": true
     },
     {
-      "id": "nba-1002-total",
-      "sport": "nba",
-      "league": "NBA",
-      "event_id": "1002",
-      "starts_at": "2026-12-14T01:00:00Z",
-      "home": "Denver Nuggets",
-      "away": "Phoenix Suns",
-      "best_of": null,
-      "market": "total",
-      "selection": "over",
-      "line": 226.5,
-      "our_prob": 0.52,
-      "odds": 1.91,
-      "odds_at": "2026-12-13T13:07:00Z",
-      "implied_prob": 0.5,
-      "confidence": "medium",
-      "value": false,
-      "reasons": [
-        {
-          "code": "recent_avg",
-          "params": {
-            "avg": 231.4
-          }
-        }
-      ]
-    },
-    {
-      "id": "football-2001-btts",
-      "sport": "football",
-      "league": "EPL",
-      "event_id": "2001",
-      "starts_at": "2026-12-13T16:30:00Z",
-      "home": "Arsenal",
-      "away": "Chelsea",
-      "best_of": null,
-      "market": "btts",
-      "selection": "yes",
-      "line": null,
-      "our_prob": 0.58,
-      "odds": 1.8,
-      "odds_at": "2026-12-13T14:07:00Z",
-      "implied_prob": 0.54,
-      "confidence": "medium",
-      "value": true,
-      "reasons": [
-        {
-          "code": "form_last10",
-          "params": {
-            "team": "Arsenal",
-            "wins": 7,
-            "n": 10
-          }
-        }
-      ]
-    },
-    {
-      "id": "mlbb-3001-series_score",
+      "id": "mlbb-3001-winner",
       "sport": "mlbb",
       "league": "MPL Philippines",
       "event_id": "3001",
       "starts_at": "2026-12-14T09:00:00Z",
       "home": "Blacklist International",
       "away": "ONIC Philippines",
-      "best_of": 3,
-      "market": "series_score",
-      "selection": "2-1",
+      "best_of": 5,
+      "market": "winner",
+      "selection": "Blacklist International",
       "line": null,
-      "our_prob": 0.31,
+      "our_prob": 0.74,
       "odds": null,
       "odds_at": null,
       "implied_prob": null,
-      "confidence": "low",
-      "value": false,
-      "reasons": [
-        {
-          "code": "rating_edge",
-          "params": {
-            "team": "Blacklist International",
-            "diff": 35
-          }
-        }
-      ]
-    },
-    {
-      "id": "dota2-4001-winner",
-      "sport": "dota2",
-      "league": "DreamLeague",
-      "event_id": "4001",
-      "starts_at": "2026-12-13T18:00:00Z",
-      "home": "Team Spirit",
-      "away": "Tundra Esports",
-      "best_of": 3,
-      "market": "winner",
-      "selection": "Team Spirit",
-      "line": null,
-      "our_prob": 0.58,
-      "odds": 1.72,
-      "odds_at": "2026-12-13T13:07:00Z",
-      "implied_prob": 0.56,
-      "confidence": "medium",
-      "value": false,
       "reasons": [
         {
           "code": "form_last10",
           "params": {
-            "team": "Team Spirit",
-            "wins": 7,
+            "team": "Blacklist International",
+            "wins": 8,
             "n": 10
           }
+        },
+        {
+          "code": "rating_edge",
+          "params": {
+            "team": "Blacklist International",
+            "diff": 182
+          }
         }
-      ]
+      ],
+      "best": true
     }
   ]
 }

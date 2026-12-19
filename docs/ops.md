@@ -62,12 +62,12 @@ Versions: Python 3.12 (installed by uv), Node 24 (wrangler needs 22.19 or newer)
     | `CF_BEACON_TOKEN` | from step 8, recommended option only |
     | `SITE_URL` | the site address, for example `https://<project>.pages.dev`. Optional: without it, shared links show no picture. |
 
-## C2. Load past results (once, before the first run)
+## C2. Load past results (once)
 
-Without this, ratings start from only the last 7 to 60 days, and winner picks mostly copy the market.
-It must happen **before** the first refresh: ratings depend on the order games are applied, and a game
-already counted is never replayed. It runs on your own computer, because the workflow stops after
-10 minutes. Football has no past results on the free plan (see `docs/data-sources.md`): skip it.
+Without this, ratings start from only the last 7 to 60 days, and most teams have too few results to get a pick.
+Every run works the ratings out again from all stored results, so this can be done at any time, and again if
+results are missing. It runs on your own computer, because the workflow stops after 10 minutes. Football has
+no past results on the free plan (see `docs/data-sources.md`): skip it.
 
 In PowerShell, in the project folder (`Read-Host` keeps the keys out of your command history):
 
@@ -80,7 +80,6 @@ In PowerShell, in the project folder (`Read-Host` keeps the keys out of your com
 Then run the last line again with `stats:mlbb` and `stats:nba`, one at a time. A Dota run also spends
 up to 2 of the 250 monthly OddsPapi requests.
 
-- A run can take a long time (Dota makes one slow call per series).
 - A failed source prints a line such as `dota2: stats: ...` and the command still finishes. Nothing is
   stored for a failed fetch: run it again, with fewer days if it fails the same way.
 
@@ -197,6 +196,12 @@ A name the site does not know is reported in the refresh log.
 **Odds credits.** Open `/admin`: "Odds credits remaining", as of the last data update. The free plan has
 500 a month; the job stops paying for odds before fewer than 100 would remain.
 
+**No picks today?** Normal. Only bets at 70% or more go out, at most 2 matches and 3 players a day. The limits are
+`BEST_*` in `pipeline/propsowl/config.py`; the site states the same numbers, and a test fails if they differ.
+
+**Refit the player model** (once a season is enough). Download the season files named in
+`pipeline/scripts/fit_model.py`, run it, and compare "said" with "won" before you copy anything.
+
 **Run a slot again.** Actions > refresh > Run workflow, and type the tasks:
 
 | You want | Tasks | Spends odds credits |
@@ -214,6 +219,9 @@ next slot retries those), so it cannot burn quota. Scheduled and watchdog runs n
 for the same sport within 2.5 hours, so with the 6-hour rule paid NBA calls stay near 4 a day. A run you start
 by hand ignores that spacing but still obeys the credit floor of 100. The limits live in
 `pipeline/propsowl/config.py`.
+GitHub drops the watchdog too: on 2026-12-18/19 it started 6 scheduled runs in 17 hours, 1.4 to 4 hours apart. So the
+banner turns red only when an update is more than 4 hours late (`LATE_HOURS` in `site/src/lib/freshness.ts`). Only a
+clock outside GitHub would make the updates themselves punctual.
 
 **OddsPapi requests.** 250 a month. The job fetches Dota odds at most once per 7.5 hours, however often
 it runs.
@@ -229,9 +237,8 @@ run the workflow by hand.
 month. After fixing the cause, set `blind_calls` to `0` in `data/state/nba.json` and
 `data/state/football.json`, commit and push.
 
-**A warning "no rating or results for 'Team'" in a run log.** The odds source and the stats source spell
-that team differently (or it is new). Until the names match, its picks use a default rating and may never
-be graded.
+**A warning "no results for 'Team'" in a run log.** The odds source and the stats source spell that team
+differently (or it is new). It gets no pick until it has 5 stored results under the same name.
 
 **A run is red.** Open it and read the failed step. If only the deploy failed, the data is already saved;
 the next run deploys it.

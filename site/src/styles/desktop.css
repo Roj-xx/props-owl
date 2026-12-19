@@ -16,23 +16,10 @@
   .tabbar .badge { position: absolute; top: -3px; right: -3px; }
   h1 { margin: var(--s-6) 0 var(--s-4); font-size: 2.75rem; letter-spacing: -0.03em; }
 
-  /* sort and filter sit open above the list */
-  [data-filter], .sheet-head .btn { display: none; }
-  dialog.sheet:not(:modal) { display: block; position: static; width: auto; max-height: none; margin: 0 0 var(--s-3); padding: var(--s-2) var(--s-2); background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-md); transform: none; }
-  dialog.sheet:not(:modal) .sheet-head { display: none; }
-  /* one slim row: each group's name sits in front of its chips instead of above them */
-  dialog.sheet:not(:modal) form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4); }
-  dialog.sheet:not(:modal) fieldset { display: flex; align-items: center; gap: var(--s-2); margin: 0; }
-  dialog.sheet:not(:modal) fieldset[hidden] { display: none; }
-  dialog.sheet:not(:modal) legend { float: left; margin: 0; padding: 0; }
-  dialog.sheet:not(:modal) .options { gap: var(--s-1); }
-  dialog.sheet:not(:modal) .options span { min-height: 34px; padding-inline: 0.625rem; }
-  dialog.sheet:not(:modal) .options span { background: var(--c-fill); }
-  dialog.sheet:not(:modal) .options input:checked + span { background: var(--c-text); }
   .seg { max-width: 22rem; width: 100%; }
 
   /* room for the reasons beside each pick, so the list can be compared without opening anything */
-  [data-view] { container-type: inline-size; }
+  .day { container-type: inline-size; }
 
   builder-app [data-slip] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; align-items: start; column-gap: var(--s-5); }
   builder-app [data-slip] > * { grid-column: 1; }
@@ -66,7 +53,8 @@
 }
 
 @container (min-width: 40rem) {
-  .row { grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 1fr) auto; column-gap: var(--s-4); padding-right: var(--s-2); }
+  /* the last column fits the add button; player rows have none, and the rings should still line up */
+  .row { grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 1fr) calc(44px + var(--s-2)); column-gap: var(--s-4); padding-right: var(--s-2); }
   .row > .rank { grid-area: 1 / 1; }
   .row > .row-link, .row > .row-link.solo { grid-area: 1 / 2; padding-right: var(--s-2); }
   .row > .row-more, .row.featured > .row-more { grid-area: 1 / 3; display: grid; align-content: center; gap: var(--s-2); padding: var(--s-3) 0; }

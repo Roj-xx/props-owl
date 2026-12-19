@@ -13,7 +13,7 @@ from statistics import mean
 from propsowl.sources.types import PlayerGame
 
 FITTED = json.loads((Path(__file__).parent / "nba_weights.json").read_text(encoding="utf-8"))
-MIN_GAMES = 5  # fewer: the plain formula in model/props.py
+MIN_GAMES = 10  # on past games, players with fewer fell short of the chance we gave them
 ROTATION_GAMES, ROTATION_MIN_PLAYED, ROTATION_MINUTES = 10, 3, 12.0
 
 

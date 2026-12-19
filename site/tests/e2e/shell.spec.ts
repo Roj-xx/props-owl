@@ -16,7 +16,7 @@ test('the content security policy blocks nothing of our own, and blocks an injec
   page.on('console', (m) => m.text().includes('Content Security Policy') && blocked.push(m.text()));
   for (const route of [...ROUTES, '/feedback/', '/admin/', '/guides/parlay/', '/tl/guides/parlay/']) await page.goto(route);
   expect(blocked).toEqual([]);
-  // The confidence rings use style="--p:…", which 'unsafe-inline' must still allow.
+  // The chance rings use style="--p:…", which 'unsafe-inline' must still allow.
   await page.goto('/');
   await expect(page.locator('[style*="--p"]').first()).toHaveCSS('--p', /\d/);
   const ran = await page.evaluate(async () => {
@@ -65,16 +65,10 @@ test('Tab reaches every tab with visible focus', async ({ page }) => {
   expect([...seen].sort()).toEqual(['/', '/builder/', '/guides/', '/record/']);
 });
 
-test('the filter sheet slides, unless motion is reduced', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('dialog.sheet')).toHaveCSS('transition-property', /transform/);
-});
-
 test('reduced motion means no running animations', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.locator('dialog.sheet')).toHaveCSS('transition-duration', '0s');
-  await page.getByRole('button', { name: 'Sort and filter' }).click();
+  await page.getByRole('button', { name: 'Show your thanks' }).click(); // the owl in there bobs otherwise
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
@@ -154,7 +148,7 @@ test('a tab left open turns stale by itself, and the change is announced', async
   const banner = page.locator('.banner');
   await expect(banner).toHaveAttribute('aria-live', 'polite');
   await expect(banner).not.toHaveClass(/stale/);
-  await page.clock.setSystemTime(new Date('2026-12-13T18:00:00Z'));
+  await page.clock.setSystemTime(new Date('2026-12-13T21:00:00Z'));
   await page.clock.runFor(60_000); // no reload, no visibilitychange
   await expect(banner).toHaveClass(/stale/);
   await expect(banner.locator('.when-stale')).toBeVisible();
@@ -176,18 +170,17 @@ test('the theme switch overrides the device setting and is remembered', async ({
   await expect.poll(background).toBe('rgb(237, 240, 245)');
 });
 
-test('a wide screen gets a top bar, open filters and a slip that folds into a button', async ({ page }) => {
+test('a wide screen gets a top bar, every reason and a slip that folds into a button', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto('/');
   const nav = page.getByRole('navigation');
   expect((await nav.boundingBox())!.y).toBeLessThan(40); // in the top bar, not down a side
-  await expect(page.getByRole('radio', { name: 'Soonest' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Sort and filter' })).toBeHidden();
+  await expect(page.locator('.row-more:visible')).toHaveCount(6);
   const toggle = page.getByRole('button', { name: 'Your slip' });
   const slip = page.getByRole('region', { name: 'Your slip' });
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await expect(slip).toBeHidden(); // closed: nothing but the button takes room
-  await page.locator('[data-view=picks] [data-add]').first().click();
+  await page.locator('.day [data-add]').first().click();
   await expect(toggle).toContainText('1');
   await toggle.click();
   await expect(slip.getByRole('listitem')).toHaveCount(1);
@@ -207,7 +200,8 @@ test('a wide screen gets a top bar, open filters and a slip that folds into a bu
 test('a phone keeps the bottom tabs and no side slip', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('[data-rail]')).toBeHidden();
-  await expect(page.getByRole('button', { name: 'Sort and filter' })).toBeVisible();
+  const nav = (await page.getByRole('navigation').boundingBox())!;
+  expect(nav.y + nav.height).toBeCloseTo(page.viewportSize()!.height, 0);
 });
 
 test('the footer links to a privacy page that is not blocked from search', async ({ page }) => {

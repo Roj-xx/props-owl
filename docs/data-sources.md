@@ -5,12 +5,12 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
 
 | Source | Used for | Free plan, as observed | Decision |
 |---|---|---|---|
-| The Odds API | NBA and EPL/UCL schedules and odds | 500 credits a month; odds cost 2, events 0 | used |
+| The Odds API | NBA and EPL/UCL schedules and odds | 500 credits a month; odds cost 1, events 0 | used |
 | BALLDONTLIE | NBA results | games only, 5 calls a minute; `/stats` is 401 (paid) | used for results and schedule |
 | SportsDataverse (CC BY 4.0) | NBA player box scores | one CSV a season on GitHub, no key, about daily | used |
 | API-Football | EPL/UCL results and player goals | 100 a day, 10 a minute; **seasons 2022-2024 only** | **football is off** until there is a current source |
 | OddsPapi | Tier 1 Dota 2 schedule and winner odds | **250 requests a month** | used, at most 3 fetches a day |
-| OpenDota | Dota 2 results, player kills | 60 a minute, 3,000 a day | used |
+| OpenDota | Dota 2 results | 60 a minute, 3,000 a day | used |
 | PandaScore | MLBB schedule and results | 1,000 an hour | used; no odds, no player stats |
 | stats.nba.com, cdn.nba.com | (NBA alternatives) | refuse automated requests | not used |
 
@@ -22,8 +22,8 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
   sport that never had a result. Options, all the owner's call: a paid API-Football plan (breaks the
   zero-cost rule), or a new client for another free results source such as football-data.org
   (current EPL and UCL results, no player goals on the free plan; not probed).
-- **NBA: winner, totals and player props.** Box scores come from SportsDataverse, about a day late.
-- **MLBB: ratings-only winner and series picks** (no odds source), no props.
+- **NBA: winners and player props.** Box scores come from SportsDataverse, about a day late.
+- **MLBB: ratings-only winners** (no odds source), no props.
 - **Dota 2: picks only for Tier 1 matches that OddsPapi lists.** The series length comes from the odds'
   maps total (2.5 = best of 3, 3.5 or 4.5 = best of 5), so a match without one gets no winner pick.
 
@@ -32,16 +32,15 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
 - **Bad values:** parsing errors become `SourceError` (`http.readable`).
 - **Team names:** sources are joined on exact equality. The Odds API's spelling is the reference; the
   differences seen are mapped in `pipeline/propsowl/sources/teams.py` (BALLDONTLIE "LA Clippers", four
-  API-Football clubs). OddsPapi and OpenDota agreed on every name seen. A new mismatch fails silently
-  (default rating, pick never graded); the job warns about upcoming teams it has no data for. UCL names
+  API-Football clubs). OddsPapi and OpenDota agreed on every name seen. A new mismatch means no pick for that
+  team (`MIN_GAMES` in `config.py`); the job warns about upcoming teams it has no results for. UCL names
   could not be checked: there are no current UCL results.
 - **Start times:** `played_at` is the real start time with a UTC offset.
 
 ## The Odds API
 
-- `regions=eu`, `markets=h2h,totals`, decimal. Headers `x-requests-remaining`, `x-requests-last`.
-- One quote per event and market: the median across bookmakers; totals at the most usual line.
-  Books with a price of 1 or less are left out.
+- `regions=eu`, `markets=h2h`, decimal. Headers `x-requests-remaining`, `x-requests-last`.
+- One quote per event: the median across bookmakers. Books with a price of 1 or less are left out.
 
 ## BALLDONTLIE
 
@@ -105,12 +104,11 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
 - **Limits observed** (response headers, no key): 60 calls a minute, 3,000 a day.
   The client waits 1.05 s between calls.
 - **Endpoints:** `/leagues` (about 10,400 rows), `/proMatches` (100 maps a page, older pages with
-  `less_than_match_id`), `/matches/{id}`.
+  `less_than_match_id`).
 - **Fields used:** `match_id`, `series_id`, `series_type`, `leagueid`, `start_time`, team ids and
-  names, `radiant_win`; per player `name`, `isRadiant`, `kills`.
+  names, `radiant_win`.
 - **Series:** one result per finished series, scored in maps won. Sides swap between maps, so wins
-  are counted by team id. Kills come from map 1. `series_id` is 0 for matches outside a series; the
-  match id is used then.
+  are counted by team id. `series_id` is 0 for matches outside a series; the match id is used then.
 - **`series_type`:** 0 and 1 seen (1 fits best of 3). 2 is taken as best of 5 (not seen). Other
   values are skipped.
 - **Tier 1:** the `tier` field cannot do it (`premium` is The International only; DreamLeague is
@@ -118,8 +116,6 @@ Saved fixtures are never fetched again (quotas are small); `--overwrite` replace
   `pipeline/propsowl/sources/opendota.py` and needs the owner's eye.
 - **Missing:** no upcoming matches, no postponed or cancelled status. Upcoming Dota matches must
   come from OddsPapi, and its team names must be mapped to the names here.
-- **Cost of a long window:** one call per series for kills, so 90 series take about 100 s.
-- Players with no registered pro name are left out.
 
 ## NBA sites (not used)
 

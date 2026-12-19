@@ -1,4 +1,4 @@
-"""Dota 2 results and map 1 kills from OpenDota (no key). It has no upcoming schedule.
+"""Dota 2 results from OpenDota (no key). It has no upcoming schedule.
 
 A series is one result, scored in maps won; `home` is the radiant side of map 1.
 """
@@ -10,7 +10,7 @@ from datetime import date, datetime, time, timedelta, timezone
 import httpx
 
 from propsowl.sources.http import get_json
-from propsowl.sources.types import Event, PlayerGame, SourceError, TeamResult
+from propsowl.sources.types import SourceError, TeamResult
 
 API = "https://api.opendota.com/api"
 # OpenDota's tier field calls only The International "premium", so Tier 1 is picked by name.
@@ -23,7 +23,7 @@ BEST_OF = {0: 1, 1: 3, 2: 5}  # series_type; any other value is skipped, its len
 PAGES_PER_DAY = 10  # 100 matches a page: a ceiling on paging, well above real pro volume
 
 
-def fetch_recent(client: httpx.Client, since: date) -> tuple[list[Event], list[TeamResult], list[PlayerGame]]:
+def fetch_recent(client: httpx.Client, since: date) -> list[TeamResult]:
     """Finished Tier 1 series whose first map started on or after `since` (UTC)."""
     try:
         return _fetch(client, datetime.combine(since, time(), timezone.utc))
@@ -64,7 +64,7 @@ def _fetch(client, since):
         if m["leagueid"] in leagues and m["radiant_win"] is not None:
             series[m["series_id"] or m["match_id"]].append(m)
 
-    events, results, games = [], [], []
+    results = []
     for native_id, maps in sorted(series.items(), key=lambda s: min(m["start_time"] for m in s[1])):
         maps.sort(key=lambda m: m["start_time"])
         first = maps[0]
@@ -79,31 +79,8 @@ def _fetch(client, since):
         wins = Counter(m["radiant_team_id" if m["radiant_win"] else "dire_team_id"] for m in maps)
         if max(wins[home_id], wins[away_id]) <= best_of // 2:
             continue  # still being played
-        event_id = f"dota2-{native_id}"
-        league = leagues[first["leagueid"]]
-        events.append(Event(event_id, "dota2", league, started, home, away, best_of))
         results.append(TeamResult(
-            event_id, "dota2", league, started, home, away, wins[home_id], wins[away_id], "final"
+            f"dota2-{native_id}", "dota2", leagues[first["leagueid"]], started, home, away,
+            wins[home_id], wins[away_id], "final"
         ))
-        games += _player_games(client, first["match_id"], event_id, started, home, away)
-    return events, results, games
-
-
-def _player_games(client, match_id, event_id, started, home, away) -> list[PlayerGame]:
-    players = get_json(client, f"{API}/matches/{match_id}")["players"]
-    if not players:
-        raise SourceError(f"OpenDota: match {match_id} has no players")
-    return [
-        PlayerGame(
-            player=p["name"].strip(),
-            team=home if p["isRadiant"] else away,
-            opponent=away if p["isRadiant"] else home,
-            event_id=event_id,
-            played_at=started,
-            home=p["isRadiant"],
-            minutes=None,
-            stats={"kills": int(p["kills"])},
-        )
-        for p in players
-        if p["name"]  # no registered pro name: nothing to show or match on
-    ]
+    return results

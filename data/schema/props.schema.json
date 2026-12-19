@@ -171,15 +171,6 @@
           "title": "Sample",
           "type": "integer"
         },
-        "confidence": {
-          "enum": [
-            "high",
-            "medium",
-            "low"
-          ],
-          "title": "Confidence",
-          "type": "string"
-        },
         "reasons": {
           "items": {
             "$ref": "#/$defs/Reason"
@@ -187,6 +178,11 @@
           "maxItems": 3,
           "title": "Reasons",
           "type": "array"
+        },
+        "best": {
+          "default": false,
+          "title": "Best",
+          "type": "boolean"
         }
       },
       "required": [
@@ -205,7 +201,6 @@
         "dist",
         "last10",
         "sample",
-        "confidence",
         "reasons"
       ],
       "title": "Prop",
@@ -260,18 +255,10 @@
       },
       "title": "Props",
       "type": "array"
-    },
-    "props_of_day": {
-      "items": {
-        "type": "string"
-      },
-      "title": "Props Of Day",
-      "type": "array"
     }
   },
   "required": [
-    "props",
-    "props_of_day"
+    "props"
   ],
   "title": "PropsFile",
   "type": "object"

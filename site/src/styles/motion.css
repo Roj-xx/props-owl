@@ -6,9 +6,6 @@
     animation-timing-function: var(--ease-out);
   }
 
-  .sheet { transition: transform var(--dur-slow) var(--ease-out), overlay var(--dur-slow) allow-discrete, display var(--dur-slow) allow-discrete; transform: translateY(100%); }
-  .sheet[open] { transform: none; }
-  @starting-style { .sheet[open] { transform: translateY(100%); } }
   .seg button, .chips .btn { transition: background-color var(--dur-fast), transform var(--dur-fast) var(--ease-out); }
   .seg button:active, .chips .btn:active, .row-link:active { transform: scale(0.98); }
   .row-link { transition: transform var(--dur-fast) var(--ease-out); }
@@ -32,11 +29,9 @@
   .seg button[aria-pressed] { transition: color var(--dur-base), transform var(--dur-fast) var(--ease-out); }
   .seg:has(> [aria-pressed])::before { transition: transform var(--dur-slow) var(--ease-out); }
 
-  .options span { transition: background-color var(--dur-fast), color var(--dur-fast), transform var(--dur-fast) var(--ease-out); }
-  .options input:active + span { transform: scale(0.95); }
   .add.added .add-done { animation: pop var(--dur-slow) var(--ease-out); }
   @keyframes pop { from { transform: scale(0.4); } 60% { transform: scale(1.25); } }
-  .row, .btn, .tabbar a, .conf { transition: background-color var(--dur-fast), color var(--dur-fast), filter var(--dur-fast), transform var(--dur-fast) var(--ease-out); }
+  .row, .btn, .tabbar a { transition: background-color var(--dur-fast), color var(--dur-fast), filter var(--dur-fast), transform var(--dur-fast) var(--ease-out); }
   .ring { animation: dial var(--dur-slow) var(--ease-out) backwards; }
   @keyframes dial { from { transform: scale(0.8) rotate(-60deg); } }
   .meter span { animation: fill 600ms var(--ease-out) backwards; transform-origin: left; }

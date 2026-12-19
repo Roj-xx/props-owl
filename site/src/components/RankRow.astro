@@ -1,10 +1,10 @@
 ---
 // One ranked line in a list. Tapping it opens the full breakdown.
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { breakdown, chanceOf, isProp, TIER, type Item } from '../lib/analysis';
+import { breakdown, chanceOf, isProp, type Item } from '../lib/analysis';
 import { formatPHT } from '../lib/format';
 import { t, type Lang } from '../lib/i18n';
-import { hits, pickTitle } from '../lib/labels';
+import { pickTitle } from '../lib/labels';
 import AddButton from './AddButton.astro';
 import Icon from './Icon.astro';
 import Ring from './Ring.astro';
@@ -14,33 +14,19 @@ const { lang, item, rank } = Astro.props;
 const { pros, cons, needs } = breakdown(lang, item);
 const prop = isProp(item);
 const title = isProp(item) ? item.player : pickTitle(lang, item);
-const sub = isProp(item)
-  ? `${t(lang, `sel.${item.side}`, { line: item.line, unit: t(lang, `stat.${item.stat}`).toLowerCase() })} · ${item.last10.length ? t(lang, 'prop.hit', { n: hits(item.last10, item.line, item.side), m: item.last10.length }) : t(lang, 'prop.noGames')}`
-  : `${t(lang, 'card.vs', { home: item.home, away: item.away })} · ${formatPHT(item.starts_at, lang, 'datetime')}`;
+const match = t(lang, 'card.vs', isProp(item) ? { home: item.team, away: item.opponent } : { home: item.home, away: item.away });
+const bet = isProp(item) ? [t(lang, `sel.${item.side}`, { line: item.line, unit: t(lang, `stat.${item.stat}`).toLowerCase() })] : [];
 const href = getRelativeLocaleUrl(lang, isProp(item) ? `prop/${item.id}` : `match/${item.event_id}`);
 const leg = isProp(item)
   ? null
-  : { id: item.id, label: `${title} (${t(lang, 'card.vs', { home: item.home, away: item.away })})`, eventId: item.event_id, odds: item.odds, prob: item.our_prob, oddsAt: item.odds_at };
+  : { id: item.id, label: `${title} (${match})`, eventId: item.event_id, odds: item.odds, prob: item.our_prob, oddsAt: item.odds_at };
 ---
-<li
-  class:list={['row', { pick: !prop, featured: rank === 1 }]}
-  data-sport={item.sport}
-  data-best={rank}
-  data-chance-value={chanceOf(item)}
-  data-start={Date.parse(item.starts_at)}
-  data-tier={TIER[item.confidence]}
-  data-type={isProp(item) ? item.stat : item.market}
->
+<li class:list={['row', { pick: !prop, featured: rank === 1 }]}>
   <span class="rank num" aria-hidden="true">{rank}</span>
   <a class:list={['row-link', { 'prop-row': prop, solo: !leg }]} href={href}>
     <span class="row-text">
       <span class="row-title"><Icon name={item.sport} size={14} /> {title}</span>
-      <span class="row-sub">{sub}</span>
-      <span class="row-meta">
-        <span class={`conf ${item.confidence}`}><span class="sr-only">{t(lang, 'confidence.label')}: </span>{t(lang, `confidence.${item.confidence}`)}</span>
-        {rank === 1 && <span class="tag top">{t(lang, 'card.top')}</span>}
-        {!isProp(item) && item.value && <span class="tag">{t(lang, 'card.value')}</span>}
-      </span>
+      <span class="row-sub">{[...bet, match, formatPHT(item.starts_at, lang, 'time')].join(' · ')}</span>
     </span>
     <span class="sr-only">{t(lang, 'why.ours')}: </span>
     <Ring p={chanceOf(item)} />

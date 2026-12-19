@@ -9,14 +9,18 @@
       "team": "Boston Celtics",
       "opponent": "Miami Heat",
       "stat": "points",
-      "projection": 28.1,
+      "projection": 30.1,
       "line": 26.5,
       "side": "over",
-      "p_side": 0.6,
+      "p_side": 0.706,
       "dist": {
         "kind": "normal",
-        "mean": 28.1,
-        "sd": 6.5
+        "mean": 30.1,
+        "sd": 6.4
+      },
+      "cal": {
+        "a": -0.038,
+        "b": 1.004
       },
       "last10": [
         22,
@@ -30,9 +34,15 @@
         26,
         32
       ],
-      "sample": 10,
-      "confidence": "high",
+      "sample": 24,
       "reasons": [
+        {
+          "code": "teammates_out",
+          "params": {
+            "players": "Jaylen Brown",
+            "shift": 2.4
+          }
+        },
         {
           "code": "recent_avg",
           "params": {
@@ -40,12 +50,14 @@
           }
         },
         {
-          "code": "minutes",
+          "code": "opp_defense",
           "params": {
-            "avg": 36.2
+            "opp": "Miami Heat",
+            "rank": 21
           }
         }
-      ]
+      ],
+      "best": true
     },
     {
       "id": "nba-1002-nguyen-van-trong-hoang-alexander-antetokounmpo-threes",
@@ -56,13 +68,17 @@
       "team": "Denver Nuggets",
       "opponent": "Phoenix Suns",
       "stat": "threes",
-      "projection": 3.1,
+      "projection": 4.1,
       "line": 2.5,
       "side": "over",
-      "p_side": 0.6,
+      "p_side": 0.7466,
       "dist": {
         "kind": "poisson",
-        "lam": 3.1
+        "lam": 4.1
+      },
+      "cal": {
+        "a": -0.02,
+        "b": 0.885
       },
       "last10": [
         2,
@@ -71,344 +87,91 @@
         5,
         1,
         3,
+        6,
         4,
-        2,
         4,
-        3
+        5
       ],
-      "sample": 10,
-      "confidence": "medium",
+      "sample": 25,
       "reasons": [
+        {
+          "code": "recent_avg",
+          "params": {
+            "avg": 3.7
+          }
+        },
         {
           "code": "opp_defense",
           "params": {
+            "opp": "Phoenix Suns",
             "rank": 26
           }
-        }
-      ]
-    },
-    {
-      "id": "football-2001-bukayo-saka-anytime_goal",
-      "sport": "football",
-      "event_id": "2001",
-      "starts_at": "2026-12-13T16:30:00Z",
-      "player": "Bukayo Saka",
-      "team": "Arsenal",
-      "opponent": "Chelsea",
-      "stat": "anytime_goal",
-      "projection": 0.55,
-      "line": 0.5,
-      "side": "over",
-      "p_side": 0.42,
-      "dist": {
-        "kind": "poisson",
-        "lam": 0.55
-      },
-      "last10": [
-        0,
-        1,
-        0,
-        1,
-        1,
-        0,
-        0,
-        1,
-        0,
-        1
-      ],
-      "sample": 10,
-      "confidence": "medium",
-      "reasons": [
+        },
         {
-          "code": "recent_avg",
+          "code": "minutes",
           "params": {
-            "avg": 0.5
+            "avg": 34.1
           }
         }
-      ]
-    },
-    {
-      "id": "dota2-4001-yatoro-kills",
-      "sport": "dota2",
-      "event_id": "4001",
-      "starts_at": "2026-12-13T18:00:00Z",
-      "player": "Yatoro",
-      "team": "Team Spirit",
-      "opponent": "Tundra Esports",
-      "stat": "kills",
-      "projection": 6.2,
-      "line": 5.5,
-      "side": "over",
-      "p_side": 0.59,
-      "dist": {
-        "kind": "poisson",
-        "lam": 6.2
-      },
-      "last10": [
-        8,
-        5,
-        7
       ],
-      "sample": 3,
-      "confidence": "low",
-      "reasons": [
-        {
-          "code": "recent_avg",
-          "params": {
-            "avg": 6.7
-          }
-        }
-      ]
+      "best": true
     },
     {
-      "id": "nba-1001-jaylen-brown-points",
+      "id": "nba-1003-domantas-sabonis-rebounds",
       "sport": "nba",
-      "event_id": "1001",
-      "starts_at": "2026-12-13T16:30:00Z",
-      "player": "Jaylen Brown",
-      "team": "Boston Celtics",
-      "opponent": "Miami Heat",
-      "stat": "points",
-      "projection": 23.8,
-      "line": 22.5,
-      "side": "over",
-      "p_side": 0.58,
-      "dist": {
-        "kind": "poisson",
-        "lam": 23.8
-      },
-      "last10": [
-        20,
-        26,
-        24,
-        22,
-        26,
-        20,
-        24,
-        22,
-        24,
-        24
-      ],
-      "sample": 10,
-      "confidence": "medium",
-      "reasons": [
-        {
-          "code": "recent_avg",
-          "params": {
-            "avg": 23.8
-          }
-        }
-      ]
-    },
-    {
-      "id": "nba-1001-derrick-white-assists",
-      "sport": "nba",
-      "event_id": "1001",
-      "starts_at": "2026-12-13T16:30:00Z",
-      "player": "Derrick White",
-      "team": "Boston Celtics",
-      "opponent": "Miami Heat",
-      "stat": "assists",
-      "projection": 5.3,
-      "line": 4.5,
-      "side": "over",
-      "p_side": 0.57,
-      "dist": {
-        "kind": "poisson",
-        "lam": 5.3
-      },
-      "last10": [
-        2,
-        8,
-        6,
-        4,
-        8,
-        2,
-        6,
-        4,
-        6,
-        6
-      ],
-      "sample": 10,
-      "confidence": "medium",
-      "reasons": [
-        {
-          "code": "recent_avg",
-          "params": {
-            "avg": 5.3
-          }
-        }
-      ]
-    },
-    {
-      "id": "nba-1001-payton-pritchard-threes",
-      "sport": "nba",
-      "event_id": "1001",
-      "starts_at": "2026-12-13T16:30:00Z",
-      "player": "Payton Pritchard",
-      "team": "Boston Celtics",
-      "opponent": "Miami Heat",
-      "stat": "threes",
-      "projection": 2.9,
-      "line": 2.5,
-      "side": "over",
-      "p_side": 0.55,
-      "dist": {
-        "kind": "poisson",
-        "lam": 2.9
-      },
-      "last10": [
-        0,
-        6,
-        4,
-        2,
-        6,
-        0,
-        4,
-        2,
-        4,
-        4
-      ],
-      "sample": 10,
-      "confidence": "medium",
-      "reasons": [
-        {
-          "code": "recent_avg",
-          "params": {
-            "avg": 2.9
-          }
-        }
-      ]
-    },
-    {
-      "id": "nba-1001-bam-adebayo-rebounds",
-      "sport": "nba",
-      "event_id": "1001",
-      "starts_at": "2026-12-13T16:30:00Z",
-      "player": "Bam Adebayo",
-      "team": "Miami Heat",
-      "opponent": "Boston Celtics",
+      "event_id": "1003",
+      "starts_at": "2026-12-14T03:00:00Z",
+      "player": "Domantas Sabonis",
+      "team": "Sacramento Kings",
+      "opponent": "Utah Jazz",
       "stat": "rebounds",
-      "projection": 10.4,
-      "line": 9.5,
+      "projection": 14.2,
+      "line": 11.5,
       "side": "over",
-      "p_side": 0.59,
+      "p_side": 0.7277,
       "dist": {
         "kind": "poisson",
-        "lam": 10.4
+        "lam": 14.2
+      },
+      "cal": {
+        "a": -0.02,
+        "b": 0.885
       },
       "last10": [
-        8,
         12,
-        10,
-        8,
+        15,
+        9,
         14,
-        6,
-        12,
-        8,
-        10,
-        12
+        13,
+        16,
+        11,
+        15,
+        14,
+        13
       ],
-      "sample": 10,
-      "confidence": "medium",
+      "sample": 23,
       "reasons": [
         {
           "code": "recent_avg",
           "params": {
-            "avg": 10.4
+            "avg": 13.2
           }
-        }
-      ]
-    },
-    {
-      "id": "nba-1001-tyler-herro-points",
-      "sport": "nba",
-      "event_id": "1001",
-      "starts_at": "2026-12-13T16:30:00Z",
-      "player": "Tyler Herro",
-      "team": "Miami Heat",
-      "opponent": "Boston Celtics",
-      "stat": "points",
-      "projection": 22.1,
-      "line": 21.5,
-      "side": "over",
-      "p_side": 0.54,
-      "dist": {
-        "kind": "poisson",
-        "lam": 22.1
-      },
-      "last10": [
-        20,
-        24,
-        22,
-        20,
-        26,
-        18,
-        24,
-        20,
-        22,
-        24
-      ],
-      "sample": 10,
-      "confidence": "medium",
-      "reasons": [
+        },
         {
-          "code": "recent_avg",
+          "code": "opp_defense",
           "params": {
-            "avg": 22.1
+            "opp": "Utah Jazz",
+            "rank": 27
           }
-        }
-      ]
-    },
-    {
-      "id": "nba-1001-al-horford-rebounds",
-      "sport": "nba",
-      "event_id": "1001",
-      "starts_at": "2026-12-13T16:30:00Z",
-      "player": "Al Horford",
-      "team": "Boston Celtics",
-      "opponent": "Miami Heat",
-      "stat": "rebounds",
-      "projection": 6.2,
-      "line": 5.5,
-      "side": "over",
-      "p_side": 0.56,
-      "dist": {
-        "kind": "poisson",
-        "lam": 6.2
-      },
-      "last10": [
-        4,
-        8,
-        6,
-        4,
-        10,
-        2,
-        8,
-        4,
-        6,
-        8
-      ],
-      "sample": 10,
-      "confidence": "medium",
-      "reasons": [
+        },
         {
-          "code": "recent_avg",
+          "code": "minutes",
           "params": {
-            "avg": 6.2
+            "avg": 35.6
           }
         }
-      ]
+      ],
+      "best": true
     }
-  ],
-  "props_of_day": [
-    "nba-1001-jayson-tatum-points",
-    "nba-1002-nguyen-van-trong-hoang-alexander-antetokounmpo-threes",
-    "football-2001-bukayo-saka-anytime_goal",
-    "nba-1001-jaylen-brown-points",
-    "nba-1001-derrick-white-assists",
-    "nba-1001-payton-pritchard-threes",
-    "nba-1001-bam-adebayo-rebounds",
-    "nba-1001-tyler-herro-points"
   ]
 }

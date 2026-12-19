@@ -32,23 +32,26 @@ test('bet responsibly shows the configured helpline', async ({ page }) => {
   }
 });
 
-test('record shows the summary, and voids and pending are listed', async ({ page }) => {
+test('record keeps match, player and older picks apart', async ({ page }) => {
   await page.goto('/record/');
-  const summary = page.locator('[data-summary]');
-  await expect(summary).toContainText('50%');
-  await expect(summary).toContainText('1 won · 1 lost · 1 void');
-  const profit = summary.locator('[data-profit]');
-  await expect(profit).toHaveText('-₱45.00');
-  await expect(profit).toHaveClass(/lost/);
+  const summary = (name: string) => page.locator(`[data-summary="${name}"]`);
+  await expect(summary('matches')).toContainText('50% hit rate');
+  await expect(summary('matches')).toContainText('1 won · 1 lost · 0 void');
+  await expect(summary('matches').locator('[data-profit]')).toHaveText('-₱45.00');
+  await expect(summary('matches').locator('[data-profit]')).toHaveClass(/lost/);
+  await expect(summary('players')).toContainText('1 won · 0 lost · 1 void');
+  await expect(summary('players').locator('[data-profit]')).toHaveCount(0); // graded on our own line: no price, no ₱
+  await expect(summary('before')).toContainText('0 won · 1 lost · 0 void');
 
   const rows = page.locator('[data-result]:visible');
-  await expect(rows).toHaveCount(4);
+  await expect(rows).toHaveCount(6);
   await expect(rows.first()).toContainText('Miami Heat'); // newest first
   await expect(rows.first()).toContainText('Pending');
   await expect(rows.filter({ hasText: 'Luka Doncic' })).toContainText('Void');
   await expect(rows.filter({ hasText: 'Luka Doncic' })).toContainText('₱0.00');
   await expect(rows.filter({ hasText: 'Luka Doncic' })).not.toContainText('+₱0.00');
   await expect(rows.filter({ hasText: 'New York Knicks' })).toContainText('+₱55.00');
+  await expect(rows.filter({ hasText: 'older pick' })).toHaveText(/Liverpool/);
 });
 
 test('record chips hide other sports', async ({ page }) => {
@@ -58,11 +61,11 @@ test('record chips hide other sports', async ({ page }) => {
   await expect(rows).toHaveCount(1);
   await expect(rows).toContainText('Liverpool');
   await expect(page.getByRole('button', { name: 'Football' })).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: 'Dota 2' }).click();
+  await page.getByRole('button', { name: 'MLBB' }).click();
   await expect(rows).toHaveCount(0);
   await expect(page.getByText('No picks for this sport yet.')).toBeVisible();
   await page.getByRole('button', { name: 'All', exact: true }).click();
-  await expect(rows).toHaveCount(4);
+  await expect(rows).toHaveCount(6);
 });
 
 test('guides and record fit 320px with 44px targets', async ({ page }) => {

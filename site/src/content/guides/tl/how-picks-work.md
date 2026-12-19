@@ -1,26 +1,31 @@
 ---
 title: "Paano gumagana ang picks namin"
-description: "Saan galing ang %, at paano kami nagbibilang."
+description: "Paano namin pinipili ang iilang pick, at paano kami nagbibilang."
 order: 5
 ---
 
-Galing sa simpleng model at libreng public data ang picks namin. Madalas itong magkamali. Hindi ito inside info.
+Nire-rate namin ang bawat larong may data kami, tapos iilang may pinakamataas na chance lang ang pino-post namin. Model ito sa libreng public data, hindi inside info, at nagkakamali pa rin.
+
+## Ano ang nakakapasok sa listahan
+
+- **70% pataas** ang chance na bigay namin.
+- Kabilang sa pinakamahusay sa araw na iyon: hanggang **2 match at 3 player**.
+- Walang pumasa? Wala kaming ipo-post.
 
 ## Sino ang mananalo
 
-May rating ang bawat team (Elo style) na ina-update mula sa mga resulta. Kapag may odds, inaalis namin ang margin ng bookmaker saka pinaghahalo: 70% market, 30% rating namin. Kapag walang odds, gaya sa MLBB, rating lang ang gamit, kaya ilagay sa builder ang odds ng sportsbook mo.
+May rating ang bawat team na gumagalaw sa bawat resulta. Kapag may odds, iyon ang pinakamabigat sa % namin. Walang odds ang MLBB dito, kaya rating lang ang gamit. Nilalaktawan namin ang mga bagong team at ang napakaikling series.
 
-## Player props
+## Picks sa player
 
-Sa NBA, pinakamabigat ang mga huling laro, saka ang season average, playing time, kalaban, home o away, at kung sino ang wala. Sa ibang sport, pinaghahalo ang huling 10 laro at season average. Mula sa projection, kinukuha ang chance na lumampas sa line, at inilalapit namin sa 50% ang chance sa NBA dahil sa mga test, sobra ang kumpiyansa nito.
+Mga regular lang sa NBA, at "over" lang. Tinitingnan namin ang mga huling laro, ang season, playing time, kalaban, home o away, at kung sino ang wala. Saka namin itinatama ang % ayon sa kung gaano kadalas itong nagkatotoo dati.
 
-Ang panimulang line namin ay sarili naming tantiya, hindi sa sportsbook. Ilagay ang line ng sportsbook mo sa pahina ng player para may saysay ang %.
+Sariling tantiya namin ang line. Ilagay ang line ng sportsbook mo sa pahina ng player para tama ang %.
 
-## Mga label
+## Ang malamang manalo ay hindi laging sulit
 
-- **Kumpiyansa** (High, Medium, Low): dami ng laro na hawak namin, at layo ng % namin sa odds (o sa 50% kapag walang odds).
-- **Sulit ang odds:** 3+ points na mas mataas ang % namin kaysa sa ipinahihiwatig ng odds, halimbawa 58% laban sa 55%. Hindi ibig sabihing mananalo ang pick.
+Maliit ang bayad sa mga malamang manalo. Buksan ang pick para makita ang pinakamababang odds na sulit sa katagalan. Kung mas mababa ang sa iyo, laktawan ito.
 
 ## Pagbibilang
 
-Ang binibilang ay ang pick na naka-freeze sa huling refresh bago magsimula ang laro, saka mamarkahang Won o Lost. Void ang mga na-postpone o na-cancel na laro at hindi kasama sa hit rate. Hindi namin tinatago ang talo.
+Napupunta sa record ang bawat pick na na-post, at minamarkahang Won o Lost pagkatapos ng laro. Void ang mga na-postpone na laro at mga player na hindi naglaro, at hindi sila binibilang. Hindi namin tinatago ang talo.

@@ -1,5 +1,5 @@
 ---
-import { breakdown, chanceOf, isProp, type Item } from '../lib/analysis';
+import { breakdown, breakEven, chanceOf, isProp, type Item } from '../lib/analysis';
 import { percent } from '../lib/format';
 import { t, type Lang } from '../lib/i18n';
 
@@ -25,5 +25,5 @@ const ours = chanceOf(item);
     <h3>{t(lang, 'why.against')}</h3>
     <ul class="points" data-cons>{cons.map((x) => <li class="con">{x}</li>)}</ul>
   </section>
-  {!isProp(item) && <p class="meta-line num">{t(lang, 'why.breakEven', { odds: (1 / ours).toFixed(2) })}</p>}
+  <p class="meta-line num" data-break-even>{breakEven(lang, ours)}</p>
 </div>

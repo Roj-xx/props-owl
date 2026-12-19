@@ -12,7 +12,6 @@ UtcDatetime = Annotated[AwareDatetime, AfterValidator(lambda d: d.astimezone(tim
 Probability = Annotated[float, Field(ge=0, le=1)]
 
 Sport = Literal["nba", "football", "dota2", "mlbb"]
-Confidence = Literal["high", "medium", "low"]
 
 
 class Contract(BaseModel):
@@ -43,9 +42,12 @@ class Pick(Contract):
     odds: float | None
     odds_at: UtcDatetime | None
     implied_prob: Probability | None  # devigged
-    confidence: Confidence
-    value: bool
     reasons: list[Reason] = Field(max_length=config.MAX_REASONS)
+    best: bool = False  # default: picks from before only the best few went out
+
+    @property
+    def chance(self) -> float:
+        return self.our_prob
 
 
 class NormalDist(Contract):
@@ -83,8 +85,12 @@ class Prop(Contract):
     cal: Calibration = Calibration(a=0.0, b=1.0)  # default: props frozen before calibration
     last10: list[float] = Field(max_length=config.LAST_GAMES)  # oldest -> newest
     sample: int
-    confidence: Confidence
     reasons: list[Reason] = Field(max_length=config.MAX_REASONS)
+    best: bool = False
+
+    @property
+    def chance(self) -> float:
+        return self.p_side
 
 
 class SportMeta(Contract):
@@ -112,6 +118,7 @@ class RecordItem(Contract):
     odds: float | None
     result: Literal["won", "lost", "void", "pending"]
     profit_100: float | None
+    best: bool = False
 
 
 class RecordSummary(Contract):
@@ -124,7 +131,11 @@ class RecordSummary(Contract):
 
 
 class RecordFile(Contract):
-    summary_30d: RecordSummary
+    """The last 30 days, split: player picks are graded on our own line, so they must not prop up the rest."""
+
+    matches_30d: RecordSummary
+    players_30d: RecordSummary
+    before_30d: RecordSummary  # everything from before only the best few went out
     items: list[RecordItem]
 
 
@@ -134,7 +145,6 @@ class PicksFile(Contract):
 
 class PropsFile(Contract):
     props: list[Prop]
-    props_of_day: list[str]  # prop ids
 
 
 class PendingFile(Contract):  # data/pending.json
@@ -145,8 +155,3 @@ class PendingFile(Contract):  # data/pending.json
 class HistoryLine(Contract):  # one per line in data/history.jsonl
     item: RecordItem
     frozen: Pick | Prop
-
-
-class EloFile(Contract):  # data/elo.json
-    ratings: dict[Sport, dict[str, float]]
-    processed: list[str]

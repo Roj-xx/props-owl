@@ -1,6 +1,8 @@
 # PropsOwl — design
 
 Date: 2026-12-13 · Status: draft for approval
+Changed 2026-12-19: the site posts only the day's best few picks (§9, "What goes out"). Totals, both teams to score,
+exact scores, map totals, player kills, confidence badges and the "Good value" tag are gone.
 
 ## 1. Intent
 
@@ -12,7 +14,7 @@ Why it can win: competitors either show raw data or sell unexplained picks. This
 
 **Goals (v1)**
 - Daily picks for NBA, football, Dota 2 and MLBB: who wins, plus player props where we have the data.
-- Each pick shows: the pick, our win %, a confidence badge, the odds and when they were fetched, and 2–3 plain reasons.
+- Each pick shows: the pick, our win %, the odds and when they were fetched, and 2–3 plain reasons.
 - Bet builder: Singles, Parlay, System (2/3, Trixie, Yankee) and same-game builder, with cost, best-case payout and real chance of winning.
 - Guides for every bet type, with ₱ examples, in English and Taglish.
 - Public track record, updated automatically, with every pick kept.
@@ -67,10 +69,10 @@ Owner chose A, provided the site is upfront that data is not live and shows when
 
 | Sport | Stats / results | Odds | Markets in v1 |
 |---|---|---|---|
-| NBA | BALLDONTLIE free tier, or `nba_api` (stats.nba.com) | The Odds API | Moneyline, total points; props: points, rebounds, assists, 3PM, PRA |
-| Football (EPL + UCL) | API-Football free tier (~100 req/day) | The Odds API | 1X2, total goals, BTTS; props: anytime scorer |
-| Dota 2 (major pro tournaments) | OpenDota | OddsPapi free tier | Match winner, total maps; props: player kills (map 1) |
-| MLBB (MPL PH, M-Series, MSC) | PandaScore free tier (fixtures, results) | none free | Series winner, exact score (2-0/2-1). Users type in their own odds |
+| NBA | BALLDONTLIE free tier, or `nba_api` (stats.nba.com) | The Odds API | Moneyline; props: points, rebounds, assists, 3PM, PRA |
+| Football (EPL + UCL) | API-Football free tier (~100 req/day) | The Odds API | 1X2 (off: no current season on the free plan) |
+| Dota 2 (major pro tournaments) | OpenDota | OddsPapi free tier | Match winner |
+| MLBB (MPL PH, M-Series, MSC) | PandaScore free tier (fixtures, results) | none free | Series winner. Users type in their own odds |
 
 Free endpoints of The Odds API (`/sports`, `/events`) are used for schedules and cost no credits.
 
@@ -80,7 +82,7 @@ Free endpoints of The Odds API (`/sports`, `/events`) are used for schedules and
 
 The Odds API free plan = 500 credits/month. Target ≤ 400. Cost per request = markets × regions.
 
-- One request per sport per refresh, 1 region (`eu`, decimal odds), 2 markets (winner + totals) = **2 credits**.
+- One request per sport per refresh, 1 region (`eu`, decimal odds), 1 market (winner) = **1 credit**.
 - Each sport gets **3 refreshes a day**: 2 before its games, and 1 **after its games finish**, which records results and catches the next slate's opening lines for people who bet the night before.
 
 | Sport | After-games / night-before | Pre-game | Pre-game | Typical games (PHT) |
@@ -88,14 +90,14 @@ The Odds API free plan = 500 credits/month. Target ≤ 400. Cost per request = m
 | NBA | 9:00 PM | 12:00 AM | 7:00 AM | ~7 AM – 2 PM |
 | Football | 8:00 AM | 4:00 PM | 10:00 PM | ~7 PM – 5 AM |
 
-6 refreshes × 2 credits = 12/day ≈ **360/month**. The remaining ~40 cover extra UCL leagues on matchdays. The job reads the `x-requests-remaining` header and **skips odds fetches** (keeping the old odds, clearly labelled) if the month's budget would go over 400.
+6 refreshes × 1 credit = 6/day ≈ **180/month**. The job reads the `x-requests-remaining` header and **skips odds fetches** (keeping the old odds, clearly labelled) if the month's budget would go over 400.
 
 Stats, results, esports and prop projections use their own free quotas and refresh **every 3 hours**. Dota/MLBB odds and fixtures follow the same 3-hour cycle within OddsPapi/PandaScore limits.
 
 Props never use The Odds API (per-game prop requests would use up the budget in about a week).
 
 Refinements made while planning (2026-12-13):
-- Each run is scheduled at **minute 7** (e.g. 9:07 PM) because GitHub delays on-the-hour schedules the most, and the red "outdated" banner triggers after 1 hour.
+- Each run is scheduled at **minute 7** (e.g. 9:07 PM) because GitHub delays on-the-hour schedules the most.
 - Before paying for odds, the job checks the free events list and skips the paid call when no game starts within 36 hours.
 - **Football stats refresh 4 times a day** (with the three football odds runs, plus 5:07 AM PHT after the overnight games), not every 3 hours, because API-Football's free plan allows about 100 requests/day.
 - Runs with no data change skip the site build/deploy to stay within GitHub Actions free minutes.
@@ -104,7 +106,7 @@ Refinements made while planning (2026-12-13):
 
 - A banner on every page: "Not live. Odds updated 7:00 AM PHT · Stats updated 6:00 AM · Next update 9:00 PM PHT. Check the odds at your sportsbook before you bet." (Taglish version too.)
 - Every odds number shows its own fetch time ("1.55 as of 7:00 AM").
-- If a scheduled refresh is missed by more than 1 hour, the banner turns red: "Outdated: last updated X hours ago."
+- If a scheduled refresh is missed by more than 4 hours, the banner turns red (it was 1 hour, but GitHub's usual delay kept it red half the time): "Outdated: last updated X hours ago."
 - A "How our data works" guide explains the schedule in plain words.
 - Every odds field in the builder can be edited so users can match their sportsbook.
 
@@ -112,14 +114,12 @@ Refinements made while planning (2026-12-13):
 
 Tabs along the bottom: **Picks · Builder · Guides · Record**. Footer on every page: 21+, not guarantees, helpline, Donate.
 
-1. **Picks (home):** a Win picks / Player props switch and sport chips (All, NBA, Football, Dota 2, MLBB).
-   - Win pick card: match, start time, pick, our %, confidence badge, odds and fetch time, "Good value" tag when our % beats the odds, 2–3 reasons, "+ Add to builder".
-   - Props of the day: the best 5–10 props across sports, one line each (player · stat · line · %, plus "hit X of last 10").
-2. **Match page:** main pick and total, then **at most 5 top props**, one line each.
+1. **Picks (home):** one short list of the day's best few, matches and players together, under each date, the surest first. A day with nothing good enough says so.
+2. **Match page:** the match pick with its full case, and the player pick when there is one.
 3. **Prop detail:** our projection, an editable "your sportsbook's line" box, a last-10-games bar chart with the line drawn across, hit rate, model % for over, and 2–3 reasons (minutes, opponent, home/away). The % updates as the line changes.
 4. **Builder:** picks added from anywhere, with editable odds and a ₱ stake. Modes: Singles, Parlay, System (2/3, Trixie, Yankee), Same-game. Shows total cost, best-case payout, chance everything wins, and for system bets the chance at least the minimum number win. Same-game slips carry a warning that their legs depend on each other. Kept in the browser only (localStorage).
 5. **Guides:** Single, Parlay, System, Same-game builder, How our picks work, How our data refreshes, Bet responsibly.
-6. **Record:** last 30 days hit rate, "if you'd bet ₱100 on every pick" profit/loss, and a full list of past picks with Won/Lost/Void, filterable by sport.
+6. **Record:** last 30 days, with match picks (hit rate and "₱100 on each" profit/loss), player picks (hit rate only: they are graded on our own line) and the older picks from before 2026-12-19 kept apart, and a full list of past picks with Won/Lost/Void, filterable by sport.
 
 Mockups were reviewed in the conversation (4-screen mockup, then props/schedule mockup).
 
@@ -143,11 +143,10 @@ The owner wants it **flawless, modern and not "AI slop"**. Concretely:
 
 ## 9. Prediction approach (v1, deliberately simple)
 
-- **Who wins:** team rating (Elo-style, updated from results) blended with the bookmakers' implied probability (vig removed). Market weight is high so we never stray far from the market. For MLBB/Dota without odds: rating only.
-- **Props:** projection = weighted recent form (last 10) + season average (only the season average is scaled for expected minutes, NBA, as the last 10 already reflect them), adjusted for opponent's defence against that stat, and home/away. Probability of over: normal distribution for points/PRA, Poisson for counts (goals, 3PM, kills, assists, rebounds).
-- **Prop calibration:** those chances ran high in a walk-forward backtest, so the chance of over is rescaled, sigmoid(a + b·logit(p)), before the side is chosen (a prop whose side that would flip is not published); (a, b) per stat ships on each prop (`cal`) and the site applies it to an edited line too. Constants and fit: `config.py`, `pipeline/scripts/fit_calibration.py`.
-- **Confidence:** High / Medium / Low, set by sample size and how far our % differs from the implied %.
-- **"Good value":** our % > implied % by at least a set margin (builder's call, start at 3 points).
+- **Who wins:** team rating (Elo-style, replayed from all stored results) blended with the bookmakers' implied probability (vig removed), 85% market. MLBB has no odds: rating only. NBA and Dota without odds: no pick.
+- **Props (NBA):** a projection per stat from recent form, season average, minutes, opponent's defence, home or away and who is out; weights in `pipeline/propsowl/model/nba_weights.json`. Probability of over: normal distribution for points/PRA, Poisson for counts (3PM, assists, rebounds).
+- **Prop calibration:** the chance of over is corrected to how often it came true on past games, sigmoid(a + b·logit(p)); (a, b) per stat ships on each prop (`cal`) and the site applies it to an edited line too. Constants: `config.py`. Fit and test on past seasons: `pipeline/scripts/fit_model.py`.
+- **What goes out:** only bets at 70% or more; per site date at most 2 match winners (odds 1.25 or higher) and 3 player picks, one per match and always "over" (past "unders" fell well short of their stated chance). Once out, a bet keeps its side and line, and counts toward that day's limit. Limits: `BEST_*` in `config.py`.
 - The track record is the honesty check. Every published pick is frozen at publish time and graded after the match.
 
 ## 10. Architecture
@@ -183,14 +182,14 @@ The public site stays account-free. Analytics are anonymous and cookieless, so n
 ## 12. Left to the builder
 
 - File layout and component structure (stack is fixed in §14).
-- Exact model weights, value margin, confidence thresholds.
+- Exact model weights.
 - Which UCL/other football leagues fit inside the spare credits.
 - How the language toggle is built.
 - Exact colour values, logo drawing and mascot illustrations, within the brand direction in §3b.
 
 ## 13. Calls made while writing this up (owner to check)
 
-- **Which version of a pick counts:** picks can change between refreshes. The track record grades the version published at the **last refresh before the match starts**. Earlier versions aren't counted.
+- **Which version of a pick counts:** its numbers can change between refreshes, its side and line cannot. The track record grades the version published at the **last refresh before the match starts**. Earlier versions aren't counted.
 - **Dota 2 scope:** Tier 1 pro events only (as listed by Liquipedia/OpenDota pro matches).
 - **Football scope:** EPL + UCL first; other leagues only if spare credits allow.
 - **Hosting:** Cloudflare Pages, chosen by the owner (works with a private repo); the owner needs free GitHub and Cloudflare accounts.

@@ -4,19 +4,24 @@ description: "What our test on past games showed, and what it does not."
 order: 5.5
 ---
 
-Short answer: better than a coin flip on NBA props, and not enough to win every bet. No site can promise that.
+Short answer: in our tests, picks like these won about 3 times out of 4, close to the chance we gave them. That is not the same as making money.
 
 ## What we tested
 
-We replayed past NBA games, using only what was known before tip-off. The side we picked went the right way about 57 to 58 times in 100. A coin flip is 50.
+We replayed past games, using only what was known before each start.
 
-## What that number does not tell you
+- **NBA players:** 336 picks. We said 75%, and 75% won.
+- **MLBB winners:** 241 picks. We said 81%, and 83% won.
+- **Dota 2 winners:** 79 picks. We said 78%, and 76% won.
 
-- **It is against our own line.** Sportsbook lines are sharper, so expect less against them.
-- **It is a ceiling.** The same past games helped tune the model, so the real figure is probably a little lower.
-- **57% is not profit.** A bet at 1.91 needs more than 52.4% just to break even.
-- **Winner and total picks** lean on the bookmaker's odds, so they are about as good as the market, rarely better.
+We have no past odds to replay, so the Dota 2 test is our ratings alone, and NBA winners are not tested.
 
-## How to use this
+## What those numbers do not tell you
 
-Use our % as one input. Check Confidence, read the reasons, and compare with your sportsbook's line. Keep stakes small. The Record page shows every graded result, wins and losses.
+- **Expect a bit less.** The same games helped us set the rules.
+- **Player picks use our own line.** Sportsbook lines are sharper.
+- **Winning often is not profit.** At odds of 1.30 you need 77% just to break even.
+
+## The real score
+
+The Record page shows every pick we posted, wins and losses. Trust that over any test.

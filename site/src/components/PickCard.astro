@@ -25,10 +25,6 @@ const leg = { id: pick.id, label: `${title} (${teams})`, eventId: pick.event_id,
           ? t(lang, 'card.noOdds')
           : t(lang, 'card.asOf', { odds: pick.odds.toFixed(2), time: pick.odds_at ? formatPHT(pick.odds_at, lang, 'datetime') : '—' })}
       </p>
-      <p class="row-meta">
-        <span class={`conf ${pick.confidence}`}><span class="sr-only">{t(lang, 'confidence.label')}: </span>{t(lang, `confidence.${pick.confidence}`)}</span>
-        {pick.value && <span class="tag">{t(lang, 'card.value')}</span>}
-      </p>
     </div>
     <Ring p={pick.our_prob} large />
   </div>

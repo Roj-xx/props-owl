@@ -159,19 +159,6 @@
           ],
           "title": "Implied Prob"
         },
-        "confidence": {
-          "enum": [
-            "high",
-            "medium",
-            "low"
-          ],
-          "title": "Confidence",
-          "type": "string"
-        },
-        "value": {
-          "title": "Value",
-          "type": "boolean"
-        },
         "reasons": {
           "items": {
             "$ref": "#/$defs/Reason"
@@ -179,6 +166,11 @@
           "maxItems": 3,
           "title": "Reasons",
           "type": "array"
+        },
+        "best": {
+          "default": false,
+          "title": "Best",
+          "type": "boolean"
         }
       },
       "required": [
@@ -197,8 +189,6 @@
         "odds",
         "odds_at",
         "implied_prob",
-        "confidence",
-        "value",
         "reasons"
       ],
       "title": "Pick",
@@ -332,15 +322,6 @@
           "title": "Sample",
           "type": "integer"
         },
-        "confidence": {
-          "enum": [
-            "high",
-            "medium",
-            "low"
-          ],
-          "title": "Confidence",
-          "type": "string"
-        },
         "reasons": {
           "items": {
             "$ref": "#/$defs/Reason"
@@ -348,6 +329,11 @@
           "maxItems": 3,
           "title": "Reasons",
           "type": "array"
+        },
+        "best": {
+          "default": false,
+          "title": "Best",
+          "type": "boolean"
         }
       },
       "required": [
@@ -366,7 +352,6 @@
         "dist",
         "last10",
         "sample",
-        "confidence",
         "reasons"
       ],
       "title": "Prop",
@@ -477,6 +462,11 @@
             }
           ],
           "title": "Profit 100"
+        },
+        "best": {
+          "default": false,
+          "title": "Best",
+          "type": "boolean"
         }
       },
       "required": [

@@ -21,18 +21,16 @@ BOX_SCORE_WAIT = timedelta(hours=12)
 STAT_LABELS = {"threes": "threes", "pra": "points+rebounds+assists"}
 
 
-def merge_pending(
-    pending: PendingFile,
-    latest_picks: list[Pick],
-    latest_props: list[Prop],
-    tracked_prop_ids: set[str],
-    now: datetime,
-) -> PendingFile:
+def published(path: Path, pending: PendingFile) -> list[Pick | Prop]:
+    """Everything that ever went out as one of the best, started or not."""
+    return [p for p in (*(h.frozen for h in load_history(path)), *pending.picks, *pending.props) if p.best]
+
+
+def merge_pending(pending: PendingFile, picks_now: list[Pick], props_now: list[Prop], now: datetime) -> PendingFile:
     """The last version published before start wins. Nothing already pending is ever removed here."""
     picks = {p.id: p for p in pending.picks}
     props = {p.id: p for p in pending.props}
-    tracked = tracked_prop_ids | props.keys()  # once published as tracked, it counts
-    for store, latest in ((picks, latest_picks), (props, [p for p in latest_props if p.id in tracked])):
+    for store, latest in ((picks, picks_now), (props, props_now)):
         for new in latest:
             old = store.get(new.id)
             if new.starts_at > now and (old is None or old.starts_at > now):
@@ -55,6 +53,7 @@ def freeze_started(pending: PendingFile, now: datetime) -> tuple[list[Pick | Pro
             odds=p.odds if isinstance(p, Pick) else None,
             result="pending",
             profit_100=None,
+            best=p.best,
         )
         for p in frozen
     ]
@@ -221,5 +220,9 @@ def update_history(
         "".join(h.model_dump_json() + "\n" for h in history), encoding="utf-8", newline="\n"
     )
     temp.replace(path)
-    newest_first = sorted(graded, key=lambda i: i.starts_at, reverse=True)
-    return RecordFile(summary_30d=summarize(graded, now), items=newest_first)
+    return RecordFile(
+        matches_30d=summarize([i for i in graded if i.best and i.kind == "pick"], now),
+        players_30d=summarize([i for i in graded if i.best and i.kind == "prop"], now),
+        before_30d=summarize([i for i in graded if not i.best], now),
+        items=sorted(graded, key=lambda i: i.starts_at, reverse=True),
+    )

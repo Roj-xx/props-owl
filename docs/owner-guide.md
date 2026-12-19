@@ -55,7 +55,6 @@ The first real data run comes right after, once parts 1 and 2 are done.
 | Question | What happens if you do nothing |
 |---|---|
 | The planned Astro 5 and test tools have 3 "critical" npm warnings. Upgrade to Astro 7? | Stays on Astro 5. Low risk for a static site. |
-| "Good value" compares against odds with the bookmaker's margin removed, so a tagged pick can be only break-even at the real odds. Tighten it? | Stays as written in the spec. |
 | The admin page shows "Visits", because Cloudflare does not count unique people. | Stays. |
 | Design direction in `site\DESIGN.md`. | Stays. |
 | Football: the free API-Football plan has no current season. Pay for it, or have me try another free results source? | No football picks or props. |

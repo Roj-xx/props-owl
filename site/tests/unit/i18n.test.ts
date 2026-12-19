@@ -54,11 +54,11 @@ describe('i18n', () => {
       { code: 'form_last10', params: { team: 'Celtics', wins: 8, n: 10 } },
       { code: 'home_advantage', params: { team: 'Celtics' } },
       { code: 'rating_edge', params: { team: 'Celtics', diff: 112 } },
-      { code: 'market_value', params: { edge_pct: 9 } },
+      { code: 'recent_avg', params: { avg: 27.4 } },
     ];
     for (const lang of ['en', 'tl'] as const) {
       for (const r of reasons) {
-        expect(reasonText(lang, r)).toContain(String(r.params.team ?? '9%'));
+        expect(reasonText(lang, r)).toContain(String(r.params.team ?? '27.4'));
         expect(reasonText(lang, r)).not.toMatch(/\{|reason\./);
       }
     }

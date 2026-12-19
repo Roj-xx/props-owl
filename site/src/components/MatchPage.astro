@@ -11,11 +11,9 @@ import ThanksCard from './ThanksCard.astro';
 interface Props { lang: Lang; eventId: string }
 const { lang, eventId } = Astro.props;
 const data = loadData();
-// Winner first, then the total, then the long shot.
-const order = ['winner', 'total', 'btts', 'maps_total', 'series_score'];
-const picks = data.picks.filter((p) => p.event_id === eventId).sort((a, b) => order.indexOf(a.market) - order.indexOf(b.market));
-const props = data.props.filter((p) => p.event_id === eventId).sort(compareRank).slice(0, 5);
-// An event can have props and no pick.
+const picks = data.picks.filter((p) => p.event_id === eventId);
+const props = data.props.filter((p) => p.event_id === eventId).sort(compareRank);
+// An event can have a player pick and no match pick.
 const title = picks[0]
   ? t(lang, 'card.vs', { home: picks[0].home, away: picks[0].away })
   : t(lang, 'card.vs', { home: props[0]!.team, away: props[0]!.opponent });
@@ -24,9 +22,11 @@ const title = picks[0]
   <h1>{title}</h1>
   <p class="muted">{formatPHT((picks[0] ?? props[0]!).starts_at, lang, 'datetime')}</p>
   <div class="stack">{picks.map((pick) => <PickCard lang={lang} pick={pick} />)}</div>
-  <h2>{t(lang, 'match.props')}</h2>
-  {props.length
-    ? <ol class="group ranked">{props.map((prop, i) => <RankRow lang={lang} item={prop} rank={i + 1} />)}</ol>
-    : <p class="muted">{t(lang, 'match.noProps')}</p>}
+  {props.length > 0 && (
+    <>
+      <h2>{t(lang, 'match.props')}</h2>
+      <ol class="group ranked">{props.map((prop, i) => <RankRow lang={lang} item={prop} rank={i + 1} />)}</ol>
+    </>
+  )}
   <ThanksCard lang={lang} />
 </Layout>

@@ -4,16 +4,16 @@ description: "Isang pick, isang taya."
 order: 1
 ---
 
-Ang single ay isang taya sa isang pick. Kapag nanalo ang pick, ang bayad sa iyo ay taya mo times odds. Kapag talo, talo ang buong taya.
+Isang taya sa isang pick. Kapag nanalo, makukuha mo ang taya mo times odds. Kapag talo, talo ang buong taya.
 
 ## Halimbawa
 
-₱100 sa 1.80 ay babayaran ng ₱180. Balik ang ₱100 mo, may ₱80 pang tubo. Kapag talo ang pick, talo ang ₱100.
+₱100 sa 1.80 ay babayaran ng ₱180: balik ang ₱100 mo at may ₱80 na tubo.
 
 ## Ano ang sinasabi ng odds
 
-Ang odds na 1.80 ay katumbas ng mga 56% chance (1 divided by 1.80), at kasama na roon ang kita ng bookmaker. Ang pick na 70% ang chance ay talo pa rin nang 3 sa 10 beses.
+Ang odds na 1.80 ay mga 56% chance (1 ÷ 1.80), kasama na ang kita ng bookmaker.
 
 ## Sa builder
 
-Piliin ang Singles para hiwalay na taya ang bawat pick. Ang taya na ilalagay mo ay para sa bawat single, kaya ang 3 pick na tig-₱100 ay ₱300 lahat.
+Piliin ang Singles. Para sa bawat pick ang taya mo, kaya ang 3 pick na tig-₱100 ay ₱300 lahat.

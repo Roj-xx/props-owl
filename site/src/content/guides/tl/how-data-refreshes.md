@@ -4,37 +4,33 @@ description: "Hindi live ang site na ito. Ito ang oras ng mga update."
 order: 6
 ---
 
-Hindi live ang site na ito. May bayad buwan-buwan ang live na odds at stats, at isang tao lang ang gumagawa ng PropsOwl nang walang ads, kaya libreng data ang gamit nito na nag-a-update sa mga takdang oras. Philippine time (PHT) ang lahat ng oras sa ibaba.
+Hindi live ang site na ito. May bayad buwan-buwan ang live na odds at stats, at isang tao lang ang gumagawa ng PropsOwl nang walang ads, kaya libreng data ang gamit nito na nag-a-update sa mga takdang oras. Philippine time (PHT) ang lahat ng oras.
 
 ## Odds
 
 - **NBA:** 9:07 PM, 12:07 AM at 7:07 AM.
-- **Dota 2:** kapag meron lang sa libreng source namin.
+- **Dota 2:** kapag meron sa libreng source namin.
 - **MLBB:** wala. Ikaw ang maglagay ng odds.
 
-## Stats at resulta
+Nilalaktawan namin ang update kapag walang laro sa loob ng 36 oras, o kapag paubos na ang libreng buwanang limit. Nananatili ang lumang odds, kasama ang oras nito.
 
-- **NBA, Dota 2 at MLBB:** 12:07 AM, 2:07 AM, 5:07 AM, 7:07 AM, 8:07 AM, 11:07 AM, 2:07 PM, 4:07 PM, 5:07 PM, 8:07 PM, 9:07 PM, 10:07 PM at 11:07 PM.
+## Resulta at stats
 
-## Saan galing ang NBA player stats
+12:07 AM, 2:07 AM, 5:07 AM, 7:07 AM, 8:07 AM, 11:07 AM, 2:07 PM, 4:07 PM, 5:07 PM, 8:07 PM, 9:07 PM, 10:07 PM at 11:07 PM.
 
-NBA player box scores: SportsDataverse (CC BY 4.0).
-
-- [SportsDataverse](https://github.com/sportsdataverse/sportsdataverse-data)
-- [CC BY 4.0 lisensya](https://creativecommons.org/licenses/by/4.0/)
-
-Ilang column lang ang ginagamit namin at sarili naming kinukwenta ang projections. Dumarating ito mga isang araw pagkatapos ng laro, kaya puwedeng wala pang grade ang NBA props hanggang doon.
+Dumarating ang NBA player stats mga isang araw pagkatapos ng laro, kaya puwedeng Pending ang pick sa player hanggang doon.
 
 ## Injuries
 
-Para sa NBA props, binabasa namin kung sino ang nakalistang Out o Doubtful, mula sa parehong source (CC BY 4.0). **Hindi ito live.** Halos isang beses lang sa isang araw ito ina-update, kaya madalas wala pa itong laman para sa mga laro ngayong araw, at wala ang mga biglaang hindi maglalaro. I-check ang pinakabagong balita sa injury at lineup bago tumaya.
-
-Wala pang football sa ngayon.
-
-## Bakit minsan luma ang odds
-
-Libreng data na may buwanang limit ang gamit namin. Hindi kami kumukuha ng odds kapag walang laro sa loob ng 36 oras, o kapag paubos na ang limit. Nananatili ang lumang odds, kasama ang orihinal na oras nito.
+Halos isang beses sa isang araw naming binabasa kung sino ang Out o Doubtful sa NBA. **Hindi ito live,** kaya wala rito ang mga biglaang hindi maglalaro. I-check ang pinakabagong balita sa lineup bago tumaya.
 
 ## Kapag late ang update
 
-Minsan late nagsisimula ang job o nilalaktawan ito ng host namin. May oras-oras na check na humahabol sa na-miss, kaya bihirang lumampas ng ilang oras ang edad ng data. Hindi ito gumagastos ng dagdag na odds credits, at nilalaktawan nito ang sport na down ang source. Nagiging pula ang banner sa itaas kapag mahigit isang oras nang late ang update. Laging i-check ang odds sa sportsbook mo bago tumaya.
+Madalas late magsimula ng update ang libreng host namin, minsan ng ilang oras. Humahabol ang susunod na run. Nagiging pula ang banner sa itaas kapag mahigit 4 na oras nang late ang update. Laging i-check ang odds sa sportsbook mo.
+
+## Saan galing ang NBA player stats
+
+Box scores at injuries: SportsDataverse (CC BY 4.0). Sarili naming kuwenta ang projections.
+
+- [SportsDataverse](https://github.com/sportsdataverse/sportsdataverse-data)
+- [CC BY 4.0 lisensya](https://creativecommons.org/licenses/by/4.0/)

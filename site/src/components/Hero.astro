@@ -1,6 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { compareRank, edgeOf } from '../lib/analysis';
+import { compareRank } from '../lib/analysis';
 import { loadData } from '../lib/data';
 import { t, type Lang } from '../lib/i18n';
 import { pickTitle } from '../lib/labels';
@@ -11,7 +11,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const points = [['picks', 'hero.p1'], ['record', 'hero.p2'], ['builder', 'hero.p3']] as const;
 // The site's whole idea in one real example: our chance next to the chance the odds imply.
-const top = [...loadData().picks].filter((p) => p.implied_prob !== null && (edgeOf(p) ?? 0) > 0).sort(compareRank)[0];
+const top = loadData().picks.filter((p) => p.implied_prob !== null).sort(compareRank)[0];
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 ---
 <section class="hero" aria-label={t(lang, 'hero.title')}>

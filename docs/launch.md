@@ -55,7 +55,8 @@ The odds run spends credits (see `/admin`), so do it once or twice a day, not ev
   users to enter their sportsbook's line. Real lines would be the biggest accuracy gain: the paid odds
   plan of The Odds API is the way, and the code would then use the book's line as the starting line.
 - **Football has no picks** (the free results plan has no current season).
-- **MLBB winners are rating-only** and mostly Low confidence; a team the ratings have never seen gets no pick.
+- **MLBB winners are rating-only.** A team with fewer than 5 stored results gets no pick.
+- **Some days have no pick.** Only bets at 70% or more go out, at most 2 matches and 3 players a day.
 - **Injuries** come from a free file that is about a day behind, and on 2026-12-17 the file for this season was
   missing upstream (the run just carries on without absences). Add known absences to `data/out.json`.
 - **Nothing is a guarantee.** The track record page shows wins and losses.

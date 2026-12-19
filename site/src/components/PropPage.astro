@@ -28,10 +28,7 @@ const leg = { id: prop.id, label: title, eventId: prop.event_id, odds: null, pro
   <prop-detail class="stack" data-lang={lang} data-max={max} data-prop={JSON.stringify(prop)}>
     <h2 class="sr-only">{t(lang, 'detail.projection')}</h2>
     <div class="card pick">
-      <div class="spread">
-        <span class="muted">{t(lang, 'detail.projection')}: <strong class="num">{oneDecimal(prop.projection)}</strong></span>
-        <span class="conf"><span class="sr-only">{t(lang, 'confidence.label')}: </span>{t(lang, `confidence.${prop.confidence}`)}</span>
-      </div>
+      <p class="muted">{t(lang, 'detail.projection')}: <strong class="num">{oneDecimal(prop.projection)}</strong></p>
       <label class="line-field">
         <span>{t(lang, 'detail.line')}</span>
         <input class="num" type="text" inputmode="decimal" autocomplete="off" value={line} aria-describedby="line-note line-error" />

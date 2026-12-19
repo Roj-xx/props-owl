@@ -4,18 +4,17 @@ description: "Ano ang ginagawa ng site, paano basahin ang pick, at saan galing a
 order: 0
 ---
 
-Nire-rank ng PropsOwl ang betting picks sa NBA, Dota 2 at MLBB, at pinapakita ang chance namin sa bawat isa. Libre, walang account at walang ads. Hindi kami tumatanggap ng taya at hindi namin hawak ang pera mo. 21 pataas lang. Ang picks ay tantiya, hindi garantiya.
+Iilang pinakamahusay na betting pick lang ang pino-post ng PropsOwl bawat araw sa NBA, Dota 2 at MLBB, kasama ang chance namin sa bawat isa. Libre, walang account at walang ads. Hindi kami tumatanggap ng taya at hindi namin hawak ang pera mo. 21 pataas lang. Ang picks ay tantiya, hindi garantiya.
 
 1. Buksan ang **Picks** at pindutin ang isa para makita kung bakit.
-2. Pindutin ang **+** para idagdag sa slip, tapos buksan ang **Builder**.
+2. Idagdag ito sa slip mo, tapos buksan ang **Builder**.
 3. Tingnan ang odds sa sportsbook mo bago tumaya.
 
 ## Paano basahin ang pick
 
-- **% ring:** ang chance namin, hindi ng sportsbook.
-- **Confidence:** High, Medium o Low.
-- **Good value:** ang % namin ay 3+ points na mas mataas kaysa sa ipinahihiwatig ng odds.
-- **Wins if:** kung ano ang dapat mangyari para tumama ang pick.
+- **% ring:** ang chance namin, hindi ng sportsbook. Nagpo-post lang kami kapag 70% pataas.
+- **Panalo kung:** kung ano ang dapat mangyari para tumama ang pick.
+- **Walang pick ngayon?** Walang pumasa, kaya wala kaming pino-post.
 
 ## Saan galing ang data
 
@@ -25,7 +24,7 @@ Libreng public sources: NBA box scores mula sa SportsDataverse (CC BY 4.0, mga i
 
 ## Limitasyon at kaligtasan
 
-Ang prop lines namin ay sarili naming tantiya, hindi line ng sportsbook. Tumaya lang ng kaya mong mawala. Nasa footer ang PAGCOR helpline.
+Ang line ng mga player ay sarili naming tantiya, hindi line ng sportsbook. Tumaya lang ng kaya mong mawala. Nasa footer ang PAGCOR helpline.
 
 ## Basahin pa
 

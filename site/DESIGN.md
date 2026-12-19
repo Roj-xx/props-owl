@@ -65,11 +65,11 @@ Stale banner: `--c-lost` text on `--c-surface` with a 4 px left rule in `--c-los
 
 ```
 ┌──────────────────────────────────────────┐
-│ NBA · Mon, Dec 14, 8:30 AM        [High] │  fs-xs muted · confidence badge (outline, accent text)
+│ NBA · Mon, Dec 14, 8:30 AM               │  fs-xs muted
 │ Lakers vs Celtics                        │  fs-sm text, wraps, never truncates
 │                                          │
 │ Celtics win                     62%      │  pick: fs-xl 700 · %: fs-2xl 700 .num  ← largest
-│ 1.55 as of 7:07 AM        Good value     │  .num fs-sm muted · tag: accent text, no fill
+│ 1.55 as of 7:07 AM                       │  .num fs-sm muted
 │ · Won 8 of last 10 at home               │  2–3 reasons, fs-sm, muted bullets
 │ · Opponent on back-to-back               │
 │ [ + Add to builder ]                     │  full-width secondary button (accent border)
@@ -78,7 +78,7 @@ Stale banner: `--c-lost` text on `--c-surface` with a 4 px left rule in `--c-los
 
 - Padding `--s-4`, gap `--s-3` between rows, radius `--r-md`.
 - Only the pick line and % are large; everything else ≤ fs-sm. One accent-fill element per screen (the screen's primary action); on Picks there is none, so "+ Add" is outlined.
-- Prop row (props of the day / match page): one line, `Player · PTS · O 24.5 · 64% · hit 7 of 10`; % is the only 600-weight, right-aligned .num; wraps to two lines on long names.
+- Row (home list / match page): rank, title, a muted line (`Over 24.5 points · A vs B · 12:30 AM`) and the % dial on the right; wraps on long names. The first row of a day also shows its reasons; on a wide screen every row does.
 - Skeletons use the exact card box (same heights per row) in `--c-line`, static (no shimmer).
 - Long names wrap (`overflow-wrap: anywhere`); missing stat shows "—" with a screen-reader label "no data".
 
@@ -129,11 +129,10 @@ Calm night owl: says what it saw, admits misses, never hypes. Short sentences, n
 | Place | English | Taglish |
 |---|---|---|
 | Card intro | Here's what I saw. | Ito ang nakita ko. |
-| Empty day | No games today. Next game 7:30 AM. | Walang laro ngayon. Next game 7:30 AM. |
-| Value tag | Good value | Sulit ang odds |
+| Empty day | No pick clears our bar right now. | Walang pick na pasado sa amin ngayon. |
 | Added | Added to builder | Nasa builder na |
 | Loss on record | Lost. We log every miss. | Talo. Nilalagay namin lahat, pati talo. |
 | Same-game warning | These legs depend on each other, so the real chance is lower than shown. | Magkakakonekta ang mga leg na 'to, kaya mas mababa ang tunay na chance. |
-| Stale | Outdated: last updated 3 hours ago. Check the odds at your sportsbook before you bet. | Luma na: huling update 3 oras na ang nakalipas. I-check ang odds sa sportsbook mo bago tumaya. |
+| Stale | Outdated: last updated 8 hours ago. Check the odds at your sportsbook before you bet. | Luma na: huling update 8 oras na ang nakalipas. I-check ang odds sa sportsbook mo bago tumaya. |
 
 Taglish copy needs native review before launch (owner checklist).

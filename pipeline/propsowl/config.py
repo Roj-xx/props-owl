@@ -22,8 +22,8 @@ API_FOOTBALL_MAX_REQUESTS_PER_RUN = 25
 # The Odds API
 ODDS_REGIONS = "eu"
 ODDS_FORMAT = "decimal"
-ODDS_MARKETS = ("h2h", "totals")
-ODDS_REQUEST_COST = 2  # markets x regions
+ODDS_MARKETS = ("h2h",)
+ODDS_REQUEST_COST = 1  # markets x regions
 ODDS_BUDGET_FLOOR = 100  # skip when remaining - cost < floor
 ODDS_EVENTS_WINDOW_HOURS = 36
 ODDS_BLIND_CALLS = 2  # per sport and month, while the balance is unknown
@@ -39,32 +39,39 @@ ODDSPAPI_MIN_HOURS = 7.5
 BOX_STALE_DAYS = 3  # NBA box scores arrive about a day after the game
 
 # Model
-MARKET_WEIGHT = 0.7
-VALUE_MARGIN = 0.03
-ELO_K = 20
+MARKET_WEIGHT = 0.85  # the rest is our rating: over eight NBA seasons the odds alone beat every rating (Manner, 2006-14)
 ELO_START = 1500
-ELO_HOME_ADVANTAGE = {"nba": 60, "football": 50, "dota2": 0, "mlbb": 0}
+# Dota and MLBB tuned on the first half of a year of series and checked on the second, the NBA on 2025-26
+ELO_K = {"nba": 30, "football": 20, "dota2": 48, "mlbb": 48}
+ELO_NEW_GAMES = 10  # a team's first results count double: nothing else is known about it yet
+ELO_HOME_ADVANTAGE = {"nba": 45, "football": 50, "dota2": 0, "mlbb": 0}
+MIN_GAMES = 5  # a team with fewer is never picked
+
+# What gets published: only the best, and all of it goes on the record
+BEST_MIN_CHANCE = 0.7
+BEST_MIN_ODDS = 1.25  # a surer favourite pays too little to be worth listing
+BEST_PICKS_A_DAY = 2  # match winners per site date
+BEST_PROPS_A_DAY = 3  # player picks per site date, one per match; always "over" (picks._prop)
+# Sportsbooks rarely offer less than this, and "over 0.5 assists" would flatter our record
+PROP_MIN_LINE = {"points": 9.5, "rebounds": 3.5, "assists": 2.5, "threes": 1.5, "pra": 14.5}
+PROP_MIN_MINUTES = 24  # on average over his last five games
 
 # List sizes
 MAX_REASONS = 3
 LAST_GAMES = 10
-MIN_PROP_SAMPLE = 5  # fewer games than this: low confidence, not in props of the day
-MAX_PROPS_PER_MATCH = 5
-MAX_PROPS_PER_EVENT = 12  # published per match, so the site and the track record stay readable
-PROPS_OF_DAY_COUNT = 8
 
 # Source data kept in data/state/, and how far back each stats fetch asks
 FIRST_FETCH_DAYS = {"nba": 30, "football": 60, "dota2": 7, "mlbb": 45}
 REFETCH_DAYS = (2, 7)  # at least, at most: late results are caught, OpenDota stays cheap
-HISTORY_GAMES = 20  # per team; covers the last-10 lists
+HISTORY_GAMES = 45  # per team: for player picks 45 beat 20 and 82 on past games
 HISTORY_MAX_DAYS = 365
+NBA_SEASON_MONTH = 9  # nothing from before the last September is kept: a new season starts from nothing
 
-# Player props only: chance of over = sigmoid(a + b*logit(model's p)). The raw model was overconfident.
-# NBA pairs are printed by pipeline/scripts/fit_model.py, which also fits model/nba_weights.json; fitted
-# 2026-12-13 on 2025-26 and 2026-27 to date. A stat not listed is left as it is (kills had too few past
-# games to fit; goals were not fitted).
-_POINTS = (-0.153, 0.632)
-_COUNTS = (-0.1, 0.833)
+# Player picks only: chance of over = sigmoid(a + b*logit(model's p)), which brings it to how often it came true.
+# Printed by pipeline/scripts/fit_model.py, which also fits model/nba_weights.json; fitted 2026-12-19 on
+# 2025-26 and 2026-27 to date, on regulars, at our line and the lines around it.
+_POINTS = (-0.038, 1.004)
+_COUNTS = (-0.02, 0.885)
 PROP_CALIBRATION = {
     "points": _POINTS, "pra": _POINTS,
     "rebounds": _COUNTS, "assists": _COUNTS, "threes": _COUNTS,

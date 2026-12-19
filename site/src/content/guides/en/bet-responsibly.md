@@ -16,4 +16,9 @@ Betting is for adults 21 and over. It is entertainment with a cost, not a way to
 
 ## Signs to stop
 
-You bet more than you planned, you hide it, you borrow to bet, or you feel you have to win it back. If this is you, stop and talk to someone you trust or call the helpline below.
+- You bet more than you planned.
+- You hide it.
+- You borrow to bet.
+- You feel you have to win it back.
+
+If this is you, stop. Talk to someone you trust or call the helpline below.

@@ -1,7 +1,7 @@
 import json
-import math
 import re
 from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 
 import pytest
 
@@ -9,379 +9,267 @@ from propsowl import config
 from propsowl.model import nba
 from propsowl.model.elo import expected
 from propsowl.model.odds_math import blend
-from propsowl.model.props import calibrate
-from propsowl.picks import build_game_picks, build_props, props_of_day
+from propsowl.model.props import calibrate, p_over
+from propsowl.picks import build_game_picks, build_props, choose, site_date
 from propsowl.run import _out_list
-from propsowl.schema import NormalDist, Prop
 from propsowl.sources.types import Event, MarketQuote, PlayerGame, TeamResult
 
-NOW = datetime(2026, 12, 13, 12, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 13, 12, 0, tzinfo=timezone.utc)  # 8 PM in Manila
 
 
 def event(sport="nba", best_of=None, hours=10, home="Home", away="Away", id=None):
     return Event(id or f"{sport}-1", sport, "League", NOW + timedelta(hours=hours), home, away, best_of)
 
 
-def quote(market, outcomes, line=None, id="nba-1"):
-    return MarketQuote(id, market, outcomes, line, NOW)
+def quote(outcomes, id="nba-1"):
+    return MarketQuote(id, "h2h", outcomes, None, NOW)
 
 
-def result(i, home, away, hs, as_, sport="nba"):
-    return TeamResult(f"{sport}-r{i}", sport, "League", NOW - timedelta(days=20 - i), home, away, hs, as_, "final")
+def form(sport="nba", home="Home", away="Away", n=6, home_wins=True):
+    score = (2, 1) if home_wins else (1, 2)
+    return [TeamResult(f"{sport}-r{i}", sport, "League", NOW - timedelta(days=20 - i), home, away, *score, "final")
+            for i in range(n)]
 
 
-def game(player, i, stats, team="Home", opponent="Away", minutes=None, days_ago=None):
-    days = 12 - i if days_ago is None else days_ago
-    return PlayerGame(player, team, opponent, f"g-{team}-{days}", NOW - timedelta(days=days), True, minutes, stats)
+LEVEL = {"Home": 1500.0, "Away": 1500.0}
 
 
-def picks_by_market(picks):
-    return {p.market: p for p in picks}
+def winners(event, quotes=(), ratings=LEVEL, results=None, published={}):
+    results = form(event.sport, event.home, event.away) if results is None else results
+    return build_game_picks([event], list(quotes), ratings, results, NOW, published)
 
 
-# --- game picks -------------------------------------------------------------
+# --- match winners ----------------------------------------------------------
 
 
-def test_nba_winner_blends_market_and_elo():
-    picks = build_game_picks([event()], [quote("h2h", {"home": 1.55, "away": 2.50})], {}, [], NOW)
-    [p] = picks
-    assert (p.id, p.market, p.selection) == ("nba-nba-1-winner", "winner", "Home")
-    assert p.our_prob == pytest.approx(blend(expected(1500, 1500, 60), 0.617284), abs=1e-6)
-    assert p.our_prob == pytest.approx(0.6077, abs=1e-4)
-    assert p.implied_prob == pytest.approx(0.617284, abs=1e-6)
-    assert (p.odds, p.odds_at, p.value) == (1.55, NOW, False)
-    assert p.confidence == "low"  # no result history
+def test_winner_blends_the_market_and_our_rating():
+    [p] = winners(event(), [quote({"home": 1.55, "away": 2.50})])
+    market = (1 / 1.55) / (1 / 1.55 + 1 / 2.5)
+    assert (p.id, p.market, p.selection, p.best) == ("nba-nba-1-winner", "winner", "Home", True)
+    assert p.our_prob == pytest.approx(blend(expected(1500, 1500, 45), market))
+    assert p.our_prob == pytest.approx(0.85 * market + 0.15 * expected(1500, 1500, 45))
+    assert (p.odds, p.odds_at, p.implied_prob) == (1.55, NOW, pytest.approx(market))
 
 
-def test_mlbb_bo3_without_odds():
-    ratings = {"Home": 1500 + 70.4365, "Away": 1500}  # Elo says home wins the series 60% of the time
-    picks = picks_by_market(build_game_picks([event("mlbb", 3)], [], ratings, [], NOW))
-    score = picks["series_score"]
-    assert score.selection == "2-0"
-    assert score.our_prob == pytest.approx(0.3216, abs=1e-3)  # a 57% map chance gives a 60% series
-    assert (score.odds, score.implied_prob, score.value) == (None, None, False)
-    assert picks["winner"].selection == "Home"
-    assert picks["winner"].our_prob == pytest.approx(0.6, abs=1e-4)
+def test_our_rating_alone_is_enough_only_where_no_odds_exist():
+    ratings = {"Home": 1500 + 70.4365, "Away": 1500}  # says home wins 60% of the time
+    [p] = winners(event("mlbb", 3), ratings=ratings)
+    assert p.our_prob == pytest.approx(0.6, abs=1e-4)
+    assert (p.odds, p.odds_at, p.implied_prob) == (None, None, None)
+    assert winners(event("dota2", 3)) == winners(event()) == []
 
 
-def test_no_odds_and_an_unrated_team_means_no_pick():
-    assert build_game_picks([event("mlbb", 3)], [], {"Home": 1600.0}, [], NOW) == []
-    # with odds the market still speaks for a team we have not rated
-    [p] = build_game_picks([event()], [quote("h2h", {"home": 1.55, "away": 2.50})], {}, [], NOW)
-    assert p.market == "winner"
+@pytest.mark.parametrize("best_of", [1, 2, None])
+def test_a_series_that_can_draw_or_is_one_map_has_no_pick(best_of):
+    quotes = [quote({"home": 1.3, "away": 3.5}, id="dota2-1")]
+    assert winners(event("dota2", best_of), quotes) == []
+    assert len(winners(event("dota2", 3), quotes)) == 1
 
 
-def test_away_favourite_score_is_home_first():
-    picks = picks_by_market(build_game_picks([event("mlbb", 3)], [], {"Away": 1700, "Home": 1500}, [], NOW))
-    assert picks["series_score"].selection == "0-2"
-    assert picks["winner"].selection == "Away"
+def test_a_team_we_have_barely_seen_has_no_pick():
+    quotes = [quote({"home": 1.3, "away": 3.5})]
+    few = form(n=config.MIN_GAMES - 1)
+    assert winners(event(), quotes, results=few) == []
+    assert winners(event(), quotes, results=few + form(home="Home", away="Other")) == []  # only one of them is known
 
 
-@pytest.mark.parametrize("best_of", [2, None])
-def test_even_or_unknown_best_of_has_no_picks(best_of):
-    assert build_game_picks([event("dota2", best_of)], [], {}, [], NOW) == []
+def test_a_price_too_short_to_list():
+    assert winners(event(), [quote({"home": 1.24, "away": 4.2})]) == []
+    assert len(winners(event(), [quote({"home": 1.25, "away": 4.2})])) == 1
 
 
-def test_dota_winner_blends_odds():
-    quotes = [quote("h2h", {"home": 1.5, "away": 2.5}, id="dota2-1")]
-    picks = picks_by_market(build_game_picks([event("dota2", 3)], quotes, {}, [], NOW))
-    assert picks["winner"].our_prob == pytest.approx(blend(0.5, 0.625))
-    assert picks["winner"].odds == 1.5
-    assert picks["series_score"].odds is None
+def test_a_pick_that_went_out_keeps_its_side():
+    [before] = winners(event(), [quote({"home": 1.5, "away": 2.6})])
+    [after] = winners(event(), [quote({"home": 2.6, "away": 1.5})], published={before.id: before})
+    assert (after.selection, after.odds) == ("Home", 2.6) and after.our_prob < 0.5  # the numbers are today's
+    [short] = winners(event(), [quote({"home": 1.1, "away": 8.0})], published={before.id: before})
+    assert short.odds == 1.1
 
 
-def test_only_next_36_hours():
-    events = [event(hours=40), event(hours=-1, id="nba-2")]
-    assert build_game_picks(events, [], {}, [], NOW) == []
+def test_only_today_and_tomorrow_on_the_sites_calendar():
+    prices = [quote({"home": 1.3, "away": 3.5})]
+    assert [len(winners(event(hours=h), prices)) for h in (-1, 3, 27, 28)] == [0, 1, 1, 0]  # 28 h on is midnight
+    assert site_date(NOW + timedelta(hours=3)).day == 13 and site_date(NOW + timedelta(hours=4)).day == 14
 
 
-def test_nba_total_needs_line_and_history():
-    history = [result(1, "Home", "X", 120, 110), result(2, "Away", "Y", 118, 112)]
-    quotes = [quote("totals", {"over": 1.9, "under": 1.9}, 220.5)]
-    total = picks_by_market(build_game_picks([event()], quotes, {}, history, NOW))["total"]
-    assert (total.selection, total.line, total.odds) == ("over", 220.5, 1.9)  # model mean 230
-    assert total.our_prob > 0.5
-    assert "total" not in picks_by_market(build_game_picks([event()], quotes, {}, [], NOW))
-    assert "total" not in picks_by_market(build_game_picks([event()], [], {}, history, NOW))
+def test_football_winner_leaves_room_for_the_draw():
+    [p] = winners(event("football"), [quote({"Home": 2.0, "Draw": 3.4, "AWAY": 3.8}, id="football-1")])
+    assert (p.selection, p.odds) == ("Home", 2.0)
+    draw = (1 / 3.4) / (1 / 2 + 1 / 3.4 + 1 / 3.8)
+    assert p.our_prob == pytest.approx(blend(expected(1500, 1500, 50) * (1 - draw), p.implied_prob))
+    assert winners(event("football"), [quote({"home": 2.0, "away": 3.8}, id="football-1")]) == []  # no price for the draw
 
 
-def test_football_three_way_total_and_btts():
-    history = [result(1, "Home", "X", 0, 0, "football"), result(2, "Away", "Y", 1, 0, "football")]
-    quotes = [quote("h2h", {"home": 2.0, "draw": 3.4, "away": 3.8}, id="football-1")]
-    picks = picks_by_market(build_game_picks([event("football")], quotes, {}, history, NOW))
-    assert picks["winner"].selection == "Home"
-    assert (picks["total"].selection, picks["total"].line, picks["total"].odds) == ("under", 2.5, None)
-    assert picks["btts"].selection == "no"
-    assert picks["btts"].implied_prob is None
-    # no market draw price: no winner pick
-    assert "winner" not in picks_by_market(build_game_picks([event("football")], [], {}, history, NOW))
+def test_winner_reasons():
+    results = form(n=12)
+    [p] = winners(event(), [quote({"home": 1.5, "away": 2.6})], {"Home": 1900, "Away": 1500}, results)
+    assert {r.code: r.params for r in p.reasons} == {
+        "form_last10": {"team": "Home", "wins": 10, "n": 10}, "rating_edge": {"team": "Home", "diff": 400},
+        "home_advantage": {"team": "Home"},
+    }
+    [away] = winners(event(), [quote({"home": 2.6, "away": 1.5})], LEVEL, results)
+    assert [r.code for r in away.reasons] == ["form_last10"]
 
 
-def test_whole_number_total_excludes_the_push():
-    history = [result(1, "Home", "X", 2, 1, "football"), result(2, "Away", "Y", 1, 2, "football")]
-    quotes = [quote("totals", {"over": 1.9, "under": 1.9}, 3.0, id="football-1")]
-    total = picks_by_market(build_game_picks([event("football")], quotes, {}, history, NOW))["total"]
-    # lam 3: P(under 3) = .4232, P(over 3) = .3528
-    assert total.selection == "under"
-    assert total.our_prob == pytest.approx(blend(0.4232 / (0.4232 + 0.3528), 0.5), abs=1e-3)
+# --- the best few -----------------------------------------------------------
 
 
-def test_reasons_and_ids():
-    history = [result(i, "Home", "X", 110, 100) for i in range(12)]
-    quotes = [quote("h2h", {"home": 2.6, "away": 1.5}), quote("totals", {"over": 1.9, "under": 1.9}, 210.5)]
-    history += [result(20, "Away", "Y", 100, 101)]
-    picks = build_game_picks([event()], quotes, {"Home": 1900}, history, NOW)
-    for p in picks:
-        assert p.id == f"{p.sport}-{p.event_id}-{p.market}"
-        assert len(p.reasons) <= 3
-    winner = picks_by_market(picks)["winner"]
-    assert [r.code for r in winner.reasons] == ["market_value", "form_last10", "rating_edge"]
-    assert winner.reasons[0].params == {"edge_pct": round((winner.our_prob - winner.implied_prob) * 100, 1)}
-    assert winner.reasons[1].params == {"team": "Home", "wins": 10, "n": 10}
-    assert winner.reasons[2].params == {"team": "Home", "diff": 400}
-    [plain] = build_game_picks([event()], [], {"Home": 1500, "Away": 1500}, [], NOW)
-    assert [r.params for r in plain.reasons] == [{"team": "Home"}]  # home_advantage
+def option(id, chance, match=None, hours=3):
+    return SimpleNamespace(id=id, event_id=match or id, chance=chance, starts_at=NOW + timedelta(hours=hours))
 
 
-# --- props ------------------------------------------------------------------
+def ids(chosen):
+    return [c.id for c in chosen]
+
+
+def test_the_surest_go_out_up_to_the_days_limit():
+    found = [option("a", 0.71), option("b", 0.9), option("c", 0.8), option("d", 0.699)]
+    assert ids(choose(found, [], 2)) == ["b", "c"]
+    assert ids(choose(found, [], 9)) == ["b", "c", "a"]  # 0.699 never does
+
+
+def test_one_pick_per_match():
+    assert ids(choose([option("a", 0.8, "m"), option("b", 0.9, "m"), option("c", 0.75)], [], 9)) == ["b", "c"]
+
+
+def test_the_limit_is_per_site_date_and_counts_what_already_went_out():
+    out = [option("old", 0.7, hours=-2), option("older", 0.7, hours=2)]  # one has started: still today's
+    tonight, tomorrow = option("tonight", 0.95, hours=3), option("tomorrow", 0.75, hours=4)
+    assert ids(choose([tonight, tomorrow], out, 2)) == ["tomorrow"]
+    assert ids(choose([tonight, tomorrow], out, 3)) == ["tonight", "tomorrow"]
+    assert choose([option("again", 0.9, "older")], out, 9) == []  # its match already has one
+
+
+@pytest.mark.parametrize("lang", ["en", "tl"])
+def test_the_site_states_the_real_limits(lang):
+    site = config.ROOT / "site" / "src"
+    note = json.loads((site / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))["home.note"]
+    guide = (site / "content" / "guides" / lang / "how-picks-work.md").read_text(encoding="utf-8")
+    limits = [f"{100 * config.BEST_MIN_CHANCE:g}", str(config.BEST_PICKS_A_DAY), str(config.BEST_PROPS_A_DAY)]
+    assert re.findall(r"\d+", note) == limits
+    assert re.findall(r"\d+", guide.split("\n## ")[1]) == limits  # its list of rules
+
+
+# --- NBA players ------------------------------------------------------------
+
+
+def game(player, i, stats, team="Home", opponent="Away", minutes=30, days_ago=None):
+    days = 15 - i if days_ago is None else days_ago
+    return PlayerGame(player, team, opponent, f"g-{team}-{days}", NOW - timedelta(days=days), team == "Home", minutes, stats)
 
 
 def season(player, values, stat="points", **kw):
     return [game(player, i, {stat: v}, **kw) for i, v in enumerate(values)]
 
 
-def test_thin_history_is_low():
-    [p] = build_props([event()], season("Rookie", [30, 31, 32]), NOW)
-    assert (p.confidence, p.sample) == ("low", 3)
-    assert props_of_day([p]) == []
+STAR = [20, 30, 24, 26, 28, 22, 30, 24, 26, 30, 32, 28]
 
 
 def test_prop_fields_and_reasons():
-    games = season("Star", [20, 30, 24, 26, 28, 22, 30, 24, 26, 30, 32, 28], minutes=36)
-    games += season("Foe", [10, 10, 10], team="Away", opponent="Home")
+    games = season("Star", STAR, minutes=36) + season("Foe", [10] * 12, team="Away", opponent="Home")
     p = next(p for p in build_props([event()], games, NOW) if p.player == "Star")
-    assert (p.team, p.opponent, p.stat, p.sample) == ("Home", "Away", "points", 12)
-    assert p.last10 == [24, 26, 28, 22, 30, 24, 26, 30, 32, 28]
-    assert p.line == 26.5 and p.side == "over" and p.p_side >= 0.5
-    assert re.fullmatch(r"nba-nba-1-star-points", p.id)
-    reasons = {r.code: r.params for r in p.reasons}
-    assert reasons == {
-        "recent_avg": {"avg": 27.0},
-        "minutes": {"avg": 36.0},
-        "opp_defense": {"opp": "Away", "rank": 2},  # Away allows 320/12 > Home's 10
+    assert (p.sport, p.team, p.opponent, p.stat, p.sample, p.best) == ("nba", "Home", "Away", "points", 12, True)
+    assert p.last10 == STAR[-10:]
+    assert (p.line, p.side) == (26.5, "over")
+    assert p.p_side == pytest.approx(calibrate(p_over(p.dist, 26.5), *config.PROP_CALIBRATION["points"]))
+    assert (p.cal.a, p.cal.b) == config.PROP_CALIBRATION["points"]
+    assert p.dist.mean == p.projection
+    assert p.id == "nba-nba-1-star-points"
+    assert {r.code: r.params for r in p.reasons} == {
+        "recent_avg": {"avg": 27.0}, "minutes": {"avg": 36.0},
+        "opp_defense": {"opp": "Away", "rank": 2},  # Away allows more than Home
     }
 
 
-def test_minutes_factor_uses_last_five():
-    flat = [game("A", i, {"points": 20}, minutes=30) for i in range(10)]
-    ramp = [game("A", i, {"points": 20}, minutes=20 if i < 5 else 40) for i in range(10)]
-    [a], [b] = build_props([event()], flat, NOW), build_props([event()], ramp, NOW)
-    assert b.projection > a.projection  # more minutes lately, higher projection
+def test_a_prop_is_always_over_even_when_we_expect_less():
+    [p] = build_props([event()], season("Fading", [30] * 8 + [12] * 6), NOW)
+    assert p.side == "over" and p.p_side < 0.5 and p.projection < p.line
 
 
 def test_who_gets_a_prop():
-    games = season("Stale", [9] * 6)
-    games = [game("Stale", 0, {"points": 9}, days_ago=31)]
-    games += season("Bench", [9] * 6, team="Idle")
-    games += [game("Traded", 0, {"points": 9}, days_ago=9), game("Traded", 0, {"points": 9}, team="Idle", days_ago=2)]
-    games += season("Never", [0] * 6, "threes")
-    games += season("WrongSport", [2] * 6, "kills")
-    assert build_props([event()], games, NOW) == []
+    def made(games):
+        return [p.player for p in build_props([event()], games, NOW)]
+
+    assert made(season("Regular", [12] * 10)) == ["Regular"]
+    assert made(season("New", [12] * 9)) == []
+    assert made(season("Bench", [12] * 10, minutes=23)) == []
+    assert made(season("Promoted", [12] * 10, minutes=10)[:5] + season("Promoted", [12] * 10, minutes=34)[5:]) == ["Promoted"]
+    assert made(season("Quiet", [9] * 10)) == []  # 8.5 points: no sportsbook offers it
+    assert made(season("Elsewhere", [12] * 10, team="Idle")) == []
+    assert made([game("Gone", i, {"points": 12}, days_ago=45 - i) for i in range(10)]) == []
+    assert made(season("Traded", [12] * 10) + [game("Traded", 0, {"points": 12}, team="Idle", days_ago=2)]) == []
+    assert made([game("Future", i, {"points": 12}, days_ago=-1) for i in range(10)]) == []
 
 
-def test_lines_and_pra():
-    games = [game("A", i, {"points": 10, "rebounds": 1, "assists": 2}) for i in range(6)]
-    props = {p.stat: p for p in build_props([event()], games, NOW)}
-    assert set(props) == {"points", "rebounds", "assists", "pra"}
-    assert props["rebounds"].line == 0.5
-    assert props["pra"].last10 == [13] * 6
-    goals = season("S", [1, 2, 1, 2, 1, 2], "anytime_goal")
-    [goal] = build_props([event("football")], goals, NOW)
-    assert goal.line == 0.5
+def test_pra_is_the_sum_and_small_lines_are_left_out():
+    games = [game("A", i, {"points": 10, "rebounds": 4, "assists": 2, "threes": 2}) for i in range(12)]
+    lines = {p.stat: p.line for p in build_props([event()], games, NOW)}
+    assert lines == {"points": 9.5, "rebounds": 3.5, "threes": 1.5, "pra": 15.5}  # no "over 1.5 assists"
+
+
+def test_a_prop_that_went_out_keeps_its_line():
+    [before] = build_props([event()], season("Star", STAR), NOW)
+    more = season("Star", [*STAR, 45, 45], days_ago=None)
+    [fresh] = build_props([event()], more, NOW)
+    [kept] = build_props([event()], more, NOW, published={before.id: before})
+    assert fresh.line > before.line == kept.line
+    assert kept.projection == fresh.projection and kept.p_side > fresh.p_side
+    benched = [*season("Star", STAR), *(game("Star", 12 + i, {"points": 2}, minutes=5) for i in range(2))]
+    assert build_props([event()], benched, NOW) == []
+    assert [p.line for p in build_props([event()], benched, NOW, published={before.id: before})] == [26.5]
 
 
 def test_slugs_are_url_safe_stable_and_distinct():
-    names = ["Nguyễn Văn Trọng", "Đặng", "Dang", "李明", "王伟", "Иван", "José", "Jose", "O'Neal", "x" * 200]
-    games = [g for n in names for g in season(n, [5] * 6, "kills")]
-    ids = {p.player: p.id for p in build_props([event("dota2", 3)], games, NOW)}
+    names = ["Nguyễn Văn Trọng", "Đặng", "Dang", "李明", "王伟", "Иван", "José", "Jose", "O'Neal", "O Neal", "x" * 200]
+    games = [g for n in names for g in season(n, [12] * 10)]
+    ids = {p.player: p.id for p in build_props([event()], games, NOW)}
     assert len(set(ids.values())) == len(names)
     for i in ids.values():
-        assert re.fullmatch(r"[a-z0-9_-]+", i) and len(i) <= 71  # /tl/prop/{id}/ must pass the analytics path check
-    assert re.fullmatch(r"dota2-dota2-1-nguyen-van-trong-[0-9a-f]{8}-kills", ids["Nguyễn Văn Trọng"])
-    assert ids["Jose"] == "dota2-dota2-1-jose-kills"
-    assert ids == {p.player: p.id for p in build_props([event("dota2", 3)], games[::-1], NOW)}
+        assert re.fullmatch(r"[a-z0-9_-]{1,71}", i)  # /tl/prop/{id}/ must pass the analytics path check
+    assert re.fullmatch(r"nba-nba-1-nguyen-van-trong-[0-9a-f]{8}-points", ids["Nguyễn Văn Trọng"])
+    assert ids["Jose"] == "nba-nba-1-jose-points"
+    assert ids == {p.player: p.id for p in build_props([event()], games[::-1], NOW)}
+
+
+def test_namesakes_on_two_teams_both_get_distinct_props():
+    games = season("Pedro", [12] * 10) + season("Pedro", [12] * 10, team="Away", opponent="Home")
+    props = build_props([event()], games, NOW)
+    assert sorted(p.team for p in props) == ["Away", "Home"]
+    assert len({p.id for p in props}) == 2
+
+
+def test_namesake_on_an_idle_team_does_not_hide_a_player():
+    games = season("Pedro", [12] * 10)
+    games += [game("Pedro", i, {"points": 12}, team="Idle", days_ago=d) for i, d in enumerate([20, 2])]
+    [p] = build_props([event()], games, NOW)
+    assert p.team == "Home"
 
 
 def test_reason_params_match_site_strings():
     text = json.loads((config.ROOT / "site/src/i18n/en.json").read_text(encoding="utf-8"))
-    history = [result(i, "Home", "X", 110, 100) for i in range(6)]
-    picks = build_game_picks([event()], [quote("h2h", {"home": 2.6, "away": 1.5})], {"Home": 1900}, history, NOW)
-    props = build_props([event()], season("A", [5] * 6, minutes=30) + season("B", [5] * 6, team="Away", opponent="Home"), NOW)
-    for r in [r for x in [*picks, *props] for r in x.reasons]:
+    picks = winners(event(), [quote({"home": 1.5, "away": 2.6})], {"Home": 1900, "Away": 1500})
+    props = build_props([event()], season("A", [12] * 10) + season("B", [12] * 10, team="Away", opponent="Home"), NOW)
+    reasons = [r for x in [*picks, *props] for r in x.reasons]
+    assert len({r.code for r in reasons}) == 6
+    for r in reasons:
         assert set(re.findall(r"\{(\w+)\}", text[f"reason.{r.code}"])) <= set(r.params), r.code
 
 
-# --- props of the day -------------------------------------------------------
-
-
-def make_prop(sport, i, p_side, confidence="high"):
-    return Prop(
-        id=f"{sport}-{i}", sport=sport, event_id=f"{sport}-1", starts_at=NOW, player="p", team="t",
-        opponent="o", stat="points", projection=1, line=0.5, side="over", p_side=p_side,
-        dist=NormalDist(kind="normal", mean=1, sd=1), last10=[], sample=10, confidence=confidence, reasons=[],
-    )
-
-
-def test_props_of_day_caps_per_sport():
-    sports = ["nba", "football", "dota2", "mlbb"]
-    props = [make_prop(s, i, 0.9 - n * 0.1 - i * 0.001) for n, s in enumerate(sports) for i in range(5)]
-    ids = props_of_day(props)
-    assert len(ids) == 8
-    assert [sum(i.startswith(s) for i in ids) for s in sports] == [3, 3, 2, 0]
-
-
-def test_props_of_day_backfills_and_skips_low():
-    props = [make_prop("nba", i, 0.9 - i * 0.01) for i in range(5)]
-    props += [make_prop("dota2", 0, 0.6), make_prop("dota2", 1, 0.99, "low")]
-    assert props_of_day(props) == ["nba-0", "nba-1", "nba-2", "nba-3", "nba-4", "dota2-0"]
-
-
-def test_raw_outcome_names_are_understood():
-    history = [result(1, "Celtics", "X", 120, 110), result(2, "Heat", "Y", 118, 112)]
-    quotes = [quote("h2h", {"CELTICS": 1.55, "Heat": 2.5}), quote("totals", {"Over": 1.9, "Under": 1.9}, 220.5)]
-    picks = picks_by_market(build_game_picks([event(home="Celtics", away="Heat")], quotes, {}, history, NOW))
-    assert (picks["winner"].odds, picks["total"].odds) == (1.55, 1.9)
-    h2h = [quote("h2h", {"Home": 2.0, "Draw": 3.4, "Away": 3.8}, id="football-1")]
-    assert picks_by_market(build_game_picks([event("football")], h2h, {}, [], NOW))["winner"].odds == 2.0
-
-
-def test_dota_score_agrees_with_market_blended_winner():
-    quotes = [quote("h2h", {"home": 4.0, "away": 1.25}, id="dota2-1")]
-    picks = picks_by_market(build_game_picks([event("dota2", 3)], quotes, {"Home": 1550}, [], NOW))
-    assert picks["winner"].selection == "Away"
-    home_maps, away_maps = map(int, picks["series_score"].selection.split("-"))
-    assert away_maps > home_maps
-
-
-def test_namesakes_on_two_teams_both_get_distinct_props():
-    games = season("Pedro", [1, 1, 1, 1, 1, 1], "anytime_goal")
-    games += season("Pedro", [1, 1, 1, 1, 1, 1], "anytime_goal", team="Away", opponent="Home")
-    props = build_props([event("football")], games, NOW)
-    assert sorted(p.team for p in props) == ["Away", "Home"]
-    assert len({p.id for p in props}) == 2
-    assert all(re.fullmatch(r"[a-z0-9_-]{1,71}", p.id) for p in props)
-
-
-def test_namesake_on_an_idle_team_does_not_hide_a_player():
-    games = season("Pedro", [1] * 6, "anytime_goal")
-    games += [game("Pedro", i, {"anytime_goal": 1}, team="Idle", days_ago=d) for i, d in enumerate([20, 2])]
-    [p] = build_props([event("football")], games, NOW)
-    assert p.team == "Home"
-
-
-def test_anytime_goal_is_over_only():
-    [p] = build_props([event("football")], season("Defender", [0, 0, 0, 0, 0, 1], "anytime_goal"), NOW)
-    assert p.side == "over" and p.p_side < 0.5
-    assert p.p_side == pytest.approx(1 - math.exp(-p.projection))
-    assert p.confidence == "low" and props_of_day([p]) == []
-
-
-@pytest.mark.parametrize("rating, expected_confidence", [(1500, "low"), (1800, "high")])
-def test_series_score_reuses_winner_confidence(rating, expected_confidence):
-    history = [result(i, "Home", "Away", 2, 0, "mlbb") for i in range(6)]
-    picks = picks_by_market(build_game_picks([event("mlbb", 3)], [], {"Home": rating, "Away": 1500}, history, NOW))
-    assert picks["winner"].confidence == expected_confidence
-    assert picks["series_score"].confidence == expected_confidence
-
-
-def test_pick_below_the_market_is_low_confidence():
-    history = [result(i, "Home", "Away", 110, 100) for i in range(6)]
-    quotes = [quote("h2h", {"home": 1.1, "away": 8.0})]
-    [winner] = [p for p in build_game_picks([event()], quotes, {}, history, NOW) if p.market == "winner"]
-    assert winner.implied_prob - winner.our_prob > 0.06  # a gap that would otherwise rate "high"
-    assert winner.confidence == "low"
-
-
-def test_names_that_slug_alike_on_one_team_get_distinct_ids():
-    games = season("O'Neal", [5] * 6, "kills") + season("O Neal", [5] * 6, "kills")
-    ids = [p.id for p in build_props([event("dota2", 3)], games, NOW)]
-    assert len(ids) == len(set(ids)) == 2
-    assert all(re.fullmatch(r"[a-z0-9_-]{1,71}", i) for i in ids)
-
-
-def test_even_total_is_under():
-    history = [result(1, "Home", "X", 110, 110), result(2, "Away", "Y", 110, 110)]
-    quotes = [quote("totals", {"over": 1.9, "under": 1.9}, 220.0)]
-    total = picks_by_market(build_game_picks([event()], quotes, {}, history, NOW))["total"]
-    assert (total.selection, total.our_prob) == ("under", pytest.approx(0.5))
-
-
-def test_a_prop_is_never_rated_high():
-    games = [game("Ace", i, {"points": 10 if i < 10 else 40}, minutes=30, days_ago=20 - i) for i in range(20)]
-    props = build_props([event()], games, NOW)
-    assert props[0].p_side > 0.65 and props[0].confidence == "medium"  # would be "high" against a market
-
-
-def test_a_match_publishes_its_twelve_most_used_players():
-    games = [game(f"P{n:02}", i, {"points": 10 + n, "rebounds": 5}, minutes=n)
-             for n in range(1, 21) for i in range(1, 7)]
-    props = build_props([event()], games, NOW)
-    assert sorted(p.player for p in props) == [f"P{n:02}" for n in range(9, 21)]  # one each
-    assert len({p.id for p in props}) == config.MAX_PROPS_PER_EVENT == 12
-    for p in props:  # the same id the player would have alone, and his stronger stat
-        alone = build_props([event()], [g for g in games if g.player == p.player], NOW)
-        assert p.id in {a.id for a in alone} and p.p_side == max(a.p_side for a in alone)
-
-
-def test_a_match_with_few_players_fills_with_second_props():
-    games = [game(f"P{n}", i, {"kills": n}, minutes=None) for n in range(1, 4) for i in range(1, 7)]
-    nba = [game(f"N{n}", i, {"points": 20, "rebounds": 5, "assists": 4}, minutes=30)
-           for n in range(1, 4) for i in range(1, 7)]
-    assert len(build_props([event("dota2", 3)], games, NOW)) <= 3
-    assert len(build_props([event()], nba, NOW)) == 12  # 3 players x 4 stats incl. pra
-
-
-def test_calibration_sets_the_chance_and_drops_a_flipped_side(monkeypatch):
-    games = season("Star", [20, 30, 24, 26, 28, 22, 30, 24, 26, 30, 32, 28])
-    monkeypatch.setattr(config, "PROP_CALIBRATION", {})
-    [raw] = build_props([event()], games, NOW)
-    monkeypatch.setattr(config, "PROP_CALIBRATION", {"points": (0.1, 0.6)})
-    [p] = build_props([event()], games, NOW)
-    assert (raw.side, raw.cal.a, raw.cal.b) == ("over", 0, 1)
-    assert (p.side, p.cal.a, p.cal.b) == ("over", 0.1, 0.6)
-    assert p.p_side == pytest.approx(calibrate(raw.p_side, 0.1, 0.6))
-    # "projection above the line, under" is never shown
-    monkeypatch.setattr(config, "PROP_CALIBRATION", {"points": (-1.0, 0.6)})
-    assert build_props([event()], games, NOW) == []
-
-
-def test_a_dropped_prop_leaves_its_place_to_another(monkeypatch):
-    games = [game(f"P{n}", i, {"points": 20 + i % 3, "rebounds": 8 + i % 3}) for n in range(12) for i in range(8)]
-    monkeypatch.setattr(config, "PROP_CALIBRATION", {"points": (-9.0, 1.0)})
-    kept = build_props([event()], games, NOW)
-    assert len(kept) == config.MAX_PROPS_PER_EVENT and {p.stat for p in kept} == {"rebounds"}
-
-
-def test_no_prop_for_a_player_who_rarely_records_the_stat():
-    assert build_props([event()], season("Big", [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "threes"), NOW) == []
-    [p] = build_props([event()], season("Guard", [1, 0, 1, 0, 1, 0], "threes"), NOW)
-    assert p.line == 0.5
+# --- who is out -------------------------------------------------------------
 
 
 def squad_games(star_out_in_last=0):
-    """Home: a star and a mate over ten shared games."""
+    """Home: a star and a mate over twelve shared games."""
     rows = []
-    for i in range(10):
-        days = 12 - i
-        rows.append(PlayerGame("Mate", "Home", "Away", f"g{days}", NOW - timedelta(days=days), True, 30,
-                               {"points": 14, "rebounds": 4, "assists": 3}))
-        played = i < 10 - star_out_in_last
-        rows.append(PlayerGame("José Star Jr.", "Home", "Away", f"g{days}", NOW - timedelta(days=days), True,
-                               36 if played else 0, {"points": 28, "rebounds": 6, "assists": 5} if played else {}))
+    for i in range(12):
+        rows.append(game("Mate", i, {"points": 14, "rebounds": 5, "assists": 4}))
+        played = i < 12 - star_out_in_last
+        rows.append(game("José Star Jr.", i, {"points": 28, "rebounds": 6, "assists": 5} if played else {},
+                         minutes=36 if played else 0))
     return rows
 
 
-TODAY = (NOW + timedelta(hours=10)).astimezone(timezone(timedelta(hours=8))).date().isoformat()
+TODAY = site_date(NOW + timedelta(hours=10)).isoformat()
 
 
 def test_a_listed_player_loses_his_props_and_his_teammates_gain():
@@ -389,10 +277,8 @@ def test_a_listed_player_loses_his_props_and_his_teammates_gain():
     before = {(p.player, p.stat): p for p in build_props([event()], squad_games(), NOW)}
     after = {(p.player, p.stat): p for p in build_props([event()], squad_games(), NOW, listed)}
     assert {name for name, _ in after} == {"Mate"}
-    # a stat near its line can drop out, so compare whichever of his props both runs made
-    both = [key for key in after if key in before]
-    assert both and all(after[key].projection > before[key].projection for key in both)
-    [why] = [r for r in after[both[0]].reasons if r.code == "teammates_out"]
+    assert all(p.projection > before[key].projection for key, p in after.items())
+    [why] = [r for r in after["Mate", "points"].reasons if r.code == "teammates_out"]
     assert why.params["players"] == "José Star Jr." and why.params["shift"] > 0
 
 

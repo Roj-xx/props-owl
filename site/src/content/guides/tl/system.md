@@ -4,26 +4,22 @@ description: "Ilang maliliit na parlay nang sabay, para hindi ubos sa isang mint
 order: 3
 ---
 
-Hinahati ng system bet ang mga pick mo sa ilang kombinasyon. Hiwalay na taya ang bawat kombinasyon, kaya mas mahal ito kaysa sa isang parlay. May mga kombinasyong pwede pa ring manalo kahit may isang pick na talo.
+Hinahati ng system bet ang mga pick mo sa ilang maliliit na taya, at may sariling stake ang bawat isa. Mas mahal ito kaysa sa isang parlay, pero puwede pa ring may bayad kahit may isang pick na talo. Ipinapakita ng builder ang kabuuang gastos.
 
 ## System 2/3
 
-Tatlong pick, 3 doubles (bawat pares). Sa ₱100 kada bet, ₱300 ang gastos.
+3 pick, 3 bet (bawat pares). Sa tig-₱100, ₱300 ang gastos.
 
 Kung 1.50, 1.60 at 1.80 ang odds:
 
-- Panalo ang tatlo: ₱240 + ₱270 + ₱288 = ₱798.
-- Ang unang dalawa lang ang panalo: ₱240. Mas maliit ito sa ₱300 na binayad mo.
+- Panalo ang tatlo: ₱798.
+- Ang unang dalawa lang ang panalo: ₱240. Mas maliit ito sa binayad mo.
 - Isa lang ang panalo: wala.
-
-Kung tig-70% ang bawat pick, 78% ang chance na dalawa o higit ang manalo. Kahit may tumama, hindi ibig sabihing kumita ka.
 
 ## Trixie
 
-Tatlong pick, 4 na bet: 3 doubles at 1 treble. Sa ₱100 kada bet, ₱400 ang gastos. Sa parehong odds, ₱1,230 ang pinakamataas na payout.
+3 pick, 4 bet: 3 doubles at 1 treble. Sa tig-₱100, ₱400 ang gastos.
 
 ## Yankee
 
-Apat na pick, 11 bet: 6 doubles, 4 trebles at 1 fourfold. Sa ₱100 kada bet, ₱1,100 ang gastos. Kung tig-1.50 ang apat, ₱3,206.25 ang pinakamataas na payout. Kung dalawa lang ang panalo, ₱225 lang ang balik.
-
-Tingnan muna ang kabuuang taya sa builder bago ka tumaya.
+4 pick, 11 bet: 6 doubles, 4 trebles at 1 fourfold. Sa tig-₱100, ₱1,100 ang gastos.

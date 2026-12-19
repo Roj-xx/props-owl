@@ -4,14 +4,14 @@ description: "Legs from one match, which affect each other."
 order: 4
 ---
 
-A same-game bet joins picks from one match, for example a team to win plus a player's points. All legs must win.
+Picks from one match in one bet, for example a team to win plus a player's points. All of them must win.
 
 ## Why it is different
 
-The legs depend on each other. If a game turns into a blowout, or a star sits out, several legs can move together. Multiplying the percentages, as with a normal parlay, assumes they are unrelated, so treat that number as a rough guide only.
+The legs affect each other. A blowout, or a star sitting out, can sink several at once. So treat the builder's chance as a rough guide only.
 
-Sportsbooks know this too. The same-game odds they offer are often lower than the odds multiplied together, so compare their price with the payout the builder shows.
+Sportsbooks often pay less than the odds multiplied together. Compare their price with the builder's payout.
 
 ## In the builder
 
-Same-game needs every pick to come from the same match, and the slip shows a warning.
+Every pick must come from the same match. The slip warns you about the linked legs.

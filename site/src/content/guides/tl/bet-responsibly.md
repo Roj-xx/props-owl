@@ -16,4 +16,9 @@ Para lang sa 21 pataas ang pagtaya. Libangan itong may gastos, hindi paraan para
 
 ## Senyales na dapat tumigil
 
-Lampas sa plano ang taya mo, itinatago mo ito, nangungutang ka para tumaya, o pakiramdam mo kailangan mong bawiin ang talo. Kung ganito ka, tumigil muna at kausapin ang taong pinagkakatiwalaan mo o tumawag sa helpline sa ibaba.
+- Lampas sa plano ang taya mo.
+- Itinatago mo ito.
+- Nangungutang ka para tumaya.
+- Pakiramdam mo kailangan mong bawiin ang talo.
+
+Kung ganito ka, tumigil muna. Kausapin ang taong pinagkakatiwalaan mo o tumawag sa helpline sa ibaba.

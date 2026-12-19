@@ -30,12 +30,11 @@ const time = (iso: string | null) => (iso ? `${formatPHT(iso, lang, 'time')} PHT
   const time = (iso: string | null) => (iso ? `${formatPHT(iso, lang, 'time')} PHT` : '—');
 
   function render() {
-    const { state, oddsAt, statsAt, nextAt, hoursSince } = freshness(meta, new Date());
-    const n = Math.floor(hoursSince);
-    banner.classList.toggle('stale', state === 'stale');
+    const { oddsAt, statsAt, nextAt, staleHours } = freshness(meta, new Date());
+    banner.classList.toggle('stale', staleHours !== null);
     const [part, text] =
-      state === 'stale'
-        ? ['.when-stale', t(lang, n === 1 ? 'banner.stale_one' : 'banner.stale', { n })]
+      staleHours !== null
+        ? ['.when-stale', t(lang, 'banner.stale', { n: Math.floor(staleHours) })]
         : ['.when-live', t(lang, 'banner.live', { odds: time(oddsAt), stats: time(statsAt), next: time(nextAt) })];
     const shown = banner.querySelector(part!)!;
     // Rewriting the same words would have a screen reader repeat them every minute.

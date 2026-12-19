@@ -1,58 +1,33 @@
 ---
-import { compareRank } from '../lib/analysis';
+// The whole list: the pipeline has already cut it to the best few (BEST_* in pipeline/propsowl/config.py).
+import { compareRank, isProp } from '../lib/analysis';
 import { loadData } from '../lib/data';
-import { emptyText, hasNoFootball } from '../lib/empty';
+import { formatPHT } from '../lib/format';
 import { t, type Lang } from '../lib/i18n';
 import EmptyState from './EmptyState.astro';
-import FilterSheet from './FilterSheet.astro';
-import BestOfDay from './BestOfDay.astro';
 import Hero from './Hero.astro';
 import Layout from './Layout.astro';
 import RankRow from './RankRow.astro';
-import SportChips from './SportChips.astro';
 import ThanksCard from './ThanksCard.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const { meta, picks, props } = loadData();
-const markets = [...new Set(picks.map((p) => p.market))];
-const stats = [...new Set(props.map((p) => p.stat))];
-
-const data = { picks, props, generatedAt: meta.generated_at };
-const texts = Object.fromEntries(['all', 'nba', 'football', 'dota2', 'mlbb'].map((s) => [s, emptyText(lang, s, data)]));
-const unavailable = hasNoFootball(data) ? t(lang, 'empty.football') : undefined;
-const views = [
-  { view: 'picks', note: t(lang, 'list.ranked'), label: t(lang, 'switch.matches'), items: [...picks].sort(compareRank), limit: 20, empty: texts, text: texts.all! },
-  { view: 'props', note: t(lang, 'list.rankedProps'), label: t(lang, 'switch.players'), items: [...props].sort(compareRank), limit: 10, empty: { all: t(lang, 'empty.props'), ...(unavailable && { football: unavailable }) }, text: t(lang, 'empty.props') },
-];
+const { picks, props } = loadData();
+const items = [...picks, ...props].sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at));
+// headed by the date, not "today": the page can still be open after midnight
+const days = [...Map.groupBy(items, (x) => formatPHT(x.starts_at, lang, 'day'))];
 ---
 <Layout lang={lang} title={t(lang, 'nav.picks')}>
   <Hero lang={lang} />
-  <BestOfDay lang={lang} />
-  <div class="title-row">
-    <h1>{t(lang, 'home.title')}</h1>
-    <button type="button" class="btn icon-btn" data-filter data-active={t(lang, 'filter.active')} data-idle={t(lang, 'filter.button')} aria-haspopup="dialog">
-      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" /></svg>
-      <span class="sr-only">{t(lang, 'filter.button')}</span>
-    </button>
-  </div>
-  <div class="seg" role="group" aria-label={t(lang, 'switch.label')}>
-    {views.map((v, i) => <button type="button" data-view-button={v.view} aria-pressed={i === 0 ? 'true' : 'false'}>{v.label}</button>)}
-  </div>
-  <SportChips lang={lang} />
-  <FilterSheet lang={lang} markets={markets} stats={stats} />
-
-  {views.map((v) => (
-    <section data-view={v.view} data-limit={v.limit} data-empty={JSON.stringify(v.empty)} data-none={t(lang, 'filter.none')} aria-label={v.label} hidden={v.view === 'props'}>
-      <p class="meta-line footnote" data-ranked>{v.note}</p>
-      <ol class="group ranked">{v.items.map((item, i) => <RankRow lang={lang} item={item} rank={i + 1} />)}</ol>
-      <button type="button" class="btn plain more" data-more data-label={t(lang, 'list.more')} hidden></button>
-      <EmptyState text={v.text} hidden={v.items.length > 0} />
+  <h1>{t(lang, 'home.title')}</h1>
+  <p class="muted">{t(lang, 'home.note')}</p>
+  {days.map(([day, list]) => (
+    <section class="day">
+      <h2>{day}</h2>
+      <ol class="group ranked">{list.sort(compareRank).map((item, i) => <RankRow lang={lang} item={item} rank={i + 1} />)}</ol>
     </section>
   ))}
+  {!items.length && <EmptyState text={t(lang, 'empty.picks')} />}
+  {items.some(isProp) && <p class="meta-line">{t(lang, 'home.ownLines')}</p>}
   <ThanksCard lang={lang} />
 </Layout>
-
-<script>
-  import './HomeList';
-</script>

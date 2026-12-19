@@ -21,20 +21,29 @@ const meta = (sports: Meta['sports']): Meta => ({
 describe('freshness', () => {
   const nba = meta({ nba: sport() });
 
-  it('is stale when a refresh is more than 60 minutes overdue', () => {
-    expect(freshness(nba, new Date('2026-12-14T00:30:00Z')).state).toBe('stale');
-    expect(freshness(nba, new Date('2026-12-13T23:45:00Z')).state).toBe('ok');
-    expect(freshness(nba, new Date('2026-12-14T00:07:00Z')).state).toBe('ok');
+  it('is stale when a refresh is more than 4 hours overdue', () => {
+    expect(freshness(nba, new Date('2026-12-14T03:07:00Z')).staleHours).toBeNull();
+    expect(freshness(nba, new Date('2026-12-14T03:08:00Z')).staleHours).toBeCloseTo(14.02);
   });
 
   it('checks stats too', () => {
     const m = meta({ nba: sport({ next_odds_at: null, next_stats_at: '2026-12-13T16:07:00Z' }) });
-    expect(freshness(m, new Date('2026-12-13T17:08:00Z')).state).toBe('stale');
+    expect(freshness(m, new Date('2026-12-13T21:07:00Z')).staleHours).toBe(6);
+  });
+
+  it('gives the age of the part that is late, not of something updated a minute ago', () => {
+    const m = meta({ nba: sport(), dota2: sport({ stats_updated_at: '2026-12-14T04:06:00Z', next_odds_at: null, next_stats_at: '2026-12-14T06:07:00Z' }) });
+    expect(freshness(m, new Date('2026-12-14T04:07:00Z')).staleHours).toBe(15);
+  });
+
+  it('counts a source that never answered from when it was due', () => {
+    const m = meta({ nba: sport({ odds_updated_at: null }) });
+    expect(freshness(m, new Date('2026-12-14T04:07:00Z')).staleHours).toBe(5);
   });
 
   it('ignores a sport the plan cannot serve: nothing is due, so it cannot make the data look late', () => {
     const m = meta({ nba: sport(), football: sport({ status: 'unavailable', next_odds_at: null, next_stats_at: null }) });
-    expect(freshness(m, new Date('2026-12-13T16:07:00Z')).state).toBe('ok');
+    expect(freshness(m, new Date('2026-12-13T16:07:00Z')).staleHours).toBeNull();
   });
 
   it('takes the latest update and the earliest future refresh across sports', () => {
@@ -44,11 +53,10 @@ describe('freshness', () => {
       mlbb: sport({ odds_updated_at: null, next_odds_at: null }),
     });
     expect(freshness(m, new Date('2026-12-13T16:07:00Z'))).toEqual({
-      state: 'ok',
       oddsAt: '2026-12-13T14:07:00Z',
       statsAt: '2026-12-13T15:07:00Z',
       nextAt: '2026-12-13T21:07:00Z',
-      hoursSince: 1,
+      staleHours: null,
     });
   });
 });

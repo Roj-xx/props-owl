@@ -4,14 +4,14 @@ description: "Mga leg mula sa iisang laban na may epekto sa isa't isa."
 order: 4
 ---
 
-Ang same-game bet ay mga pick mula sa iisang laban, halimbawa panalo ang team at points ng isang player. Kailangang manalo ang lahat ng leg.
+Mga pick mula sa iisang laban sa isang taya, halimbawa panalo ang team at points ng isang player. Kailangang manalo lahat.
 
 ## Bakit iba ito
 
-Magkakakonekta ang mga leg. Kapag naging tambakan ang laro, o hindi naglaro ang star, sabay-sabay na pwedeng gumalaw ang ilang leg. Ang pag-multiply ng mga percentage, gaya sa normal na parlay, ay ipinapalagay na walang koneksyon ang mga ito, kaya gawing pahiwatig lang ang numerong iyon.
+May epekto ang mga leg sa isa't isa. Kapag naging tambakan ang laro, o hindi naglaro ang star, puwedeng sabay-sabay na matalo ang ilan. Kaya gabay lang ang chance na ipinapakita ng builder.
 
-Alam din ito ng mga sportsbook. Madalas mas mababa ang same-game odds nila kaysa sa pinag-multiply na odds, kaya ikumpara ang presyo nila sa payout na ipinapakita ng builder.
+Madalas mas mababa ang bayad ng mga sportsbook kaysa sa pinag-multiply na odds. Ikumpara ang presyo nila sa payout ng builder.
 
 ## Sa builder
 
-Dapat galing sa iisang laban ang lahat ng pick sa Same-game, at may babala ang slip.
+Dapat galing sa iisang laban ang lahat ng pick. May babala ang slip tungkol sa magkakakonektang leg.

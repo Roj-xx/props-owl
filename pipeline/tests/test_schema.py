@@ -18,7 +18,7 @@ SAMPLES = {
 PROP = dict(
     id="nba-1-a-b-points", sport="nba", event_id="1", starts_at="2026-12-13T16:30:00Z",
     player="A B", team="C", opponent="D", stat="threes", projection=2.0, line=1.5,
-    side="over", p_side=0.59, last10=[2], sample=1, confidence="low", reasons=[],
+    side="over", p_side=0.59, last10=[2], sample=1, reasons=[],
 )
 
 

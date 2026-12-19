@@ -11,7 +11,6 @@ FILES = {
     "record": schema.RecordFile,
     "pending": schema.PendingFile,
     "history": schema.HistoryLine,
-    "elo": schema.EloFile,
 }
 
 

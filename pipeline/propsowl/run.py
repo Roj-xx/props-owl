@@ -1,7 +1,8 @@
 """One refresh run: fetch, model, keep the track record, write data/*.json.
 
-A failing source keeps that sport's last published picks; only a bug makes the run exit 1.
+A failing source leaves that sport with what was stored before; only a bug makes the run exit 1.
 Each run fetches a short window, so what sources return is kept per sport in data/state/.
+A pick that went out stays out until its game starts: later runs move its numbers, never the bet.
 """
 
 import argparse
@@ -18,10 +19,10 @@ from propsowl import config
 from propsowl.budget import can_spend
 from propsowl.model import elo
 from propsowl.model import nba
-from propsowl.picks import build_game_picks, build_props, props_of_day
-from propsowl.record import freeze_started, merge_pending, update_history
+from propsowl.picks import build_game_picks, build_props, choose, site_date
+from propsowl.record import freeze_started, merge_pending, published, update_history
 from propsowl.schedule import SPORTS, Plan, catchup_plan, next_run, parse_manual, plan_for
-from propsowl.schema import EloFile, Meta, PendingFile, PicksFile, PropsFile, Sport, SportMeta
+from propsowl.schema import Meta, PendingFile, Pick, PicksFile, Prop, PropsFile, Sport, SportMeta
 from propsowl.sources import (
     football_stats, nba_injuries, nba_stats, odds_api, oddspapi, opendota, pandascore,
 )
@@ -151,7 +152,8 @@ def _fetch_stats(client, sport: Sport, state: SportState, now: datetime, backfil
         )
         state.resume_from = resume_from  # first: a bad value must leave the stored data as it was
     elif sport == "dota2":
-        _, results, games = opendota.fetch_recent(client, since)  # finished series only
+        results = opendota.fetch_recent(client, since)  # finished series only
+        state.games = []  # the kills stored while there were Dota player picks
     else:
         state.events, results = pandascore.fetch_mlbb(client, _key("PANDASCORE_TOKEN"), since)
     # by status too: a postponed original and its replay can share an id
@@ -205,9 +207,11 @@ def _fetch_injuries(client, state: SportState, now: datetime) -> None:
         print(f"nba: injuries: {e}", file=sys.stderr)
 
 
-def _prune(state: SportState, now: datetime) -> None:
+def _prune(sport: Sport, state: SportState, now: datetime) -> None:
     """Keeps each team's last games, whole, and sorts everything so the daily diffs stay small."""
     floor = now - timedelta(days=config.HISTORY_MAX_DAYS)
+    if sport == "nba":  # a new season starts from nothing, as it did when the model was fitted
+        floor = max(floor, datetime(now.year - (now.month < config.NBA_SEASON_MONTH), config.NBA_SEASON_MONTH, 1, tzinfo=timezone.utc))
 
     results, count = [], {}
     for r in sorted(state.results, key=lambda r: (r.played_at, r.event_id), reverse=True):
@@ -236,28 +240,13 @@ def _prune(state: SportState, now: datetime) -> None:
     )
 
 
-def _warn_unknown_teams(sport: Sport, state: SportState, ratings: EloFile, now: datetime) -> None:
+def _warn_unknown_teams(sport: Sport, state: SportState, now: datetime) -> None:
     """Sources are joined on exact team names; a mismatch fails silently, so say it in the log."""
-    known = set(ratings.ratings.get(sport, {}))
-    known.update(t for r in state.results for t in (r.home, r.away))
+    known = {t for r in state.results for t in (r.home, r.away)}
     window = now + timedelta(hours=config.ODDS_EVENTS_WINDOW_HOURS)
     upcoming = {t for e in state.events if e.starts_at <= window for t in (e.home, e.away)}
     for team in sorted(upcoming - known):
-        print(f"warning: {sport}: no rating or results for {team!r}: check the name mapping",
-              file=sys.stderr)
-
-
-def _apply_elo(ratings: EloFile, sport: Sport, results: list[TeamResult]) -> None:
-    done = set(ratings.processed)
-    for r in sorted(results, key=lambda r: (r.played_at, r.event_id)):
-        # unscored or postponed games stay unprocessed, so the real result still counts later
-        if r.event_id in done or r.status != "final" or r.home_score is None or r.away_score is None:
-            continue
-        elo.update(
-            ratings.ratings.setdefault(sport, {}), r, config.ELO_K, config.ELO_HOME_ADVANTAGE[sport]
-        )
-        ratings.processed.append(r.event_id)
-        done.add(r.event_id)
+        print(f"warning: {sport}: no results for {team!r}: check the name mapping", file=sys.stderr)
 
 
 # --- files ------------------------------------------------------------------
@@ -289,10 +278,7 @@ def _next(sport: Sport, kind: str, now: datetime) -> datetime | None:
 
 def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfill: int | None) -> None:
     meta = _load(data / "meta.json", Meta, None)
-    old_picks = _load(data / "picks.json", PicksFile, PicksFile(picks=[])).picks
-    old_props = _load(data / "props.json", PropsFile, PropsFile(props=[], props_of_day=[])).props
     pending = _load(data / "pending.json", PendingFile, PendingFile(picks=[], props=[]))
-    ratings = _load(data / "elo.json", EloFile, EloFile(ratings={}, processed=[]))
     states = {s: _load(data / "state" / f"{s}.json", SportState, SportState()) for s in ORDER}
 
     credits = Credits(remaining=meta.odds_credits_remaining if meta else None)
@@ -355,31 +341,27 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
                 odds_fetched.add(sport)
         if sport == "nba":  # after the odds: they bring the upcoming games
             _fetch_injuries(client, state, now)
-        _apply_elo(ratings, sport, state.results)  # before pruning, so a backfill counts in full
-        _prune(state, now)
-        _warn_unknown_teams(sport, state, ratings, now)
+        _prune(sport, state, now)
+        _warn_unknown_teams(sport, state, now)
 
-    picks, props = [], []
-    for sport in ORDER:  # carried-over lists shed started games, like fresh ones
-        if sport in planned and sport not in failed:
-            state = states[sport]
-            built = build_game_picks(
-                state.events, state.quotes, ratings.ratings.get(sport, {}), state.results, now
-            )
-            picks += sorted(built, key=lambda p: (p.starts_at, p.id))
-            out = None
-            if sport == "nba":  # the report and what was typed by hand add up
-                out = _out_list(data, state.games)
-                for day, names in state.out.items():
-                    out[day] = out.get(day, set()) | {nba.plain_name(n) for n in names}
-            props += sorted(build_props(state.events, state.games, now, out), key=lambda p: (p.starts_at, p.id))
-        else:
-            picks += [p for p in old_picks if p.sport == sport and p.starts_at > now]
-            props += [p for p in old_props if p.sport == sport and p.starts_at > now]
-    of_day = props_of_day([p for p in props if p.starts_at > now])
+    out = _out_list(data, states["nba"].games)  # the report and what was typed by hand add up
+    for day, names in states["nba"].out.items():
+        out[day] = out.get(day, set()) | {nba.plain_name(n) for n in names}
+
+    # every sport every time, planned or not: the best few are chosen across all of them
+    went_out = published(data / "history.jsonl", pending)
+    waiting = {p.id: p for p in went_out if p.starts_at > now}
+    winners = [p for sport, state in states.items() for p in build_game_picks(
+        state.events, state.quotes, elo.rate(state.results, sport), state.results, now, waiting)]
+    players = build_props(states["nba"].events, states["nba"].games, now, out, waiting)
+
+    def going_out(found, kind, a_day):
+        return [p for p in found if p.id in waiting] + choose(found, [p for p in went_out if isinstance(p, kind)], a_day)
 
     data.mkdir(parents=True, exist_ok=True)
-    pending = merge_pending(pending, picks, props, set(of_day), now)
+    pending = merge_pending(
+        pending, going_out(winners, Pick, config.BEST_PICKS_A_DAY), going_out(players, Prop, config.BEST_PROPS_A_DAY), now
+    )
     frozen, items = freeze_started(pending, now)
     record = update_history(
         data / "history.jsonl", frozen, items,
@@ -388,11 +370,16 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
         now,
     )
     _write(data / "pending.json", pending)  # only after the history holds the frozen picks
-    _write(data / "elo.json", ratings)
     for sport in planned:
         _write(data / "state" / f"{sport}.json", states[sport])
-    _write(data / "picks.json", PicksFile(picks=picks))
-    _write(data / "props.json", PropsFile(props=props, props_of_day=of_day))
+
+    # the site shows what is pending; a player who turns out not to play leaves it, and is graded void
+    def playing(p: Prop) -> bool:
+        return nba.plain_name(p.player) not in out.get(site_date(p.starts_at).isoformat(), ())
+
+    by_start = lambda p: (p.starts_at, p.id)
+    _write(data / "picks.json", PicksFile(picks=sorted((p for p in pending.picks if p.best), key=by_start)))
+    _write(data / "props.json", PropsFile(props=sorted((p for p in pending.props if p.best and playing(p)), key=by_start)))
     _write(data / "record.json", record)
 
     sports = {}
