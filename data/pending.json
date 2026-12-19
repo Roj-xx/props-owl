@@ -156,7 +156,7 @@
    "market": "total",
    "selection": "under",
    "line": 217.5,
-   "our_prob": 0.5083046220898196,
+   "our_prob": 0.5129403076957998,
    "odds": 1.915,
    "odds_at": "2026-12-19T01:59:14.488135Z",
    "implied_prob": 0.5,
@@ -176,7 +176,7 @@
    "market": "winner",
    "selection": "Atlanta Hawks",
    "line": null,
-   "our_prob": 0.6276173130063756,
+   "our_prob": 0.6248773907784112,
    "odds": 1.53,
    "odds_at": "2026-12-19T01:59:14.488135Z",
    "implied_prob": 0.6203473945409429,
@@ -195,7 +195,7 @@
      "code": "rating_edge",
      "params": {
       "team": "Atlanta Hawks",
-      "diff": 43
+      "diff": 37
      }
     },
     {
@@ -218,7 +218,7 @@
    "market": "total",
    "selection": "under",
    "line": 228.5,
-   "our_prob": 0.5374574916237512,
+   "our_prob": 0.5413213061700963,
    "odds": 1.8,
    "odds_at": "2026-12-19T01:59:14.488135Z",
    "implied_prob": 0.5135135135135135,
@@ -238,7 +238,7 @@
    "market": "winner",
    "selection": "Dallas Mavericks",
    "line": null,
-   "our_prob": 0.6711884838236195,
+   "our_prob": 0.6641740536530211,
    "odds": 1.36,
    "odds_at": "2026-12-19T01:59:14.488135Z",
    "implied_prob": 0.6844547563805103,
@@ -257,7 +257,7 @@
      "code": "rating_edge",
      "params": {
       "team": "Dallas Mavericks",
-      "diff": 40
+      "diff": 23
      }
     },
     {
