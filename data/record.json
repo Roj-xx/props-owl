@@ -7,5 +7,326 @@
   "hit_rate": null,
   "profit_100": 0.0
  },
- "items": []
+ "items": [
+  {
+   "pick_id": "nba-nba-337a082604acb078e9485c194fca3c0f-total",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Miami Heat vs Los Angeles Clippers: under 229.5 points",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": 1.91,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-337a082604acb078e9485c194fca3c0f-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Miami Heat to beat Los Angeles Clippers",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": 1.23,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-23950bc108c9b904ab75e600724a82b9-total",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Minnesota Timberwolves vs Los Angeles Lakers: under 224.5 points",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": 1.91,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-23950bc108c9b904ab75e600724a82b9-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Minnesota Timberwolves to beat Los Angeles Lakers",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": 1.71,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-289f751f39fdc169b7f561f73c13c116-total",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Memphis Grizzlies vs Houston Rockets: under 222.5 points",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": 1.91,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-289f751f39fdc169b7f561f73c13c116-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Houston Rockets to beat Memphis Grizzlies",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": 1.49,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-29e4766ce10a58ce47c86c23243d6916-total",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "San Antonio Spurs vs Chicago Bulls: under 223.5 points",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": 1.88,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-29e4766ce10a58ce47c86c23243d6916-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "San Antonio Spurs to beat Chicago Bulls",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": 1.16,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-d635602acc416b9ef25bd0c0fa032440-total",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Milwaukee Bucks vs Phoenix Suns: over 226.5 points",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": 1.91,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-d635602acc416b9ef25bd0c0fa032440-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Phoenix Suns to beat Milwaukee Bucks",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": 1.4,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-ec59d150632cfc9bad431464a3499e16-total",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "New Orleans Pelicans vs Sacramento Kings: under 231.5 points",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": 1.91,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-ec59d150632cfc9bad431464a3499e16-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "New Orleans Pelicans to beat Sacramento Kings",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": 1.31,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-23950bc108c9b904ab75e600724a82b9-terrence-shannon-jr-threes",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Terrence Shannon Jr. over 0.5 threes",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-23950bc108c9b904ab75e600724a82b9-trey-lyles-threes",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Trey Lyles over 0.5 threes",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-289f751f39fdc169b7f561f73c13c116-jaylen-wells-assists",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Jaylen Wells over 0.5 assists",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-289f751f39fdc169b7f561f73c13c116-kris-murray-rebounds",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Kris Murray over 2.5 rebounds",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-d635602acc416b9ef25bd0c0fa032440-pete-nance-threes",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Pete Nance over 0.5 threes",
+   "starts_at": "2026-12-19T01:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-43cc55052c7a57745a18e19876ab6a5c-total",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Brooklyn Nets vs Orlando Magic: over 212.5 points",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "odds": 1.9,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-43cc55052c7a57745a18e19876ab6a5c-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Orlando Magic to beat Brooklyn Nets",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "odds": 1.56,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-99a611bb567a29c81d1817f281674209-total",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Detroit Pistons vs Cleveland Cavaliers: under 222.5 points",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "odds": 1.91,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-99a611bb567a29c81d1817f281674209-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Detroit Pistons to beat Cleveland Cavaliers",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "odds": 1.89,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-f8d1f260b9ff6b176b16106428da0105-total",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Boston Celtics vs Utah Jazz: under 223.5 points",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "odds": 1.91,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-f8d1f260b9ff6b176b16106428da0105-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Boston Celtics to beat Utah Jazz",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "odds": 1.15,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-f8d1f260b9ff6b176b16106428da0105-baylor-scheierman-rebounds",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Baylor Scheierman over 3.5 rebounds",
+   "starts_at": "2026-12-19T00:40:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-3cecb31c2f804bcfeccaa6922b5fee91-total",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Toronto Raptors vs Golden State Warriors: over 224.5 points",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "odds": 1.91,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-3cecb31c2f804bcfeccaa6922b5fee91-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Golden State Warriors to beat Toronto Raptors",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "odds": 1.71,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-a62f407f6e1208dcff81d624346911e9-total",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Charlotte Hornets vs Oklahoma City Thunder: over 212.5 points",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "odds": 1.91,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-a62f407f6e1208dcff81d624346911e9-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Oklahoma City Thunder to beat Charlotte Hornets",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "odds": 1.59,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-ce2e98943ea5c6540da03670737b9fd1-total",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Washington Wizards vs New York Knicks: over 219.5 points",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "odds": 1.91,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-ce2e98943ea5c6540da03670737b9fd1-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "New York Knicks to beat Washington Wizards",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "odds": 1.38,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-a62f407f6e1208dcff81d624346911e9-jared-mccain-assists",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Jared McCain over 0.5 assists",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "nba-nba-ce2e98943ea5c6540da03670737b9fd1-josh-hart-threes",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Josh Hart over 0.5 threes",
+   "starts_at": "2026-12-19T00:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null
+  }
+ ]
 }
