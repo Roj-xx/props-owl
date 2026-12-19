@@ -1,6 +1,130 @@
 {
  "picks": [
   {
+   "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-eb144fd68b70fe42e639abfb73c195cd",
+   "starts_at": "2026-12-20T00:10:00Z",
+   "home": "Atlanta Hawks",
+   "away": "Orlando Magic",
+   "best_of": null,
+   "market": "total",
+   "selection": "under",
+   "line": 217.5,
+   "our_prob": 0.5083046220898196,
+   "odds": 1.915,
+   "odds_at": "2026-12-19T01:59:14.488135Z",
+   "implied_prob": 0.5,
+   "confidence": "low",
+   "value": false,
+   "reasons": []
+  },
+  {
+   "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-eb144fd68b70fe42e639abfb73c195cd",
+   "starts_at": "2026-12-20T00:10:00Z",
+   "home": "Atlanta Hawks",
+   "away": "Orlando Magic",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Atlanta Hawks",
+   "line": null,
+   "our_prob": 0.6276173130063756,
+   "odds": 1.53,
+   "odds_at": "2026-12-19T01:59:14.488135Z",
+   "implied_prob": 0.6203473945409429,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Atlanta Hawks",
+      "wins": 6,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Atlanta Hawks",
+      "diff": 43
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Atlanta Hawks"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
+   "starts_at": "2026-12-20T01:10:00Z",
+   "home": "Dallas Mavericks",
+   "away": "Chicago Bulls",
+   "best_of": null,
+   "market": "total",
+   "selection": "under",
+   "line": 228.5,
+   "our_prob": 0.5374574916237512,
+   "odds": 1.8,
+   "odds_at": "2026-12-19T01:59:14.488135Z",
+   "implied_prob": 0.5135135135135135,
+   "confidence": "low",
+   "value": false,
+   "reasons": []
+  },
+  {
+   "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
+   "starts_at": "2026-12-20T01:10:00Z",
+   "home": "Dallas Mavericks",
+   "away": "Chicago Bulls",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Dallas Mavericks",
+   "line": null,
+   "our_prob": 0.6711884838236195,
+   "odds": 1.36,
+   "odds_at": "2026-12-19T01:59:14.488135Z",
+   "implied_prob": 0.6844547563805103,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Dallas Mavericks",
+      "wins": 6,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Dallas Mavericks",
+      "diff": 40
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Dallas Mavericks"
+     }
+    }
+   ]
+  },
+  {
    "id": "mlbb-mlbb-1875342-series_score",
    "sport": "mlbb",
    "league": "World Championship",

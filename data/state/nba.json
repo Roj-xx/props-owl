@@ -1,6 +1,66 @@
 {
- "events": [],
- "quotes": [],
+ "events": [
+  {
+   "id": "nba-eb144fd68b70fe42e639abfb73c195cd",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-20T00:10:00Z",
+   "home": "Atlanta Hawks",
+   "away": "Orlando Magic",
+   "best_of": null
+  },
+  {
+   "id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-20T01:10:00Z",
+   "home": "Dallas Mavericks",
+   "away": "Chicago Bulls",
+   "best_of": null
+  }
+ ],
+ "quotes": [
+  {
+   "event_id": "nba-eb144fd68b70fe42e639abfb73c195cd",
+   "market": "h2h",
+   "outcomes": {
+    "away": 2.5,
+    "home": 1.53
+   },
+   "line": null,
+   "fetched_at": "2026-12-19T01:59:14.488135Z"
+  },
+  {
+   "event_id": "nba-eb144fd68b70fe42e639abfb73c195cd",
+   "market": "totals",
+   "outcomes": {
+    "under": 1.915,
+    "over": 1.915
+   },
+   "line": 217.5,
+   "fetched_at": "2026-12-19T01:59:14.488135Z"
+  },
+  {
+   "event_id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
+   "market": "h2h",
+   "outcomes": {
+    "away": 2.95,
+    "home": 1.36
+   },
+   "line": null,
+   "fetched_at": "2026-12-19T01:59:14.488135Z"
+  },
+  {
+   "event_id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
+   "market": "totals",
+   "outcomes": {
+    "under": 1.8,
+    "over": 1.9
+   },
+   "line": 228.5,
+   "fetched_at": "2026-12-19T01:59:14.488135Z"
+  }
+ ],
  "results": [
   {
    "event_id": "nba-21717990",
@@ -114098,8 +114158,8 @@
    "stats": {}
   }
  ],
- "fetched_at": "2026-12-19T01:12:00.505807Z",
- "paid_at": "2026-12-18T20:27:45.189533Z",
+ "fetched_at": "2026-12-19T01:59:13.837440Z",
+ "paid_at": "2026-12-19T01:59:13.837440Z",
  "blind_calls": 0,
  "resume_from": null,
  "odds_tried_at": null,
