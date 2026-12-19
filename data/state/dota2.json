@@ -3,17 +3,6 @@
  "quotes": [],
  "results": [
   {
-   "event_id": "dota2-1048038",
-   "sport": "dota2",
-   "league": "DreamLeague Season 27",
-   "played_at": "2025-12-19T14:25:00Z",
-   "home": "Virtus.pro",
-   "away": "OG",
-   "home_score": 0.0,
-   "away_score": 2.0,
-   "status": "final"
-  },
-  {
    "event_id": "dota2-1056990",
    "sport": "dota2",
    "league": "FISSURE Universe Episode 8",
@@ -4712,7 +4701,7 @@
   }
  ],
  "games": [],
- "fetched_at": "2026-12-19T14:05:32.549113Z",
+ "fetched_at": "2026-12-19T14:57:25.409564Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,

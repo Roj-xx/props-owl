@@ -3,17 +3,6 @@
  "quotes": [],
  "results": [
   {
-   "event_id": "mlbb-1282516",
-   "sport": "mlbb",
-   "league": "Games of the Future",
-   "played_at": "2025-12-19T14:23:40Z",
-   "home": "ONIC",
-   "away": "DianFengYaoGuai",
-   "home_score": 2.0,
-   "away_score": 1.0,
-   "status": "final"
-  },
-  {
    "event_id": "mlbb-1282564",
    "sport": "mlbb",
    "league": "Games of the Future",
@@ -9926,7 +9915,7 @@
   }
  ],
  "games": [],
- "fetched_at": "2026-12-19T14:05:32.549113Z",
+ "fetched_at": "2026-12-19T14:57:25.409564Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,
