@@ -1,8 +1,9 @@
+import tomllib
 from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from propsowl.schedule import Plan, catchup_plan, next_run, parse_manual, plan_for
+from propsowl.schedule import CRONS, Plan, catchup_plan, next_run, parse_manual, plan_for
 from propsowl.schema import Meta, SportMeta
 
 ALL = {"nba", "football", "dota2", "mlbb"}
@@ -95,3 +96,7 @@ def test_the_workflow_runs_exactly_the_crons_the_code_knows():
         assert f"- cron: '{cron}'" in text
     assert text.count("- cron:") == 4
     assert f'"$SLOT" = "{config.CRON_CATCHUP}"' in text
+    assert text.count("SLOT: ${{ github.event.schedule || inputs.slot }}") == 2
+
+    timer = tomllib.loads((config.ROOT / "timer" / "wrangler.toml").read_text(encoding="utf-8"))
+    assert timer["triggers"]["crons"] == list(CRONS)

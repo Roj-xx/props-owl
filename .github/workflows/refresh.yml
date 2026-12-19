@@ -18,6 +18,8 @@ on:
         description: 'Comma list of odds:SPORT / stats:SPORT (nba, football, dota2, mlbb). odds:* spends API credits.'
         required: true
         default: 'stats:dota2'
+      slot:
+        description: 'Leave empty. The timer (timer/worker.js) sends the cron slot here; it replaces the tasks.'
 
 permissions:
   contents: write # push the data commit
@@ -43,7 +45,7 @@ jobs:
 
       - name: Fetch data and build picks
         env:
-          SLOT: ${{ github.event.schedule }}
+          SLOT: ${{ github.event.schedule || inputs.slot }}
           TASKS: ${{ inputs.tasks || 'stats:nba,stats:dota2,stats:mlbb' }} # a push runs statistics only: no odds credits
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
@@ -60,7 +62,7 @@ jobs:
         id: data
         if: ${{ !cancelled() }} # also after a failed run, which may have saved an odds charge
         env:
-          SLOT: ${{ github.event.schedule }}
+          SLOT: ${{ github.event.schedule || inputs.slot }}
           TASKS: ${{ inputs.tasks || 'stats:nba,stats:dota2,stats:mlbb' }} # a push runs statistics only: no odds credits
           GH_TOKEN: ${{ github.token }}
         run: |

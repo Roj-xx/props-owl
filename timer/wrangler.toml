@@ -1,0 +1,15 @@
+# Deploy from this folder. The GITHUB_TOKEN secret is set by hand: docs/ops.md, "Timer".
+name = "propsowl-timer"
+main = "worker.js"
+compatibility_date = "2026-12-19"
+workers_dev = false # no public address: only the clock can start it
+
+[triggers]
+# Must match CRON_* in pipeline/propsowl/config.py character for character. UTC.
+crons = ["7 13,16,23 * * *", "7 0,8,14 * * *", "7 3,6,9,12,15,18,21 * * *"]
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true

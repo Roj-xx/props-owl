@@ -220,8 +220,25 @@ for the same sport within 2.5 hours, so with the 6-hour rule paid NBA calls stay
 by hand ignores that spacing but still obeys the credit floor of 100. The limits live in
 `pipeline/propsowl/config.py`.
 GitHub drops the watchdog too: on 2026-12-18/19 it started 6 scheduled runs in 17 hours, 1.4 to 4 hours apart. So the
-banner turns red only when an update is more than 4 hours late (`LATE_HOURS` in `site/src/lib/freshness.ts`). Only a
-clock outside GitHub would make the updates themselves punctual.
+banner turns red only when an update is more than 4 hours late (`LATE_HOURS` in `site/src/lib/freshness.ts`). The timer
+below makes the updates themselves punctual.
+
+### Timer
+
+A Cloudflare Worker (`timer/`) starts each slot on time through the `refresh` workflow. GitHub's own schedule stays on
+as a backup: a late duplicate respects the same 2.5-hour odds spacing. Worst case that is 6 paid NBA calls a day,
+still under 200 a month. Set it up once:
+
+1. GitHub > Settings > Developer settings > Personal access tokens > **Fine-grained tokens** > Generate new token.
+   Repository access: **Only select repositories > props-owl**. Permissions: **Actions: Read and write**, nothing else.
+   Note the expiry date: when it passes, updates fall back to GitHub's late schedule until you renew it.
+2. In a terminal, from the `timer` folder: `npx --yes wrangler@4.173.1 login`, then
+   `npx --yes wrangler@4.173.1 deploy`, then `npx --yes wrangler@4.173.1 secret put GITHUB_TOKEN`
+   and paste the token there when it asks.
+3. After the next slot (minute 7), Actions > refresh shows a run marked `workflow_dispatch`.
+
+No such run? Cloudflare > Workers & Pages > propsowl-timer > Logs. `GitHub answered 401` means the token expired:
+make a new one and repeat the `secret put` command.
 
 **OddsPapi requests.** 250 a month. The job fetches Dota odds at most once per 7.5 hours, however often
 it runs.
