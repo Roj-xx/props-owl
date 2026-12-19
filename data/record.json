@@ -16,11 +16,11 @@
   "profit_100": 0.0
  },
  "before_30d": {
-  "picks": 34,
-  "won": 14,
-  "lost": 18,
+  "picks": 36,
+  "won": 15,
+  "lost": 19,
   "void": 2,
-  "hit_rate": 0.4375,
+  "hit_rate": 0.4411764705882353,
   "profit_100": -576.0
  },
  "items": [
@@ -31,7 +31,7 @@
    "label": "FUT Esports vs Titan Esports Club AR: exact score 3-1",
    "starts_at": "2026-12-19T12:25:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "lost",
    "profit_100": null,
    "best": false
   },
@@ -42,7 +42,7 @@
    "label": "FUT Esports to beat Titan Esports Club AR",
    "starts_at": "2026-12-19T12:25:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": false
   },
