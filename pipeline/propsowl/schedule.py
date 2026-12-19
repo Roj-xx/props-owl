@@ -16,6 +16,7 @@ NO_FOOTBALL = SPORTS - {"football"}
 class Plan:
     odds: frozenset[Sport]
     stats: frozenset[Sport]
+    manual: bool = False  # a person asked: the paid-call spacing does not apply
 
 
 def plan_for(cron: str, utc_hour: int) -> Plan:
@@ -31,6 +32,22 @@ def plan_for(cron: str, utc_hour: int) -> Plan:
     raise ValueError(f"unknown cron: {cron!r}")
 
 
+def catchup_plan(meta, now: datetime) -> Plan:
+    """What a missed slot left overdue. A failing sport is left to the next slot: hourly retries would burn its quota."""
+    stats, odds = set(), set()
+    for sport, m in (meta.sports.items() if meta else ()):
+        if m.status in ("unavailable", "error"):
+            continue
+        if m.stats_updated_at is None or now - m.stats_updated_at > timedelta(hours=config.STATS_OVERDUE_HOURS):
+            stats.add(sport)
+        # a skipped status says why the odds are old: asking again would only repeat it
+        if sport in ("nba", "football") and m.status == "ok" and (
+            m.odds_updated_at is None or now - m.odds_updated_at > timedelta(hours=config.ODDS_OVERDUE_HOURS)
+        ):
+            odds.add(sport)
+    return Plan(frozenset(odds), frozenset(stats))
+
+
 def parse_manual(tasks: str) -> Plan:
     wanted: dict[str, set] = {"odds": set(), "stats": set()}
     for task in tasks.split(","):
@@ -38,7 +55,7 @@ def parse_manual(tasks: str) -> Plan:
         if kind not in wanted or sport not in SPORTS:
             raise ValueError(f"bad task: {task!r}")
         wanted[kind].add(sport)
-    return Plan(frozenset(wanted["odds"]), frozenset(wanted["stats"]))
+    return Plan(frozenset(wanted["odds"]), frozenset(wanted["stats"]), manual=True)
 
 
 def next_run(sport: Sport, kind: Literal["odds", "stats"], now: datetime) -> datetime:

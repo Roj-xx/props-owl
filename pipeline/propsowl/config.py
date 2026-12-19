@@ -12,6 +12,10 @@ CRON_MINUTE = 7
 CRON_NBA_ODDS = "7 13,16,23 * * *"
 CRON_FOOTBALL_ODDS = "7 0,8,14 * * *"
 CRON_STATS = "7 3,6,9,12,15,18,21 * * *"
+CRON_CATCHUP = "37 * * * *"  # hourly watchdog: runs only what is overdue (GitHub drops or delays scheduled runs)
+STATS_OVERDUE_HOURS = 4  # the slowest slot gap is 3 h
+ODDS_OVERDUE_HOURS = 6  # NBA odds slots are 3-14 h apart; this caps catch-up paid calls near 4 a day
+ODDS_MIN_GAP_HOURS = 2.5  # no scheduled or catch-up paid call within this of the last one, per sport
 FOOTBALL_STATS_HOUR_UTC = 21  # the only CRON_STATS hour that also runs football stats
 API_FOOTBALL_MAX_REQUESTS_PER_RUN = 25
 

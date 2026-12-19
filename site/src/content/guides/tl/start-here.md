@@ -4,7 +4,7 @@ description: "Ano ang ginagawa ng site, paano basahin ang pick, at saan galing a
 order: 0
 ---
 
-Nire-rank ng PropsOwl ang betting picks sa NBA, football, Dota 2 at MLBB, at pinapakita ang chance namin sa bawat isa. Libre, walang account at walang ads. Hindi kami tumatanggap ng taya at hindi namin hawak ang pera mo. 21 pataas lang. Ang picks ay tantiya, hindi garantiya.
+Nire-rank ng PropsOwl ang betting picks sa NBA, Dota 2 at MLBB, at pinapakita ang chance namin sa bawat isa. Libre, walang account at walang ads. Hindi kami tumatanggap ng taya at hindi namin hawak ang pera mo. 21 pataas lang. Ang picks ay tantiya, hindi garantiya.
 
 1. Buksan ang **Picks** at pindutin ang isa para makita kung bakit.
 2. Pindutin ang **+** para idagdag sa slip, tapos buksan ang **Builder**.

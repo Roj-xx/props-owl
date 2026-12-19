@@ -37,4 +37,4 @@ We use free data with a monthly limit. We skip an odds fetch when no game starts
 
 ## Late updates
 
-Runs can start late. The banner at the top turns red when an update is more than an hour overdue. Always check the odds at your sportsbook before you bet.
+Runs can start late or be skipped by our host. An hourly check catches up on anything missed, so data is rarely more than a few hours old. It never spends extra odds credits, and it skips a sport whose source is down. The banner at the top turns red when an update is more than an hour overdue. Always check the odds at your sportsbook before you bet.

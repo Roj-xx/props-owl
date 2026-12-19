@@ -37,4 +37,4 @@ Libreng data na may buwanang limit ang gamit namin. Hindi kami kumukuha ng odds 
 
 ## Kapag late ang update
 
-Minsan late nagsisimula ang job. Nagiging pula ang banner sa itaas kapag mahigit isang oras nang late ang update. Laging i-check ang odds sa sportsbook mo bago tumaya.
+Minsan late nagsisimula ang job o nilalaktawan ito ng host namin. May oras-oras na check na humahabol sa na-miss, kaya bihirang lumampas ng ilang oras ang edad ng data. Hindi ito gumagastos ng dagdag na odds credits, at nilalaktawan nito ang sport na down ang source. Nagiging pula ang banner sa itaas kapag mahigit isang oras nang late ang update. Laging i-check ang odds sa sportsbook mo bago tumaya.

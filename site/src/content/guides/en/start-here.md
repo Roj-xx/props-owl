@@ -4,7 +4,7 @@ description: "What the site does, how to read a pick, and where the data comes f
 order: 0
 ---
 
-PropsOwl ranks betting picks for NBA, football, Dota 2 and MLBB and shows our chance for each. It is free, with no account and no ads. We never take bets or hold money. 21+ only. Picks are estimates, never guarantees.
+PropsOwl ranks betting picks for NBA, Dota 2 and MLBB and shows our chance for each. It is free, with no account and no ads. We never take bets or hold money. 21+ only. Picks are estimates, never guarantees.
 
 1. Open **Picks** and tap one to see why.
 2. Tap **+** to add it to your slip, then open the **Builder**.

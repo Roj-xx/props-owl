@@ -207,6 +207,14 @@ A name the site does not know is reported in the refresh log.
 
 Add `stats:football` sparingly: its free API allows about 100 requests a day, and no current season.
 
+**Refresh rules.** GitHub drops or delays scheduled runs, so an hourly watchdog (`:37`) runs only what a missed
+slot left overdue: stats older than 4 hours, and NBA odds older than 6 hours. It does nothing, and commits
+nothing, when all is fresh. It skips a sport that is failing, unavailable, out of budget or has no games (the
+next slot retries those), so it cannot burn quota. Scheduled and watchdog runs never make two paid odds calls
+for the same sport within 2.5 hours, so with the 6-hour rule paid NBA calls stay near 4 a day. A run you start
+by hand ignores that spacing but still obeys the credit floor of 100. The limits live in
+`pipeline/propsowl/config.py`.
+
 **OddsPapi requests.** 250 a month. The job fetches Dota odds at most once per 7.5 hours, however often
 it runs.
 

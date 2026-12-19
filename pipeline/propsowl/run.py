@@ -20,7 +20,7 @@ from propsowl.model import elo
 from propsowl.model import nba
 from propsowl.picks import build_game_picks, build_props, props_of_day
 from propsowl.record import freeze_started, merge_pending, update_history
-from propsowl.schedule import SPORTS, Plan, next_run, parse_manual, plan_for
+from propsowl.schedule import SPORTS, Plan, catchup_plan, next_run, parse_manual, plan_for
 from propsowl.schema import EloFile, Meta, PendingFile, PicksFile, PropsFile, Sport, SportMeta
 from propsowl.sources import (
     football_stats, nba_injuries, nba_stats, odds_api, oddspapi, opendota, pandascore,
@@ -71,15 +71,21 @@ def _merge(old: list, new: list, key) -> list:
 # --- fetching ---------------------------------------------------------------
 
 
-def _fetch_odds(client, sport: Sport, state: SportState, credits: Credits, now: datetime) -> str | None:
+def _fetch_odds(
+    client, sport: Sport, state: SportState, credits: Credits, now: datetime, manual: bool = True
+) -> str | None:
     """The status when a paid call was skipped, else None."""
     key = _key("ODDS_API_KEY")
     events = {k: odds_api.fetch_events(client, key, k) for k in ODDS_SPORT_KEYS[sport]}
     state.events = [e for found in events.values() for e in found]
     window = now + timedelta(hours=config.ODDS_EVENTS_WINDOW_HOURS)
     skipped = "skipped_no_games"
+    too_soon = not manual and state.paid_at is not None and now - state.paid_at < timedelta(hours=config.ODDS_MIN_GAP_HOURS)
     for sport_key, found in events.items():
         if not any(now < e.starts_at <= window for e in found):
+            continue
+        if too_soon:  # the last paid call is still fresh: keep its odds, spend nothing
+            skipped = skipped if skipped == "skipped_budget" else None
             continue
         blind = credits.remaining is None
         # per sport: a run that skips this sport must not leave last month's count in force
@@ -329,7 +335,7 @@ def refresh(client: httpx.Client, plan: Plan, data: Path, now: datetime, backfil
             (unavailable if sport in unavailable or (old_meta and old_meta.status == "unavailable") else failed).add(sport)
         elif sport in plan.odds and sport in ODDS_SPORT_KEYS:
             def odds():
-                status = _fetch_odds(client, sport, state, credits, now)
+                status = _fetch_odds(client, sport, state, credits, now, plan.manual)
                 if status:
                     skipped[sport] = status
                 if state.paid_at == now:
@@ -431,6 +437,7 @@ def main(argv: list[str]) -> int:
     what = parser.add_mutually_exclusive_group()
     what.add_argument("--slot", help="the cron string that triggered the run")
     what.add_argument("--tasks", help="for example odds:nba,stats:dota2")
+    what.add_argument("--catchup", action="store_true", help="run only what is overdue; does nothing when all is fresh")
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--now", type=datetime.fromisoformat, help="ISO time with an offset")
     parser.add_argument("--backfill-elo", type=int, metavar="DAYS", help="fetch this many days of results")
@@ -440,12 +447,18 @@ def main(argv: list[str]) -> int:
     now = (args.now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     if args.slot:
         plan = plan_for(args.slot, now.hour)
+    elif args.catchup:
+        plan = catchup_plan(_load(args.data_dir / "meta.json", Meta, None), now)
+        if not plan.odds and not plan.stats:
+            print("catch-up: nothing is overdue")
+            return 0
+        print(f"catch-up: odds {sorted(plan.odds)}, stats {sorted(plan.stats)}")
     elif args.tasks:
         plan = parse_manual(args.tasks)
     elif args.backfill_elo:
         plan = Plan(frozenset(), SPORTS)
     else:
-        parser.error("one of --slot, --tasks or --backfill-elo is required")
+        parser.error("one of --slot, --tasks, --catchup or --backfill-elo is required")
     with make_client() as client:
         refresh(client, plan, args.data_dir, now, args.backfill_elo)
     return 0

@@ -2,7 +2,8 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from propsowl.schedule import Plan, next_run, parse_manual, plan_for
+from propsowl.schedule import Plan, catchup_plan, next_run, parse_manual, plan_for
+from propsowl.schema import Meta, SportMeta
 
 ALL = {"nba", "football", "dota2", "mlbb"}
 NO_FOOTBALL = ALL - {"football"}
@@ -22,7 +23,7 @@ def test_plan_for():
 
 
 def test_parse_manual():
-    assert parse_manual("odds:nba, stats:football") == Plan(frozenset({"nba"}), frozenset({"football"}))
+    assert parse_manual("odds:nba, stats:football") == Plan(frozenset({"nba"}), frozenset({"football"}), manual=True)
     for bad in ("", "odds", "odds:nhl", "news:nba"):
         with pytest.raises(ValueError):
             parse_manual(bad)
@@ -48,3 +49,49 @@ def test_late_football_stats_slot_still_runs_football(hour):
 def test_next_run_rejects_naive_datetimes():
     with pytest.raises(ValueError):
         next_run("nba", "stats", datetime(2026, 12, 13, 14, 0))
+
+
+def _meta(now, **sports):
+    base = dict(odds_updated_at=now, stats_updated_at=now, next_odds_at=None, next_stats_at=None, status="ok")
+    return Meta(generated_at=now, timezone="Asia/Manila", odds_credits_remaining=300, odds_credits_used_this_run=0,
+                sports={s: SportMeta(**{**base, **over}) for s, over in sports.items()})
+
+
+def test_catchup_runs_nothing_when_fresh():
+    now = utc(13, 12)
+    meta = _meta(now - timedelta(hours=1), nba={}, dota2={}, mlbb={})
+    assert catchup_plan(meta, now) == Plan(frozenset(), frozenset())
+
+
+def test_catchup_runs_what_is_overdue_and_never_more():
+    now = utc(13, 12)
+    old = now - timedelta(hours=7)
+    meta = _meta(now, nba=dict(odds_updated_at=old, stats_updated_at=old), dota2={}, mlbb=dict(stats_updated_at=old))
+    assert catchup_plan(meta, now) == Plan(frozenset({"nba"}), frozenset({"nba", "mlbb"}))
+    assert catchup_plan(None, now) == Plan(frozenset(), frozenset())
+
+
+@pytest.mark.parametrize("status", ["unavailable", "error", "skipped_budget", "skipped_no_games"])
+def test_catchup_leaves_a_sport_alone_when_asking_again_would_only_repeat_the_answer(status):
+    now = utc(13, 12)
+    old = now - timedelta(hours=30)
+    plan = catchup_plan(_meta(now, nba=dict(odds_updated_at=old, stats_updated_at=now, status=status)), now)
+    assert plan.odds == frozenset()
+    assert plan.stats == frozenset()
+
+
+def test_catchup_still_refreshes_stats_when_only_the_odds_were_skipped():
+    now = utc(13, 12)
+    old = now - timedelta(hours=9)
+    plan = catchup_plan(_meta(now, nba=dict(odds_updated_at=old, stats_updated_at=old, status="skipped_budget")), now)
+    assert plan == Plan(frozenset(), frozenset({"nba"}))
+
+
+def test_the_workflow_runs_exactly_the_crons_the_code_knows():
+    from propsowl import config
+
+    text = (config.ROOT / ".github" / "workflows" / "refresh.yml").read_text(encoding="utf-8")
+    for cron in (config.CRON_NBA_ODDS, config.CRON_FOOTBALL_ODDS, config.CRON_STATS, config.CRON_CATCHUP):
+        assert f"- cron: '{cron}'" in text
+    assert text.count("- cron:") == 4
+    assert f'"$SLOT" = "{config.CRON_CATCHUP}"' in text

@@ -6,6 +6,7 @@ on:
     - cron: '7 13,16,23 * * *' # NBA odds + NBA/Dota/MLBB stats
     - cron: '7 0,8,14 * * *' # football odds + all stats
     - cron: '7 3,6,9,12,15,18,21 * * *' # stats only
+    - cron: '37 * * * *' # watchdog: GitHub drops or delays scheduled runs, so this runs only what is overdue
   # A code change goes live without waiting for a slot. The job's own data commits use GITHUB_TOKEN, which
   # never starts another workflow, so this cannot loop. Data and docs changes do not match these paths.
   push:
@@ -50,7 +51,9 @@ jobs:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}
         run: |
-          if [ -n "$SLOT" ]; then args=(--slot "$SLOT"); else args=(--tasks "$TASKS"); fi
+          if [ "$SLOT" = "37 * * * *" ]; then args=(--catchup)
+          elif [ -n "$SLOT" ]; then args=(--slot "$SLOT")
+          else args=(--tasks "$TASKS"); fi
           uv run --frozen --no-dev --project pipeline python -m propsowl.run "${args[@]}" --data-dir data
 
       - name: Commit and push data

@@ -641,3 +641,42 @@ def test_a_missing_injury_file_keeps_the_last_list_and_the_picks(tmp_path, fakes
     state = json.loads((tmp_path / "state" / "nba.json").read_text(encoding="utf-8"))
     assert state["out"] == listed
     assert read(tmp_path, "meta", Meta).sports["nba"].status == "ok"
+
+
+def test_scheduled_runs_never_pay_twice_within_the_minimum_gap(tmp_path, fakes):
+    go(tmp_path, "--slot", config.CRON_NBA_ODDS)
+    paid = [c for c in fakes.calls if c[0] == "odds"]
+    assert len(paid) == 1
+    fakes.calls.clear()
+    go(tmp_path, "--slot", config.CRON_NBA_ODDS, now=NOW + timedelta(hours=1))
+    assert not [c for c in fakes.calls if c[0] == "odds"]
+    meta = read(tmp_path, "meta", Meta)
+    assert meta.sports["nba"].status == "ok"
+    assert meta.sports["nba"].odds_updated_at == NOW  # the old odds stay, and say so
+    go(tmp_path, "--slot", config.CRON_NBA_ODDS, now=NOW + timedelta(hours=3))
+    assert [c for c in fakes.calls if c[0] == "odds"]
+
+
+def test_a_manual_run_may_pay_inside_the_gap(tmp_path, fakes):
+    go(tmp_path, "--tasks", "odds:nba,stats:nba")
+    fakes.calls.clear()
+    go(tmp_path, "--tasks", "odds:nba", now=NOW + timedelta(minutes=30))
+    assert [c for c in fakes.calls if c[0] == "odds"]
+
+
+def test_catchup_with_nothing_overdue_changes_no_file(tmp_path, fakes, capsys):
+    go(tmp_path, "--tasks", "odds:nba,stats:nba,stats:dota2,stats:mlbb")
+    before = {p.name: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+    fakes.calls.clear()
+    go(tmp_path, "--catchup", now=NOW + timedelta(hours=1))
+    assert fakes.calls == []
+    assert {p.name: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
+    assert "nothing is overdue" in capsys.readouterr().out
+
+
+def test_catchup_refreshes_only_the_overdue_sport(tmp_path, fakes):
+    go(tmp_path, "--tasks", "odds:nba,stats:nba,stats:dota2,stats:mlbb")
+    fakes.calls.clear()
+    go(tmp_path, "--catchup", now=NOW + timedelta(hours=7))
+    asked = {c[0] for c in fakes.calls}
+    assert "odds" in asked
