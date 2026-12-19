@@ -16,9 +16,8 @@
    "odds": 1.905,
    "odds_at": "2026-12-19T13:30:46.390523Z",
    "implied_prob": 0.5006553079947575,
-   "confidence": "low",
-   "value": false,
-   "reasons": []
+   "reasons": [],
+   "best": false
   },
   {
    "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-winner",
@@ -36,8 +35,6 @@
    "odds": 1.53,
    "odds_at": "2026-12-19T13:30:46.390523Z",
    "implied_prob": 0.625,
-   "confidence": "low",
-   "value": false,
    "reasons": [
     {
      "code": "form_last10",
@@ -60,7 +57,8 @@
       "team": "Atlanta Hawks"
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-total",
@@ -78,8 +76,6 @@
    "odds": 1.88,
    "odds_at": "2026-12-19T13:30:46.390523Z",
    "implied_prob": 0.503957783641161,
-   "confidence": "medium",
-   "value": true,
    "reasons": [
     {
      "code": "market_value",
@@ -87,7 +83,8 @@
       "edge_pct": 3.1
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-winner",
@@ -105,8 +102,6 @@
    "odds": 1.45,
    "odds_at": "2026-12-19T13:30:46.390523Z",
    "implied_prob": 0.6563981042654028,
-   "confidence": "low",
-   "value": false,
    "reasons": [
     {
      "code": "form_last10",
@@ -129,7 +124,8 @@
       "team": "Dallas Mavericks"
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-6fd275fee7cbf5509870e05b57267375-total",
@@ -147,9 +143,8 @@
    "odds": 1.88,
    "odds_at": "2026-12-19T13:30:46.390523Z",
    "implied_prob": 0.5052631578947367,
-   "confidence": "low",
-   "value": false,
-   "reasons": []
+   "reasons": [],
+   "best": false
   },
   {
    "id": "nba-nba-6fd275fee7cbf5509870e05b57267375-winner",
@@ -167,8 +162,6 @@
    "odds": 1.55,
    "odds_at": "2026-12-19T13:30:46.390523Z",
    "implied_prob": 0.6191646191646192,
-   "confidence": "low",
-   "value": false,
    "reasons": [
     {
      "code": "form_last10",
@@ -185,7 +178,8 @@
       "diff": 66
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-total",
@@ -203,8 +197,6 @@
    "odds": 1.915,
    "odds_at": "2026-12-19T13:30:46.390523Z",
    "implied_prob": 0.4993464052287582,
-   "confidence": "medium",
-   "value": true,
    "reasons": [
     {
      "code": "market_value",
@@ -212,7 +204,8 @@
       "edge_pct": 3.6
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-winner",
@@ -230,8 +223,6 @@
    "odds": 1.48,
    "odds_at": "2026-12-19T13:30:46.390523Z",
    "implied_prob": 0.6459330143540669,
-   "confidence": "low",
-   "value": false,
    "reasons": [
     {
      "code": "form_last10",
@@ -247,7 +238,8 @@
       "team": "Denver Nuggets"
      }
     }
-   ]
+   ],
+   "best": false
   }
  ],
  "props": [
@@ -286,7 +278,6 @@
     27.0
    ],
    "sample": 17,
-   "confidence": "medium",
    "reasons": [
     {
      "code": "recent_avg",
@@ -307,7 +298,8 @@
       "avg": 33.4
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-goga-bitadze-assists",
@@ -343,7 +335,6 @@
     1.0
    ],
    "sample": 19,
-   "confidence": "medium",
    "reasons": [
     {
      "code": "recent_avg",
@@ -364,7 +355,8 @@
       "avg": 29.6
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-jalen-johnson-rebounds",
@@ -400,7 +392,6 @@
     1.0
    ],
    "sample": 15,
-   "confidence": "medium",
    "reasons": [
     {
      "code": "recent_avg",
@@ -421,7 +412,8 @@
       "avg": 30.2
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-tristan-da-silva-threes",
@@ -457,7 +449,6 @@
     3.0
    ],
    "sample": 18,
-   "confidence": "low",
    "reasons": [
     {
      "code": "recent_avg",
@@ -478,7 +469,8 @@
       "avg": 30.2
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-wendell-carter-jr-pra",
@@ -515,7 +507,6 @@
     19.0
    ],
    "sample": 20,
-   "confidence": "medium",
    "reasons": [
     {
      "code": "recent_avg",
@@ -536,7 +527,8 @@
       "avg": 27.2
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-josh-giddey-threes",
@@ -572,7 +564,6 @@
     1.0
    ],
    "sample": 18,
-   "confidence": "medium",
    "reasons": [
     {
      "code": "recent_avg",
@@ -593,7 +584,8 @@
       "avg": 29.4
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-p-j-washington-assists",
@@ -629,7 +621,6 @@
     1.0
    ],
    "sample": 16,
-   "confidence": "medium",
    "reasons": [
     {
      "code": "recent_avg",
@@ -650,7 +641,8 @@
       "avg": 31.8
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-santi-aldama-assists",
@@ -686,7 +678,6 @@
     5.0
    ],
    "sample": 17,
-   "confidence": "medium",
    "reasons": [
     {
      "code": "recent_avg",
@@ -707,7 +698,8 @@
       "avg": 24.4
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-6fd275fee7cbf5509870e05b57267375-brandon-miller-threes",
@@ -743,7 +735,6 @@
     1.0
    ],
    "sample": 18,
-   "confidence": "medium",
    "reasons": [
     {
      "code": "recent_avg",
@@ -764,7 +755,8 @@
       "avg": 30.0
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-6fd275fee7cbf5509870e05b57267375-moussa-diabate-rebounds",
@@ -800,7 +792,6 @@
     4.0
    ],
    "sample": 17,
-   "confidence": "medium",
    "reasons": [
     {
      "code": "recent_avg",
@@ -821,7 +812,8 @@
       "avg": 26.6
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-isaac-okoro-threes",
@@ -857,7 +849,6 @@
     3.0
    ],
    "sample": 20,
-   "confidence": "medium",
    "reasons": [
     {
      "code": "recent_avg",
@@ -878,7 +869,8 @@
       "avg": 30.0
      }
     }
-   ]
+   ],
+   "best": false
   },
   {
    "id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-nikola-jokic-threes",
@@ -914,7 +906,6 @@
     2.0
    ],
    "sample": 20,
-   "confidence": "medium",
    "reasons": [
     {
      "code": "recent_avg",
@@ -935,7 +926,8 @@
       "avg": 34.0
      }
     }
-   ]
+   ],
+   "best": false
   }
  ]
 }

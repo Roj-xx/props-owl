@@ -1,5 +1,21 @@
 {
- "summary_30d": {
+ "matches_30d": {
+  "picks": 0,
+  "won": 0,
+  "lost": 0,
+  "void": 0,
+  "hit_rate": null,
+  "profit_100": 0.0
+ },
+ "players_30d": {
+  "picks": 0,
+  "won": 0,
+  "lost": 0,
+  "void": 0,
+  "hit_rate": null,
+  "profit_100": 0.0
+ },
+ "before_30d": {
   "picks": 34,
   "won": 14,
   "lost": 18,
@@ -16,7 +32,8 @@
    "starts_at": "2026-12-19T12:25:00Z",
    "odds": null,
    "result": "pending",
-   "profit_100": null
+   "profit_100": null,
+   "best": false
   },
   {
    "pick_id": "mlbb-mlbb-1875343-winner",
@@ -26,7 +43,8 @@
    "starts_at": "2026-12-19T12:25:00Z",
    "odds": null,
    "result": "pending",
-   "profit_100": null
+   "profit_100": null,
+   "best": false
   },
   {
    "pick_id": "mlbb-mlbb-1875342-series_score",
@@ -36,7 +54,8 @@
    "starts_at": "2026-12-19T08:15:00Z",
    "odds": null,
    "result": "lost",
-   "profit_100": null
+   "profit_100": null,
+   "best": false
   },
   {
    "pick_id": "mlbb-mlbb-1875342-winner",
@@ -46,7 +65,8 @@
    "starts_at": "2026-12-19T08:15:00Z",
    "odds": null,
    "result": "won",
-   "profit_100": null
+   "profit_100": null,
+   "best": false
   },
   {
    "pick_id": "nba-nba-337a082604acb078e9485c194fca3c0f-total",
@@ -56,7 +76,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": 1.91,
    "result": "won",
-   "profit_100": 91.0
+   "profit_100": 91.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-337a082604acb078e9485c194fca3c0f-winner",
@@ -66,7 +87,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": 1.23,
    "result": "won",
-   "profit_100": 23.0
+   "profit_100": 23.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-23950bc108c9b904ab75e600724a82b9-total",
@@ -76,7 +98,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": 1.91,
    "result": "lost",
-   "profit_100": -100.0
+   "profit_100": -100.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-23950bc108c9b904ab75e600724a82b9-winner",
@@ -86,7 +109,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": 1.71,
    "result": "lost",
-   "profit_100": -100.0
+   "profit_100": -100.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-289f751f39fdc169b7f561f73c13c116-total",
@@ -96,7 +120,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": 1.91,
    "result": "lost",
-   "profit_100": -100.0
+   "profit_100": -100.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-289f751f39fdc169b7f561f73c13c116-winner",
@@ -106,7 +131,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": 1.49,
    "result": "won",
-   "profit_100": 49.0
+   "profit_100": 49.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-29e4766ce10a58ce47c86c23243d6916-total",
@@ -116,7 +142,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": 1.88,
    "result": "won",
-   "profit_100": 88.0
+   "profit_100": 88.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-29e4766ce10a58ce47c86c23243d6916-winner",
@@ -126,7 +153,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": 1.16,
    "result": "lost",
-   "profit_100": -100.0
+   "profit_100": -100.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-d635602acc416b9ef25bd0c0fa032440-total",
@@ -136,7 +164,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": 1.91,
    "result": "won",
-   "profit_100": 91.0
+   "profit_100": 91.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-d635602acc416b9ef25bd0c0fa032440-winner",
@@ -146,7 +175,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": 1.4,
    "result": "won",
-   "profit_100": 40.0
+   "profit_100": 40.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-ec59d150632cfc9bad431464a3499e16-total",
@@ -156,7 +186,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": 1.91,
    "result": "lost",
-   "profit_100": -100.0
+   "profit_100": -100.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-ec59d150632cfc9bad431464a3499e16-winner",
@@ -166,7 +197,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": 1.31,
    "result": "lost",
-   "profit_100": -100.0
+   "profit_100": -100.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-23950bc108c9b904ab75e600724a82b9-terrence-shannon-jr-threes",
@@ -176,7 +208,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": null,
    "result": "void",
-   "profit_100": 0.0
+   "profit_100": 0.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-23950bc108c9b904ab75e600724a82b9-trey-lyles-threes",
@@ -186,7 +219,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": null,
    "result": "lost",
-   "profit_100": null
+   "profit_100": null,
+   "best": false
   },
   {
    "pick_id": "nba-nba-289f751f39fdc169b7f561f73c13c116-jaylen-wells-assists",
@@ -196,7 +230,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": null,
    "result": "lost",
-   "profit_100": null
+   "profit_100": null,
+   "best": false
   },
   {
    "pick_id": "nba-nba-289f751f39fdc169b7f561f73c13c116-kris-murray-rebounds",
@@ -206,7 +241,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": null,
    "result": "lost",
-   "profit_100": null
+   "profit_100": null,
+   "best": false
   },
   {
    "pick_id": "nba-nba-d635602acc416b9ef25bd0c0fa032440-pete-nance-threes",
@@ -216,7 +252,8 @@
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": null,
    "result": "lost",
-   "profit_100": null
+   "profit_100": null,
+   "best": false
   },
   {
    "pick_id": "nba-nba-43cc55052c7a57745a18e19876ab6a5c-total",
@@ -226,7 +263,8 @@
    "starts_at": "2026-12-19T00:40:00Z",
    "odds": 1.9,
    "result": "lost",
-   "profit_100": -100.0
+   "profit_100": -100.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-43cc55052c7a57745a18e19876ab6a5c-winner",
@@ -236,7 +274,8 @@
    "starts_at": "2026-12-19T00:40:00Z",
    "odds": 1.56,
    "result": "won",
-   "profit_100": 56.0
+   "profit_100": 56.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-99a611bb567a29c81d1817f281674209-total",
@@ -246,7 +285,8 @@
    "starts_at": "2026-12-19T00:40:00Z",
    "odds": 1.91,
    "result": "lost",
-   "profit_100": -100.0
+   "profit_100": -100.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-99a611bb567a29c81d1817f281674209-winner",
@@ -256,7 +296,8 @@
    "starts_at": "2026-12-19T00:40:00Z",
    "odds": 1.89,
    "result": "won",
-   "profit_100": 89.0
+   "profit_100": 89.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-f8d1f260b9ff6b176b16106428da0105-total",
@@ -266,7 +307,8 @@
    "starts_at": "2026-12-19T00:40:00Z",
    "odds": 1.91,
    "result": "lost",
-   "profit_100": -100.0
+   "profit_100": -100.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-f8d1f260b9ff6b176b16106428da0105-winner",
@@ -276,7 +318,8 @@
    "starts_at": "2026-12-19T00:40:00Z",
    "odds": 1.15,
    "result": "won",
-   "profit_100": 15.0
+   "profit_100": 15.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-f8d1f260b9ff6b176b16106428da0105-baylor-scheierman-rebounds",
@@ -286,7 +329,8 @@
    "starts_at": "2026-12-19T00:40:00Z",
    "odds": null,
    "result": "void",
-   "profit_100": 0.0
+   "profit_100": 0.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-3cecb31c2f804bcfeccaa6922b5fee91-total",
@@ -296,7 +340,8 @@
    "starts_at": "2026-12-19T00:10:00Z",
    "odds": 1.91,
    "result": "won",
-   "profit_100": 91.0
+   "profit_100": 91.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-3cecb31c2f804bcfeccaa6922b5fee91-winner",
@@ -306,7 +351,8 @@
    "starts_at": "2026-12-19T00:10:00Z",
    "odds": 1.71,
    "result": "lost",
-   "profit_100": -100.0
+   "profit_100": -100.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-a62f407f6e1208dcff81d624346911e9-total",
@@ -316,7 +362,8 @@
    "starts_at": "2026-12-19T00:10:00Z",
    "odds": 1.91,
    "result": "won",
-   "profit_100": 91.0
+   "profit_100": 91.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-a62f407f6e1208dcff81d624346911e9-winner",
@@ -326,7 +373,8 @@
    "starts_at": "2026-12-19T00:10:00Z",
    "odds": 1.59,
    "result": "lost",
-   "profit_100": -100.0
+   "profit_100": -100.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-ce2e98943ea5c6540da03670737b9fd1-total",
@@ -336,7 +384,8 @@
    "starts_at": "2026-12-19T00:10:00Z",
    "odds": 1.91,
    "result": "lost",
-   "profit_100": -100.0
+   "profit_100": -100.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-ce2e98943ea5c6540da03670737b9fd1-winner",
@@ -346,7 +395,8 @@
    "starts_at": "2026-12-19T00:10:00Z",
    "odds": 1.38,
    "result": "lost",
-   "profit_100": -100.0
+   "profit_100": -100.0,
+   "best": false
   },
   {
    "pick_id": "nba-nba-a62f407f6e1208dcff81d624346911e9-jared-mccain-assists",
@@ -356,7 +406,8 @@
    "starts_at": "2026-12-19T00:10:00Z",
    "odds": null,
    "result": "won",
-   "profit_100": null
+   "profit_100": null,
+   "best": false
   },
   {
    "pick_id": "nba-nba-ce2e98943ea5c6540da03670737b9fd1-josh-hart-threes",
@@ -366,7 +417,8 @@
    "starts_at": "2026-12-19T00:10:00Z",
    "odds": null,
    "result": "won",
-   "profit_100": null
+   "profit_100": null,
+   "best": false
   }
  ]
 }
