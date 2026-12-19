@@ -1,6 +1,62 @@
 {
  "picks": [
   {
+   "id": "nba-nba-6fd275fee7cbf5509870e05b57267375-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-6fd275fee7cbf5509870e05b57267375",
+   "starts_at": "2026-12-19T23:10:00Z",
+   "home": "Charlotte Hornets",
+   "away": "Portland Trail Blazers",
+   "best_of": null,
+   "market": "total",
+   "selection": "over",
+   "line": 212.5,
+   "our_prob": 0.5277879013484161,
+   "odds": 1.88,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.5052631578947367,
+   "confidence": "low",
+   "value": false,
+   "reasons": []
+  },
+  {
+   "id": "nba-nba-6fd275fee7cbf5509870e05b57267375-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-6fd275fee7cbf5509870e05b57267375",
+   "starts_at": "2026-12-19T23:10:00Z",
+   "home": "Charlotte Hornets",
+   "away": "Portland Trail Blazers",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Portland Trail Blazers",
+   "line": null,
+   "our_prob": 0.5858045373910679,
+   "odds": 1.55,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.6191646191646192,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Portland Trail Blazers",
+      "wins": 5,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Portland Trail Blazers",
+      "diff": 66
+     }
+    }
+   ]
+  },
+  {
    "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-total",
    "sport": "nba",
    "league": "NBA",
@@ -11,11 +67,11 @@
    "best_of": null,
    "market": "total",
    "selection": "under",
-   "line": 217.5,
-   "our_prob": 0.5129403076957998,
-   "odds": 1.915,
-   "odds_at": "2026-12-19T01:59:14.488135Z",
-   "implied_prob": 0.5,
+   "line": 216.5,
+   "our_prob": 0.5067723704589349,
+   "odds": 1.905,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.5006553079947575,
    "confidence": "low",
    "value": false,
    "reasons": []
@@ -32,10 +88,10 @@
    "market": "winner",
    "selection": "Atlanta Hawks",
    "line": null,
-   "our_prob": 0.6248773907784112,
+   "our_prob": 0.6281342145997513,
    "odds": 1.53,
-   "odds_at": "2026-12-19T01:59:14.488135Z",
-   "implied_prob": 0.6203473945409429,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.625,
    "confidence": "low",
    "value": false,
    "reasons": [
@@ -74,13 +130,20 @@
    "market": "total",
    "selection": "under",
    "line": 228.5,
-   "our_prob": 0.5413213061700963,
-   "odds": 1.8,
-   "odds_at": "2026-12-19T01:59:14.488135Z",
-   "implied_prob": 0.5135135135135135,
-   "confidence": "low",
-   "value": false,
-   "reasons": []
+   "our_prob": 0.5346322952594494,
+   "odds": 1.88,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.503957783641161,
+   "confidence": "medium",
+   "value": true,
+   "reasons": [
+    {
+     "code": "market_value",
+     "params": {
+      "edge_pct": 3.1
+     }
+    }
+   ]
   },
   {
    "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-winner",
@@ -94,10 +157,10 @@
    "market": "winner",
    "selection": "Dallas Mavericks",
    "line": null,
-   "our_prob": 0.6641740536530211,
-   "odds": 1.36,
-   "odds_at": "2026-12-19T01:59:14.488135Z",
-   "implied_prob": 0.6844547563805103,
+   "our_prob": 0.6445343971724458,
+   "odds": 1.45,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.6563981042654028,
    "confidence": "low",
    "value": false,
    "reasons": [
@@ -125,73 +188,63 @@
    ]
   },
   {
-   "id": "mlbb-mlbb-1875343-series_score",
-   "sport": "mlbb",
-   "league": "World Championship",
-   "event_id": "mlbb-1875343",
-   "starts_at": "2026-12-19T12:25:00Z",
-   "home": "FUT Esports",
-   "away": "Titan Esports Club AR",
-   "best_of": 5,
-   "market": "series_score",
-   "selection": "3-1",
-   "line": null,
-   "our_prob": 0.237240390609953,
-   "odds": null,
-   "odds_at": null,
-   "implied_prob": null,
-   "confidence": "low",
-   "value": false,
+   "id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-8da3d43eeaf0f9bfd42607bad6dd5899",
+   "starts_at": "2026-12-20T02:10:00Z",
+   "home": "Denver Nuggets",
+   "away": "Los Angeles Lakers",
+   "best_of": null,
+   "market": "total",
+   "selection": "under",
+   "line": 232.5,
+   "our_prob": 0.53555102399909,
+   "odds": 1.915,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.4993464052287582,
+   "confidence": "medium",
+   "value": true,
    "reasons": [
     {
-     "code": "form_last10",
+     "code": "market_value",
      "params": {
-      "team": "FUT Esports",
-      "wins": 8,
-      "n": 10
-     }
-    },
-    {
-     "code": "rating_edge",
-     "params": {
-      "team": "FUT Esports",
-      "diff": 89
+      "edge_pct": 3.6
      }
     }
    ]
   },
   {
-   "id": "mlbb-mlbb-1875343-winner",
-   "sport": "mlbb",
-   "league": "World Championship",
-   "event_id": "mlbb-1875343",
-   "starts_at": "2026-12-19T12:25:00Z",
-   "home": "FUT Esports",
-   "away": "Titan Esports Club AR",
-   "best_of": 5,
+   "id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-8da3d43eeaf0f9bfd42607bad6dd5899",
+   "starts_at": "2026-12-20T02:10:00Z",
+   "home": "Denver Nuggets",
+   "away": "Los Angeles Lakers",
+   "best_of": null,
    "market": "winner",
-   "selection": "FUT Esports",
+   "selection": "Denver Nuggets",
    "line": null,
-   "our_prob": 0.6252902232844143,
-   "odds": null,
-   "odds_at": null,
-   "implied_prob": null,
+   "our_prob": 0.5910868619982941,
+   "odds": 1.48,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.6459330143540669,
    "confidence": "low",
    "value": false,
    "reasons": [
     {
      "code": "form_last10",
      "params": {
-      "team": "FUT Esports",
-      "wins": 8,
+      "team": "Denver Nuggets",
+      "wins": 4,
       "n": 10
      }
     },
     {
-     "code": "rating_edge",
+     "code": "home_advantage",
      "params": {
-      "team": "FUT Esports",
-      "diff": 89
+      "team": "Denver Nuggets"
      }
     }
    ]

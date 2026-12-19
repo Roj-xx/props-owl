@@ -1,78 +1,6 @@
 {
  "picks": [
   {
-   "id": "mlbb-mlbb-1875343-series_score",
-   "sport": "mlbb",
-   "league": "World Championship",
-   "event_id": "mlbb-1875343",
-   "starts_at": "2026-12-19T12:25:00Z",
-   "home": "FUT Esports",
-   "away": "Titan Esports Club AR",
-   "best_of": 5,
-   "market": "series_score",
-   "selection": "3-1",
-   "line": null,
-   "our_prob": 0.237240390609953,
-   "odds": null,
-   "odds_at": null,
-   "implied_prob": null,
-   "confidence": "low",
-   "value": false,
-   "reasons": [
-    {
-     "code": "form_last10",
-     "params": {
-      "team": "FUT Esports",
-      "wins": 8,
-      "n": 10
-     }
-    },
-    {
-     "code": "rating_edge",
-     "params": {
-      "team": "FUT Esports",
-      "diff": 89
-     }
-    }
-   ]
-  },
-  {
-   "id": "mlbb-mlbb-1875343-winner",
-   "sport": "mlbb",
-   "league": "World Championship",
-   "event_id": "mlbb-1875343",
-   "starts_at": "2026-12-19T12:25:00Z",
-   "home": "FUT Esports",
-   "away": "Titan Esports Club AR",
-   "best_of": 5,
-   "market": "winner",
-   "selection": "FUT Esports",
-   "line": null,
-   "our_prob": 0.6252902232844143,
-   "odds": null,
-   "odds_at": null,
-   "implied_prob": null,
-   "confidence": "low",
-   "value": false,
-   "reasons": [
-    {
-     "code": "form_last10",
-     "params": {
-      "team": "FUT Esports",
-      "wins": 8,
-      "n": 10
-     }
-    },
-    {
-     "code": "rating_edge",
-     "params": {
-      "team": "FUT Esports",
-      "diff": 89
-     }
-    }
-   ]
-  },
-  {
    "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-total",
    "sport": "nba",
    "league": "NBA",
@@ -83,11 +11,11 @@
    "best_of": null,
    "market": "total",
    "selection": "under",
-   "line": 217.5,
-   "our_prob": 0.5129403076957998,
-   "odds": 1.915,
-   "odds_at": "2026-12-19T01:59:14.488135Z",
-   "implied_prob": 0.5,
+   "line": 216.5,
+   "our_prob": 0.5067723704589349,
+   "odds": 1.905,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.5006553079947575,
    "confidence": "low",
    "value": false,
    "reasons": []
@@ -104,10 +32,10 @@
    "market": "winner",
    "selection": "Atlanta Hawks",
    "line": null,
-   "our_prob": 0.6248773907784112,
+   "our_prob": 0.6281342145997513,
    "odds": 1.53,
-   "odds_at": "2026-12-19T01:59:14.488135Z",
-   "implied_prob": 0.6203473945409429,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.625,
    "confidence": "low",
    "value": false,
    "reasons": [
@@ -146,13 +74,20 @@
    "market": "total",
    "selection": "under",
    "line": 228.5,
-   "our_prob": 0.5413213061700963,
-   "odds": 1.8,
-   "odds_at": "2026-12-19T01:59:14.488135Z",
-   "implied_prob": 0.5135135135135135,
-   "confidence": "low",
-   "value": false,
-   "reasons": []
+   "our_prob": 0.5346322952594494,
+   "odds": 1.88,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.503957783641161,
+   "confidence": "medium",
+   "value": true,
+   "reasons": [
+    {
+     "code": "market_value",
+     "params": {
+      "edge_pct": 3.1
+     }
+    }
+   ]
   },
   {
    "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-winner",
@@ -166,10 +101,10 @@
    "market": "winner",
    "selection": "Dallas Mavericks",
    "line": null,
-   "our_prob": 0.6641740536530211,
-   "odds": 1.36,
-   "odds_at": "2026-12-19T01:59:14.488135Z",
-   "implied_prob": 0.6844547563805103,
+   "our_prob": 0.6445343971724458,
+   "odds": 1.45,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.6563981042654028,
    "confidence": "low",
    "value": false,
    "reasons": [
@@ -195,6 +130,124 @@
      }
     }
    ]
+  },
+  {
+   "id": "nba-nba-6fd275fee7cbf5509870e05b57267375-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-6fd275fee7cbf5509870e05b57267375",
+   "starts_at": "2026-12-19T23:10:00Z",
+   "home": "Charlotte Hornets",
+   "away": "Portland Trail Blazers",
+   "best_of": null,
+   "market": "total",
+   "selection": "over",
+   "line": 212.5,
+   "our_prob": 0.5277879013484161,
+   "odds": 1.88,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.5052631578947367,
+   "confidence": "low",
+   "value": false,
+   "reasons": []
+  },
+  {
+   "id": "nba-nba-6fd275fee7cbf5509870e05b57267375-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-6fd275fee7cbf5509870e05b57267375",
+   "starts_at": "2026-12-19T23:10:00Z",
+   "home": "Charlotte Hornets",
+   "away": "Portland Trail Blazers",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Portland Trail Blazers",
+   "line": null,
+   "our_prob": 0.5858045373910679,
+   "odds": 1.55,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.6191646191646192,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Portland Trail Blazers",
+      "wins": 5,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Portland Trail Blazers",
+      "diff": 66
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-total",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-8da3d43eeaf0f9bfd42607bad6dd5899",
+   "starts_at": "2026-12-20T02:10:00Z",
+   "home": "Denver Nuggets",
+   "away": "Los Angeles Lakers",
+   "best_of": null,
+   "market": "total",
+   "selection": "under",
+   "line": 232.5,
+   "our_prob": 0.53555102399909,
+   "odds": 1.915,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.4993464052287582,
+   "confidence": "medium",
+   "value": true,
+   "reasons": [
+    {
+     "code": "market_value",
+     "params": {
+      "edge_pct": 3.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-8da3d43eeaf0f9bfd42607bad6dd5899",
+   "starts_at": "2026-12-20T02:10:00Z",
+   "home": "Denver Nuggets",
+   "away": "Los Angeles Lakers",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Denver Nuggets",
+   "line": null,
+   "our_prob": 0.5910868619982941,
+   "odds": 1.48,
+   "odds_at": "2026-12-19T13:30:46.390523Z",
+   "implied_prob": 0.6459330143540669,
+   "confidence": "low",
+   "value": false,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Denver Nuggets",
+      "wins": 4,
+      "n": 10
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Denver Nuggets"
+     }
+    }
+   ]
   }
  ],
  "props": [
@@ -207,13 +260,13 @@
    "team": "Orlando Magic",
    "opponent": "Atlanta Hawks",
    "stat": "pra",
-   "projection": 33.920838833517664,
-   "line": 39.5,
+   "projection": 34.34065199663859,
+   "line": 40.5,
    "side": "under",
-   "p_side": 0.7076337301088322,
+   "p_side": 0.7238951277076229,
    "dist": {
     "kind": "normal",
-    "mean": 33.920838833517664,
+    "mean": 34.34065199663859,
     "sd": 7.874007874011811
    },
    "cal": {
@@ -232,7 +285,7 @@
     33.0,
     27.0
    ],
-   "sample": 18,
+   "sample": 17,
    "confidence": "medium",
    "reasons": [
     {
@@ -245,7 +298,7 @@
      "code": "opp_defense",
      "params": {
       "opp": "Atlanta Hawks",
-      "rank": 14
+      "rank": 15
      }
     },
     {
@@ -265,13 +318,13 @@
    "team": "Orlando Magic",
    "opponent": "Atlanta Hawks",
    "stat": "assists",
-   "projection": 1.3981470493084296,
+   "projection": 1.3945938233180664,
    "line": 0.5,
    "side": "over",
-   "p_side": 0.6959916694054642,
+   "p_side": 0.6951587908781754,
    "dist": {
     "kind": "poisson",
-    "lam": 1.3981470493084296
+    "lam": 1.3945938233180664
    },
    "cal": {
     "a": -0.1,
@@ -280,14 +333,14 @@
    "last10": [
     1.0,
     1.0,
-    1.0,
     2.0,
     0.0,
     1.0,
     0.0,
     2.0,
     4.0,
-    0.0
+    0.0,
+    1.0
    ],
    "sample": 19,
    "confidence": "medium",
@@ -302,13 +355,13 @@
      "code": "opp_defense",
      "params": {
       "opp": "Atlanta Hawks",
-      "rank": 17
+      "rank": 20
      }
     },
     {
      "code": "minutes",
      "params": {
-      "avg": 28.6
+      "avg": 29.6
      }
     }
    ]
@@ -322,13 +375,13 @@
    "team": "Atlanta Hawks",
    "opponent": "Orlando Magic",
    "stat": "rebounds",
-   "projection": 6.389329040435697,
+   "projection": 6.4896631034263885,
    "line": 8.5,
    "side": "under",
-   "p_side": 0.7822253283500252,
+   "p_side": 0.7716744222584345,
    "dist": {
     "kind": "poisson",
-    "lam": 6.389329040435697
+    "lam": 6.4896631034263885
    },
    "cal": {
     "a": -0.1,
@@ -359,7 +412,7 @@
      "code": "opp_defense",
      "params": {
       "opp": "Orlando Magic",
-      "rank": 1
+      "rank": 2
      }
     },
     {
@@ -379,20 +432,19 @@
    "team": "Orlando Magic",
    "opponent": "Atlanta Hawks",
    "stat": "threes",
-   "projection": 2.946677848153599,
-   "line": 3.5,
-   "side": "under",
-   "p_side": 0.656890676606027,
+   "projection": 3.0685044252440767,
+   "line": 2.5,
+   "side": "over",
+   "p_side": 0.552310603237925,
    "dist": {
     "kind": "poisson",
-    "lam": 2.946677848153599
+    "lam": 3.0685044252440767
    },
    "cal": {
     "a": -0.1,
     "b": 0.833
    },
    "last10": [
-    4.0,
     4.0,
     6.0,
     3.0,
@@ -401,28 +453,29 @@
     1.0,
     5.0,
     3.0,
-    1.0
+    1.0,
+    3.0
    ],
    "sample": 18,
-   "confidence": "medium",
+   "confidence": "low",
    "reasons": [
     {
      "code": "recent_avg",
      "params": {
-      "avg": 3.8
+      "avg": 3.7
      }
     },
     {
      "code": "opp_defense",
      "params": {
       "opp": "Atlanta Hawks",
-      "rank": 13
+      "rank": 19
      }
     },
     {
      "code": "minutes",
      "params": {
-      "avg": 29.6
+      "avg": 30.2
      }
     }
    ]
@@ -494,20 +547,19 @@
    "team": "Chicago Bulls",
    "opponent": "Dallas Mavericks",
    "stat": "threes",
-   "projection": 1.2621923772710784,
+   "projection": 1.279515921523571,
    "line": 0.5,
    "side": "over",
-   "p_side": 0.6624532867817945,
+   "p_side": 0.6669239492443622,
    "dist": {
     "kind": "poisson",
-    "lam": 1.2621923772710784
+    "lam": 1.279515921523571
    },
    "cal": {
     "a": -0.1,
     "b": 0.833
    },
    "last10": [
-    0.0,
     2.0,
     0.0,
     0.0,
@@ -516,6 +568,7 @@
     3.0,
     1.0,
     2.0,
+    1.0,
     1.0
    ],
    "sample": 18,
@@ -524,20 +577,20 @@
     {
      "code": "recent_avg",
      "params": {
-      "avg": 1.1
+      "avg": 1.2
      }
     },
     {
      "code": "opp_defense",
      "params": {
       "opp": "Dallas Mavericks",
-      "rank": 28
+      "rank": 29
      }
     },
     {
      "code": "minutes",
      "params": {
-      "avg": 28.0
+      "avg": 29.4
      }
     }
    ]
@@ -551,13 +604,13 @@
    "team": "Dallas Mavericks",
    "opponent": "Chicago Bulls",
    "stat": "assists",
-   "projection": 1.256883604835007,
+   "projection": 1.250192664660231,
    "line": 0.5,
    "side": "over",
-   "p_side": 0.661071249600371,
+   "p_side": 0.65932129546853,
    "dist": {
     "kind": "poisson",
-    "lam": 1.256883604835007
+    "lam": 1.250192664660231
    },
    "cal": {
     "a": -0.1,
@@ -588,7 +641,7 @@
      "code": "opp_defense",
      "params": {
       "opp": "Chicago Bulls",
-      "rank": 19
+      "rank": 17
      }
     },
     {
@@ -608,13 +661,13 @@
    "team": "Dallas Mavericks",
    "opponent": "Chicago Bulls",
    "stat": "assists",
-   "projection": 1.9237477230355478,
+   "projection": 1.9174503675769352,
    "line": 0.5,
    "side": "over",
-   "p_side": 0.7975347725162948,
+   "p_side": 0.7965405050364449,
    "dist": {
     "kind": "poisson",
-    "lam": 1.9237477230355478
+    "lam": 1.9174503675769352
    },
    "cal": {
     "a": -0.1,
@@ -645,13 +698,241 @@
      "code": "opp_defense",
      "params": {
       "opp": "Chicago Bulls",
-      "rank": 19
+      "rank": 17
      }
     },
     {
      "code": "minutes",
      "params": {
       "avg": 24.4
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-6fd275fee7cbf5509870e05b57267375-brandon-miller-threes",
+   "sport": "nba",
+   "event_id": "nba-6fd275fee7cbf5509870e05b57267375",
+   "starts_at": "2026-12-19T23:10:00Z",
+   "player": "Brandon Miller",
+   "team": "Charlotte Hornets",
+   "opponent": "Portland Trail Blazers",
+   "stat": "threes",
+   "projection": 1.9403406696497414,
+   "line": 2.5,
+   "side": "under",
+   "p_side": 0.6851426787591444,
+   "dist": {
+    "kind": "poisson",
+    "lam": 1.9403406696497414
+   },
+   "cal": {
+    "a": -0.1,
+    "b": 0.833
+   },
+   "last10": [
+    4.0,
+    0.0,
+    2.0,
+    2.0,
+    2.0,
+    3.0,
+    4.0,
+    2.0,
+    1.0,
+    1.0
+   ],
+   "sample": 18,
+   "confidence": "medium",
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 2.1
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Portland Trail Blazers",
+      "rank": 3
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 30.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-6fd275fee7cbf5509870e05b57267375-moussa-diabate-rebounds",
+   "sport": "nba",
+   "event_id": "nba-6fd275fee7cbf5509870e05b57267375",
+   "starts_at": "2026-12-19T23:10:00Z",
+   "player": "Moussa Diabate",
+   "team": "Charlotte Hornets",
+   "opponent": "Portland Trail Blazers",
+   "stat": "rebounds",
+   "projection": 8.741248395815802,
+   "line": 10.5,
+   "side": "under",
+   "p_side": 0.7220962780939537,
+   "dist": {
+    "kind": "poisson",
+    "lam": 8.741248395815802
+   },
+   "cal": {
+    "a": -0.1,
+    "b": 0.833
+   },
+   "last10": [
+    10.0,
+    14.0,
+    7.0,
+    9.0,
+    11.0,
+    9.0,
+    10.0,
+    16.0,
+    10.0,
+    4.0
+   ],
+   "sample": 17,
+   "confidence": "medium",
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 10.0
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Portland Trail Blazers",
+      "rank": 14
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 26.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-isaac-okoro-threes",
+   "sport": "nba",
+   "event_id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
+   "starts_at": "2026-12-20T01:10:00Z",
+   "player": "Isaac Okoro",
+   "team": "Chicago Bulls",
+   "opponent": "Dallas Mavericks",
+   "stat": "threes",
+   "projection": 1.4729147788702532,
+   "line": 0.5,
+   "side": "over",
+   "p_side": 0.7130053490665077,
+   "dist": {
+    "kind": "poisson",
+    "lam": 1.4729147788702532
+   },
+   "cal": {
+    "a": -0.1,
+    "b": 0.833
+   },
+   "last10": [
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    3.0,
+    0.0,
+    2.0,
+    3.0
+   ],
+   "sample": 20,
+   "confidence": "medium",
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 1.1
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Dallas Mavericks",
+      "rank": 29
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 30.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-nikola-jokic-threes",
+   "sport": "nba",
+   "event_id": "nba-8da3d43eeaf0f9bfd42607bad6dd5899",
+   "starts_at": "2026-12-20T02:10:00Z",
+   "player": "Nikola Jokic",
+   "team": "Denver Nuggets",
+   "opponent": "Los Angeles Lakers",
+   "stat": "threes",
+   "projection": 1.3795366322210654,
+   "line": 0.5,
+   "side": "over",
+   "p_side": 0.6916042348040331,
+   "dist": {
+    "kind": "poisson",
+    "lam": 1.3795366322210654
+   },
+   "cal": {
+    "a": -0.1,
+    "b": 0.833
+   },
+   "last10": [
+    1.0,
+    2.0,
+    1.0,
+    2.0,
+    1.0,
+    2.0,
+    2.0,
+    0.0,
+    1.0,
+    2.0
+   ],
+   "sample": 20,
+   "confidence": "medium",
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 1.4
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Los Angeles Lakers",
+      "rank": 12
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 34.0
      }
     }
    ]

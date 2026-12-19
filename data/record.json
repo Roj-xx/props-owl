@@ -1,13 +1,33 @@
 {
  "summary_30d": {
-  "picks": 24,
-  "won": 11,
-  "lost": 13,
-  "void": 0,
-  "hit_rate": 0.4583333333333333,
+  "picks": 34,
+  "won": 14,
+  "lost": 18,
+  "void": 2,
+  "hit_rate": 0.4375,
   "profit_100": -576.0
  },
  "items": [
+  {
+   "pick_id": "mlbb-mlbb-1875343-series_score",
+   "kind": "pick",
+   "sport": "mlbb",
+   "label": "FUT Esports vs Titan Esports Club AR: exact score 3-1",
+   "starts_at": "2026-12-19T12:25:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null
+  },
+  {
+   "pick_id": "mlbb-mlbb-1875343-winner",
+   "kind": "pick",
+   "sport": "mlbb",
+   "label": "FUT Esports to beat Titan Esports Club AR",
+   "starts_at": "2026-12-19T12:25:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null
+  },
   {
    "pick_id": "mlbb-mlbb-1875342-series_score",
    "kind": "pick",
@@ -15,7 +35,7 @@
    "label": "Saigon Phantom vs Leon Esports TH: exact score 3-1",
    "starts_at": "2026-12-19T08:15:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "lost",
    "profit_100": null
   },
   {
@@ -25,7 +45,7 @@
    "label": "Saigon Phantom to beat Leon Esports TH",
    "starts_at": "2026-12-19T08:15:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null
   },
   {
@@ -155,8 +175,8 @@
    "label": "Terrence Shannon Jr. over 0.5 threes",
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": null,
-   "result": "pending",
-   "profit_100": null
+   "result": "void",
+   "profit_100": 0.0
   },
   {
    "pick_id": "nba-nba-23950bc108c9b904ab75e600724a82b9-trey-lyles-threes",
@@ -165,7 +185,7 @@
    "label": "Trey Lyles over 0.5 threes",
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "lost",
    "profit_100": null
   },
   {
@@ -175,7 +195,7 @@
    "label": "Jaylen Wells over 0.5 assists",
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "lost",
    "profit_100": null
   },
   {
@@ -185,7 +205,7 @@
    "label": "Kris Murray over 2.5 rebounds",
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "lost",
    "profit_100": null
   },
   {
@@ -195,7 +215,7 @@
    "label": "Pete Nance over 0.5 threes",
    "starts_at": "2026-12-19T01:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "lost",
    "profit_100": null
   },
   {
@@ -265,8 +285,8 @@
    "label": "Baylor Scheierman over 3.5 rebounds",
    "starts_at": "2026-12-19T00:40:00Z",
    "odds": null,
-   "result": "pending",
-   "profit_100": null
+   "result": "void",
+   "profit_100": 0.0
   },
   {
    "pick_id": "nba-nba-3cecb31c2f804bcfeccaa6922b5fee91-total",
@@ -335,7 +355,7 @@
    "label": "Jared McCain over 0.5 assists",
    "starts_at": "2026-12-19T00:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null
   },
   {
@@ -345,7 +365,7 @@
    "label": "Josh Hart over 0.5 threes",
    "starts_at": "2026-12-19T00:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null
   }
  ]

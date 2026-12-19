@@ -1,61 +1,7 @@
 {
- "events": [
-  {
-   "id": "mlbb-1875343",
-   "sport": "mlbb",
-   "league": "World Championship",
-   "starts_at": "2026-12-19T12:25:00Z",
-   "home": "FUT Esports",
-   "away": "Titan Esports Club AR",
-   "best_of": 5
-  }
- ],
+ "events": [],
  "quotes": [],
  "results": [
-  {
-   "event_id": "mlbb-1282506",
-   "sport": "mlbb",
-   "league": "Games of the Future",
-   "played_at": "2025-12-19T10:01:49Z",
-   "home": "Team Vamos",
-   "away": "E7",
-   "home_score": 2.0,
-   "away_score": 0.0,
-   "status": "final"
-  },
-  {
-   "event_id": "mlbb-1282518",
-   "sport": "mlbb",
-   "league": "Games of the Future",
-   "played_at": "2025-12-19T10:46:50Z",
-   "home": "HomeBois",
-   "away": "INFLUENCE RAGE",
-   "home_score": 2.0,
-   "away_score": 0.0,
-   "status": "final"
-  },
-  {
-   "event_id": "mlbb-1282565",
-   "sport": "mlbb",
-   "league": "Games of the Future",
-   "played_at": "2025-12-19T11:56:51Z",
-   "home": "Team Spirit",
-   "away": "The MongolZ",
-   "home_score": 2.0,
-   "away_score": 0.0,
-   "status": "final"
-  },
-  {
-   "event_id": "mlbb-1282569",
-   "sport": "mlbb",
-   "league": "Games of the Future",
-   "played_at": "2025-12-19T12:43:15Z",
-   "home": "Mythic SEAL",
-   "away": "ZETA DIVISION",
-   "home_score": 2.0,
-   "away_score": 0.0,
-   "status": "final"
-  },
   {
    "event_id": "mlbb-1282516",
    "sport": "mlbb",
@@ -9966,10 +9912,21 @@
    "home_score": 0.0,
    "away_score": 1.0,
    "status": "final"
+  },
+  {
+   "event_id": "mlbb-1875342",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "played_at": "2026-12-19T08:15:39Z",
+   "home": "Saigon Phantom",
+   "away": "Leon Esports TH",
+   "home_score": 3.0,
+   "away_score": 0.0,
+   "status": "final"
   }
  ],
  "games": [],
- "fetched_at": "2026-12-19T09:03:38.499936Z",
+ "fetched_at": "2026-12-19T13:30:45.314462Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,

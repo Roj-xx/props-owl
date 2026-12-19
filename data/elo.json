@@ -199,14 +199,14 @@
    "ESB Titans": 1483.0947720093668,
    "189 Esports": 1490.5587120208324,
    "Falcon Esports": 1569.2736905622892,
-   "Saigon Phantom": 1513.8444361105708,
+   "Saigon Phantom": 1523.605722067712,
    "3V Esports": 1493.6014831084224,
    "Team Falcons Academy": 1521.5293822043197,
    "Bigetron Academy": 1500.0082819270542,
    "SRG Academy": 1480.2794617562658,
    "Titan Esports Club AR": 1504.8057854059691,
    "LYON": 1484.1568393375346,
-   "Leon Esports TH": 1505.5490848605289
+   "Leon Esports TH": 1495.7877989033877
   },
   "nba": {
    "Chicago Bulls": 1443.9215521846193,
@@ -3407,6 +3407,7 @@
   "nba-21718303",
   "nba-21718304",
   "nba-21718305",
-  "nba-21718306"
+  "nba-21718306",
+  "mlbb-1875342"
  ]
 }
