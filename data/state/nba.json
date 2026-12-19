@@ -1,15 +1,6 @@
 {
  "events": [
   {
-   "id": "nba-6fd275fee7cbf5509870e05b57267375",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-19T23:10:00Z",
-   "home": "Charlotte Hornets",
-   "away": "Portland Trail Blazers",
-   "best_of": null
-  },
-  {
    "id": "nba-eb144fd68b70fe42e639abfb73c195cd",
    "sport": "nba",
    "league": "NBA",
@@ -38,26 +29,6 @@
   }
  ],
  "quotes": [
-  {
-   "event_id": "nba-6fd275fee7cbf5509870e05b57267375",
-   "market": "h2h",
-   "outcomes": {
-    "home": 2.55,
-    "away": 1.53
-   },
-   "line": null,
-   "fetched_at": "2026-12-19T17:33:00.205282Z"
-  },
-  {
-   "event_id": "nba-6fd275fee7cbf5509870e05b57267375",
-   "market": "totals",
-   "outcomes": {
-    "under": 1.92,
-    "over": 1.88
-   },
-   "line": 212.5,
-   "fetched_at": "2026-12-19T13:30:46.390523Z"
-  },
   {
    "event_id": "nba-8da3d43eeaf0f9bfd42607bad6dd5899",
    "market": "h2h",
@@ -113859,7 +113830,7 @@
    }
   }
  ],
- "fetched_at": "2026-12-19T19:04:26.740593Z",
+ "fetched_at": "2026-12-19T23:50:51.813967Z",
  "paid_at": "2026-12-19T17:32:59.579687Z",
  "blind_calls": 0,
  "resume_from": null,

@@ -25,6 +25,50 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-6fd275fee7cbf5509870e05b57267375-total",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Charlotte Hornets vs Portland Trail Blazers: over 212.5 points",
+   "starts_at": "2026-12-19T23:10:00Z",
+   "odds": 1.88,
+   "result": "pending",
+   "profit_100": null,
+   "best": false
+  },
+  {
+   "pick_id": "nba-nba-6fd275fee7cbf5509870e05b57267375-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Portland Trail Blazers to beat Charlotte Hornets",
+   "starts_at": "2026-12-19T23:10:00Z",
+   "odds": 1.55,
+   "result": "pending",
+   "profit_100": null,
+   "best": false
+  },
+  {
+   "pick_id": "nba-nba-6fd275fee7cbf5509870e05b57267375-brandon-miller-threes",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Brandon Miller under 2.5 threes",
+   "starts_at": "2026-12-19T23:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": false
+  },
+  {
+   "pick_id": "nba-nba-6fd275fee7cbf5509870e05b57267375-moussa-diabate-rebounds",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Moussa Diabate under 10.5 rebounds",
+   "starts_at": "2026-12-19T23:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": false
+  },
+  {
    "pick_id": "mlbb-mlbb-1875343-series_score",
    "kind": "pick",
    "sport": "mlbb",
