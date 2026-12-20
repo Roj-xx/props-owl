@@ -16,12 +16,12 @@
   "profit_100": 0.0
  },
  "before_30d": {
-  "picks": 42,
-  "won": 20,
-  "lost": 20,
+  "picks": 44,
+  "won": 21,
+  "lost": 21,
   "void": 2,
   "hit_rate": 0.5,
-  "profit_100": -344.5
+  "profit_100": -353.0
  },
  "items": [
   {
@@ -31,8 +31,8 @@
    "label": "Denver Nuggets vs Los Angeles Lakers: under 232.5 points",
    "starts_at": "2026-12-20T02:10:00Z",
    "odds": 1.915,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 91.5,
    "best": false
   },
   {
@@ -42,8 +42,8 @@
    "label": "Denver Nuggets to beat Los Angeles Lakers",
    "starts_at": "2026-12-20T02:10:00Z",
    "odds": 1.48,
-   "result": "pending",
-   "profit_100": null,
+   "result": "lost",
+   "profit_100": -100.0,
    "best": false
   },
   {

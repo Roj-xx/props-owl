@@ -1,28 +1,7 @@
 {
- "events": [
-  {
-   "id": "mlbb-1875344",
-   "sport": "mlbb",
-   "league": "World Championship",
-   "starts_at": "2026-12-20T08:15:00Z",
-   "home": "Saigon Phantom",
-   "away": "FUT Esports",
-   "best_of": 5
-  }
- ],
+ "events": [],
  "quotes": [],
  "results": [
-  {
-   "event_id": "mlbb-1288396",
-   "sport": "mlbb",
-   "league": "Games of the Future",
-   "played_at": "2025-12-20T08:12:56Z",
-   "home": "DianFengYaoGuai",
-   "away": "Team Vamos",
-   "home_score": 2.0,
-   "away_score": 1.0,
-   "status": "final"
-  },
   {
    "event_id": "mlbb-1288397",
    "sport": "mlbb",
@@ -9914,7 +9893,7 @@
   }
  ],
  "games": [],
- "fetched_at": "2026-12-20T04:31:30.282015Z",
+ "fetched_at": "2026-12-20T09:15:03.129481Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,
