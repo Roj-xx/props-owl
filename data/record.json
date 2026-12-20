@@ -25,6 +25,17 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-b6dbc24afd9de9febdc6ca54794f18b1-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Houston Rockets to beat Toronto Raptors",
+   "starts_at": "2026-12-20T20:40:00Z",
+   "odds": 1.32,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-total",
    "kind": "pick",
    "sport": "nba",

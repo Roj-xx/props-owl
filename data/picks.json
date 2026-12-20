@@ -1,41 +1,6 @@
 {
  "picks": [
   {
-   "id": "nba-nba-b6dbc24afd9de9febdc6ca54794f18b1-winner",
-   "sport": "nba",
-   "league": "NBA",
-   "event_id": "nba-b6dbc24afd9de9febdc6ca54794f18b1",
-   "starts_at": "2026-12-20T20:40:00Z",
-   "home": "Toronto Raptors",
-   "away": "Houston Rockets",
-   "best_of": null,
-   "market": "winner",
-   "selection": "Houston Rockets",
-   "line": null,
-   "our_prob": 0.7218643475508901,
-   "odds": 1.32,
-   "odds_at": "2026-12-20T17:40:51.438526Z",
-   "implied_prob": 0.7261410788381742,
-   "reasons": [
-    {
-     "code": "form_last10",
-     "params": {
-      "team": "Houston Rockets",
-      "wins": 8,
-      "n": 10
-     }
-    },
-    {
-     "code": "rating_edge",
-     "params": {
-      "team": "Houston Rockets",
-      "diff": 190
-     }
-    }
-   ],
-   "best": true
-  },
-  {
    "id": "nba-nba-63710a92da97008a76f8505525594146-winner",
    "sport": "nba",
    "league": "NBA",
