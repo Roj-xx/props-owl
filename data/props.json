@@ -1,3 +1,62 @@
 {
- "props": []
+ "props": [
+  {
+   "id": "nba-nba-4d243c3c96b31d13fc381239e6cec042-precious-achiuwa-pra",
+   "sport": "nba",
+   "event_id": "nba-4d243c3c96b31d13fc381239e6cec042",
+   "starts_at": "2026-12-20T23:10:00Z",
+   "player": "Precious Achiuwa",
+   "team": "Sacramento Kings",
+   "opponent": "Miami Heat",
+   "stat": "pra",
+   "projection": 20.253310407686925,
+   "line": 15.5,
+   "side": "over",
+   "p_side": 0.7093187381495412,
+   "dist": {
+    "kind": "normal",
+    "mean": 20.253310407686925,
+    "sd": 8.309996890466657
+   },
+   "cal": {
+    "a": -0.038,
+    "b": 1.004
+   },
+   "last10": [
+    12.0,
+    17.0,
+    23.0,
+    26.0,
+    4.0,
+    16.0,
+    17.0,
+    14.0,
+    21.0,
+    34.0
+   ],
+   "sample": 17,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 18.4
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Miami Heat",
+      "rank": 22
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 25.8
+     }
+    }
+   ],
+   "best": true
+  }
+ ]
 }

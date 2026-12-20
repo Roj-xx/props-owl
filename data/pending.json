@@ -1,133 +1,6 @@
 {
  "picks": [
   {
-   "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-total",
-   "sport": "nba",
-   "league": "NBA",
-   "event_id": "nba-eb144fd68b70fe42e639abfb73c195cd",
-   "starts_at": "2026-12-20T00:10:00Z",
-   "home": "Atlanta Hawks",
-   "away": "Orlando Magic",
-   "best_of": null,
-   "market": "total",
-   "selection": "under",
-   "line": 216.5,
-   "our_prob": 0.5067723704589349,
-   "odds": 1.905,
-   "odds_at": "2026-12-19T13:30:46.390523Z",
-   "implied_prob": 0.5006553079947575,
-   "reasons": [],
-   "best": false
-  },
-  {
-   "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-winner",
-   "sport": "nba",
-   "league": "NBA",
-   "event_id": "nba-eb144fd68b70fe42e639abfb73c195cd",
-   "starts_at": "2026-12-20T00:10:00Z",
-   "home": "Atlanta Hawks",
-   "away": "Orlando Magic",
-   "best_of": null,
-   "market": "winner",
-   "selection": "Atlanta Hawks",
-   "line": null,
-   "our_prob": 0.6281342145997513,
-   "odds": 1.53,
-   "odds_at": "2026-12-19T13:30:46.390523Z",
-   "implied_prob": 0.625,
-   "reasons": [
-    {
-     "code": "form_last10",
-     "params": {
-      "team": "Atlanta Hawks",
-      "wins": 6,
-      "n": 10
-     }
-    },
-    {
-     "code": "rating_edge",
-     "params": {
-      "team": "Atlanta Hawks",
-      "diff": 37
-     }
-    },
-    {
-     "code": "home_advantage",
-     "params": {
-      "team": "Atlanta Hawks"
-     }
-    }
-   ],
-   "best": false
-  },
-  {
-   "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-total",
-   "sport": "nba",
-   "league": "NBA",
-   "event_id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
-   "starts_at": "2026-12-20T01:10:00Z",
-   "home": "Dallas Mavericks",
-   "away": "Chicago Bulls",
-   "best_of": null,
-   "market": "total",
-   "selection": "under",
-   "line": 228.5,
-   "our_prob": 0.5346322952594494,
-   "odds": 1.88,
-   "odds_at": "2026-12-19T13:30:46.390523Z",
-   "implied_prob": 0.503957783641161,
-   "reasons": [
-    {
-     "code": "market_value",
-     "params": {
-      "edge_pct": 3.1
-     }
-    }
-   ],
-   "best": false
-  },
-  {
-   "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-winner",
-   "sport": "nba",
-   "league": "NBA",
-   "event_id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
-   "starts_at": "2026-12-20T01:10:00Z",
-   "home": "Dallas Mavericks",
-   "away": "Chicago Bulls",
-   "best_of": null,
-   "market": "winner",
-   "selection": "Dallas Mavericks",
-   "line": null,
-   "our_prob": 0.6445343971724458,
-   "odds": 1.45,
-   "odds_at": "2026-12-19T13:30:46.390523Z",
-   "implied_prob": 0.6563981042654028,
-   "reasons": [
-    {
-     "code": "form_last10",
-     "params": {
-      "team": "Dallas Mavericks",
-      "wins": 6,
-      "n": 10
-     }
-    },
-    {
-     "code": "rating_edge",
-     "params": {
-      "team": "Dallas Mavericks",
-      "diff": 23
-     }
-    },
-    {
-     "code": "home_advantage",
-     "params": {
-      "team": "Dallas Mavericks"
-     }
-    }
-   ],
-   "best": false
-  },
-  {
    "id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-total",
    "sport": "nba",
    "league": "NBA",
@@ -186,524 +59,85 @@
     }
    ],
    "best": false
+  },
+  {
+   "id": "nba-nba-b6dbc24afd9de9febdc6ca54794f18b1-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-b6dbc24afd9de9febdc6ca54794f18b1",
+   "starts_at": "2026-12-20T20:40:00Z",
+   "home": "Toronto Raptors",
+   "away": "Houston Rockets",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Houston Rockets",
+   "line": null,
+   "our_prob": 0.7088612980083216,
+   "odds": 1.32,
+   "odds_at": "2026-12-20T01:22:54.463193Z",
+   "implied_prob": 0.710843373493976,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Houston Rockets",
+      "wins": 8,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Houston Rockets",
+      "diff": 190
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-63710a92da97008a76f8505525594146-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-63710a92da97008a76f8505525594146",
+   "starts_at": "2026-12-20T23:10:00Z",
+   "home": "Cleveland Cavaliers",
+   "away": "Utah Jazz",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Cleveland Cavaliers",
+   "line": null,
+   "our_prob": 0.707847994532404,
+   "odds": 1.3,
+   "odds_at": "2026-12-20T01:22:54.463193Z",
+   "implied_prob": 0.7277486910994765,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Cleveland Cavaliers",
+      "wins": 2,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Cleveland Cavaliers",
+      "diff": 22
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Cleveland Cavaliers"
+     }
+    }
+   ],
+   "best": true
   }
  ],
  "props": [
-  {
-   "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-franz-wagner-pra",
-   "sport": "nba",
-   "event_id": "nba-eb144fd68b70fe42e639abfb73c195cd",
-   "starts_at": "2026-12-20T00:10:00Z",
-   "player": "Franz Wagner",
-   "team": "Orlando Magic",
-   "opponent": "Atlanta Hawks",
-   "stat": "pra",
-   "projection": 34.34065199663859,
-   "line": 40.5,
-   "side": "under",
-   "p_side": 0.7238951277076229,
-   "dist": {
-    "kind": "normal",
-    "mean": 34.34065199663859,
-    "sd": 7.874007874011811
-   },
-   "cal": {
-    "a": -0.153,
-    "b": 0.632
-   },
-   "last10": [
-    46.0,
-    47.0,
-    30.0,
-    35.0,
-    33.0,
-    44.0,
-    44.0,
-    51.0,
-    33.0,
-    27.0
-   ],
-   "sample": 17,
-   "reasons": [
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 39.0
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Atlanta Hawks",
-      "rank": 15
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 33.4
-     }
-    }
-   ],
-   "best": false
-  },
-  {
-   "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-goga-bitadze-assists",
-   "sport": "nba",
-   "event_id": "nba-eb144fd68b70fe42e639abfb73c195cd",
-   "starts_at": "2026-12-20T00:10:00Z",
-   "player": "Goga Bitadze",
-   "team": "Orlando Magic",
-   "opponent": "Atlanta Hawks",
-   "stat": "assists",
-   "projection": 1.3945938233180664,
-   "line": 0.5,
-   "side": "over",
-   "p_side": 0.6951587908781754,
-   "dist": {
-    "kind": "poisson",
-    "lam": 1.3945938233180664
-   },
-   "cal": {
-    "a": -0.1,
-    "b": 0.833
-   },
-   "last10": [
-    1.0,
-    1.0,
-    2.0,
-    0.0,
-    1.0,
-    0.0,
-    2.0,
-    4.0,
-    0.0,
-    1.0
-   ],
-   "sample": 19,
-   "reasons": [
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 1.2
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Atlanta Hawks",
-      "rank": 20
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 29.6
-     }
-    }
-   ],
-   "best": false
-  },
-  {
-   "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-jalen-johnson-rebounds",
-   "sport": "nba",
-   "event_id": "nba-eb144fd68b70fe42e639abfb73c195cd",
-   "starts_at": "2026-12-20T00:10:00Z",
-   "player": "Jalen Johnson",
-   "team": "Atlanta Hawks",
-   "opponent": "Orlando Magic",
-   "stat": "rebounds",
-   "projection": 6.4896631034263885,
-   "line": 8.5,
-   "side": "under",
-   "p_side": 0.7716744222584345,
-   "dist": {
-    "kind": "poisson",
-    "lam": 6.4896631034263885
-   },
-   "cal": {
-    "a": -0.1,
-    "b": 0.833
-   },
-   "last10": [
-    12.0,
-    6.0,
-    11.0,
-    12.0,
-    12.0,
-    9.0,
-    8.0,
-    9.0,
-    7.0,
-    1.0
-   ],
-   "sample": 15,
-   "reasons": [
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 8.7
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Orlando Magic",
-      "rank": 2
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 30.2
-     }
-    }
-   ],
-   "best": false
-  },
-  {
-   "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-tristan-da-silva-threes",
-   "sport": "nba",
-   "event_id": "nba-eb144fd68b70fe42e639abfb73c195cd",
-   "starts_at": "2026-12-20T00:10:00Z",
-   "player": "Tristan da Silva",
-   "team": "Orlando Magic",
-   "opponent": "Atlanta Hawks",
-   "stat": "threes",
-   "projection": 3.0685044252440767,
-   "line": 2.5,
-   "side": "over",
-   "p_side": 0.552310603237925,
-   "dist": {
-    "kind": "poisson",
-    "lam": 3.0685044252440767
-   },
-   "cal": {
-    "a": -0.1,
-    "b": 0.833
-   },
-   "last10": [
-    4.0,
-    6.0,
-    3.0,
-    7.0,
-    4.0,
-    1.0,
-    5.0,
-    3.0,
-    1.0,
-    3.0
-   ],
-   "sample": 18,
-   "reasons": [
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 3.7
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Atlanta Hawks",
-      "rank": 19
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 30.2
-     }
-    }
-   ],
-   "best": false
-  },
-  {
-   "id": "nba-nba-eb144fd68b70fe42e639abfb73c195cd-wendell-carter-jr-pra",
-   "sport": "nba",
-   "event_id": "nba-eb144fd68b70fe42e639abfb73c195cd",
-   "starts_at": "2026-12-20T00:10:00Z",
-   "player": "Wendell Carter Jr.",
-   "team": "Orlando Magic",
-   "opponent": "Atlanta Hawks",
-   "stat": "pra",
-   "projection": 18.87008644553841,
-   "line": 21.5,
-   "side": "under",
-   "p_side": 0.6759776756912173,
-   "dist": {
-    "kind": "normal",
-    "mean": 18.87008644553841,
-    "sd": 4.621688003316537
-   },
-   "cal": {
-    "a": -0.153,
-    "b": 0.632
-   },
-   "last10": [
-    18.0,
-    24.0,
-    28.0,
-    23.0,
-    18.0,
-    22.0,
-    29.0,
-    17.0,
-    14.0,
-    19.0
-   ],
-   "sample": 20,
-   "reasons": [
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 21.2
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Atlanta Hawks",
-      "rank": 14
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 27.2
-     }
-    }
-   ],
-   "best": false
-  },
-  {
-   "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-josh-giddey-threes",
-   "sport": "nba",
-   "event_id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
-   "starts_at": "2026-12-20T01:10:00Z",
-   "player": "Josh Giddey",
-   "team": "Chicago Bulls",
-   "opponent": "Dallas Mavericks",
-   "stat": "threes",
-   "projection": 1.279515921523571,
-   "line": 0.5,
-   "side": "over",
-   "p_side": 0.6669239492443622,
-   "dist": {
-    "kind": "poisson",
-    "lam": 1.279515921523571
-   },
-   "cal": {
-    "a": -0.1,
-    "b": 0.833
-   },
-   "last10": [
-    2.0,
-    0.0,
-    0.0,
-    0.0,
-    2.0,
-    3.0,
-    1.0,
-    2.0,
-    1.0,
-    1.0
-   ],
-   "sample": 18,
-   "reasons": [
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 1.2
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Dallas Mavericks",
-      "rank": 29
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 29.4
-     }
-    }
-   ],
-   "best": false
-  },
-  {
-   "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-p-j-washington-assists",
-   "sport": "nba",
-   "event_id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
-   "starts_at": "2026-12-20T01:10:00Z",
-   "player": "P.J. Washington",
-   "team": "Dallas Mavericks",
-   "opponent": "Chicago Bulls",
-   "stat": "assists",
-   "projection": 1.250192664660231,
-   "line": 0.5,
-   "side": "over",
-   "p_side": 0.65932129546853,
-   "dist": {
-    "kind": "poisson",
-    "lam": 1.250192664660231
-   },
-   "cal": {
-    "a": -0.1,
-    "b": 0.833
-   },
-   "last10": [
-    1.0,
-    4.0,
-    2.0,
-    0.0,
-    1.0,
-    2.0,
-    0.0,
-    2.0,
-    0.0,
-    1.0
-   ],
-   "sample": 16,
-   "reasons": [
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 1.3
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Chicago Bulls",
-      "rank": 17
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 31.8
-     }
-    }
-   ],
-   "best": false
-  },
-  {
-   "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-santi-aldama-assists",
-   "sport": "nba",
-   "event_id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
-   "starts_at": "2026-12-20T01:10:00Z",
-   "player": "Santi Aldama",
-   "team": "Dallas Mavericks",
-   "opponent": "Chicago Bulls",
-   "stat": "assists",
-   "projection": 1.9174503675769352,
-   "line": 0.5,
-   "side": "over",
-   "p_side": 0.7965405050364449,
-   "dist": {
-    "kind": "poisson",
-    "lam": 1.9174503675769352
-   },
-   "cal": {
-    "a": -0.1,
-    "b": 0.833
-   },
-   "last10": [
-    1.0,
-    0.0,
-    2.0,
-    0.0,
-    0.0,
-    3.0,
-    1.0,
-    3.0,
-    0.0,
-    5.0
-   ],
-   "sample": 17,
-   "reasons": [
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 1.5
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Chicago Bulls",
-      "rank": 17
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 24.4
-     }
-    }
-   ],
-   "best": false
-  },
-  {
-   "id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-isaac-okoro-threes",
-   "sport": "nba",
-   "event_id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
-   "starts_at": "2026-12-20T01:10:00Z",
-   "player": "Isaac Okoro",
-   "team": "Chicago Bulls",
-   "opponent": "Dallas Mavericks",
-   "stat": "threes",
-   "projection": 1.4729147788702532,
-   "line": 0.5,
-   "side": "over",
-   "p_side": 0.7130053490665077,
-   "dist": {
-    "kind": "poisson",
-    "lam": 1.4729147788702532
-   },
-   "cal": {
-    "a": -0.1,
-    "b": 0.833
-   },
-   "last10": [
-    1.0,
-    0.0,
-    0.0,
-    1.0,
-    0.0,
-    1.0,
-    3.0,
-    0.0,
-    2.0,
-    3.0
-   ],
-   "sample": 20,
-   "reasons": [
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 1.1
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Dallas Mavericks",
-      "rank": 29
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 30.0
-     }
-    }
-   ],
-   "best": false
-  },
   {
    "id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-nikola-jokic-threes",
    "sport": "nba",
@@ -760,6 +194,64 @@
     }
    ],
    "best": false
+  },
+  {
+   "id": "nba-nba-4d243c3c96b31d13fc381239e6cec042-precious-achiuwa-pra",
+   "sport": "nba",
+   "event_id": "nba-4d243c3c96b31d13fc381239e6cec042",
+   "starts_at": "2026-12-20T23:10:00Z",
+   "player": "Precious Achiuwa",
+   "team": "Sacramento Kings",
+   "opponent": "Miami Heat",
+   "stat": "pra",
+   "projection": 20.253310407686925,
+   "line": 15.5,
+   "side": "over",
+   "p_side": 0.7093187381495412,
+   "dist": {
+    "kind": "normal",
+    "mean": 20.253310407686925,
+    "sd": 8.309996890466657
+   },
+   "cal": {
+    "a": -0.038,
+    "b": 1.004
+   },
+   "last10": [
+    12.0,
+    17.0,
+    23.0,
+    26.0,
+    4.0,
+    16.0,
+    17.0,
+    14.0,
+    21.0,
+    34.0
+   ],
+   "sample": 17,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 18.4
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Miami Heat",
+      "rank": 22
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 25.8
+     }
+    }
+   ],
+   "best": true
   }
  ]
 }

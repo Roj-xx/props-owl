@@ -1,24 +1,6 @@
 {
  "events": [
   {
-   "id": "nba-eb144fd68b70fe42e639abfb73c195cd",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-20T00:10:00Z",
-   "home": "Atlanta Hawks",
-   "away": "Orlando Magic",
-   "best_of": null
-  },
-  {
-   "id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-20T01:10:00Z",
-   "home": "Dallas Mavericks",
-   "away": "Chicago Bulls",
-   "best_of": null
-  },
-  {
    "id": "nba-8da3d43eeaf0f9bfd42607bad6dd5899",
    "sport": "nba",
    "league": "NBA",
@@ -26,18 +8,74 @@
    "home": "Denver Nuggets",
    "away": "Los Angeles Lakers",
    "best_of": null
+  },
+  {
+   "id": "nba-b6dbc24afd9de9febdc6ca54794f18b1",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-20T20:40:00Z",
+   "home": "Toronto Raptors",
+   "away": "Houston Rockets",
+   "best_of": null
+  },
+  {
+   "id": "nba-f8ac339a665eda5683d45e0493363148",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-20T21:10:00Z",
+   "home": "Memphis Grizzlies",
+   "away": "Phoenix Suns",
+   "best_of": null
+  },
+  {
+   "id": "nba-4d243c3c96b31d13fc381239e6cec042",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-20T23:10:00Z",
+   "home": "Miami Heat",
+   "away": "Sacramento Kings",
+   "best_of": null
+  },
+  {
+   "id": "nba-63710a92da97008a76f8505525594146",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-20T23:10:00Z",
+   "home": "Cleveland Cavaliers",
+   "away": "Utah Jazz",
+   "best_of": null
   }
  ],
  "quotes": [
   {
+   "event_id": "nba-4d243c3c96b31d13fc381239e6cec042",
+   "market": "h2h",
+   "outcomes": {
+    "away": 5.5,
+    "home": 1.14
+   },
+   "line": null,
+   "fetched_at": "2026-12-20T01:22:54.463193Z"
+  },
+  {
+   "event_id": "nba-63710a92da97008a76f8505525594146",
+   "market": "h2h",
+   "outcomes": {
+    "away": 3.475,
+    "home": 1.3
+   },
+   "line": null,
+   "fetched_at": "2026-12-20T01:22:54.463193Z"
+  },
+  {
    "event_id": "nba-8da3d43eeaf0f9bfd42607bad6dd5899",
    "market": "h2h",
    "outcomes": {
-    "home": 1.48,
-    "away": 2.74
+    "away": 3.15,
+    "home": 1.38
    },
    "line": null,
-   "fetched_at": "2026-12-19T17:33:00.205282Z"
+   "fetched_at": "2026-12-20T01:22:54.463193Z"
   },
   {
    "event_id": "nba-8da3d43eeaf0f9bfd42607bad6dd5899",
@@ -50,44 +88,24 @@
    "fetched_at": "2026-12-19T13:30:46.390523Z"
   },
   {
-   "event_id": "nba-eb144fd68b70fe42e639abfb73c195cd",
+   "event_id": "nba-b6dbc24afd9de9febdc6ca54794f18b1",
    "market": "h2h",
    "outcomes": {
-    "home": 1.54,
-    "away": 2.54
+    "away": 1.32,
+    "home": 3.245
    },
    "line": null,
-   "fetched_at": "2026-12-19T17:33:00.205282Z"
+   "fetched_at": "2026-12-20T01:22:54.463193Z"
   },
   {
-   "event_id": "nba-eb144fd68b70fe42e639abfb73c195cd",
-   "market": "totals",
-   "outcomes": {
-    "under": 1.905,
-    "over": 1.91
-   },
-   "line": 216.5,
-   "fetched_at": "2026-12-19T13:30:46.390523Z"
-  },
-  {
-   "event_id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
+   "event_id": "nba-f8ac339a665eda5683d45e0493363148",
    "market": "h2h",
    "outcomes": {
-    "home": 1.43,
-    "away": 2.9
+    "away": 2.33,
+    "home": 1.57
    },
    "line": null,
-   "fetched_at": "2026-12-19T17:33:00.205282Z"
-  },
-  {
-   "event_id": "nba-eda6e3b9d9b1bbf5672382761b9196bf",
-   "market": "totals",
-   "outcomes": {
-    "under": 1.88,
-    "over": 1.91
-   },
-   "line": 228.5,
-   "fetched_at": "2026-12-19T13:30:46.390523Z"
+   "fetched_at": "2026-12-20T01:22:54.463193Z"
   }
  ],
  "results": [
@@ -113831,7 +113849,7 @@
   }
  ],
  "fetched_at": "2026-12-19T23:50:51.813967Z",
- "paid_at": "2026-12-19T17:32:59.579687Z",
+ "paid_at": "2026-12-20T01:22:54.004536Z",
  "blind_calls": 0,
  "resume_from": null,
  "odds_tried_at": null,
