@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-20T17:13:41.287888Z",
+ "generated_at": "2026-12-20T17:40:50.962940Z",
  "timezone": "Asia/Manila",
  "sports": {
   "nba": {
-   "odds_updated_at": "2026-12-20T13:42:15.824339Z",
-   "stats_updated_at": "2026-12-20T17:13:41.287888Z",
-   "next_odds_at": "2026-12-20T16:07:00Z",
+   "odds_updated_at": "2026-12-20T17:40:50.962940Z",
+   "stats_updated_at": "2026-12-20T17:40:50.962940Z",
+   "next_odds_at": "2026-12-20T23:07:00Z",
    "next_stats_at": "2026-12-20T18:07:00Z",
    "status": "ok"
   },
@@ -18,19 +18,19 @@
   },
   "dota2": {
    "odds_updated_at": "2026-12-20T13:42:15.824339Z",
-   "stats_updated_at": "2026-12-20T17:13:41.287888Z",
+   "stats_updated_at": "2026-12-20T17:40:50.962940Z",
    "next_odds_at": null,
    "next_stats_at": "2026-12-20T18:07:00Z",
    "status": "ok"
   },
   "mlbb": {
    "odds_updated_at": null,
-   "stats_updated_at": "2026-12-20T17:13:41.287888Z",
+   "stats_updated_at": "2026-12-20T17:40:50.962940Z",
    "next_odds_at": null,
    "next_stats_at": "2026-12-20T18:07:00Z",
    "status": "ok"
   }
  },
- "odds_credits_remaining": 474,
- "odds_credits_used_this_run": 0
+ "odds_credits_remaining": 473,
+ "odds_credits_used_this_run": 1
 }
