@@ -16,12 +16,12 @@
   "profit_100": 0.0
  },
  "before_30d": {
-  "picks": 36,
-  "won": 15,
+  "picks": 38,
+  "won": 17,
   "lost": 19,
   "void": 2,
-  "hit_rate": 0.4411764705882353,
-  "profit_100": -576.0
+  "hit_rate": 0.4722222222222222,
+  "profit_100": -433.0
  },
  "items": [
   {
@@ -174,8 +174,8 @@
    "label": "Charlotte Hornets vs Portland Trail Blazers: over 212.5 points",
    "starts_at": "2026-12-19T23:10:00Z",
    "odds": 1.88,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 88.0,
    "best": false
   },
   {
@@ -185,8 +185,8 @@
    "label": "Portland Trail Blazers to beat Charlotte Hornets",
    "starts_at": "2026-12-19T23:10:00Z",
    "odds": 1.55,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 55.0,
    "best": false
   },
   {

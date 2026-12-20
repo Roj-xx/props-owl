@@ -3529,6 +3529,17 @@
    "home_score": 107.0,
    "away_score": 111.0,
    "status": "final"
+  },
+  {
+   "event_id": "nba-21718307",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-19T23:00:00Z",
+   "home": "Charlotte Hornets",
+   "away": "Portland Trail Blazers",
+   "home_score": 108.0,
+   "away_score": 119.0,
+   "status": "final"
   }
  ],
  "games": [
@@ -113848,10 +113859,10 @@
    }
   }
  ],
- "fetched_at": "2026-12-19T23:50:51.813967Z",
+ "fetched_at": "2026-12-20T01:48:43.744674Z",
  "paid_at": "2026-12-20T01:22:54.004536Z",
  "blind_calls": 0,
- "resume_from": null,
+ "resume_from": "2026-12-19",
  "odds_tried_at": null,
  "out": {}
 }
