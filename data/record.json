@@ -16,11 +16,11 @@
   "profit_100": 0.0
  },
  "before_30d": {
-  "picks": 44,
-  "won": 21,
-  "lost": 21,
-  "void": 2,
-  "hit_rate": 0.5,
+  "picks": 56,
+  "won": 28,
+  "lost": 23,
+  "void": 5,
+  "hit_rate": 0.5490196078431373,
   "profit_100": -353.0
  },
  "items": [
@@ -53,7 +53,7 @@
    "label": "Nikola Jokic over 0.5 threes",
    "starts_at": "2026-12-20T02:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": false
   },
@@ -86,7 +86,7 @@
    "label": "Josh Giddey over 0.5 threes",
    "starts_at": "2026-12-20T01:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "lost",
    "profit_100": null,
    "best": false
   },
@@ -97,8 +97,8 @@
    "label": "P.J. Washington over 0.5 assists",
    "starts_at": "2026-12-20T01:10:00Z",
    "odds": null,
-   "result": "pending",
-   "profit_100": null,
+   "result": "void",
+   "profit_100": 0.0,
    "best": false
   },
   {
@@ -108,7 +108,7 @@
    "label": "Santi Aldama over 0.5 assists",
    "starts_at": "2026-12-20T01:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": false
   },
@@ -119,7 +119,7 @@
    "label": "Isaac Okoro over 0.5 threes",
    "starts_at": "2026-12-20T01:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "lost",
    "profit_100": null,
    "best": false
   },
@@ -152,8 +152,8 @@
    "label": "Franz Wagner under 40.5 points+rebounds+assists",
    "starts_at": "2026-12-20T00:10:00Z",
    "odds": null,
-   "result": "pending",
-   "profit_100": null,
+   "result": "void",
+   "profit_100": 0.0,
    "best": false
   },
   {
@@ -163,7 +163,7 @@
    "label": "Goga Bitadze over 0.5 assists",
    "starts_at": "2026-12-20T00:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": false
   },
@@ -174,8 +174,8 @@
    "label": "Jalen Johnson under 8.5 rebounds",
    "starts_at": "2026-12-20T00:10:00Z",
    "odds": null,
-   "result": "pending",
-   "profit_100": null,
+   "result": "void",
+   "profit_100": 0.0,
    "best": false
   },
   {
@@ -185,7 +185,7 @@
    "label": "Tristan da Silva over 2.5 threes",
    "starts_at": "2026-12-20T00:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": false
   },
@@ -196,7 +196,7 @@
    "label": "Wendell Carter Jr. under 21.5 points+rebounds+assists",
    "starts_at": "2026-12-20T00:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": false
   },
@@ -229,7 +229,7 @@
    "label": "Brandon Miller under 2.5 threes",
    "starts_at": "2026-12-19T23:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": false
   },
@@ -240,7 +240,7 @@
    "label": "Moussa Diabate under 10.5 rebounds",
    "starts_at": "2026-12-19T23:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": false
   },

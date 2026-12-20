@@ -12,10 +12,10 @@
    "market": "winner",
    "selection": "Houston Rockets",
    "line": null,
-   "our_prob": 0.7088612980083216,
-   "odds": 1.32,
-   "odds_at": "2026-12-20T01:22:54.463193Z",
-   "implied_prob": 0.710843373493976,
+   "our_prob": 0.7091702926074076,
+   "odds": 1.34,
+   "odds_at": "2026-12-20T13:42:16.641749Z",
+   "implied_prob": 0.7112068965517242,
    "reasons": [
     {
      "code": "form_last10",
@@ -47,10 +47,10 @@
    "market": "winner",
    "selection": "Cleveland Cavaliers",
    "line": null,
-   "our_prob": 0.707847994532404,
-   "odds": 1.3,
-   "odds_at": "2026-12-20T01:22:54.463193Z",
-   "implied_prob": 0.7277486910994765,
+   "our_prob": 0.692487413549462,
+   "odds": 1.35,
+   "odds_at": "2026-12-20T13:42:16.641749Z",
+   "implied_prob": 0.7096774193548387,
    "reasons": [
     {
      "code": "form_last10",

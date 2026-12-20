@@ -9,14 +9,14 @@
    "team": "Sacramento Kings",
    "opponent": "Miami Heat",
    "stat": "pra",
-   "projection": 20.253310407686925,
+   "projection": 20.251962086710336,
    "line": 15.5,
    "side": "over",
-   "p_side": 0.7093187381495412,
+   "p_side": 0.7092663756040006,
    "dist": {
     "kind": "normal",
-    "mean": 20.253310407686925,
-    "sd": 8.309996890466657
+    "mean": 20.251962086710336,
+    "sd": 8.30984394436698
    },
    "cal": {
     "a": -0.038,
@@ -53,6 +53,63 @@
      "code": "minutes",
      "params": {
       "avg": 25.8
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-b1721a91fff98ad0e9ea93c9efdff72e-brayden-burries-assists",
+   "sport": "nba",
+   "event_id": "nba-b1721a91fff98ad0e9ea93c9efdff72e",
+   "starts_at": "2026-12-21T01:10:00Z",
+   "player": "Brayden Burries",
+   "team": "Milwaukee Bucks",
+   "opponent": "Golden State Warriors",
+   "stat": "assists",
+   "projection": 3.9369709671412365,
+   "line": 2.5,
+   "side": "over",
+   "p_side": 0.7239585671432845,
+   "dist": {
+    "kind": "poisson",
+    "lam": 3.9369709671412365
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    1.0,
+    5.0,
+    3.0,
+    1.0,
+    5.0,
+    2.0,
+    4.0,
+    4.0,
+    6.0,
+    4.0
+   ],
+   "sample": 20,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 3.5
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Golden State Warriors",
+      "rank": 29
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 28.2
      }
     }
    ],

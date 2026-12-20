@@ -12,10 +12,10 @@
    "market": "winner",
    "selection": "Houston Rockets",
    "line": null,
-   "our_prob": 0.7088612980083216,
-   "odds": 1.32,
-   "odds_at": "2026-12-20T01:22:54.463193Z",
-   "implied_prob": 0.710843373493976,
+   "our_prob": 0.7091702926074076,
+   "odds": 1.34,
+   "odds_at": "2026-12-20T13:42:16.641749Z",
+   "implied_prob": 0.7112068965517242,
    "reasons": [
     {
      "code": "form_last10",
@@ -47,10 +47,10 @@
    "market": "winner",
    "selection": "Cleveland Cavaliers",
    "line": null,
-   "our_prob": 0.707847994532404,
-   "odds": 1.3,
-   "odds_at": "2026-12-20T01:22:54.463193Z",
-   "implied_prob": 0.7277486910994765,
+   "our_prob": 0.692487413549462,
+   "odds": 1.35,
+   "odds_at": "2026-12-20T13:42:16.641749Z",
+   "implied_prob": 0.7096774193548387,
    "reasons": [
     {
      "code": "form_last10",
@@ -87,14 +87,14 @@
    "team": "Sacramento Kings",
    "opponent": "Miami Heat",
    "stat": "pra",
-   "projection": 20.253310407686925,
+   "projection": 20.251962086710336,
    "line": 15.5,
    "side": "over",
-   "p_side": 0.7093187381495412,
+   "p_side": 0.7092663756040006,
    "dist": {
     "kind": "normal",
-    "mean": 20.253310407686925,
-    "sd": 8.309996890466657
+    "mean": 20.251962086710336,
+    "sd": 8.30984394436698
    },
    "cal": {
     "a": -0.038,
@@ -131,6 +131,63 @@
      "code": "minutes",
      "params": {
       "avg": 25.8
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-b1721a91fff98ad0e9ea93c9efdff72e-brayden-burries-assists",
+   "sport": "nba",
+   "event_id": "nba-b1721a91fff98ad0e9ea93c9efdff72e",
+   "starts_at": "2026-12-21T01:10:00Z",
+   "player": "Brayden Burries",
+   "team": "Milwaukee Bucks",
+   "opponent": "Golden State Warriors",
+   "stat": "assists",
+   "projection": 3.9369709671412365,
+   "line": 2.5,
+   "side": "over",
+   "p_side": 0.7239585671432845,
+   "dist": {
+    "kind": "poisson",
+    "lam": 3.9369709671412365
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    1.0,
+    5.0,
+    3.0,
+    1.0,
+    5.0,
+    2.0,
+    4.0,
+    4.0,
+    6.0,
+    4.0
+   ],
+   "sample": 20,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 3.5
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Golden State Warriors",
+      "rank": 29
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 28.2
      }
     }
    ],
