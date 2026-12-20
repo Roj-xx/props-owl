@@ -16,14 +16,47 @@
   "profit_100": 0.0
  },
  "before_30d": {
-  "picks": 38,
-  "won": 17,
-  "lost": 19,
+  "picks": 42,
+  "won": 20,
+  "lost": 20,
   "void": 2,
-  "hit_rate": 0.4722222222222222,
-  "profit_100": -433.0
+  "hit_rate": 0.5,
+  "profit_100": -344.5
  },
  "items": [
+  {
+   "pick_id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-total",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Denver Nuggets vs Los Angeles Lakers: under 232.5 points",
+   "starts_at": "2026-12-20T02:10:00Z",
+   "odds": 1.915,
+   "result": "pending",
+   "profit_100": null,
+   "best": false
+  },
+  {
+   "pick_id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Denver Nuggets to beat Los Angeles Lakers",
+   "starts_at": "2026-12-20T02:10:00Z",
+   "odds": 1.48,
+   "result": "pending",
+   "profit_100": null,
+   "best": false
+  },
+  {
+   "pick_id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-nikola-jokic-threes",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Nikola Jokic over 0.5 threes",
+   "starts_at": "2026-12-20T02:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": false
+  },
   {
    "pick_id": "nba-nba-eda6e3b9d9b1bbf5672382761b9196bf-total",
    "kind": "pick",
@@ -31,8 +64,8 @@
    "label": "Dallas Mavericks vs Chicago Bulls: under 228.5 points",
    "starts_at": "2026-12-20T01:10:00Z",
    "odds": 1.88,
-   "result": "pending",
-   "profit_100": null,
+   "result": "lost",
+   "profit_100": -100.0,
    "best": false
   },
   {
@@ -42,8 +75,8 @@
    "label": "Dallas Mavericks to beat Chicago Bulls",
    "starts_at": "2026-12-20T01:10:00Z",
    "odds": 1.45,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 45.0,
    "best": false
   },
   {
@@ -97,8 +130,8 @@
    "label": "Atlanta Hawks vs Orlando Magic: under 216.5 points",
    "starts_at": "2026-12-20T00:10:00Z",
    "odds": 1.905,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 90.5,
    "best": false
   },
   {
@@ -108,8 +141,8 @@
    "label": "Atlanta Hawks to beat Orlando Magic",
    "starts_at": "2026-12-20T00:10:00Z",
    "odds": 1.53,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 53.0,
    "best": false
   },
   {

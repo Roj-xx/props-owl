@@ -1,66 +1,6 @@
 {
  "picks": [
   {
-   "id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-total",
-   "sport": "nba",
-   "league": "NBA",
-   "event_id": "nba-8da3d43eeaf0f9bfd42607bad6dd5899",
-   "starts_at": "2026-12-20T02:10:00Z",
-   "home": "Denver Nuggets",
-   "away": "Los Angeles Lakers",
-   "best_of": null,
-   "market": "total",
-   "selection": "under",
-   "line": 232.5,
-   "our_prob": 0.53555102399909,
-   "odds": 1.915,
-   "odds_at": "2026-12-19T13:30:46.390523Z",
-   "implied_prob": 0.4993464052287582,
-   "reasons": [
-    {
-     "code": "market_value",
-     "params": {
-      "edge_pct": 3.6
-     }
-    }
-   ],
-   "best": false
-  },
-  {
-   "id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-winner",
-   "sport": "nba",
-   "league": "NBA",
-   "event_id": "nba-8da3d43eeaf0f9bfd42607bad6dd5899",
-   "starts_at": "2026-12-20T02:10:00Z",
-   "home": "Denver Nuggets",
-   "away": "Los Angeles Lakers",
-   "best_of": null,
-   "market": "winner",
-   "selection": "Denver Nuggets",
-   "line": null,
-   "our_prob": 0.5910868619982941,
-   "odds": 1.48,
-   "odds_at": "2026-12-19T13:30:46.390523Z",
-   "implied_prob": 0.6459330143540669,
-   "reasons": [
-    {
-     "code": "form_last10",
-     "params": {
-      "team": "Denver Nuggets",
-      "wins": 4,
-      "n": 10
-     }
-    },
-    {
-     "code": "home_advantage",
-     "params": {
-      "team": "Denver Nuggets"
-     }
-    }
-   ],
-   "best": false
-  },
-  {
    "id": "nba-nba-b6dbc24afd9de9febdc6ca54794f18b1-winner",
    "sport": "nba",
    "league": "NBA",
@@ -138,63 +78,6 @@
   }
  ],
  "props": [
-  {
-   "id": "nba-nba-8da3d43eeaf0f9bfd42607bad6dd5899-nikola-jokic-threes",
-   "sport": "nba",
-   "event_id": "nba-8da3d43eeaf0f9bfd42607bad6dd5899",
-   "starts_at": "2026-12-20T02:10:00Z",
-   "player": "Nikola Jokic",
-   "team": "Denver Nuggets",
-   "opponent": "Los Angeles Lakers",
-   "stat": "threes",
-   "projection": 1.3795366322210654,
-   "line": 0.5,
-   "side": "over",
-   "p_side": 0.6916042348040331,
-   "dist": {
-    "kind": "poisson",
-    "lam": 1.3795366322210654
-   },
-   "cal": {
-    "a": -0.1,
-    "b": 0.833
-   },
-   "last10": [
-    1.0,
-    2.0,
-    1.0,
-    2.0,
-    1.0,
-    2.0,
-    2.0,
-    0.0,
-    1.0,
-    2.0
-   ],
-   "sample": 20,
-   "reasons": [
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 1.4
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Los Angeles Lakers",
-      "rank": 12
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 34.0
-     }
-    }
-   ],
-   "best": false
-  },
   {
    "id": "nba-nba-4d243c3c96b31d13fc381239e6cec042-precious-achiuwa-pra",
    "sport": "nba",
