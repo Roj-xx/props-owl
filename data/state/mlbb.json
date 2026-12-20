@@ -3,17 +3,6 @@
  "quotes": [],
  "results": [
   {
-   "event_id": "mlbb-1288399",
-   "sport": "mlbb",
-   "league": "Games of the Future",
-   "played_at": "2025-12-20T14:36:29Z",
-   "home": "Team Falcons",
-   "away": "Mythic SEAL",
-   "home_score": 2.0,
-   "away_score": 1.0,
-   "status": "final"
-  },
-  {
    "event_id": "mlbb-1288400",
    "sport": "mlbb",
    "league": "Games of the Future",
@@ -9882,7 +9871,7 @@
   }
  ],
  "games": [],
- "fetched_at": "2026-12-20T14:13:49.982740Z",
+ "fetched_at": "2026-12-20T17:13:41.287888Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,
