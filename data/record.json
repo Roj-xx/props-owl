@@ -8,11 +8,11 @@
   "profit_100": -67.0
  },
  "players_30d": {
-  "picks": 0,
-  "won": 0,
-  "lost": 0,
+  "picks": 2,
+  "won": 1,
+  "lost": 1,
   "void": 0,
-  "hit_rate": null,
+  "hit_rate": 0.5,
   "profit_100": 0.0
  },
  "before_30d": {
@@ -31,7 +31,7 @@
    "label": "Brayden Burries over 2.5 assists",
    "starts_at": "2026-12-21T01:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": true
   },
@@ -53,7 +53,7 @@
    "label": "Precious Achiuwa over 15.5 points+rebounds+assists",
    "starts_at": "2026-12-20T23:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "lost",
    "profit_100": null,
    "best": true
   },

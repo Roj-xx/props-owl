@@ -76,28 +76,6 @@
  "quotes": [],
  "results": [
   {
-   "event_id": "mlbb-1288401",
-   "sport": "mlbb",
-   "league": "Games of the Future",
-   "played_at": "2025-12-21T10:34:47Z",
-   "home": "Verso Time",
-   "away": "Aurora Gaming",
-   "home_score": 1.0,
-   "away_score": 2.0,
-   "status": "final"
-  },
-  {
-   "event_id": "mlbb-1288403",
-   "sport": "mlbb",
-   "league": "Games of the Future",
-   "played_at": "2025-12-21T14:26:34Z",
-   "home": "Team Falcons",
-   "away": "ONIC",
-   "home_score": 1.0,
-   "away_score": 2.0,
-   "status": "final"
-  },
-  {
    "event_id": "mlbb-1288404",
    "sport": "mlbb",
    "league": "Games of the Future",
@@ -9933,7 +9911,7 @@
   }
  ],
  "games": [],
- "fetched_at": "2026-12-21T10:25:17.128372Z",
+ "fetched_at": "2026-12-21T17:45:26.360487Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,

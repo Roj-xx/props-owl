@@ -87,13 +87,13 @@
    "team": "Los Angeles Lakers",
    "opponent": "Indiana Pacers",
    "stat": "threes",
-   "projection": 2.6165207891443374,
+   "projection": 2.626826157575824,
    "line": 1.5,
    "side": "over",
-   "p_side": 0.7081496352868851,
+   "p_side": 0.7099981207315892,
    "dist": {
     "kind": "poisson",
-    "lam": 2.6165207891443374
+    "lam": 2.626826157575824
    },
    "cal": {
     "a": -0.02,
@@ -130,6 +130,123 @@
      "code": "minutes",
      "params": {
       "avg": 35.8
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-f8ea204f50d5bb3fef7bea4eed6acd37-mikal-bridges-assists",
+   "sport": "nba",
+   "event_id": "nba-f8ea204f50d5bb3fef7bea4eed6acd37",
+   "starts_at": "2026-12-22T00:10:00Z",
+   "player": "Mikal Bridges",
+   "team": "New York Knicks",
+   "opponent": "Cleveland Cavaliers",
+   "stat": "assists",
+   "projection": 4.149408215561624,
+   "line": 2.5,
+   "side": "over",
+   "p_side": 0.7531655738029879,
+   "dist": {
+    "kind": "poisson",
+    "lam": 4.149408215561624
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    2.0,
+    5.0,
+    7.0,
+    2.0,
+    8.0,
+    2.0,
+    4.0,
+    3.0,
+    3.0,
+    4.0
+   ],
+   "sample": 20,
+   "reasons": [
+    {
+     "code": "teammates_out",
+     "params": {
+      "players": "Jalen Brunson, Landry Shamet +1",
+      "shift": 0.5
+     }
+    },
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 4.0
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Cleveland Cavaliers",
+      "rank": 27
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-cb8922b3ac0e004b0dbf29e5bf98509e-jalen-suggs-pra",
+   "sport": "nba",
+   "event_id": "nba-cb8922b3ac0e004b0dbf29e5bf98509e",
+   "starts_at": "2026-12-22T00:10:00Z",
+   "player": "Jalen Suggs",
+   "team": "Orlando Magic",
+   "opponent": "Sacramento Kings",
+   "stat": "pra",
+   "projection": 29.077405985238375,
+   "line": 23.5,
+   "side": "over",
+   "p_side": 0.7246242841890539,
+   "dist": {
+    "kind": "normal",
+    "mean": 29.077405985238375,
+    "sd": 9.040760457163605
+   },
+   "cal": {
+    "a": -0.038,
+    "b": 1.004
+   },
+   "last10": [
+    30.0,
+    25.0,
+    11.0,
+    19.0,
+    12.0,
+    31.0,
+    43.0,
+    21.0,
+    59.0,
+    33.0
+   ],
+   "sample": 16,
+   "reasons": [
+    {
+     "code": "teammates_out",
+     "params": {
+      "players": "Franz Wagner, Goga Bitadze",
+      "shift": 2.0
+     }
+    },
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 28.4
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Sacramento Kings",
+      "rank": 20
      }
     }
    ],
