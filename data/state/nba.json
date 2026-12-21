@@ -1,15 +1,6 @@
 {
  "events": [
   {
-   "id": "nba-0f149fbe9cee55717a879f879613bbc2",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-21T03:10:00Z",
-   "home": "Los Angeles Clippers",
-   "away": "Indiana Pacers",
-   "best_of": null
-  },
-  {
    "id": "nba-dd9fa39a6ba8816678764ec93ef67b8b",
    "sport": "nba",
    "league": "NBA",
@@ -29,16 +20,6 @@
   }
  ],
  "quotes": [
-  {
-   "event_id": "nba-0f149fbe9cee55717a879f879613bbc2",
-   "market": "h2h",
-   "outcomes": {
-    "away": 1.5,
-    "home": 2.63
-   },
-   "line": null,
-   "fetched_at": "2026-12-21T01:58:22.489803Z"
-  },
   {
    "event_id": "nba-dd9fa39a6ba8816678764ec93ef67b8b",
    "market": "h2h",
@@ -3579,6 +3560,50 @@
    "away": "Sacramento Kings",
    "home_score": 119.0,
    "away_score": 107.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718316",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-21T00:00:00Z",
+   "home": "Atlanta Hawks",
+   "away": "Oklahoma City Thunder",
+   "home_score": 110.0,
+   "away_score": 120.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718317",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-21T00:00:00Z",
+   "home": "New Orleans Pelicans",
+   "away": "San Antonio Spurs",
+   "home_score": 96.0,
+   "away_score": 109.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718318",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-21T01:00:00Z",
+   "home": "Boston Celtics",
+   "away": "Detroit Pistons",
+   "home_score": 118.0,
+   "away_score": 115.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718319",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-21T01:00:00Z",
+   "home": "Milwaukee Bucks",
+   "away": "Golden State Warriors",
+   "home_score": 101.0,
+   "away_score": 116.0,
    "status": "final"
   }
  ],
@@ -115284,7 +115309,7 @@
    }
   }
  ],
- "fetched_at": "2026-12-21T01:58:21.623949Z",
+ "fetched_at": "2026-12-21T04:58:23.523632Z",
  "paid_at": "2026-12-21T01:58:21.623949Z",
  "blind_calls": 0,
  "resume_from": "2026-12-20",
