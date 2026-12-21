@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-21T21:00:39.204247Z",
+ "generated_at": "2026-12-21T21:37:55.815566Z",
  "timezone": "Asia/Manila",
  "sports": {
   "nba": {
    "odds_updated_at": "2026-12-21T19:24:45.529698Z",
-   "stats_updated_at": "2026-12-21T21:00:39.204247Z",
+   "stats_updated_at": "2026-12-21T21:37:55.815566Z",
    "next_odds_at": "2026-12-21T23:07:00Z",
-   "next_stats_at": "2026-12-21T21:07:00Z",
+   "next_stats_at": "2026-12-21T23:07:00Z",
    "status": "ok"
   },
   "football": {
@@ -18,16 +18,16 @@
   },
   "dota2": {
    "odds_updated_at": "2026-12-21T17:45:26.360487Z",
-   "stats_updated_at": "2026-12-21T21:00:39.204247Z",
+   "stats_updated_at": "2026-12-21T21:37:55.815566Z",
    "next_odds_at": null,
-   "next_stats_at": "2026-12-21T21:07:00Z",
+   "next_stats_at": "2026-12-21T23:07:00Z",
    "status": "ok"
   },
   "mlbb": {
    "odds_updated_at": null,
-   "stats_updated_at": "2026-12-21T21:00:39.204247Z",
+   "stats_updated_at": "2026-12-21T21:37:55.815566Z",
    "next_odds_at": null,
-   "next_stats_at": "2026-12-21T21:07:00Z",
+   "next_stats_at": "2026-12-21T23:07:00Z",
    "status": "ok"
   }
  },
