@@ -1,3 +1,80 @@
 {
- "picks": []
+ "picks": [
+  {
+   "id": "nba-nba-1e66036661055475504803371bc82ec3-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-1e66036661055475504803371bc82ec3",
+   "starts_at": "2026-12-22T00:40:00Z",
+   "home": "Miami Heat",
+   "away": "Chicago Bulls",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Miami Heat",
+   "line": null,
+   "our_prob": 0.7272118141396523,
+   "odds": 1.31,
+   "odds_at": "2026-12-21T09:34:47.755687Z",
+   "implied_prob": 0.7247899159663865,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Miami Heat",
+      "wins": 8,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Miami Heat",
+      "diff": 138
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Miami Heat"
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-9536629c7d2edf902f2dd7eac0729c35-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-9536629c7d2edf902f2dd7eac0729c35",
+   "starts_at": "2026-12-22T03:40:00Z",
+   "home": "Los Angeles Clippers",
+   "away": "Denver Nuggets",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Denver Nuggets",
+   "line": null,
+   "our_prob": 0.7337805999044898,
+   "odds": 1.285,
+   "odds_at": "2026-12-21T09:34:47.755687Z",
+   "implied_prob": 0.7382892057026477,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Denver Nuggets",
+      "wins": 4,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Denver Nuggets",
+      "diff": 199
+     }
+    }
+   ],
+   "best": true
+  }
+ ]
 }

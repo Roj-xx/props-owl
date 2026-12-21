@@ -1,3 +1,61 @@
 {
- "props": []
+ "props": [
+  {
+   "id": "nba-nba-483be8704eeb3002663fd426b539bc84-quentin-grimes-threes",
+   "sport": "nba",
+   "event_id": "nba-483be8704eeb3002663fd426b539bc84",
+   "starts_at": "2026-12-22T03:10:00Z",
+   "player": "Quentin Grimes",
+   "team": "Los Angeles Lakers",
+   "opponent": "Indiana Pacers",
+   "stat": "threes",
+   "projection": 2.6165207891443374,
+   "line": 1.5,
+   "side": "over",
+   "p_side": 0.7081496352868851,
+   "dist": {
+    "kind": "poisson",
+    "lam": 2.6165207891443374
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    2.0,
+    1.0,
+    1.0,
+    2.0,
+    2.0,
+    2.0,
+    5.0,
+    3.0,
+    3.0,
+    2.0
+   ],
+   "sample": 19,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 2.3
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Indiana Pacers",
+      "rank": 25
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 35.8
+     }
+    }
+   ],
+   "best": true
+  }
+ ]
 }

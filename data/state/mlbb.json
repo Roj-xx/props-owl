@@ -1,18 +1,80 @@
 {
- "events": [],
+ "events": [
+  {
+   "id": "mlbb-1875389",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "starts_at": "2027-01-03T10:00:00Z",
+   "home": "FUT Esports",
+   "away": "Selangor Red Giants",
+   "best_of": 1
+  },
+  {
+   "id": "mlbb-1875390",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "starts_at": "2027-01-03T11:00:00Z",
+   "home": "Team Spirit",
+   "away": "Aurora Gaming PH",
+   "best_of": 1
+  },
+  {
+   "id": "mlbb-1875391",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "starts_at": "2027-01-03T12:00:00Z",
+   "home": "Bigetron by Vitality",
+   "away": "Team Rey",
+   "best_of": 1
+  },
+  {
+   "id": "mlbb-1875392",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "starts_at": "2027-01-03T13:00:00Z",
+   "home": "Falcon Esports",
+   "away": "Vigor Apex",
+   "best_of": 1
+  },
+  {
+   "id": "mlbb-1875393",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "starts_at": "2027-01-03T14:00:00Z",
+   "home": "DreamMax",
+   "away": "Natus Vincere",
+   "best_of": 1
+  },
+  {
+   "id": "mlbb-1875394",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "starts_at": "2027-01-03T15:00:00Z",
+   "home": "The MongolZ",
+   "away": "Team Falcons PH",
+   "best_of": 1
+  },
+  {
+   "id": "mlbb-1875395",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "starts_at": "2027-01-03T16:00:00Z",
+   "home": "Team Falcons",
+   "away": "Team Yandex",
+   "best_of": 1
+  },
+  {
+   "id": "mlbb-1875396",
+   "sport": "mlbb",
+   "league": "World Championship",
+   "starts_at": "2027-01-03T17:00:00Z",
+   "home": "Aurora Gaming",
+   "away": "Aurevia Team",
+   "best_of": 1
+  }
+ ],
  "quotes": [],
  "results": [
-  {
-   "event_id": "mlbb-1288400",
-   "sport": "mlbb",
-   "league": "Games of the Future",
-   "played_at": "2025-12-21T08:08:52Z",
-   "home": "DianFengYaoGuai",
-   "away": "RRQ Hoshi",
-   "home_score": 2.0,
-   "away_score": 1.0,
-   "status": "final"
-  },
   {
    "event_id": "mlbb-1288401",
    "sport": "mlbb",
@@ -9871,7 +9933,7 @@
   }
  ],
  "games": [],
- "fetched_at": "2026-12-21T04:58:23.523632Z",
+ "fetched_at": "2026-12-21T09:34:47.101756Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,
