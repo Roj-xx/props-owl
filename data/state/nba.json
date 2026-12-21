@@ -1,66 +1,30 @@
 {
  "events": [
   {
-   "id": "nba-4d243c3c96b31d13fc381239e6cec042",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-20T23:10:00Z",
-   "home": "Miami Heat",
-   "away": "Sacramento Kings",
-   "best_of": null
-  },
-  {
-   "id": "nba-63710a92da97008a76f8505525594146",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-20T23:10:00Z",
-   "home": "Cleveland Cavaliers",
-   "away": "Utah Jazz",
-   "best_of": null
-  },
-  {
-   "id": "nba-7368856be3f6d4491e4926d982f05ff8",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-21T00:10:00Z",
-   "home": "New Orleans Pelicans",
-   "away": "San Antonio Spurs",
-   "best_of": null
-  },
-  {
-   "id": "nba-f619028bc3348673fa24593a827e1b4f",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-21T00:10:00Z",
-   "home": "Atlanta Hawks",
-   "away": "Oklahoma City Thunder",
-   "best_of": null
-  },
-  {
-   "id": "nba-b1721a91fff98ad0e9ea93c9efdff72e",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-21T01:10:00Z",
-   "home": "Milwaukee Bucks",
-   "away": "Golden State Warriors",
-   "best_of": null
-  },
-  {
-   "id": "nba-e58faf763286daa4529f08c169a0f70a",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-21T01:10:00Z",
-   "home": "Boston Celtics",
-   "away": "Detroit Pistons",
-   "best_of": null
-  },
-  {
    "id": "nba-0f149fbe9cee55717a879f879613bbc2",
    "sport": "nba",
    "league": "NBA",
    "starts_at": "2026-12-21T03:10:00Z",
    "home": "Los Angeles Clippers",
    "away": "Indiana Pacers",
+   "best_of": null
+  },
+  {
+   "id": "nba-dd9fa39a6ba8816678764ec93ef67b8b",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-22T00:10:00Z",
+   "home": "Charlotte Hornets",
+   "away": "Philadelphia 76ers",
+   "best_of": null
+  },
+  {
+   "id": "nba-f8ea204f50d5bb3fef7bea4eed6acd37",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-22T00:10:00Z",
+   "home": "Cleveland Cavaliers",
+   "away": "New York Knicks",
    "best_of": null
   }
  ],
@@ -69,71 +33,31 @@
    "event_id": "nba-0f149fbe9cee55717a879f879613bbc2",
    "market": "h2h",
    "outcomes": {
-    "home": 2.65,
-    "away": 1.5
+    "away": 1.5,
+    "home": 2.63
    },
    "line": null,
-   "fetched_at": "2026-12-20T17:40:51.438526Z"
+   "fetched_at": "2026-12-21T01:58:22.489803Z"
   },
   {
-   "event_id": "nba-4d243c3c96b31d13fc381239e6cec042",
+   "event_id": "nba-dd9fa39a6ba8816678764ec93ef67b8b",
    "market": "h2h",
    "outcomes": {
-    "home": 1.15,
-    "away": 5.85
+    "away": 1.9,
+    "home": 1.87
    },
    "line": null,
-   "fetched_at": "2026-12-20T17:40:51.438526Z"
+   "fetched_at": "2026-12-21T01:58:22.489803Z"
   },
   {
-   "event_id": "nba-63710a92da97008a76f8505525594146",
+   "event_id": "nba-f8ea204f50d5bb3fef7bea4eed6acd37",
    "market": "h2h",
    "outcomes": {
-    "home": 1.33,
-    "away": 3.35
+    "away": 2.1,
+    "home": 1.69
    },
    "line": null,
-   "fetched_at": "2026-12-20T17:40:51.438526Z"
-  },
-  {
-   "event_id": "nba-7368856be3f6d4491e4926d982f05ff8",
-   "market": "h2h",
-   "outcomes": {
-    "home": 4.33,
-    "away": 1.22
-   },
-   "line": null,
-   "fetched_at": "2026-12-20T17:40:51.438526Z"
-  },
-  {
-   "event_id": "nba-b1721a91fff98ad0e9ea93c9efdff72e",
-   "market": "h2h",
-   "outcomes": {
-    "home": 2.4,
-    "away": 1.56
-   },
-   "line": null,
-   "fetched_at": "2026-12-20T17:40:51.438526Z"
-  },
-  {
-   "event_id": "nba-e58faf763286daa4529f08c169a0f70a",
-   "market": "h2h",
-   "outcomes": {
-    "home": 1.29,
-    "away": 3.67
-   },
-   "line": null,
-   "fetched_at": "2026-12-20T17:40:51.438526Z"
-  },
-  {
-   "event_id": "nba-f619028bc3348673fa24593a827e1b4f",
-   "market": "h2h",
-   "outcomes": {
-    "home": 1.98,
-    "away": 1.83
-   },
-   "line": null,
-   "fetched_at": "2026-12-20T17:40:51.438526Z"
+   "fetched_at": "2026-12-21T01:58:22.489803Z"
   }
  ],
  "results": [
@@ -3600,6 +3524,61 @@
    "away": "Los Angeles Lakers",
    "home_score": 106.0,
    "away_score": 114.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718311",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-20T20:00:00Z",
+   "home": "Brooklyn Nets",
+   "away": "Washington Wizards",
+   "home_score": 105.0,
+   "away_score": 102.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718312",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-20T20:30:00Z",
+   "home": "Toronto Raptors",
+   "away": "Houston Rockets",
+   "home_score": 108.0,
+   "away_score": 106.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718313",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-20T21:00:00Z",
+   "home": "Memphis Grizzlies",
+   "away": "Phoenix Suns",
+   "home_score": 96.0,
+   "away_score": 105.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718314",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-20T23:00:00Z",
+   "home": "Cleveland Cavaliers",
+   "away": "Utah Jazz",
+   "home_score": 119.0,
+   "away_score": 115.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718315",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-20T23:00:00Z",
+   "home": "Miami Heat",
+   "away": "Sacramento Kings",
+   "home_score": 119.0,
+   "away_score": 107.0,
    "status": "final"
   }
  ],
@@ -115305,10 +115284,10 @@
    }
   }
  ],
- "fetched_at": "2026-12-20T21:29:23.034325Z",
- "paid_at": "2026-12-20T17:40:50.962940Z",
+ "fetched_at": "2026-12-21T01:58:21.623949Z",
+ "paid_at": "2026-12-21T01:58:21.623949Z",
  "blind_calls": 0,
- "resume_from": null,
+ "resume_from": "2026-12-20",
  "odds_tried_at": null,
  "out": {}
 }

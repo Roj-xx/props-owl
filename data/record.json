@@ -1,11 +1,11 @@
 {
  "matches_30d": {
-  "picks": 0,
-  "won": 0,
-  "lost": 0,
+  "picks": 2,
+  "won": 1,
+  "lost": 1,
   "void": 0,
-  "hit_rate": null,
-  "profit_100": 0.0
+  "hit_rate": 0.5,
+  "profit_100": -67.0
  },
  "players_30d": {
   "picks": 0,
@@ -25,14 +25,47 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-b1721a91fff98ad0e9ea93c9efdff72e-brayden-burries-assists",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Brayden Burries over 2.5 assists",
+   "starts_at": "2026-12-21T01:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-63710a92da97008a76f8505525594146-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Cleveland Cavaliers to beat Utah Jazz",
+   "starts_at": "2026-12-20T23:10:00Z",
+   "odds": 1.33,
+   "result": "won",
+   "profit_100": 33.0,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-4d243c3c96b31d13fc381239e6cec042-precious-achiuwa-pra",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Precious Achiuwa over 15.5 points+rebounds+assists",
+   "starts_at": "2026-12-20T23:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-b6dbc24afd9de9febdc6ca54794f18b1-winner",
    "kind": "pick",
    "sport": "nba",
    "label": "Houston Rockets to beat Toronto Raptors",
    "starts_at": "2026-12-20T20:40:00Z",
    "odds": 1.32,
-   "result": "pending",
-   "profit_100": null,
+   "result": "lost",
+   "profit_100": -100.0,
    "best": true
   },
   {
