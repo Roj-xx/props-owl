@@ -12,10 +12,10 @@
    "market": "winner",
    "selection": "Denver Nuggets",
    "line": null,
-   "our_prob": 0.7337805999044898,
-   "odds": 1.285,
-   "odds_at": "2026-12-21T09:34:47.755687Z",
-   "implied_prob": 0.7382892057026477,
+   "our_prob": 0.7624847750572393,
+   "odds": 1.24,
+   "odds_at": "2026-12-21T19:24:45.762761Z",
+   "implied_prob": 0.7720588235294118,
    "reasons": [
     {
      "code": "form_last10",
@@ -47,10 +47,10 @@
    "market": "winner",
    "selection": "Miami Heat",
    "line": null,
-   "our_prob": 0.7272118141396523,
-   "odds": 1.31,
-   "odds_at": "2026-12-21T09:34:47.755687Z",
-   "implied_prob": 0.7247899159663865,
+   "our_prob": 0.7103811664792867,
+   "odds": 1.36,
+   "odds_at": "2026-12-21T19:24:45.762761Z",
+   "implied_prob": 0.7049891540130152,
    "reasons": [
     {
      "code": "form_last10",
