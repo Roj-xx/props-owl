@@ -1,11 +1,11 @@
 {
  "matches_30d": {
-  "picks": 2,
-  "won": 1,
+  "picks": 3,
+  "won": 2,
   "lost": 1,
   "void": 0,
-  "hit_rate": 0.5,
-  "profit_100": -67.0
+  "hit_rate": 0.6666666666666666,
+  "profit_100": -31.0
  },
  "players_30d": {
   "picks": 2,
@@ -25,14 +25,36 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-9536629c7d2edf902f2dd7eac0729c35-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Denver Nuggets to beat Los Angeles Clippers",
+   "starts_at": "2026-12-22T03:40:00Z",
+   "odds": 1.21,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-483be8704eeb3002663fd426b539bc84-quentin-grimes-threes",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Quentin Grimes over 1.5 threes",
+   "starts_at": "2026-12-22T03:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-1e66036661055475504803371bc82ec3-winner",
    "kind": "pick",
    "sport": "nba",
    "label": "Miami Heat to beat Chicago Bulls",
    "starts_at": "2026-12-22T00:40:00Z",
    "odds": 1.36,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 36.0,
    "best": true
   },
   {

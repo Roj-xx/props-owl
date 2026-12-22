@@ -1,46 +1,6 @@
 {
- "events": [
-  {
-   "id": "nba-483be8704eeb3002663fd426b539bc84",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-22T03:10:00Z",
-   "home": "Los Angeles Lakers",
-   "away": "Indiana Pacers",
-   "best_of": null
-  },
-  {
-   "id": "nba-9536629c7d2edf902f2dd7eac0729c35",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-22T03:40:00Z",
-   "home": "Los Angeles Clippers",
-   "away": "Denver Nuggets",
-   "best_of": null
-  }
- ],
- "quotes": [
-  {
-   "event_id": "nba-483be8704eeb3002663fd426b539bc84",
-   "market": "h2h",
-   "outcomes": {
-    "away": 4.15,
-    "home": 1.24
-   },
-   "line": null,
-   "fetched_at": "2026-12-22T01:48:17.822644Z"
-  },
-  {
-   "event_id": "nba-9536629c7d2edf902f2dd7eac0729c35",
-   "market": "h2h",
-   "outcomes": {
-    "away": 1.21,
-    "home": 4.5
-   },
-   "line": null,
-   "fetched_at": "2026-12-22T01:48:17.822644Z"
-  }
- ],
+ "events": [],
+ "quotes": [],
  "results": [
   {
    "event_id": "nba-21718002",
@@ -3647,6 +3607,61 @@
    "home": "Orlando Magic",
    "away": "Sacramento Kings",
    "home_score": 136.0,
+   "away_score": 103.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718325",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-22T00:30:00Z",
+   "home": "Brooklyn Nets",
+   "away": "Portland Trail Blazers",
+   "home_score": 112.0,
+   "away_score": 95.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718326",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-22T00:30:00Z",
+   "home": "Miami Heat",
+   "away": "Chicago Bulls",
+   "home_score": 128.0,
+   "away_score": 122.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718327",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-22T01:00:00Z",
+   "home": "Minnesota Timberwolves",
+   "away": "Phoenix Suns",
+   "home_score": 113.0,
+   "away_score": 119.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718328",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-22T01:00:00Z",
+   "home": "New Orleans Pelicans",
+   "away": "Memphis Grizzlies",
+   "home_score": 90.0,
+   "away_score": 102.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718329",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-22T01:00:00Z",
+   "home": "San Antonio Spurs",
+   "away": "Milwaukee Bucks",
+   "home_score": 118.0,
    "away_score": 103.0,
    "status": "final"
   }
@@ -118918,17 +118933,10 @@
    "stats": {}
   }
  ],
- "fetched_at": "2026-12-22T02:39:39.431373Z",
+ "fetched_at": "2026-12-22T03:50:27.488158Z",
  "paid_at": "2026-12-22T01:48:13.998381Z",
  "blind_calls": 0,
  "resume_from": "2026-12-22",
  "odds_tried_at": null,
- "out": {
-  "2026-12-22": [
-   "Bryce Hopkins",
-   "Cam Whitmore",
-   "DaRon Holmes II",
-   "Trevon Brazile"
-  ]
- }
+ "out": {}
 }
