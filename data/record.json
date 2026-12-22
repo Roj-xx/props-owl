@@ -8,11 +8,11 @@
   "profit_100": -10.0
  },
  "players_30d": {
-  "picks": 2,
-  "won": 1,
-  "lost": 1,
+  "picks": 5,
+  "won": 3,
+  "lost": 2,
   "void": 0,
-  "hit_rate": 0.5,
+  "hit_rate": 0.6,
   "profit_100": 0.0
  },
  "before_30d": {
@@ -42,7 +42,7 @@
    "label": "Quentin Grimes over 1.5 threes",
    "starts_at": "2026-12-22T03:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "lost",
    "profit_100": null,
    "best": true
   },
@@ -64,7 +64,7 @@
    "label": "Mikal Bridges over 2.5 assists",
    "starts_at": "2026-12-22T00:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": true
   },
@@ -75,7 +75,7 @@
    "label": "Jalen Suggs over 23.5 points+rebounds+assists",
    "starts_at": "2026-12-22T00:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": true
   },
