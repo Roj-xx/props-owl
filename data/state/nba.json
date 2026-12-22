@@ -3664,6 +3664,28 @@
    "home_score": 118.0,
    "away_score": 103.0,
    "status": "final"
+  },
+  {
+   "event_id": "nba-21718330",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-22T03:00:00Z",
+   "home": "Los Angeles Lakers",
+   "away": "Indiana Pacers",
+   "home_score": 109.0,
+   "away_score": 108.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718331",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-22T03:30:00Z",
+   "home": "Los Angeles Clippers",
+   "away": "Denver Nuggets",
+   "home_score": 88.0,
+   "away_score": 126.0,
+   "status": "final"
   }
  ],
  "games": [
@@ -118933,7 +118955,7 @@
    "stats": {}
   }
  ],
- "fetched_at": "2026-12-22T03:50:27.488158Z",
+ "fetched_at": "2026-12-22T06:15:34.924026Z",
  "paid_at": "2026-12-22T01:48:13.998381Z",
  "blind_calls": 0,
  "resume_from": "2026-12-22",

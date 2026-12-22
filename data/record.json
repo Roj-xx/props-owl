@@ -1,11 +1,11 @@
 {
  "matches_30d": {
-  "picks": 3,
-  "won": 2,
+  "picks": 4,
+  "won": 3,
   "lost": 1,
   "void": 0,
-  "hit_rate": 0.6666666666666666,
-  "profit_100": -31.0
+  "hit_rate": 0.75,
+  "profit_100": -10.0
  },
  "players_30d": {
   "picks": 2,
@@ -31,8 +31,8 @@
    "label": "Denver Nuggets to beat Los Angeles Clippers",
    "starts_at": "2026-12-22T03:40:00Z",
    "odds": 1.21,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 21.0,
    "best": true
   },
   {
