@@ -25,6 +25,39 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-1e66036661055475504803371bc82ec3-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Miami Heat to beat Chicago Bulls",
+   "starts_at": "2026-12-22T00:40:00Z",
+   "odds": 1.36,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-f8ea204f50d5bb3fef7bea4eed6acd37-mikal-bridges-assists",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Mikal Bridges over 2.5 assists",
+   "starts_at": "2026-12-22T00:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-cb8922b3ac0e004b0dbf29e5bf98509e-jalen-suggs-pra",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Jalen Suggs over 23.5 points+rebounds+assists",
+   "starts_at": "2026-12-22T00:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-b1721a91fff98ad0e9ea93c9efdff72e-brayden-burries-assists",
    "kind": "prop",
    "sport": "nba",
