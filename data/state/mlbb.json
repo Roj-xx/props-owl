@@ -76,28 +76,6 @@
  "quotes": [],
  "results": [
   {
-   "event_id": "mlbb-1288407",
-   "sport": "mlbb",
-   "league": "Games of the Future",
-   "played_at": "2025-12-23T11:11:41Z",
-   "home": "DianFengYaoGuai",
-   "away": "Aurora Gaming PH",
-   "home_score": 0.0,
-   "away_score": 2.0,
-   "status": "final"
-  },
-  {
-   "event_id": "mlbb-1288406",
-   "sport": "mlbb",
-   "league": "Games of the Future",
-   "played_at": "2025-12-23T14:08:03Z",
-   "home": "Aurora Gaming",
-   "away": "ONIC",
-   "home_score": 0.0,
-   "away_score": 3.0,
-   "status": "final"
-  },
-  {
    "event_id": "mlbb-1294041",
    "sport": "mlbb",
    "league": "World Championship",
@@ -9900,7 +9878,7 @@
   }
  ],
  "games": [],
- "fetched_at": "2026-12-23T09:50:45.489886Z",
+ "fetched_at": "2026-12-23T15:39:09.951120Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,

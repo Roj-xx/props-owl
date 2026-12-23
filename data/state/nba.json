@@ -122958,12 +122958,1156 @@
    "home": true,
    "minutes": 0.0,
    "stats": {}
+  },
+  {
+   "player": "Alijah Martin",
+   "team": "Toronto Raptors",
+   "opponent": "Washington Wizards",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": false,
+   "minutes": 16.0,
+   "stats": {
+    "points": 3.0,
+    "rebounds": 4.0,
+    "assists": 0.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Allen Graves",
+   "team": "Toronto Raptors",
+   "opponent": "Washington Wizards",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": false,
+   "minutes": 24.0,
+   "stats": {
+    "points": 2.0,
+    "rebounds": 4.0,
+    "assists": 0.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Collin Murray-Boyles",
+   "team": "Toronto Raptors",
+   "opponent": "Washington Wizards",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": false,
+   "minutes": 35.0,
+   "stats": {
+    "points": 22.0,
+    "rebounds": 11.0,
+    "assists": 4.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Immanuel Quickley",
+   "team": "Toronto Raptors",
+   "opponent": "Washington Wizards",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": false,
+   "minutes": 35.0,
+   "stats": {
+    "points": 40.0,
+    "rebounds": 3.0,
+    "assists": 6.0,
+    "threes": 4.0
+   }
+  },
+  {
+   "player": "Ja'Kobe Walter",
+   "team": "Toronto Raptors",
+   "opponent": "Washington Wizards",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": false,
+   "minutes": 31.0,
+   "stats": {
+    "points": 5.0,
+    "rebounds": 5.0,
+    "assists": 2.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Jamal Shead",
+   "team": "Toronto Raptors",
+   "opponent": "Washington Wizards",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": false,
+   "minutes": 33.0,
+   "stats": {
+    "points": 8.0,
+    "rebounds": 5.0,
+    "assists": 4.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Jamison Battle",
+   "team": "Toronto Raptors",
+   "opponent": "Washington Wizards",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": false,
+   "minutes": 24.0,
+   "stats": {
+    "points": 11.0,
+    "rebounds": 3.0,
+    "assists": 0.0,
+    "threes": 3.0
+   }
+  },
+  {
+   "player": "Kyle Anderson",
+   "team": "Toronto Raptors",
+   "opponent": "Washington Wizards",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": false,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "Malachi Smith",
+   "team": "Toronto Raptors",
+   "opponent": "Washington Wizards",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": false,
+   "minutes": 4.0,
+   "stats": {
+    "points": 0.0,
+    "rebounds": 0.0,
+    "assists": 0.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Nate Bittle",
+   "team": "Toronto Raptors",
+   "opponent": "Washington Wizards",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": false,
+   "minutes": 4.0,
+   "stats": {
+    "points": 2.0,
+    "rebounds": 3.0,
+    "assists": 0.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "RJ Barrett",
+   "team": "Toronto Raptors",
+   "opponent": "Washington Wizards",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": false,
+   "minutes": 33.0,
+   "stats": {
+    "points": 9.0,
+    "rebounds": 5.0,
+    "assists": 3.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Tyreke Key",
+   "team": "Toronto Raptors",
+   "opponent": "Washington Wizards",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": false,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "AJ Dybantsa",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 35.0,
+   "stats": {
+    "points": 23.0,
+    "rebounds": 6.0,
+    "assists": 5.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Alex Sarr",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 27.0,
+   "stats": {
+    "points": 12.0,
+    "rebounds": 5.0,
+    "assists": 1.0,
+    "threes": 2.0
+   }
+  },
+  {
+   "player": "Anthony Davis",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 33.0,
+   "stats": {
+    "points": 15.0,
+    "rebounds": 16.0,
+    "assists": 1.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Anthony Gill",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "Bilal Coulibaly",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 26.0,
+   "stats": {
+    "points": 8.0,
+    "rebounds": 2.0,
+    "assists": 0.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Bub Carrington",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 4.0,
+   "stats": {
+    "points": 0.0,
+    "rebounds": 1.0,
+    "assists": 0.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Deandre Ayton",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "Felix Okpara",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "John Ukomadu",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "Khris Middleton",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 6.0,
+   "stats": {
+    "points": 0.0,
+    "rebounds": 1.0,
+    "assists": 0.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Kyshawn George",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 37.0,
+   "stats": {
+    "points": 23.0,
+    "rebounds": 5.0,
+    "assists": 3.0,
+    "threes": 2.0
+   }
+  },
+  {
+   "player": "Trae Young",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 34.0,
+   "stats": {
+    "points": 12.0,
+    "rebounds": 4.0,
+    "assists": 11.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Tre Johnson",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 13.0,
+   "stats": {
+    "points": 3.0,
+    "rebounds": 2.0,
+    "assists": 0.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Tre Mann",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "Will Riley",
+   "team": "Washington Wizards",
+   "opponent": "Toronto Raptors",
+   "event_id": "nba-21718332",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": true,
+   "minutes": 26.0,
+   "stats": {
+    "points": 13.0,
+    "rebounds": 4.0,
+    "assists": 2.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Ausar Thompson",
+   "team": "Detroit Pistons",
+   "opponent": "Oklahoma City Thunder",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": false,
+   "minutes": 31.0,
+   "stats": {
+    "points": 12.0,
+    "rebounds": 5.0,
+    "assists": 13.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Chaz Lanier",
+   "team": "Detroit Pistons",
+   "opponent": "Oklahoma City Thunder",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": false,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "Daniss Jenkins",
+   "team": "Detroit Pistons",
+   "opponent": "Oklahoma City Thunder",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": false,
+   "minutes": 36.0,
+   "stats": {
+    "points": 21.0,
+    "rebounds": 5.0,
+    "assists": 6.0,
+    "threes": 5.0
+   }
+  },
+  {
+   "player": "Duncan Robinson",
+   "team": "Detroit Pistons",
+   "opponent": "Oklahoma City Thunder",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": false,
+   "minutes": 33.0,
+   "stats": {
+    "points": 22.0,
+    "rebounds": 5.0,
+    "assists": 2.0,
+    "threes": 5.0
+   }
+  },
+  {
+   "player": "Ebuka Okorie",
+   "team": "Detroit Pistons",
+   "opponent": "Oklahoma City Thunder",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": false,
+   "minutes": 12.0,
+   "stats": {
+    "points": 6.0,
+    "rebounds": 0.0,
+    "assists": 1.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Elijah Harkless",
+   "team": "Detroit Pistons",
+   "opponent": "Oklahoma City Thunder",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": false,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "Isaiah Joe",
+   "team": "Detroit Pistons",
+   "opponent": "Oklahoma City Thunder",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": false,
+   "minutes": 30.0,
+   "stats": {
+    "points": 14.0,
+    "rebounds": 0.0,
+    "assists": 8.0,
+    "threes": 4.0
+   }
+  },
+  {
+   "player": "Javonte Green",
+   "team": "Detroit Pistons",
+   "opponent": "Oklahoma City Thunder",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": false,
+   "minutes": 9.0,
+   "stats": {
+    "points": 6.0,
+    "rebounds": 0.0,
+    "assists": 1.0,
+    "threes": 2.0
+   }
+  },
+  {
+   "player": "John Collins",
+   "team": "Detroit Pistons",
+   "opponent": "Oklahoma City Thunder",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": false,
+   "minutes": 31.0,
+   "stats": {
+    "points": 17.0,
+    "rebounds": 5.0,
+    "assists": 0.0,
+    "threes": 3.0
+   }
+  },
+  {
+   "player": "Kevin Huerter",
+   "team": "Detroit Pistons",
+   "opponent": "Oklahoma City Thunder",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": false,
+   "minutes": 25.0,
+   "stats": {
+    "points": 8.0,
+    "rebounds": 3.0,
+    "assists": 2.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Paul Reed",
+   "team": "Detroit Pistons",
+   "opponent": "Oklahoma City Thunder",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": false,
+   "minutes": 21.0,
+   "stats": {
+    "points": 12.0,
+    "rebounds": 8.0,
+    "assists": 2.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Ronald Holland II",
+   "team": "Detroit Pistons",
+   "opponent": "Oklahoma City Thunder",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": false,
+   "minutes": 12.0,
+   "stats": {
+    "points": 9.0,
+    "rebounds": 2.0,
+    "assists": 1.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Tolu Smith",
+   "team": "Detroit Pistons",
+   "opponent": "Oklahoma City Thunder",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": false,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "Aday Mara",
+   "team": "Oklahoma City Thunder",
+   "opponent": "Detroit Pistons",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": true,
+   "minutes": 30.0,
+   "stats": {
+    "points": 16.0,
+    "rebounds": 7.0,
+    "assists": 6.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Alex Caruso",
+   "team": "Oklahoma City Thunder",
+   "opponent": "Detroit Pistons",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": true,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "Bennett Stirtz",
+   "team": "Oklahoma City Thunder",
+   "opponent": "Detroit Pistons",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": true,
+   "minutes": 25.0,
+   "stats": {
+    "points": 5.0,
+    "rebounds": 2.0,
+    "assists": 3.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Brooks Barnhizer",
+   "team": "Oklahoma City Thunder",
+   "opponent": "Detroit Pistons",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": true,
+   "minutes": 4.0,
+   "stats": {
+    "points": 0.0,
+    "rebounds": 1.0,
+    "assists": 0.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Isaiah Hartenstein",
+   "team": "Oklahoma City Thunder",
+   "opponent": "Detroit Pistons",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": true,
+   "minutes": 34.0,
+   "stats": {
+    "points": 19.0,
+    "rebounds": 12.0,
+    "assists": 2.0,
+    "threes": 2.0
+   }
+  },
+  {
+   "player": "Jared McCain",
+   "team": "Oklahoma City Thunder",
+   "opponent": "Detroit Pistons",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": true,
+   "minutes": 31.0,
+   "stats": {
+    "points": 15.0,
+    "rebounds": 4.0,
+    "assists": 2.0,
+    "threes": 2.0
+   }
+  },
+  {
+   "player": "Jaylin Williams",
+   "team": "Oklahoma City Thunder",
+   "opponent": "Detroit Pistons",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": true,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "Josh Dix",
+   "team": "Oklahoma City Thunder",
+   "opponent": "Detroit Pistons",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": true,
+   "minutes": 16.0,
+   "stats": {
+    "points": 0.0,
+    "rebounds": 5.0,
+    "assists": 2.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Kenrich Williams",
+   "team": "Oklahoma City Thunder",
+   "opponent": "Detroit Pistons",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": true,
+   "minutes": 26.0,
+   "stats": {
+    "points": 14.0,
+    "rebounds": 2.0,
+    "assists": 0.0,
+    "threes": 2.0
+   }
+  },
+  {
+   "player": "Nikola Topic",
+   "team": "Oklahoma City Thunder",
+   "opponent": "Detroit Pistons",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": true,
+   "minutes": 17.0,
+   "stats": {
+    "points": 5.0,
+    "rebounds": 2.0,
+    "assists": 3.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Nique Clifford",
+   "team": "Oklahoma City Thunder",
+   "opponent": "Detroit Pistons",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": true,
+   "minutes": 20.0,
+   "stats": {
+    "points": 12.0,
+    "rebounds": 1.0,
+    "assists": 2.0,
+    "threes": 2.0
+   }
+  },
+  {
+   "player": "Shai Gilgeous-Alexander",
+   "team": "Oklahoma City Thunder",
+   "opponent": "Detroit Pistons",
+   "event_id": "nba-21718333",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": true,
+   "minutes": 36.0,
+   "stats": {
+    "points": 31.0,
+    "rebounds": 2.0,
+    "assists": 4.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Caleb Martin",
+   "team": "Dallas Mavericks",
+   "opponent": "Golden State Warriors",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": false,
+   "minutes": 26.0,
+   "stats": {
+    "points": 16.0,
+    "rebounds": 1.0,
+    "assists": 4.0,
+    "threes": 4.0
+   }
+  },
+  {
+   "player": "Cooper Flagg",
+   "team": "Dallas Mavericks",
+   "opponent": "Golden State Warriors",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": false,
+   "minutes": 37.0,
+   "stats": {
+    "points": 29.0,
+    "rebounds": 8.0,
+    "assists": 7.0,
+    "threes": 3.0
+   }
+  },
+  {
+   "player": "Daniel Gafford",
+   "team": "Dallas Mavericks",
+   "opponent": "Golden State Warriors",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": false,
+   "minutes": 33.0,
+   "stats": {
+    "points": 13.0,
+    "rebounds": 13.0,
+    "assists": 6.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Marcus Sasser",
+   "team": "Dallas Mavericks",
+   "opponent": "Golden State Warriors",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": false,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "Max Christie",
+   "team": "Dallas Mavericks",
+   "opponent": "Golden State Warriors",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": false,
+   "minutes": 30.0,
+   "stats": {
+    "points": 22.0,
+    "rebounds": 2.0,
+    "assists": 3.0,
+    "threes": 6.0
+   }
+  },
+  {
+   "player": "Morez Johnson Jr.",
+   "team": "Dallas Mavericks",
+   "opponent": "Golden State Warriors",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": false,
+   "minutes": 31.0,
+   "stats": {
+    "points": 16.0,
+    "rebounds": 13.0,
+    "assists": 2.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Moussa Cisse",
+   "team": "Dallas Mavericks",
+   "opponent": "Golden State Warriors",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": false,
+   "minutes": 5.0,
+   "stats": {
+    "points": 0.0,
+    "rebounds": 5.0,
+    "assists": 0.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Naji Marshall",
+   "team": "Dallas Mavericks",
+   "opponent": "Golden State Warriors",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": false,
+   "minutes": 12.0,
+   "stats": {
+    "points": 3.0,
+    "rebounds": 0.0,
+    "assists": 1.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Santi Aldama",
+   "team": "Dallas Mavericks",
+   "opponent": "Golden State Warriors",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": false,
+   "minutes": 19.0,
+   "stats": {
+    "points": 6.0,
+    "rebounds": 3.0,
+    "assists": 3.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Sergio de Larrea",
+   "team": "Dallas Mavericks",
+   "opponent": "Golden State Warriors",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": false,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "Walter Clayton Jr.",
+   "team": "Dallas Mavericks",
+   "opponent": "Golden State Warriors",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": false,
+   "minutes": 17.0,
+   "stats": {
+    "points": 3.0,
+    "rebounds": 1.0,
+    "assists": 5.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Zaccharie Risacher",
+   "team": "Dallas Mavericks",
+   "opponent": "Golden State Warriors",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": false,
+   "minutes": 29.0,
+   "stats": {
+    "points": 20.0,
+    "rebounds": 2.0,
+    "assists": 2.0,
+    "threes": 2.0
+   }
+  },
+  {
+   "player": "Brandin Podziemski",
+   "team": "Golden State Warriors",
+   "opponent": "Dallas Mavericks",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": true,
+   "minutes": 33.0,
+   "stats": {
+    "points": 29.0,
+    "rebounds": 4.0,
+    "assists": 11.0,
+    "threes": 7.0
+   }
+  },
+  {
+   "player": "Brandon Williams",
+   "team": "Golden State Warriors",
+   "opponent": "Dallas Mavericks",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": true,
+   "minutes": 16.0,
+   "stats": {
+    "points": 4.0,
+    "rebounds": 1.0,
+    "assists": 3.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Charles Bassey",
+   "team": "Golden State Warriors",
+   "opponent": "Dallas Mavericks",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": true,
+   "minutes": 30.0,
+   "stats": {
+    "points": 13.0,
+    "rebounds": 13.0,
+    "assists": 2.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "De'Anthony Melton",
+   "team": "Golden State Warriors",
+   "opponent": "Dallas Mavericks",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": true,
+   "minutes": 0.0,
+   "stats": {}
+  },
+  {
+   "player": "Gary Payton II",
+   "team": "Golden State Warriors",
+   "opponent": "Dallas Mavericks",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": true,
+   "minutes": 13.0,
+   "stats": {
+    "points": 4.0,
+    "rebounds": 3.0,
+    "assists": 1.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Georges Niang",
+   "team": "Golden State Warriors",
+   "opponent": "Dallas Mavericks",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": true,
+   "minutes": 15.0,
+   "stats": {
+    "points": 11.0,
+    "rebounds": 2.0,
+    "assists": 3.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Graham Ike",
+   "team": "Golden State Warriors",
+   "opponent": "Dallas Mavericks",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": true,
+   "minutes": 18.0,
+   "stats": {
+    "points": 4.0,
+    "rebounds": 2.0,
+    "assists": 4.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Gui Santos",
+   "team": "Golden State Warriors",
+   "opponent": "Dallas Mavericks",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": true,
+   "minutes": 27.0,
+   "stats": {
+    "points": 18.0,
+    "rebounds": 3.0,
+    "assists": 3.0,
+    "threes": 4.0
+   }
+  },
+  {
+   "player": "LJ Cryer",
+   "team": "Golden State Warriors",
+   "opponent": "Dallas Mavericks",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": true,
+   "minutes": 15.0,
+   "stats": {
+    "points": 5.0,
+    "rebounds": 2.0,
+    "assists": 1.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Malevy Leons",
+   "team": "Golden State Warriors",
+   "opponent": "Dallas Mavericks",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": true,
+   "minutes": 14.0,
+   "stats": {
+    "points": 2.0,
+    "rebounds": 3.0,
+    "assists": 0.0,
+    "threes": 0.0
+   }
+  },
+  {
+   "player": "Will Richard",
+   "team": "Golden State Warriors",
+   "opponent": "Dallas Mavericks",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": true,
+   "minutes": 25.0,
+   "stats": {
+    "points": 15.0,
+    "rebounds": 2.0,
+    "assists": 1.0,
+    "threes": 1.0
+   }
+  },
+  {
+   "player": "Yaxel Lendeborg",
+   "team": "Golden State Warriors",
+   "opponent": "Dallas Mavericks",
+   "event_id": "nba-21718334",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": true,
+   "minutes": 33.0,
+   "stats": {
+    "points": 13.0,
+    "rebounds": 4.0,
+    "assists": 6.0,
+    "threes": 1.0
+   }
   }
  ],
- "fetched_at": "2026-12-23T09:50:45.489886Z",
+ "fetched_at": "2026-12-23T15:39:09.951120Z",
  "paid_at": "2026-12-23T10:47:04.920817Z",
  "blind_calls": 0,
- "resume_from": "2026-12-23",
+ "resume_from": null,
  "odds_tried_at": null,
- "out": {}
+ "out": {
+  "2026-12-24": [
+   "AJ Johnson",
+   "Aaron Wiggins",
+   "Anthony Edwards",
+   "Ariel Hukporti",
+   "Asa Newell",
+   "Ben Sheppard",
+   "Ben Simmons",
+   "Bennedict Mathurin",
+   "Bradley Beal",
+   "CJ McCollum",
+   "Caleb Wilson",
+   "Cam Whitmore",
+   "Caris LeVert",
+   "Chris Youngblood",
+   "Damian Lillard",
+   "Darryn Peterson",
+   "De'Aaron Fox",
+   "Dillon Brooks",
+   "Donte DiVincenzo",
+   "Ernest Udeh Jr.",
+   "Franz Wagner",
+   "GG Jackson",
+   "Goga Bitadze",
+   "Harrison Ingram",
+   "Henri Veesaar",
+   "Isaiah Evans",
+   "Isaiah Jackson",
+   "Izaiyah Nelson",
+   "Ja Morant",
+   "Jabari Smith Jr.",
+   "Jaime Jaquez Jr.",
+   "Jalen Johnson",
+   "Jalen Smith",
+   "Jaron Pierre Jr.",
+   "Jayden Quaintance",
+   "Jaylen Wells",
+   "Joan Beringer",
+   "Joel Embiid",
+   "Jonas Aidoo",
+   "Jonathan Isaac",
+   "Jordan Clarkson",
+   "Jordan Miller",
+   "Josh Green",
+   "Julian Reese",
+   "Karim Lopez",
+   "Keaton Wagler",
+   "Keegan Murray",
+   "Keldon Johnson",
+   "Khalifa Diop",
+   "Koa Peat",
+   "Kobe Bufkin",
+   "Kon Knueppel",
+   "Landry Shamet",
+   "LeBron James",
+   "Leaky Black",
+   "Malik Dia",
+   "Mark Williams",
+   "Miles McBride",
+   "Mohamed Diawara",
+   "Mouhamed Gueye",
+   "Moussa Diabate",
+   "Myles Turner",
+   "Nae'Qwan Tomlin",
+   "Noah Penda",
+   "Nolan Traore",
+   "Paolo Banchero",
+   "Quenton Jackson",
+   "Quinten Post",
+   "Rayan Rupert",
+   "Richie Saunders",
+   "Shaedon Sharpe",
+   "Trevon Brazile",
+   "Ty Jerome",
+   "Tyrese Haliburton",
+   "Vit Krejci",
+   "Zack Austin"
+  ]
+ }
 }
