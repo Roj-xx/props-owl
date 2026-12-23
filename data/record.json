@@ -25,6 +25,17 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-579feb8412bfc62b1689f8f81b86796d-caleb-martin-assists",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Caleb Martin over 2.5 assists",
+   "starts_at": "2026-12-23T03:40:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-9536629c7d2edf902f2dd7eac0729c35-winner",
    "kind": "pick",
    "sport": "nba",

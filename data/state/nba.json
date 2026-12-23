@@ -1,15 +1,6 @@
 {
  "events": [
   {
-   "id": "nba-579feb8412bfc62b1689f8f81b86796d",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-23T03:40:00Z",
-   "home": "Golden State Warriors",
-   "away": "Dallas Mavericks",
-   "best_of": null
-  },
-  {
    "id": "nba-338167cb668384462a7a143b13009b8f",
    "sport": "nba",
    "league": "NBA",
@@ -163,16 +154,6 @@
    "outcomes": {
     "away": 2.24,
     "home": 1.66
-   },
-   "line": null,
-   "fetched_at": "2026-12-23T02:50:48.683389Z"
-  },
-  {
-   "event_id": "nba-579feb8412bfc62b1689f8f81b86796d",
-   "market": "h2h",
-   "outcomes": {
-    "away": 1.64,
-    "home": 2.28
    },
    "line": null,
    "fetched_at": "2026-12-23T02:50:48.683389Z"
@@ -3983,6 +3964,17 @@
    "away": "Toronto Raptors",
    "home_score": 109.0,
    "away_score": 102.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718333",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-23T01:00:00Z",
+   "home": "Oklahoma City Thunder",
+   "away": "Detroit Pistons",
+   "home_score": 117.0,
+   "away_score": 127.0,
    "status": "final"
   }
  ],
@@ -122843,21 +122835,10 @@
    "stats": {}
   }
  ],
- "fetched_at": "2026-12-23T03:15:51.912987Z",
+ "fetched_at": "2026-12-23T05:37:37.629595Z",
  "paid_at": "2026-12-23T02:50:48.345454Z",
  "blind_calls": 0,
  "resume_from": "2026-12-23",
  "odds_tried_at": null,
- "out": {
-  "2026-12-23": [
-   "Dereck Lively II",
-   "Jett Howard",
-   "Jimmy Butler III",
-   "Kristaps Porzingis",
-   "Kyrie Irving",
-   "Moses Moody",
-   "P.J. Washington",
-   "Tarik Biberovic"
-  ]
- }
+ "out": {}
 }
