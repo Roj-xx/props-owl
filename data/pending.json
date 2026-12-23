@@ -1,5 +1,88 @@
 {
- "picks": [],
+ "picks": [
+  {
+   "id": "nba-nba-affeb76a197c29ca2f630ff87615cc1b-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-affeb76a197c29ca2f630ff87615cc1b",
+   "starts_at": "2026-12-24T00:40:00Z",
+   "home": "Miami Heat",
+   "away": "Chicago Bulls",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Miami Heat",
+   "line": null,
+   "our_prob": 0.739427524072547,
+   "odds": 1.29,
+   "odds_at": "2026-12-23T02:50:48.683389Z",
+   "implied_prob": 0.7361963190184049,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Miami Heat",
+      "wins": 8,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Miami Heat",
+      "diff": 153
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Miami Heat"
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-f1da6293477b9faa2c3a31ffa5fbf3f4-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-f1da6293477b9faa2c3a31ffa5fbf3f4",
+   "starts_at": "2026-12-24T00:40:00Z",
+   "home": "New York Knicks",
+   "away": "Utah Jazz",
+   "best_of": null,
+   "market": "winner",
+   "selection": "New York Knicks",
+   "line": null,
+   "our_prob": 0.7212311793369992,
+   "odds": 1.32,
+   "odds_at": "2026-12-23T02:50:48.683389Z",
+   "implied_prob": 0.7215189873417721,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "New York Knicks",
+      "wins": 3,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "New York Knicks",
+      "diff": 119
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "New York Knicks"
+     }
+    }
+   ],
+   "best": true
+  }
+ ],
  "props": [
   {
    "id": "nba-nba-579feb8412bfc62b1689f8f81b86796d-caleb-martin-assists",
