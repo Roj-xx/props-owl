@@ -81,6 +81,41 @@
     }
    ],
    "best": true
+  },
+  {
+   "id": "mlbb-mlbb-1892194-winner",
+   "sport": "mlbb",
+   "league": "EPL World Series",
+   "event_id": "mlbb-1892194",
+   "starts_at": "2026-12-25T08:00:00Z",
+   "home": "Valee Thai Esports",
+   "away": "PRO Esports",
+   "best_of": 3,
+   "market": "winner",
+   "selection": "PRO Esports",
+   "line": null,
+   "our_prob": 0.8160627910871445,
+   "odds": null,
+   "odds_at": null,
+   "implied_prob": null,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "PRO Esports",
+      "wins": 6,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "PRO Esports",
+      "diff": 259
+     }
+    }
+   ],
+   "best": true
   }
  ]
 }
