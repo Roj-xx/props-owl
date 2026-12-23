@@ -3973,6 +3973,17 @@
    "home_score": 88.0,
    "away_score": 126.0,
    "status": "final"
+  },
+  {
+   "event_id": "nba-21718332",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-23T00:00:00Z",
+   "home": "Washington Wizards",
+   "away": "Toronto Raptors",
+   "home_score": 109.0,
+   "away_score": 102.0,
+   "status": "final"
   }
  ],
  "games": [
@@ -122832,10 +122843,10 @@
    "stats": {}
   }
  ],
- "fetched_at": "2026-12-23T01:17:36.092770Z",
+ "fetched_at": "2026-12-23T03:15:51.912987Z",
  "paid_at": "2026-12-23T02:50:48.345454Z",
  "blind_calls": 0,
- "resume_from": null,
+ "resume_from": "2026-12-23",
  "odds_tried_at": null,
  "out": {
   "2026-12-23": [
