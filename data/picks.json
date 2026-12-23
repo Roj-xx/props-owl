@@ -12,10 +12,10 @@
    "market": "winner",
    "selection": "Miami Heat",
    "line": null,
-   "our_prob": 0.739427524072547,
-   "odds": 1.29,
-   "odds_at": "2026-12-23T02:50:48.683389Z",
-   "implied_prob": 0.7361963190184049,
+   "our_prob": 0.7471432399715794,
+   "odds": 1.28,
+   "odds_at": "2026-12-23T10:47:05.224132Z",
+   "implied_prob": 0.745273631840796,
    "reasons": [
     {
      "code": "form_last10",
@@ -53,10 +53,10 @@
    "market": "winner",
    "selection": "New York Knicks",
    "line": null,
-   "our_prob": 0.7212311793369992,
-   "odds": 1.32,
-   "odds_at": "2026-12-23T02:50:48.683389Z",
-   "implied_prob": 0.7215189873417721,
+   "our_prob": 0.7196892497909081,
+   "odds": 1.33,
+   "odds_at": "2026-12-23T10:47:05.224132Z",
+   "implied_prob": 0.7197049525816649,
    "reasons": [
     {
      "code": "form_last10",

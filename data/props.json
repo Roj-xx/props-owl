@@ -1,3 +1,61 @@
 {
- "props": []
+ "props": [
+  {
+   "id": "nba-nba-eb98535bebbe883e46240dc1f45a5edb-sam-merrill-threes",
+   "sport": "nba",
+   "event_id": "nba-eb98535bebbe883e46240dc1f45a5edb",
+   "starts_at": "2026-12-24T00:10:00Z",
+   "player": "Sam Merrill",
+   "team": "Cleveland Cavaliers",
+   "opponent": "Washington Wizards",
+   "stat": "threes",
+   "projection": 2.618942253966358,
+   "line": 1.5,
+   "side": "over",
+   "p_side": 0.7085848613952273,
+   "dist": {
+    "kind": "poisson",
+    "lam": 2.618942253966358
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    6.0,
+    2.0,
+    1.0,
+    0.0,
+    0.0,
+    4.0,
+    4.0,
+    2.0,
+    2.0,
+    8.0
+   ],
+   "sample": 16,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 2.9
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Washington Wizards",
+      "rank": 26
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 29.6
+     }
+    }
+   ],
+   "best": true
+  }
+ ]
 }
