@@ -3976,6 +3976,17 @@
    "home_score": 117.0,
    "away_score": 127.0,
    "status": "final"
+  },
+  {
+   "event_id": "nba-21718334",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-23T03:30:00Z",
+   "home": "Golden State Warriors",
+   "away": "Dallas Mavericks",
+   "home_score": 118.0,
+   "away_score": 128.0,
+   "status": "final"
   }
  ],
  "games": [
@@ -122835,7 +122846,7 @@
    "stats": {}
   }
  ],
- "fetched_at": "2026-12-23T05:37:37.629595Z",
+ "fetched_at": "2026-12-23T09:50:45.489886Z",
  "paid_at": "2026-12-23T02:50:48.345454Z",
  "blind_calls": 0,
  "resume_from": "2026-12-23",
