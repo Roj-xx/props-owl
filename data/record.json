@@ -1,11 +1,11 @@
 {
  "matches_30d": {
-  "picks": 4,
+  "picks": 6,
   "won": 3,
-  "lost": 1,
+  "lost": 3,
   "void": 0,
-  "hit_rate": 0.75,
-  "profit_100": -10.0
+  "hit_rate": 0.5,
+  "profit_100": -210.0
  },
  "players_30d": {
   "picks": 6,
@@ -31,8 +31,8 @@
    "label": "Miami Heat to beat Chicago Bulls",
    "starts_at": "2026-12-24T00:40:00Z",
    "odds": 1.29,
-   "result": "pending",
-   "profit_100": null,
+   "result": "lost",
+   "profit_100": -100.0,
    "best": true
   },
   {
@@ -42,8 +42,8 @@
    "label": "New York Knicks to beat Utah Jazz",
    "starts_at": "2026-12-24T00:40:00Z",
    "odds": 1.41,
-   "result": "pending",
-   "profit_100": null,
+   "result": "lost",
+   "profit_100": -100.0,
    "best": true
   },
   {
