@@ -3970,6 +3970,17 @@
    "home_score": 111.0,
    "away_score": 117.0,
    "status": "final"
+  },
+  {
+   "event_id": "nba-21718349",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-24T03:30:00Z",
+   "home": "Los Angeles Clippers",
+   "away": "Golden State Warriors",
+   "home_score": 114.0,
+   "away_score": 109.0,
+   "status": "final"
   }
  ],
  "games": [
@@ -123894,7 +123905,7 @@
    }
   }
  ],
- "fetched_at": "2026-12-24T05:40:02.015172Z",
+ "fetched_at": "2026-12-24T10:10:40.386463Z",
  "paid_at": "2026-12-24T03:09:43.761545Z",
  "blind_calls": 0,
  "resume_from": "2026-12-24",

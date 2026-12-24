@@ -12,7 +12,7 @@
    "market": "winner",
    "selection": "PRO Esports",
    "line": null,
-   "our_prob": 0.8160627910871445,
+   "our_prob": 0.8157755315959345,
    "odds": null,
    "odds_at": null,
    "implied_prob": null,
@@ -29,7 +29,7 @@
      "code": "rating_edge",
      "params": {
       "team": "PRO Esports",
-      "diff": 259
+      "diff": 258
      }
     }
    ],
