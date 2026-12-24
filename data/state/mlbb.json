@@ -10148,10 +10148,21 @@
    "home_score": 2.0,
    "away_score": 0.0,
    "status": "final"
+  },
+  {
+   "event_id": "mlbb-1892191",
+   "sport": "mlbb",
+   "league": "EPL World Series",
+   "played_at": "2026-12-24T09:47:50Z",
+   "home": "NAVI Junior",
+   "away": "Team Secret",
+   "home_score": 0.0,
+   "away_score": 2.0,
+   "status": "final"
   }
  ],
  "games": [],
- "fetched_at": "2026-12-24T10:10:40.386463Z",
+ "fetched_at": "2026-12-24T15:34:51.059719Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,
