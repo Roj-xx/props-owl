@@ -25,6 +25,61 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-affeb76a197c29ca2f630ff87615cc1b-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Miami Heat to beat Chicago Bulls",
+   "starts_at": "2026-12-24T00:40:00Z",
+   "odds": 1.29,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-f1da6293477b9faa2c3a31ffa5fbf3f4-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "New York Knicks to beat Utah Jazz",
+   "starts_at": "2026-12-24T00:40:00Z",
+   "odds": 1.41,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-f1da6293477b9faa2c3a31ffa5fbf3f4-mikal-bridges-assists",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Mikal Bridges over 2.5 assists",
+   "starts_at": "2026-12-24T00:40:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-eb98535bebbe883e46240dc1f45a5edb-sam-merrill-threes",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Sam Merrill over 1.5 threes",
+   "starts_at": "2026-12-24T00:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-27f9cdb61e3a6efa81053e42f017fbf4-kingston-flemings-assists",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Kingston Flemings over 4.5 assists",
+   "starts_at": "2026-12-24T00:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-579feb8412bfc62b1689f8f81b86796d-caleb-martin-assists",
    "kind": "prop",
    "sport": "nba",
