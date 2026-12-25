@@ -1,10 +1,10 @@
 {
  "matches_30d": {
-  "picks": 6,
-  "won": 3,
+  "picks": 7,
+  "won": 4,
   "lost": 3,
   "void": 0,
-  "hit_rate": 0.5,
+  "hit_rate": 0.5714285714285714,
   "profit_100": -210.0
  },
  "players_30d": {
@@ -24,6 +24,17 @@
   "profit_100": -353.0
  },
  "items": [
+  {
+   "pick_id": "mlbb-mlbb-1892194-winner",
+   "kind": "pick",
+   "sport": "mlbb",
+   "label": "PRO Esports to beat Valee Thai Esports",
+   "starts_at": "2026-12-25T08:00:00Z",
+   "odds": null,
+   "result": "won",
+   "profit_100": null,
+   "best": true
+  },
   {
    "pick_id": "nba-nba-affeb76a197c29ca2f630ff87615cc1b-winner",
    "kind": "pick",
