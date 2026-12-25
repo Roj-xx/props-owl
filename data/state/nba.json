@@ -1,15 +1,6 @@
 {
  "events": [
   {
-   "id": "nba-a6555e8b7252dfb32f1817fc8c59ad83",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-25T17:00:00Z",
-   "home": "New York Knicks",
-   "away": "San Antonio Spurs",
-   "best_of": null
-  },
-  {
    "id": "nba-d60e7fc0690e4dff121a086395e24de4",
    "sport": "nba",
    "league": "NBA",
@@ -63,16 +54,6 @@
    "outcomes": {
     "away": 1.5,
     "home": 2.65
-   },
-   "line": null,
-   "fetched_at": "2026-12-25T15:06:00.220464Z"
-  },
-  {
-   "event_id": "nba-a6555e8b7252dfb32f1817fc8c59ad83",
-   "market": "h2h",
-   "outcomes": {
-    "home": 2.65,
-    "away": 1.5
    },
    "line": null,
    "fetched_at": "2026-12-25T15:06:00.220464Z"
@@ -129520,7 +129501,7 @@
    "stats": {}
   }
  ],
- "fetched_at": "2026-12-25T15:36:09.118641Z",
+ "fetched_at": "2026-12-25T18:40:13.812769Z",
  "paid_at": "2026-12-25T15:05:59.667003Z",
  "blind_calls": 0,
  "resume_from": null,

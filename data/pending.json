@@ -69,6 +69,41 @@
     }
    ],
    "best": true
+  },
+  {
+   "id": "mlbb-mlbb-1892200-winner",
+   "sport": "mlbb",
+   "league": "EPL World Series",
+   "event_id": "mlbb-1892200",
+   "starts_at": "2026-12-27T05:00:00Z",
+   "home": "PRO Esports",
+   "away": "Aurora Hunters",
+   "best_of": 3,
+   "market": "winner",
+   "selection": "PRO Esports",
+   "line": null,
+   "our_prob": 0.888998183762158,
+   "odds": null,
+   "odds_at": null,
+   "implied_prob": null,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "PRO Esports",
+      "wins": 7,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "PRO Esports",
+      "diff": 361
+     }
+    }
+   ],
+   "best": true
   }
  ],
  "props": [
