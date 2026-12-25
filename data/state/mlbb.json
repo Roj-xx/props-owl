@@ -10156,10 +10156,21 @@
    "home_score": 0.0,
    "away_score": 2.0,
    "status": "final"
+  },
+  {
+   "event_id": "mlbb-1892195",
+   "sport": "mlbb",
+   "league": "EPL World Series",
+   "played_at": "2026-12-25T09:53:39Z",
+   "home": "Martial Mayhem TM",
+   "away": "Aurora Hunters",
+   "home_score": 2.0,
+   "away_score": 1.0,
+   "status": "final"
   }
  ],
  "games": [],
- "fetched_at": "2026-12-25T10:19:25.572526Z",
+ "fetched_at": "2026-12-25T15:05:59.667003Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,
