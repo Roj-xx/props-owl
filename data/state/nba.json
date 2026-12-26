@@ -4,7 +4,7 @@
    "id": "nba-85a2379bc49135f2759709e55af0c4c6",
    "sport": "nba",
    "league": "NBA",
-   "starts_at": "2026-12-26T03:30:00Z",
+   "starts_at": "2026-12-26T03:40:00Z",
    "home": "Golden State Warriors",
    "away": "Denver Nuggets",
    "best_of": null
@@ -15,11 +15,11 @@
    "event_id": "nba-85a2379bc49135f2759709e55af0c4c6",
    "market": "h2h",
    "outcomes": {
-    "away": 1.53,
-    "home": 2.55
+    "home": 2.55,
+    "away": 1.53
    },
    "line": null,
-   "fetched_at": "2026-12-25T19:15:59.216029Z"
+   "fetched_at": "2026-12-26T01:37:17.552026Z"
   }
  ],
  "results": [
@@ -129478,7 +129478,7 @@
   }
  ],
  "fetched_at": "2026-12-26T01:05:38.268988Z",
- "paid_at": "2026-12-25T19:15:58.627761Z",
+ "paid_at": "2026-12-26T01:37:17.239811Z",
  "blind_calls": 0,
  "resume_from": "2026-12-25",
  "odds_tried_at": null,
