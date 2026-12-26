@@ -1,41 +1,6 @@
 {
  "picks": [
   {
-   "id": "mlbb-mlbb-1892199-winner",
-   "sport": "mlbb",
-   "league": "EPL World Series",
-   "event_id": "mlbb-1892199",
-   "starts_at": "2026-12-26T09:30:00Z",
-   "home": "Team Secret",
-   "away": "Valee Thai Esports",
-   "best_of": 3,
-   "market": "winner",
-   "selection": "Team Secret",
-   "line": null,
-   "our_prob": 0.8737876605347812,
-   "odds": null,
-   "odds_at": null,
-   "implied_prob": null,
-   "reasons": [
-    {
-     "code": "form_last10",
-     "params": {
-      "team": "Team Secret",
-      "wins": 5,
-      "n": 5
-     }
-    },
-    {
-     "code": "rating_edge",
-     "params": {
-      "team": "Team Secret",
-      "diff": 336
-     }
-    }
-   ],
-   "best": true
-  },
-  {
    "id": "mlbb-mlbb-1892200-winner",
    "sport": "mlbb",
    "league": "EPL World Series",
@@ -47,7 +12,7 @@
    "market": "winner",
    "selection": "PRO Esports",
    "line": null,
-   "our_prob": 0.888998183762158,
+   "our_prob": 0.8211939030493968,
    "odds": null,
    "odds_at": null,
    "implied_prob": null,
@@ -56,7 +21,7 @@
      "code": "form_last10",
      "params": {
       "team": "PRO Esports",
-      "wins": 7,
+      "wins": 6,
       "n": 10
      }
     },
@@ -64,7 +29,7 @@
      "code": "rating_edge",
      "params": {
       "team": "PRO Esports",
-      "diff": 361
+      "diff": 265
      }
     }
    ],

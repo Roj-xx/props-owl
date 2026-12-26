@@ -4082,6 +4082,17 @@
    "home_score": 107.0,
    "away_score": 114.0,
    "status": "final"
+  },
+  {
+   "event_id": "nba-21717868",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-26T03:30:00Z",
+   "home": "Golden State Warriors",
+   "away": "Denver Nuggets",
+   "home_score": 108.0,
+   "away_score": 116.0,
+   "status": "final"
   }
  ],
  "games": [
@@ -129621,7 +129632,7 @@
    "stats": {}
   }
  ],
- "fetched_at": "2026-12-26T05:26:11.331183Z",
+ "fetched_at": "2026-12-26T09:46:52.309550Z",
  "paid_at": "2026-12-26T08:58:16.891769Z",
  "blind_calls": 0,
  "resume_from": "2026-12-25",
