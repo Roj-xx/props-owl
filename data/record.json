@@ -25,6 +25,17 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-de67d90d643a0a3e7b6c41da95a1a0a5-deni-avdija-assists",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Deni Avdija over 5.5 assists",
+   "starts_at": "2026-12-26T18:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "mlbb-mlbb-1892199-winner",
    "kind": "pick",
    "sport": "mlbb",

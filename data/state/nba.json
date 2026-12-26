@@ -1,24 +1,6 @@
 {
  "events": [
   {
-   "id": "nba-de67d90d643a0a3e7b6c41da95a1a0a5",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-26T18:10:00Z",
-   "home": "Washington Wizards",
-   "away": "Portland Trail Blazers",
-   "best_of": null
-  },
-  {
-   "id": "nba-9309de3312832381732f0c61d63dbf50",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-26T20:40:00Z",
-   "home": "Atlanta Hawks",
-   "away": "Charlotte Hornets",
-   "best_of": null
-  },
-  {
    "id": "nba-6d44f442ccd625d5aa74066003030039",
    "sport": "nba",
    "league": "NBA",
@@ -95,16 +77,6 @@
    "fetched_at": "2026-12-26T15:50:53.622419Z"
   },
   {
-   "event_id": "nba-9309de3312832381732f0c61d63dbf50",
-   "market": "h2h",
-   "outcomes": {
-    "home": 1.44,
-    "away": 2.8
-   },
-   "line": null,
-   "fetched_at": "2026-12-26T15:50:53.622419Z"
-  },
-  {
    "event_id": "nba-a6fc2e76df6f3a0287aa5dd686ed7adf",
    "market": "h2h",
    "outcomes": {
@@ -140,16 +112,6 @@
    "outcomes": {
     "home": 1.73,
     "away": 2.15
-   },
-   "line": null,
-   "fetched_at": "2026-12-26T15:50:53.622419Z"
-  },
-  {
-   "event_id": "nba-de67d90d643a0a3e7b6c41da95a1a0a5",
-   "market": "h2h",
-   "outcomes": {
-    "home": 2.9,
-    "away": 1.425
    },
    "line": null,
    "fetched_at": "2026-12-26T15:50:53.622419Z"
@@ -4092,6 +4054,17 @@
    "away": "Denver Nuggets",
    "home_score": 108.0,
    "away_score": 116.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718355",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-26T18:00:00Z",
+   "home": "Washington Wizards",
+   "away": "Portland Trail Blazers",
+   "home_score": 123.0,
+   "away_score": 113.0,
    "status": "final"
   }
  ],
@@ -131547,25 +131520,19 @@
    }
   }
  ],
- "fetched_at": "2026-12-26T17:59:46.972287Z",
+ "fetched_at": "2026-12-26T21:42:11.754478Z",
  "paid_at": "2026-12-26T15:50:53.302362Z",
  "blind_calls": 0,
- "resume_from": null,
+ "resume_from": "2026-12-26",
  "odds_tried_at": null,
  "out": {
   "2026-12-27": [
    "AJ Johnson",
-   "Aaron Wiggins",
-   "Asa Newell",
    "Ben Saraf",
    "Ben Sheppard",
    "Bradley Beal",
-   "CJ McCollum",
    "Cade Cunningham",
    "Chaney Johnson",
-   "Chris Youngblood",
-   "Coby White",
-   "Damian Lillard",
    "Darius Garland",
    "Darryn Peterson",
    "Dereck Lively II",
@@ -131575,15 +131542,12 @@
    "GG Jackson",
    "Goga Bitadze",
    "Harrison Ingram",
-   "Henri Veesaar",
    "Isaac Jones",
    "Isaiah Jackson",
    "Izaiyah Nelson",
    "Jaden Bradley",
    "Jalen Duren",
-   "Jalen Johnson",
    "Jalen Smith",
-   "Jamir Watkins",
    "Jaron Pierre Jr.",
    "Jett Howard",
    "Jonas Aidoo",
@@ -131591,17 +131555,13 @@
    "Jordan Miller",
    "Josh Green",
    "Julian Reese",
-   "Justin Champagnie",
    "Karim Lopez",
    "Kawhi Leonard",
    "Koa Peat",
    "Kobe Bufkin",
-   "Kon Knueppel",
    "Kyrie Irving",
    "Malik Dia",
    "Mark Williams",
-   "Mouhamed Gueye",
-   "Moussa Diabate",
    "Noah Penda",
    "Nolan Traore",
    "P.J. Washington",
@@ -131610,14 +131570,11 @@
    "Quinten Post",
    "Richie Saunders",
    "Scottie Barnes",
-   "Shaedon Sharpe",
    "Taurean Prince",
    "Trayce Jackson-Davis",
-   "Tristan Vukcevic",
    "Ty Jerome",
    "Tyrese Haliburton",
-   "Ugonna Onyenso",
-   "Vit Krejci"
+   "Ugonna Onyenso"
   ]
  }
 }

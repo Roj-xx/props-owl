@@ -1,63 +1,6 @@
 {
  "props": [
   {
-   "id": "nba-nba-de67d90d643a0a3e7b6c41da95a1a0a5-deni-avdija-assists",
-   "sport": "nba",
-   "event_id": "nba-de67d90d643a0a3e7b6c41da95a1a0a5",
-   "starts_at": "2026-12-26T18:10:00Z",
-   "player": "Deni Avdija",
-   "team": "Portland Trail Blazers",
-   "opponent": "Washington Wizards",
-   "stat": "assists",
-   "projection": 7.477346641065119,
-   "line": 5.5,
-   "side": "over",
-   "p_side": 0.7273442232729639,
-   "dist": {
-    "kind": "poisson",
-    "lam": 7.477346641065119
-   },
-   "cal": {
-    "a": -0.02,
-    "b": 0.885
-   },
-   "last10": [
-    7.0,
-    10.0,
-    5.0,
-    4.0,
-    11.0,
-    6.0,
-    7.0,
-    9.0,
-    6.0,
-    9.0
-   ],
-   "sample": 21,
-   "reasons": [
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 7.4
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Washington Wizards",
-      "rank": 30
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 37.8
-     }
-    }
-   ],
-   "best": true
-  },
-  {
    "id": "nba-nba-a6fc2e76df6f3a0287aa5dd686ed7adf-nikola-vucevic-rebounds",
    "sport": "nba",
    "event_id": "nba-a6fc2e76df6f3a0287aa5dd686ed7adf",
