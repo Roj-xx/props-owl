@@ -1,15 +1,6 @@
 {
  "events": [
   {
-   "id": "mlbb-1892196",
-   "sport": "mlbb",
-   "league": "EPL World Series",
-   "starts_at": "2026-12-26T05:00:00Z",
-   "home": "Team Secret",
-   "away": "PRO Esports",
-   "best_of": 3
-  },
-  {
    "id": "mlbb-1892197",
    "sport": "mlbb",
    "league": "EPL World Series",
@@ -10170,7 +10161,7 @@
   }
  ],
  "games": [],
- "fetched_at": "2026-12-26T02:54:09.590986Z",
+ "fetched_at": "2026-12-26T05:26:11.331183Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,

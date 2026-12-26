@@ -1,15 +1,6 @@
 {
  "events": [
   {
-   "id": "nba-85a2379bc49135f2759709e55af0c4c6",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-26T03:40:00Z",
-   "home": "Golden State Warriors",
-   "away": "Denver Nuggets",
-   "best_of": null
-  },
-  {
    "id": "nba-de67d90d643a0a3e7b6c41da95a1a0a5",
    "sport": "nba",
    "league": "NBA",
@@ -73,18 +64,7 @@
    "best_of": null
   }
  ],
- "quotes": [
-  {
-   "event_id": "nba-85a2379bc49135f2759709e55af0c4c6",
-   "market": "h2h",
-   "outcomes": {
-    "home": 2.55,
-    "away": 1.53
-   },
-   "line": null,
-   "fetched_at": "2026-12-26T01:37:17.552026Z"
-  }
- ],
+ "quotes": [],
  "results": [
   {
    "event_id": "nba-21718002",
@@ -4000,6 +3980,17 @@
    "away": "Philadelphia 76ers",
    "home_score": 104.0,
    "away_score": 126.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21717867",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-26T01:00:00Z",
+   "home": "Minnesota Timberwolves",
+   "away": "Oklahoma City Thunder",
+   "home_score": 107.0,
+   "away_score": 114.0,
    "status": "final"
   }
  ],
@@ -129540,7 +129531,7 @@
    "stats": {}
   }
  ],
- "fetched_at": "2026-12-26T02:54:09.590986Z",
+ "fetched_at": "2026-12-26T05:26:11.331183Z",
  "paid_at": "2026-12-26T01:37:17.239811Z",
  "blind_calls": 0,
  "resume_from": "2026-12-25",

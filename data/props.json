@@ -1,63 +1,6 @@
 {
  "props": [
   {
-   "id": "nba-nba-85a2379bc49135f2759709e55af0c4c6-yaxel-lendeborg-assists",
-   "sport": "nba",
-   "event_id": "nba-85a2379bc49135f2759709e55af0c4c6",
-   "starts_at": "2026-12-26T03:40:00Z",
-   "player": "Yaxel Lendeborg",
-   "team": "Golden State Warriors",
-   "opponent": "Denver Nuggets",
-   "stat": "assists",
-   "projection": 4.971872881551126,
-   "line": 3.5,
-   "side": "over",
-   "p_side": 0.7036525834353565,
-   "dist": {
-    "kind": "poisson",
-    "lam": 4.971872881551126
-   },
-   "cal": {
-    "a": -0.02,
-    "b": 0.885
-   },
-   "last10": [
-    3.0,
-    4.0,
-    8.0,
-    9.0,
-    3.0,
-    4.0,
-    6.0,
-    4.0,
-    6.0,
-    8.0
-   ],
-   "sample": 23,
-   "reasons": [
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 5.5
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Denver Nuggets",
-      "rank": 25
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 31.8
-     }
-    }
-   ],
-   "best": true
-  },
-  {
    "id": "nba-nba-de67d90d643a0a3e7b6c41da95a1a0a5-deni-avdija-assists",
    "sport": "nba",
    "event_id": "nba-de67d90d643a0a3e7b6c41da95a1a0a5",
