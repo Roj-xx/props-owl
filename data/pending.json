@@ -36,41 +36,6 @@
    "best": true
   },
   {
-   "id": "mlbb-mlbb-1892197-winner",
-   "sport": "mlbb",
-   "league": "EPL World Series",
-   "event_id": "mlbb-1892197",
-   "starts_at": "2026-12-26T06:30:00Z",
-   "home": "NAVI Junior",
-   "away": "Aurora Hunters",
-   "best_of": 3,
-   "market": "winner",
-   "selection": "NAVI Junior",
-   "line": null,
-   "our_prob": 0.7890759330243517,
-   "odds": null,
-   "odds_at": null,
-   "implied_prob": null,
-   "reasons": [
-    {
-     "code": "form_last10",
-     "params": {
-      "team": "NAVI Junior",
-      "wins": 3,
-      "n": 5
-     }
-    },
-    {
-     "code": "rating_edge",
-     "params": {
-      "team": "NAVI Junior",
-      "diff": 229
-     }
-    }
-   ],
-   "best": true
-  },
-  {
    "id": "mlbb-mlbb-1892200-winner",
    "sport": "mlbb",
    "league": "EPL World Series",
@@ -100,6 +65,41 @@
      "params": {
       "team": "PRO Esports",
       "diff": 361
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-ab2c8ee57af001c27ae4db05e15e3b00-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-ab2c8ee57af001c27ae4db05e15e3b00",
+   "starts_at": "2026-12-27T03:40:00Z",
+   "home": "Los Angeles Clippers",
+   "away": "Memphis Grizzlies",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Memphis Grizzlies",
+   "line": null,
+   "our_prob": 0.7381381382477455,
+   "odds": 1.29,
+   "odds_at": "2026-12-26T08:58:17.075254Z",
+   "implied_prob": 0.7388663967611336,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Memphis Grizzlies",
+      "wins": 6,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Memphis Grizzlies",
+      "diff": 221
      }
     }
    ],

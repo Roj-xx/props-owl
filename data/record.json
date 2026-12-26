@@ -25,6 +25,17 @@
  },
  "items": [
   {
+   "pick_id": "mlbb-mlbb-1892197-winner",
+   "kind": "pick",
+   "sport": "mlbb",
+   "label": "NAVI Junior to beat Aurora Hunters",
+   "starts_at": "2026-12-26T06:30:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-85a2379bc49135f2759709e55af0c4c6-yaxel-lendeborg-assists",
    "kind": "prop",
    "sport": "nba",
