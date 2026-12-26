@@ -56,6 +56,120 @@
     }
    ],
    "best": true
+  },
+  {
+   "id": "nba-nba-de67d90d643a0a3e7b6c41da95a1a0a5-deni-avdija-assists",
+   "sport": "nba",
+   "event_id": "nba-de67d90d643a0a3e7b6c41da95a1a0a5",
+   "starts_at": "2026-12-26T18:10:00Z",
+   "player": "Deni Avdija",
+   "team": "Portland Trail Blazers",
+   "opponent": "Washington Wizards",
+   "stat": "assists",
+   "projection": 7.471837523283326,
+   "line": 5.5,
+   "side": "over",
+   "p_side": 0.7267660415685852,
+   "dist": {
+    "kind": "poisson",
+    "lam": 7.471837523283326
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    7.0,
+    10.0,
+    5.0,
+    4.0,
+    11.0,
+    6.0,
+    7.0,
+    9.0,
+    6.0,
+    9.0
+   ],
+   "sample": 21,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 7.4
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Washington Wizards",
+      "rank": 30
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 37.8
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-ab2c8ee57af001c27ae4db05e15e3b00-max-strus-rebounds",
+   "sport": "nba",
+   "event_id": "nba-ab2c8ee57af001c27ae4db05e15e3b00",
+   "starts_at": "2026-12-27T03:40:00Z",
+   "player": "Max Strus",
+   "team": "Los Angeles Clippers",
+   "opponent": "Memphis Grizzlies",
+   "stat": "rebounds",
+   "projection": 4.980649620565641,
+   "line": 3.5,
+   "side": "over",
+   "p_side": 0.704820213206887,
+   "dist": {
+    "kind": "poisson",
+    "lam": 4.980649620565641
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    5.0,
+    5.0,
+    4.0,
+    4.0,
+    9.0,
+    3.0,
+    2.0,
+    5.0,
+    4.0,
+    12.0
+   ],
+   "sample": 23,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 5.3
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Memphis Grizzlies",
+      "rank": 5
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 27.8
+     }
+    }
+   ],
+   "best": true
   }
  ]
 }

@@ -8,6 +8,69 @@
    "home": "Golden State Warriors",
    "away": "Denver Nuggets",
    "best_of": null
+  },
+  {
+   "id": "nba-de67d90d643a0a3e7b6c41da95a1a0a5",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-26T18:10:00Z",
+   "home": "Washington Wizards",
+   "away": "Portland Trail Blazers",
+   "best_of": null
+  },
+  {
+   "id": "nba-9309de3312832381732f0c61d63dbf50",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-26T20:40:00Z",
+   "home": "Atlanta Hawks",
+   "away": "Charlotte Hornets",
+   "best_of": null
+  },
+  {
+   "id": "nba-6d44f442ccd625d5aa74066003030039",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-26T22:10:00Z",
+   "home": "Utah Jazz",
+   "away": "Indiana Pacers",
+   "best_of": null
+  },
+  {
+   "id": "nba-d9c0710852c86a326f1fc450fb4c25cd",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-26T23:10:00Z",
+   "home": "Brooklyn Nets",
+   "away": "New Orleans Pelicans",
+   "best_of": null
+  },
+  {
+   "id": "nba-a6fc2e76df6f3a0287aa5dd686ed7adf",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-27T00:10:00Z",
+   "home": "Orlando Magic",
+   "away": "Toronto Raptors",
+   "best_of": null
+  },
+  {
+   "id": "nba-c93e7c4124dedbbbdae8c014f49b46ce",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-27T01:10:00Z",
+   "home": "Dallas Mavericks",
+   "away": "Phoenix Suns",
+   "best_of": null
+  },
+  {
+   "id": "nba-ab2c8ee57af001c27ae4db05e15e3b00",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-27T03:40:00Z",
+   "home": "Los Angeles Clippers",
+   "away": "Memphis Grizzlies",
+   "best_of": null
   }
  ],
  "quotes": [
@@ -129477,7 +129540,7 @@
    "stats": {}
   }
  ],
- "fetched_at": "2026-12-26T01:05:38.268988Z",
+ "fetched_at": "2026-12-26T02:54:09.590986Z",
  "paid_at": "2026-12-26T01:37:17.239811Z",
  "blind_calls": 0,
  "resume_from": "2026-12-25",
