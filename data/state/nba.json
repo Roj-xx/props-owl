@@ -1,28 +1,10 @@
 {
  "events": [
   {
-   "id": "nba-6d44f442ccd625d5aa74066003030039",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-26T22:10:00Z",
-   "home": "Utah Jazz",
-   "away": "Indiana Pacers",
-   "best_of": null
-  },
-  {
-   "id": "nba-d9c0710852c86a326f1fc450fb4c25cd",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-26T23:10:00Z",
-   "home": "Brooklyn Nets",
-   "away": "New Orleans Pelicans",
-   "best_of": null
-  },
-  {
    "id": "nba-a6fc2e76df6f3a0287aa5dd686ed7adf",
    "sport": "nba",
    "league": "NBA",
-   "starts_at": "2026-12-27T00:10:00Z",
+   "starts_at": "2026-12-27T00:15:00Z",
    "home": "Orlando Magic",
    "away": "Toronto Raptors",
    "best_of": null
@@ -53,68 +35,67 @@
    "home": "Los Angeles Clippers",
    "away": "Memphis Grizzlies",
    "best_of": null
+  },
+  {
+   "id": "nba-1d08c42d1c7e9e05aa7999caa59e843d",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-27T20:40:00Z",
+   "home": "Houston Rockets",
+   "away": "Oklahoma City Thunder",
+   "best_of": null
   }
  ],
  "quotes": [
   {
+   "event_id": "nba-1d08c42d1c7e9e05aa7999caa59e843d",
+   "market": "h2h",
+   "outcomes": {
+    "away": 7.0,
+    "home": 1.1
+   },
+   "line": null,
+   "fetched_at": "2026-12-26T23:57:24.787436Z"
+  },
+  {
    "event_id": "nba-3301eda55963f5f3b07831c63daf38c8",
    "market": "h2h",
    "outcomes": {
-    "home": 2.53,
-    "away": 1.535
+    "away": 1.54,
+    "home": 2.52
    },
    "line": null,
-   "fetched_at": "2026-12-26T15:50:53.622419Z"
-  },
-  {
-   "event_id": "nba-6d44f442ccd625d5aa74066003030039",
-   "market": "h2h",
-   "outcomes": {
-    "home": 2.245,
-    "away": 1.67
-   },
-   "line": null,
-   "fetched_at": "2026-12-26T15:50:53.622419Z"
+   "fetched_at": "2026-12-26T23:57:24.787436Z"
   },
   {
    "event_id": "nba-a6fc2e76df6f3a0287aa5dd686ed7adf",
    "market": "h2h",
    "outcomes": {
-    "home": 1.6,
-    "away": 2.385
+    "away": 2.5,
+    "home": 1.56
    },
    "line": null,
-   "fetched_at": "2026-12-26T15:50:53.622419Z"
+   "fetched_at": "2026-12-26T23:57:24.787436Z"
   },
   {
    "event_id": "nba-ab2c8ee57af001c27ae4db05e15e3b00",
    "market": "h2h",
    "outcomes": {
-    "home": 3.875,
-    "away": 1.27
+    "away": 1.27,
+    "home": 3.95
    },
    "line": null,
-   "fetched_at": "2026-12-26T15:50:53.622419Z"
+   "fetched_at": "2026-12-26T23:57:24.787436Z"
   },
   {
    "event_id": "nba-c93e7c4124dedbbbdae8c014f49b46ce",
    "market": "h2h",
    "outcomes": {
-    "home": 1.67,
-    "away": 2.25
+    "away": 2.21,
+    "home": 1.69
    },
    "line": null,
-   "fetched_at": "2026-12-26T15:50:53.622419Z"
-  },
-  {
-   "event_id": "nba-d9c0710852c86a326f1fc450fb4c25cd",
-   "market": "h2h",
-   "outcomes": {
-    "home": 1.73,
-    "away": 2.15
-   },
-   "line": null,
-   "fetched_at": "2026-12-26T15:50:53.622419Z"
+   "fetched_at": "2026-12-26T23:57:24.787436Z"
   }
  ],
  "results": [
@@ -131521,59 +131502,43 @@
   }
  ],
  "fetched_at": "2026-12-26T21:42:11.754478Z",
- "paid_at": "2026-12-26T15:50:53.302362Z",
+ "paid_at": "2026-12-26T23:57:24.368951Z",
  "blind_calls": 0,
  "resume_from": "2026-12-26",
  "odds_tried_at": null,
  "out": {
   "2026-12-27": [
-   "AJ Johnson",
-   "Ben Saraf",
-   "Ben Sheppard",
    "Bradley Beal",
    "Cade Cunningham",
-   "Chaney Johnson",
    "Darius Garland",
-   "Darryn Peterson",
    "Dereck Lively II",
    "Dillon Brooks",
-   "Drake Powell",
    "Franz Wagner",
    "GG Jackson",
    "Goga Bitadze",
-   "Harrison Ingram",
    "Isaac Jones",
    "Isaiah Jackson",
    "Izaiyah Nelson",
    "Jaden Bradley",
    "Jalen Duren",
    "Jalen Smith",
-   "Jaron Pierre Jr.",
    "Jett Howard",
-   "Jonas Aidoo",
    "Jonathan Isaac",
    "Jordan Miller",
-   "Josh Green",
-   "Julian Reese",
    "Karim Lopez",
    "Kawhi Leonard",
    "Koa Peat",
-   "Kobe Bufkin",
    "Kyrie Irving",
-   "Malik Dia",
    "Mark Williams",
    "Noah Penda",
-   "Nolan Traore",
    "P.J. Washington",
    "Paolo Banchero",
-   "Quenton Jackson",
    "Quinten Post",
    "Richie Saunders",
    "Scottie Barnes",
    "Taurean Prince",
    "Trayce Jackson-Davis",
    "Ty Jerome",
-   "Tyrese Haliburton",
    "Ugonna Onyenso"
   ]
  }

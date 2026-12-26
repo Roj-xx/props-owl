@@ -47,10 +47,10 @@
    "market": "winner",
    "selection": "Memphis Grizzlies",
    "line": null,
-   "our_prob": 0.750286346287468,
+   "our_prob": 0.753300934717257,
    "odds": 1.27,
-   "odds_at": "2026-12-26T15:50:53.622419Z",
-   "implied_prob": 0.7531584062196307,
+   "odds_at": "2026-12-26T23:57:24.787436Z",
+   "implied_prob": 0.7567049808429118,
    "reasons": [
     {
      "code": "form_last10",
@@ -134,7 +134,7 @@
    "id": "nba-nba-a6fc2e76df6f3a0287aa5dd686ed7adf-nikola-vucevic-rebounds",
    "sport": "nba",
    "event_id": "nba-a6fc2e76df6f3a0287aa5dd686ed7adf",
-   "starts_at": "2026-12-27T00:10:00Z",
+   "starts_at": "2026-12-27T00:15:00Z",
    "player": "Nikola Vucevic",
    "team": "Orlando Magic",
    "opponent": "Toronto Raptors",
