@@ -9,13 +9,13 @@
    "team": "Portland Trail Blazers",
    "opponent": "Washington Wizards",
    "stat": "assists",
-   "projection": 7.471837523283326,
+   "projection": 7.477346641065119,
    "line": 5.5,
    "side": "over",
-   "p_side": 0.7267660415685852,
+   "p_side": 0.7273442232729639,
    "dist": {
     "kind": "poisson",
-    "lam": 7.471837523283326
+    "lam": 7.477346641065119
    },
    "cal": {
     "a": -0.02,
@@ -58,6 +58,64 @@
    "best": true
   },
   {
+   "id": "nba-nba-a6fc2e76df6f3a0287aa5dd686ed7adf-nikola-vucevic-rebounds",
+   "sport": "nba",
+   "event_id": "nba-a6fc2e76df6f3a0287aa5dd686ed7adf",
+   "starts_at": "2026-12-27T00:10:00Z",
+   "player": "Nikola Vucevic",
+   "team": "Orlando Magic",
+   "opponent": "Toronto Raptors",
+   "stat": "rebounds",
+   "projection": 6.459263369638661,
+   "line": 4.5,
+   "side": "over",
+   "p_side": 0.7423195372092236,
+   "dist": {
+    "kind": "poisson",
+    "lam": 6.459263369638661
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    11.0,
+    9.0,
+    7.0,
+    8.0
+   ],
+   "sample": 20,
+   "reasons": [
+    {
+     "code": "teammates_out",
+     "params": {
+      "players": "Franz Wagner, Goga Bitadze",
+      "shift": 0.4
+     }
+    },
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 5.6
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Toronto Raptors",
+      "rank": 9
+     }
+    }
+   ],
+   "best": true
+  },
+  {
    "id": "nba-nba-ab2c8ee57af001c27ae4db05e15e3b00-max-strus-rebounds",
    "sport": "nba",
    "event_id": "nba-ab2c8ee57af001c27ae4db05e15e3b00",
@@ -66,13 +124,13 @@
    "team": "Los Angeles Clippers",
    "opponent": "Memphis Grizzlies",
    "stat": "rebounds",
-   "projection": 4.980649620565641,
+   "projection": 5.140889639738137,
    "line": 3.5,
    "side": "over",
-   "p_side": 0.704820213206887,
+   "p_side": 0.7255565364352724,
    "dist": {
     "kind": "poisson",
-    "lam": 4.980649620565641
+    "lam": 5.140889639738137
    },
    "cal": {
     "a": -0.02,
@@ -93,6 +151,13 @@
    "sample": 23,
    "reasons": [
     {
+     "code": "teammates_out",
+     "params": {
+      "players": "Darius Garland, Isaiah Jackson",
+      "shift": 0.2
+     }
+    },
+    {
      "code": "recent_avg",
      "params": {
       "avg": 5.3
@@ -103,12 +168,6 @@
      "params": {
       "opp": "Memphis Grizzlies",
       "rank": 5
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 27.8
      }
     }
    ],
