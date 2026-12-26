@@ -47,10 +47,10 @@
    "market": "winner",
    "selection": "Memphis Grizzlies",
    "line": null,
-   "our_prob": 0.7381381382477455,
-   "odds": 1.29,
-   "odds_at": "2026-12-26T08:58:17.075254Z",
-   "implied_prob": 0.7388663967611336,
+   "our_prob": 0.750286346287468,
+   "odds": 1.27,
+   "odds_at": "2026-12-26T15:50:53.622419Z",
+   "implied_prob": 0.7531584062196307,
    "reasons": [
     {
      "code": "form_last10",
