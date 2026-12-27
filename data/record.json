@@ -25,6 +25,39 @@
  },
  "items": [
   {
+   "pick_id": "mlbb-mlbb-1892200-winner",
+   "kind": "pick",
+   "sport": "mlbb",
+   "label": "PRO Esports to beat Aurora Hunters",
+   "starts_at": "2026-12-27T05:00:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-ab2c8ee57af001c27ae4db05e15e3b00-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Memphis Grizzlies to beat Los Angeles Clippers",
+   "starts_at": "2026-12-27T03:40:00Z",
+   "odds": 1.25,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-ab2c8ee57af001c27ae4db05e15e3b00-max-strus-rebounds",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Max Strus over 3.5 rebounds",
+   "starts_at": "2026-12-27T03:40:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-a6fc2e76df6f3a0287aa5dd686ed7adf-nikola-vucevic-rebounds",
    "kind": "prop",
    "sport": "nba",

@@ -1,15 +1,6 @@
 {
  "events": [
   {
-   "id": "mlbb-1892200",
-   "sport": "mlbb",
-   "league": "EPL World Series",
-   "starts_at": "2026-12-27T05:00:00Z",
-   "home": "PRO Esports",
-   "away": "Aurora Hunters",
-   "best_of": 3
-  },
-  {
    "id": "mlbb-1892201",
    "sport": "mlbb",
    "league": "EPL World Series",
@@ -10178,7 +10169,7 @@
   }
  ],
  "games": [],
- "fetched_at": "2026-12-27T02:27:44.534064Z",
+ "fetched_at": "2026-12-27T05:13:19.808298Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,

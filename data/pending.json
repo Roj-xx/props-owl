@@ -1,76 +1,6 @@
 {
  "picks": [
   {
-   "id": "mlbb-mlbb-1892200-winner",
-   "sport": "mlbb",
-   "league": "EPL World Series",
-   "event_id": "mlbb-1892200",
-   "starts_at": "2026-12-27T05:00:00Z",
-   "home": "PRO Esports",
-   "away": "Aurora Hunters",
-   "best_of": 3,
-   "market": "winner",
-   "selection": "PRO Esports",
-   "line": null,
-   "our_prob": 0.8211939030493968,
-   "odds": null,
-   "odds_at": null,
-   "implied_prob": null,
-   "reasons": [
-    {
-     "code": "form_last10",
-     "params": {
-      "team": "PRO Esports",
-      "wins": 6,
-      "n": 10
-     }
-    },
-    {
-     "code": "rating_edge",
-     "params": {
-      "team": "PRO Esports",
-      "diff": 265
-     }
-    }
-   ],
-   "best": true
-  },
-  {
-   "id": "nba-nba-ab2c8ee57af001c27ae4db05e15e3b00-winner",
-   "sport": "nba",
-   "league": "NBA",
-   "event_id": "nba-ab2c8ee57af001c27ae4db05e15e3b00",
-   "starts_at": "2026-12-27T03:40:00Z",
-   "home": "Los Angeles Clippers",
-   "away": "Memphis Grizzlies",
-   "best_of": null,
-   "market": "winner",
-   "selection": "Memphis Grizzlies",
-   "line": null,
-   "our_prob": 0.7577207486198295,
-   "odds": 1.25,
-   "odds_at": "2026-12-27T02:27:45.573034Z",
-   "implied_prob": 0.7619047619047619,
-   "reasons": [
-    {
-     "code": "form_last10",
-     "params": {
-      "team": "Memphis Grizzlies",
-      "wins": 6,
-      "n": 10
-     }
-    },
-    {
-     "code": "rating_edge",
-     "params": {
-      "team": "Memphis Grizzlies",
-      "diff": 221
-     }
-    }
-   ],
-   "best": true
-  },
-  {
    "id": "nba-nba-905903cb978f25e3d19378be9f4d166a-winner",
    "sport": "nba",
    "league": "NBA",
@@ -148,64 +78,6 @@
   }
  ],
  "props": [
-  {
-   "id": "nba-nba-ab2c8ee57af001c27ae4db05e15e3b00-max-strus-rebounds",
-   "sport": "nba",
-   "event_id": "nba-ab2c8ee57af001c27ae4db05e15e3b00",
-   "starts_at": "2026-12-27T03:40:00Z",
-   "player": "Max Strus",
-   "team": "Los Angeles Clippers",
-   "opponent": "Memphis Grizzlies",
-   "stat": "rebounds",
-   "projection": 5.140889639738137,
-   "line": 3.5,
-   "side": "over",
-   "p_side": 0.7255565364352724,
-   "dist": {
-    "kind": "poisson",
-    "lam": 5.140889639738137
-   },
-   "cal": {
-    "a": -0.02,
-    "b": 0.885
-   },
-   "last10": [
-    5.0,
-    5.0,
-    4.0,
-    4.0,
-    9.0,
-    3.0,
-    2.0,
-    5.0,
-    4.0,
-    12.0
-   ],
-   "sample": 23,
-   "reasons": [
-    {
-     "code": "teammates_out",
-     "params": {
-      "players": "Darius Garland, Isaiah Jackson",
-      "shift": 0.2
-     }
-    },
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 5.3
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Memphis Grizzlies",
-      "rank": 5
-     }
-    }
-   ],
-   "best": true
-  },
   {
    "id": "nba-nba-5629844b64f516e3ac845e724ab277ff-nikola-vucevic-rebounds",
    "sport": "nba",
@@ -316,6 +188,63 @@
      "code": "minutes",
      "params": {
       "avg": 30.8
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-905903cb978f25e3d19378be9f4d166a-max-strus-rebounds",
+   "sport": "nba",
+   "event_id": "nba-905903cb978f25e3d19378be9f4d166a",
+   "starts_at": "2026-12-28T02:10:00Z",
+   "player": "Max Strus",
+   "team": "Los Angeles Clippers",
+   "opponent": "Philadelphia 76ers",
+   "stat": "rebounds",
+   "projection": 5.236047214553178,
+   "line": 3.5,
+   "side": "over",
+   "p_side": 0.7373519144758015,
+   "dist": {
+    "kind": "poisson",
+    "lam": 5.236047214553178
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    5.0,
+    5.0,
+    4.0,
+    4.0,
+    9.0,
+    3.0,
+    2.0,
+    5.0,
+    4.0,
+    12.0
+   ],
+   "sample": 23,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 5.3
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Philadelphia 76ers",
+      "rank": 25
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 27.8
      }
     }
    ],
