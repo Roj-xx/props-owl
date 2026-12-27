@@ -12,10 +12,10 @@
    "market": "winner",
    "selection": "Philadelphia 76ers",
    "line": null,
-   "our_prob": 0.753114103002566,
-   "odds": 1.25,
-   "odds_at": "2026-12-27T02:27:45.573034Z",
-   "implied_prob": 0.7549019607843138,
+   "our_prob": 0.7497873572845158,
+   "odds": 1.26,
+   "odds_at": "2026-12-27T13:52:49.580798Z",
+   "implied_prob": 0.7509881422924901,
    "reasons": [
     {
      "code": "form_last10",
@@ -47,10 +47,10 @@
    "market": "winner",
    "selection": "Orlando Magic",
    "line": null,
-   "our_prob": 0.7368722039798443,
-   "odds": 1.305,
-   "odds_at": "2026-12-27T02:27:45.573034Z",
-   "implied_prob": 0.7232237539766703,
+   "our_prob": 0.7393519301121225,
+   "odds": 1.32,
+   "odds_at": "2026-12-27T13:52:49.580798Z",
+   "implied_prob": 0.7261410788381742,
    "reasons": [
     {
      "code": "form_last10",
