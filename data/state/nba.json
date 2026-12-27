@@ -1,15 +1,6 @@
 {
  "events": [
   {
-   "id": "nba-1d08c42d1c7e9e05aa7999caa59e843d",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-27T20:40:00Z",
-   "home": "Houston Rockets",
-   "away": "Oklahoma City Thunder",
-   "best_of": null
-  },
-  {
    "id": "nba-0bc6f06ce733090aebc162502efa0d7d",
    "sport": "nba",
    "league": "NBA",
@@ -136,16 +127,6 @@
    "outcomes": {
     "away": 4.4,
     "home": 1.22
-   },
-   "line": null,
-   "fetched_at": "2026-12-27T18:26:27.590669Z"
-  },
-  {
-   "event_id": "nba-1d08c42d1c7e9e05aa7999caa59e843d",
-   "market": "h2h",
-   "outcomes": {
-    "away": 9.0,
-    "home": 1.07
    },
    "line": null,
    "fetched_at": "2026-12-27T18:26:27.590669Z"
@@ -134591,39 +134572,30 @@
    }
   }
  ],
- "fetched_at": "2026-12-27T18:26:27.147880Z",
+ "fetched_at": "2026-12-27T22:08:27.558436Z",
  "paid_at": "2026-12-27T18:26:27.147880Z",
  "blind_calls": 0,
  "resume_from": null,
  "odds_tried_at": null,
  "out": {
   "2026-12-28": [
-   "Ajay Mitchell",
-   "Alex Caruso",
    "Anthony Edwards",
    "Ariel Hukporti",
    "Ben Simmons",
    "Bones Hyland",
-   "Bruce Thornton",
-   "Cason Wallace",
-   "Chet Holmgren",
    "De'Aaron Fox",
    "De'Anthony Melton",
    "DeMar DeRozan",
    "Donte DiVincenzo",
    "Ernest Udeh Jr.",
-   "Isaiah Hartenstein",
    "Jaime Jaquez Jr.",
-   "Jalen Williams",
    "Jayden Quaintance",
    "Jaylen Clark",
-   "Jaylin Williams",
    "Jaylon Tyson",
    "Jimmy Butler III",
    "Joan Beringer",
    "Joel Embiid",
    "Jonathan Mogbo",
-   "Julian Phillips",
    "Kam Jones",
    "Keegan Murray",
    "Keldon Johnson",
@@ -134638,13 +134610,10 @@
    "Nae'Qwan Tomlin",
    "Norchad Omier",
    "Ousmane Dieng",
-   "Quadir Copeland",
    "Rui Hachimura",
    "Sean Pedulla",
-   "Shai Gilgeous-Alexander",
    "Spencer Jones",
    "Terrence Shannon Jr",
-   "Thomas Sorber",
    "Trevon Brazile",
    "Victor Wembanyama",
    "Zack Austin"
