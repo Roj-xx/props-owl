@@ -47,10 +47,10 @@
    "market": "winner",
    "selection": "Memphis Grizzlies",
    "line": null,
-   "our_prob": 0.753300934717257,
-   "odds": 1.27,
-   "odds_at": "2026-12-26T23:57:24.787436Z",
-   "implied_prob": 0.7567049808429118,
+   "our_prob": 0.7577207486198295,
+   "odds": 1.25,
+   "odds_at": "2026-12-27T02:27:45.573034Z",
+   "implied_prob": 0.7619047619047619,
    "reasons": [
     {
      "code": "form_last10",
@@ -65,6 +65,82 @@
      "params": {
       "team": "Memphis Grizzlies",
       "diff": 221
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-905903cb978f25e3d19378be9f4d166a-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-905903cb978f25e3d19378be9f4d166a",
+   "starts_at": "2026-12-28T02:10:00Z",
+   "home": "Los Angeles Clippers",
+   "away": "Philadelphia 76ers",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Philadelphia 76ers",
+   "line": null,
+   "our_prob": 0.7517837420131428,
+   "odds": 1.25,
+   "odds_at": "2026-12-27T02:27:45.573034Z",
+   "implied_prob": 0.7549019607843138,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Philadelphia 76ers",
+      "wins": 4,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Philadelphia 76ers",
+      "diff": 221
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-5629844b64f516e3ac845e724ab277ff-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-5629844b64f516e3ac845e724ab277ff",
+   "starts_at": "2026-12-27T23:10:00Z",
+   "home": "Orlando Magic",
+   "away": "Milwaukee Bucks",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Orlando Magic",
+   "line": null,
+   "our_prob": 0.7368722039798443,
+   "odds": 1.305,
+   "odds_at": "2026-12-27T02:27:45.573034Z",
+   "implied_prob": 0.7232237539766703,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Orlando Magic",
+      "wins": 6,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Orlando Magic",
+      "diff": 212
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Orlando Magic"
      }
     }
    ],
@@ -131,21 +207,21 @@
    "best": true
   },
   {
-   "id": "nba-nba-a6fc2e76df6f3a0287aa5dd686ed7adf-nikola-vucevic-rebounds",
+   "id": "nba-nba-5629844b64f516e3ac845e724ab277ff-nikola-vucevic-rebounds",
    "sport": "nba",
-   "event_id": "nba-a6fc2e76df6f3a0287aa5dd686ed7adf",
-   "starts_at": "2026-12-27T00:15:00Z",
+   "event_id": "nba-5629844b64f516e3ac845e724ab277ff",
+   "starts_at": "2026-12-27T23:10:00Z",
    "player": "Nikola Vucevic",
    "team": "Orlando Magic",
-   "opponent": "Toronto Raptors",
+   "opponent": "Milwaukee Bucks",
    "stat": "rebounds",
-   "projection": 6.459263369638661,
+   "projection": 6.368947575280934,
    "line": 4.5,
    "side": "over",
-   "p_side": 0.7423195372092236,
+   "p_side": 0.7323250701856618,
    "dist": {
     "kind": "poisson",
-    "lam": 6.459263369638661
+    "lam": 6.368947575280934
    },
    "cal": {
     "a": -0.02,
@@ -166,13 +242,6 @@
    "sample": 20,
    "reasons": [
     {
-     "code": "teammates_out",
-     "params": {
-      "players": "Franz Wagner, Goga Bitadze",
-      "shift": 0.4
-     }
-    },
-    {
      "code": "recent_avg",
      "params": {
       "avg": 5.6
@@ -181,8 +250,72 @@
     {
      "code": "opp_defense",
      "params": {
-      "opp": "Toronto Raptors",
-      "rank": 9
+      "opp": "Milwaukee Bucks",
+      "rank": 28
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 25.4
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-c9278850beae8cad061017701480f1cd-precious-achiuwa-pra",
+   "sport": "nba",
+   "event_id": "nba-c9278850beae8cad061017701480f1cd",
+   "starts_at": "2026-12-27T23:10:00Z",
+   "player": "Precious Achiuwa",
+   "team": "Sacramento Kings",
+   "opponent": "Utah Jazz",
+   "stat": "pra",
+   "projection": 20.135752135875524,
+   "line": 15.5,
+   "side": "over",
+   "p_side": 0.7047308775314258,
+   "dist": {
+    "kind": "normal",
+    "mean": 20.135752135875524,
+    "sd": 8.29660930666961
+   },
+   "cal": {
+    "a": -0.038,
+    "b": 1.004
+   },
+   "last10": [
+    26.0,
+    4.0,
+    16.0,
+    17.0,
+    14.0,
+    21.0,
+    34.0,
+    14.0,
+    12.0,
+    26.0
+   ],
+   "sample": 20,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 18.4
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Utah Jazz",
+      "rank": 23
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 30.8
      }
     }
    ],

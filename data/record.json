@@ -25,6 +25,17 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-a6fc2e76df6f3a0287aa5dd686ed7adf-nikola-vucevic-rebounds",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Nikola Vucevic over 4.5 rebounds",
+   "starts_at": "2026-12-27T00:15:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-de67d90d643a0a3e7b6c41da95a1a0a5-deni-avdija-assists",
    "kind": "prop",
    "sport": "nba",

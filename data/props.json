@@ -1,64 +1,6 @@
 {
  "props": [
   {
-   "id": "nba-nba-a6fc2e76df6f3a0287aa5dd686ed7adf-nikola-vucevic-rebounds",
-   "sport": "nba",
-   "event_id": "nba-a6fc2e76df6f3a0287aa5dd686ed7adf",
-   "starts_at": "2026-12-27T00:15:00Z",
-   "player": "Nikola Vucevic",
-   "team": "Orlando Magic",
-   "opponent": "Toronto Raptors",
-   "stat": "rebounds",
-   "projection": 6.459263369638661,
-   "line": 4.5,
-   "side": "over",
-   "p_side": 0.7423195372092236,
-   "dist": {
-    "kind": "poisson",
-    "lam": 6.459263369638661
-   },
-   "cal": {
-    "a": -0.02,
-    "b": 0.885
-   },
-   "last10": [
-    1.0,
-    2.0,
-    3.0,
-    4.0,
-    5.0,
-    6.0,
-    11.0,
-    9.0,
-    7.0,
-    8.0
-   ],
-   "sample": 20,
-   "reasons": [
-    {
-     "code": "teammates_out",
-     "params": {
-      "players": "Franz Wagner, Goga Bitadze",
-      "shift": 0.4
-     }
-    },
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 5.6
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Toronto Raptors",
-      "rank": 9
-     }
-    }
-   ],
-   "best": true
-  },
-  {
    "id": "nba-nba-ab2c8ee57af001c27ae4db05e15e3b00-max-strus-rebounds",
    "sport": "nba",
    "event_id": "nba-ab2c8ee57af001c27ae4db05e15e3b00",
@@ -111,6 +53,121 @@
      "params": {
       "opp": "Memphis Grizzlies",
       "rank": 5
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-5629844b64f516e3ac845e724ab277ff-nikola-vucevic-rebounds",
+   "sport": "nba",
+   "event_id": "nba-5629844b64f516e3ac845e724ab277ff",
+   "starts_at": "2026-12-27T23:10:00Z",
+   "player": "Nikola Vucevic",
+   "team": "Orlando Magic",
+   "opponent": "Milwaukee Bucks",
+   "stat": "rebounds",
+   "projection": 6.368947575280934,
+   "line": 4.5,
+   "side": "over",
+   "p_side": 0.7323250701856618,
+   "dist": {
+    "kind": "poisson",
+    "lam": 6.368947575280934
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    11.0,
+    9.0,
+    7.0,
+    8.0
+   ],
+   "sample": 20,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 5.6
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Milwaukee Bucks",
+      "rank": 28
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 25.4
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-c9278850beae8cad061017701480f1cd-precious-achiuwa-pra",
+   "sport": "nba",
+   "event_id": "nba-c9278850beae8cad061017701480f1cd",
+   "starts_at": "2026-12-27T23:10:00Z",
+   "player": "Precious Achiuwa",
+   "team": "Sacramento Kings",
+   "opponent": "Utah Jazz",
+   "stat": "pra",
+   "projection": 20.135752135875524,
+   "line": 15.5,
+   "side": "over",
+   "p_side": 0.7047308775314258,
+   "dist": {
+    "kind": "normal",
+    "mean": 20.135752135875524,
+    "sd": 8.29660930666961
+   },
+   "cal": {
+    "a": -0.038,
+    "b": 1.004
+   },
+   "last10": [
+    26.0,
+    4.0,
+    16.0,
+    17.0,
+    14.0,
+    21.0,
+    34.0,
+    14.0,
+    12.0,
+    26.0
+   ],
+   "sample": 20,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 18.4
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Utah Jazz",
+      "rank": 23
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 30.8
      }
     }
    ],
