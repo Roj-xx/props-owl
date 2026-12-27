@@ -1,11 +1,11 @@
 {
  "matches_30d": {
-  "picks": 9,
-  "won": 5,
+  "picks": 11,
+  "won": 7,
   "lost": 4,
   "void": 0,
-  "hit_rate": 0.5555555555555556,
-  "profit_100": -210.0
+  "hit_rate": 0.6363636363636364,
+  "profit_100": -185.0
  },
  "players_30d": {
   "picks": 10,
@@ -31,7 +31,7 @@
    "label": "PRO Esports to beat Aurora Hunters",
    "starts_at": "2026-12-27T05:00:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": true
   },
@@ -42,8 +42,8 @@
    "label": "Memphis Grizzlies to beat Los Angeles Clippers",
    "starts_at": "2026-12-27T03:40:00Z",
    "odds": 1.25,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 25.0,
    "best": true
   },
   {

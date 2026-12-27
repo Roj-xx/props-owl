@@ -4246,6 +4246,17 @@
    "home_score": 117.0,
    "away_score": 109.0,
    "status": "final"
+  },
+  {
+   "event_id": "nba-21718363",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-27T03:30:00Z",
+   "home": "Los Angeles Clippers",
+   "away": "Memphis Grizzlies",
+   "home_score": 100.0,
+   "away_score": 122.0,
+   "status": "final"
   }
  ],
  "games": [
@@ -131700,7 +131711,7 @@
    }
   }
  ],
- "fetched_at": "2026-12-27T05:13:19.808298Z",
+ "fetched_at": "2026-12-27T10:07:06.144039Z",
  "paid_at": "2026-12-27T02:27:44.534064Z",
  "blind_calls": 0,
  "resume_from": "2026-12-26",

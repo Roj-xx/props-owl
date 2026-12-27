@@ -1,33 +1,6 @@
 {
  "events": [
   {
-   "id": "mlbb-1892201",
-   "sport": "mlbb",
-   "league": "EPL World Series",
-   "starts_at": "2026-12-27T06:30:00Z",
-   "home": "Mythic SEAL",
-   "away": "Martial Mayhem TM",
-   "best_of": 3
-  },
-  {
-   "id": "mlbb-1892202",
-   "sport": "mlbb",
-   "league": "EPL World Series",
-   "starts_at": "2026-12-27T08:00:00Z",
-   "home": "NAVI Junior",
-   "away": "PRO Esports",
-   "best_of": 3
-  },
-  {
-   "id": "mlbb-1892203",
-   "sport": "mlbb",
-   "league": "EPL World Series",
-   "starts_at": "2026-12-27T09:30:00Z",
-   "home": "Martial Mayhem TM",
-   "away": "Valee Thai Esports",
-   "best_of": 3
-  },
-  {
    "id": "mlbb-1875389",
    "sport": "mlbb",
    "league": "World Championship",
@@ -10166,10 +10139,43 @@
    "home_score": 2.0,
    "away_score": 0.0,
    "status": "final"
+  },
+  {
+   "event_id": "mlbb-1892200",
+   "sport": "mlbb",
+   "league": "EPL World Series",
+   "played_at": "2026-12-27T05:15:29Z",
+   "home": "PRO Esports",
+   "away": "Aurora Hunters",
+   "home_score": 2.0,
+   "away_score": 0.0,
+   "status": "final"
+  },
+  {
+   "event_id": "mlbb-1892201",
+   "sport": "mlbb",
+   "league": "EPL World Series",
+   "played_at": "2026-12-27T06:40:32Z",
+   "home": "Mythic SEAL",
+   "away": "Martial Mayhem TM",
+   "home_score": 2.0,
+   "away_score": 0.0,
+   "status": "final"
+  },
+  {
+   "event_id": "mlbb-1892202",
+   "sport": "mlbb",
+   "league": "EPL World Series",
+   "played_at": "2026-12-27T08:07:29Z",
+   "home": "NAVI Junior",
+   "away": "PRO Esports",
+   "home_score": 2.0,
+   "away_score": 0.0,
+   "status": "final"
   }
  ],
  "games": [],
- "fetched_at": "2026-12-27T05:13:19.808298Z",
+ "fetched_at": "2026-12-27T10:07:06.144039Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,

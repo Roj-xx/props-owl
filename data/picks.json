@@ -53,7 +53,7 @@
    "market": "winner",
    "selection": "Philadelphia 76ers",
    "line": null,
-   "our_prob": 0.7517837420131428,
+   "our_prob": 0.753114103002566,
    "odds": 1.25,
    "odds_at": "2026-12-27T02:27:45.573034Z",
    "implied_prob": 0.7549019607843138,
@@ -70,7 +70,7 @@
      "code": "rating_edge",
      "params": {
       "team": "Philadelphia 76ers",
-      "diff": 221
+      "diff": 229
      }
     }
    ],
