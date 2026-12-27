@@ -1,6 +1,24 @@
 {
  "events": [
   {
+   "id": "mlbb-1892208",
+   "sport": "mlbb",
+   "league": "EPL World Series",
+   "starts_at": "2026-12-28T05:00:00Z",
+   "home": "Team Secret",
+   "away": "Evil",
+   "best_of": 5
+  },
+  {
+   "id": "mlbb-1892209",
+   "sport": "mlbb",
+   "league": "EPL World Series",
+   "starts_at": "2026-12-28T07:00:00Z",
+   "home": "PRO Esports",
+   "away": "NAVI Junior",
+   "best_of": 5
+  },
+  {
    "id": "mlbb-1875389",
    "sport": "mlbb",
    "league": "World Championship",
@@ -10172,10 +10190,21 @@
    "home_score": 2.0,
    "away_score": 0.0,
    "status": "final"
+  },
+  {
+   "event_id": "mlbb-1892203",
+   "sport": "mlbb",
+   "league": "EPL World Series",
+   "played_at": "2026-12-27T09:35:24Z",
+   "home": "Martial Mayhem TM",
+   "away": "Valee Thai Esports",
+   "home_score": 2.0,
+   "away_score": 1.0,
+   "status": "final"
   }
  ],
  "games": [],
- "fetched_at": "2026-12-27T10:07:06.144039Z",
+ "fetched_at": "2026-12-27T15:13:26.514762Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,
