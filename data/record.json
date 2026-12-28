@@ -1,11 +1,11 @@
 {
  "matches_30d": {
-  "picks": 12,
-  "won": 8,
+  "picks": 13,
+  "won": 9,
   "lost": 4,
   "void": 0,
-  "hit_rate": 0.6666666666666666,
-  "profit_100": -156.0
+  "hit_rate": 0.6923076923076923,
+  "profit_100": -131.0
  },
  "players_30d": {
   "picks": 13,
@@ -31,8 +31,8 @@
    "label": "Philadelphia 76ers to beat Los Angeles Clippers",
    "starts_at": "2026-12-28T02:10:00Z",
    "odds": 1.25,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 25.0,
    "best": true
   },
   {
