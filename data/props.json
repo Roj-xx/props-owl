@@ -1,3 +1,61 @@
 {
- "props": []
+ "props": [
+  {
+   "id": "nba-nba-4e44986e2a5932d1265491ca01915564-nic-claxton-rebounds",
+   "sport": "nba",
+   "event_id": "nba-4e44986e2a5932d1265491ca01915564",
+   "starts_at": "2026-12-30T00:10:00Z",
+   "player": "Nic Claxton",
+   "team": "Chicago Bulls",
+   "opponent": "Atlanta Hawks",
+   "stat": "rebounds",
+   "projection": 6.418715936166166,
+   "line": 4.5,
+   "side": "over",
+   "p_side": 0.7378663775291432,
+   "dist": {
+    "kind": "poisson",
+    "lam": 6.418715936166166
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    3.0,
+    6.0,
+    5.0,
+    6.0,
+    5.0,
+    4.0,
+    4.0,
+    9.0,
+    9.0,
+    15.0
+   ],
+   "sample": 21,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 6.6
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Atlanta Hawks",
+      "rank": 22
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 25.8
+     }
+    }
+   ],
+   "best": true
+  }
+ ]
 }

@@ -1,4 +1,104 @@
 {
- "picks": [],
- "props": []
+ "picks": [
+  {
+   "id": "nba-nba-df23cf6e2b3e81783be2f4e3a763b484-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-df23cf6e2b3e81783be2f4e3a763b484",
+   "starts_at": "2026-12-29T02:10:00Z",
+   "home": "Phoenix Suns",
+   "away": "Golden State Warriors",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Phoenix Suns",
+   "line": null,
+   "our_prob": 0.7427071572634751,
+   "odds": 1.27,
+   "odds_at": "2026-12-28T22:54:39.583069Z",
+   "implied_prob": 0.7543520309477756,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Phoenix Suns",
+      "wins": 5,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Phoenix Suns",
+      "diff": 83
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Phoenix Suns"
+     }
+    }
+   ],
+   "best": true
+  }
+ ],
+ "props": [
+  {
+   "id": "nba-nba-4e44986e2a5932d1265491ca01915564-nic-claxton-rebounds",
+   "sport": "nba",
+   "event_id": "nba-4e44986e2a5932d1265491ca01915564",
+   "starts_at": "2026-12-30T00:10:00Z",
+   "player": "Nic Claxton",
+   "team": "Chicago Bulls",
+   "opponent": "Atlanta Hawks",
+   "stat": "rebounds",
+   "projection": 6.418715936166166,
+   "line": 4.5,
+   "side": "over",
+   "p_side": 0.7378663775291432,
+   "dist": {
+    "kind": "poisson",
+    "lam": 6.418715936166166
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    3.0,
+    6.0,
+    5.0,
+    6.0,
+    5.0,
+    4.0,
+    4.0,
+    9.0,
+    9.0,
+    15.0
+   ],
+   "sample": 21,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 6.6
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Atlanta Hawks",
+      "rank": 22
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 25.8
+     }
+    }
+   ],
+   "best": true
+  }
+ ]
 }

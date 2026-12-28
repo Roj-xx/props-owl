@@ -35,6 +35,15 @@
    "home": "Denver Nuggets",
    "away": "Minnesota Timberwolves",
    "best_of": null
+  },
+  {
+   "id": "nba-4e44986e2a5932d1265491ca01915564",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-30T00:10:00Z",
+   "home": "Atlanta Hawks",
+   "away": "Chicago Bulls",
+   "best_of": null
   }
  ],
  "quotes": [
@@ -42,41 +51,51 @@
    "event_id": "nba-0089ab0a60332be8537d525b8b1f2d65",
    "market": "h2h",
    "outcomes": {
-    "away": 2.7,
-    "home": 1.48
+    "away": 2.86,
+    "home": 1.43
    },
    "line": null,
-   "fetched_at": "2026-12-28T12:18:44.260735Z"
+   "fetched_at": "2026-12-28T22:54:39.583069Z"
+  },
+  {
+   "event_id": "nba-4e44986e2a5932d1265491ca01915564",
+   "market": "h2h",
+   "outcomes": {
+    "away": 2.525,
+    "home": 1.51
+   },
+   "line": null,
+   "fetched_at": "2026-12-28T22:54:39.583069Z"
   },
   {
    "event_id": "nba-c8af0d9a043ca46ba977a5446546b950",
-   "market": "h2h",
-   "outcomes": {
-    "away": 4.2,
-    "home": 1.23
-   },
-   "line": null,
-   "fetched_at": "2026-12-28T12:18:44.260735Z"
-  },
-  {
-   "event_id": "nba-ceaad85f17bd8cb38c3d891b53f18dc7",
-   "market": "h2h",
-   "outcomes": {
-    "away": 2.55,
-    "home": 1.53
-   },
-   "line": null,
-   "fetched_at": "2026-12-28T12:18:44.260735Z"
-  },
-  {
-   "event_id": "nba-df23cf6e2b3e81783be2f4e3a763b484",
    "market": "h2h",
    "outcomes": {
     "away": 4.1,
     "home": 1.24
    },
    "line": null,
-   "fetched_at": "2026-12-28T12:18:44.260735Z"
+   "fetched_at": "2026-12-28T22:54:39.583069Z"
+  },
+  {
+   "event_id": "nba-ceaad85f17bd8cb38c3d891b53f18dc7",
+   "market": "h2h",
+   "outcomes": {
+    "away": 2.5,
+    "home": 1.56
+   },
+   "line": null,
+   "fetched_at": "2026-12-28T22:54:39.583069Z"
+  },
+  {
+   "event_id": "nba-df23cf6e2b3e81783be2f4e3a763b484",
+   "market": "h2h",
+   "outcomes": {
+    "away": 3.9,
+    "home": 1.27
+   },
+   "line": null,
+   "fetched_at": "2026-12-28T22:54:39.583069Z"
   }
  ],
  "results": [
@@ -138942,7 +138961,7 @@
   }
  ],
  "fetched_at": "2026-12-28T22:20:35.714637Z",
- "paid_at": "2026-12-28T12:18:44.023330Z",
+ "paid_at": "2026-12-28T22:54:39.317131Z",
  "blind_calls": 0,
  "resume_from": null,
  "odds_tried_at": null,
