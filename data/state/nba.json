@@ -44,6 +44,15 @@
    "home": "Atlanta Hawks",
    "away": "Chicago Bulls",
    "best_of": null
+  },
+  {
+   "id": "nba-b219621a6cfcc507d0aaf8290c2600e0",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2026-12-30T01:10:00Z",
+   "home": "Dallas Mavericks",
+   "away": "Miami Heat",
+   "best_of": null
   }
  ],
  "quotes": [
@@ -138960,7 +138969,7 @@
    }
   }
  ],
- "fetched_at": "2026-12-28T22:20:35.714637Z",
+ "fetched_at": "2026-12-28T23:18:43.560498Z",
  "paid_at": "2026-12-28T22:54:39.317131Z",
  "blind_calls": 0,
  "resume_from": null,
