@@ -8,11 +8,11 @@
   "profit_100": -131.0
  },
  "players_30d": {
-  "picks": 13,
-  "won": 9,
-  "lost": 4,
+  "picks": 16,
+  "won": 11,
+  "lost": 5,
   "void": 0,
-  "hit_rate": 0.6923076923076923,
+  "hit_rate": 0.6875,
   "profit_100": 0.0
  },
  "before_30d": {
@@ -42,7 +42,7 @@
    "label": "Max Strus over 3.5 rebounds",
    "starts_at": "2026-12-28T02:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": true
   },
@@ -64,7 +64,7 @@
    "label": "Nikola Vucevic over 4.5 rebounds",
    "starts_at": "2026-12-27T23:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": true
   },
@@ -75,7 +75,7 @@
    "label": "Precious Achiuwa over 15.5 points+rebounds+assists",
    "starts_at": "2026-12-27T23:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "lost",
    "profit_100": null,
    "best": true
   },

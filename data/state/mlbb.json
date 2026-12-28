@@ -10245,10 +10245,21 @@
    "home_score": 3.0,
    "away_score": 2.0,
    "status": "final"
+  },
+  {
+   "event_id": "mlbb-1892210",
+   "sport": "mlbb",
+   "league": "EPL World Series",
+   "played_at": "2026-12-28T10:40:41Z",
+   "home": "Evil",
+   "away": "PRO Esports",
+   "home_score": 3.0,
+   "away_score": 1.0,
+   "status": "final"
   }
  ],
  "games": [],
- "fetched_at": "2026-12-28T11:14:11.614836Z",
+ "fetched_at": "2026-12-28T18:49:27.688380Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,
