@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-28T11:14:11.614836Z",
+ "generated_at": "2026-12-28T12:18:44.023330Z",
  "timezone": "Asia/Manila",
  "sports": {
   "nba": {
-   "odds_updated_at": "2026-12-28T02:46:33.305533Z",
+   "odds_updated_at": "2026-12-28T12:18:44.023330Z",
    "stats_updated_at": "2026-12-28T11:14:11.614836Z",
    "next_odds_at": "2026-12-28T13:07:00Z",
    "next_stats_at": "2026-12-28T12:07:00Z",
@@ -31,6 +31,6 @@
    "status": "ok"
   }
  },
- "odds_credits_remaining": 451,
- "odds_credits_used_this_run": 0
+ "odds_credits_remaining": 450,
+ "odds_credits_used_this_run": 1
 }
