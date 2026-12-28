@@ -1,11 +1,11 @@
 {
  "matches_30d": {
-  "picks": 11,
-  "won": 7,
+  "picks": 12,
+  "won": 8,
   "lost": 4,
   "void": 0,
-  "hit_rate": 0.6363636363636364,
-  "profit_100": -185.0
+  "hit_rate": 0.6666666666666666,
+  "profit_100": -156.0
  },
  "players_30d": {
   "picks": 13,
@@ -24,6 +24,61 @@
   "profit_100": -353.0
  },
  "items": [
+  {
+   "pick_id": "nba-nba-905903cb978f25e3d19378be9f4d166a-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Philadelphia 76ers to beat Los Angeles Clippers",
+   "starts_at": "2026-12-28T02:10:00Z",
+   "odds": 1.25,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-905903cb978f25e3d19378be9f4d166a-max-strus-rebounds",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Max Strus over 3.5 rebounds",
+   "starts_at": "2026-12-28T02:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-5629844b64f516e3ac845e724ab277ff-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Orlando Magic to beat Milwaukee Bucks",
+   "starts_at": "2026-12-27T23:10:00Z",
+   "odds": 1.29,
+   "result": "won",
+   "profit_100": 29.0,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-5629844b64f516e3ac845e724ab277ff-nikola-vucevic-rebounds",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Nikola Vucevic over 4.5 rebounds",
+   "starts_at": "2026-12-27T23:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-c9278850beae8cad061017701480f1cd-precious-achiuwa-pra",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Precious Achiuwa over 15.5 points+rebounds+assists",
+   "starts_at": "2026-12-27T23:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
   {
    "pick_id": "mlbb-mlbb-1892200-winner",
    "kind": "pick",
