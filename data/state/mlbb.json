@@ -1,15 +1,6 @@
 {
  "events": [
   {
-   "id": "mlbb-1892212",
-   "sport": "mlbb",
-   "league": "EPL World Series",
-   "starts_at": "2026-12-29T07:00:00Z",
-   "home": "Martial Mayhem TM",
-   "away": "NAVI Junior",
-   "best_of": 5
-  },
-  {
    "id": "mlbb-1875389",
    "sport": "mlbb",
    "league": "World Championship",
@@ -10247,10 +10238,32 @@
    "home_score": 3.0,
    "away_score": 1.0,
    "status": "final"
+  },
+  {
+   "event_id": "mlbb-1892211",
+   "sport": "mlbb",
+   "league": "EPL World Series",
+   "played_at": "2026-12-29T05:04:35Z",
+   "home": "Mythic SEAL",
+   "away": "Team Secret",
+   "home_score": 1.0,
+   "away_score": 3.0,
+   "status": "final"
+  },
+  {
+   "event_id": "mlbb-1892212",
+   "sport": "mlbb",
+   "league": "EPL World Series",
+   "played_at": "2026-12-29T07:26:57Z",
+   "home": "Martial Mayhem TM",
+   "away": "NAVI Junior",
+   "home_score": 0.0,
+   "away_score": 3.0,
+   "status": "final"
   }
  ],
  "games": [],
- "fetched_at": "2026-12-29T06:43:48.803878Z",
+ "fetched_at": "2026-12-29T10:48:15.468963Z",
  "paid_at": null,
  "blind_calls": 0,
  "resume_from": null,
