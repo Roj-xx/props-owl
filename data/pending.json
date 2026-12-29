@@ -87,13 +87,13 @@
    "team": "Chicago Bulls",
    "opponent": "Atlanta Hawks",
    "stat": "rebounds",
-   "projection": 6.418715936166166,
+   "projection": 6.598206117094053,
    "line": 4.5,
    "side": "over",
-   "p_side": 0.7378663775291432,
+   "p_side": 0.7571623071913973,
    "dist": {
     "kind": "poisson",
-    "lam": 6.418715936166166
+    "lam": 6.598206117094053
    },
    "cal": {
     "a": -0.02,
@@ -114,6 +114,13 @@
    "sample": 21,
    "reasons": [
     {
+     "code": "teammates_out",
+     "params": {
+      "players": "Jalen Smith",
+      "shift": 0.2
+     }
+    },
+    {
      "code": "recent_avg",
      "params": {
       "avg": 6.6
@@ -123,13 +130,7 @@
      "code": "opp_defense",
      "params": {
       "opp": "Atlanta Hawks",
-      "rank": 22
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 25.8
+      "rank": 21
      }
     }
    ],
@@ -144,14 +145,14 @@
    "team": "Dallas Mavericks",
    "opponent": "Miami Heat",
    "stat": "pra",
-   "projection": 47.489072431801866,
+   "projection": 49.02983112637691,
    "line": 42.5,
    "side": "over",
-   "p_side": 0.7011798680596893,
+   "p_side": 0.7595941866215019,
    "dist": {
     "kind": "normal",
-    "mean": 47.489072431801866,
-    "sd": 9.094780239914357
+    "mean": 49.02983112637691,
+    "sd": 9.01305723503191
    },
    "cal": {
     "a": -0.038,
@@ -172,6 +173,13 @@
    "sample": 24,
    "reasons": [
     {
+     "code": "teammates_out",
+     "params": {
+      "players": "P.J. Washington, Kyrie Irving",
+      "shift": 1.5
+     }
+    },
+    {
      "code": "recent_avg",
      "params": {
       "avg": 52.6
@@ -182,12 +190,6 @@
      "params": {
       "opp": "Miami Heat",
       "rank": 26
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 37.4
      }
     }
    ],
@@ -202,13 +204,13 @@
    "team": "Orlando Magic",
    "opponent": "Charlotte Hornets",
    "stat": "rebounds",
-   "projection": 6.455777651533782,
+   "projection": 6.723467786811648,
    "line": 4.5,
    "side": "over",
-   "p_side": 0.7419388802116693,
+   "p_side": 0.7699947089872209,
    "dist": {
     "kind": "poisson",
-    "lam": 6.455777651533782
+    "lam": 6.723467786811648
    },
    "cal": {
     "a": -0.02,
@@ -229,6 +231,13 @@
    "sample": 22,
    "reasons": [
     {
+     "code": "teammates_out",
+     "params": {
+      "players": "Goga Bitadze",
+      "shift": 0.3
+     }
+    },
+    {
      "code": "recent_avg",
      "params": {
       "avg": 7.2
@@ -239,12 +248,6 @@
      "params": {
       "opp": "Charlotte Hornets",
       "rank": 1
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 27.2
      }
     }
    ],
