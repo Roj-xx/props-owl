@@ -14,7 +14,7 @@
    "line": null,
    "our_prob": 0.7643025308171598,
    "odds": 1.25,
-   "odds_at": "2026-12-29T13:53:15.071610Z",
+   "odds_at": "2026-12-29T20:43:28.193943Z",
    "implied_prob": 0.7619047619047619,
    "reasons": [
     {
@@ -47,10 +47,10 @@
    "market": "winner",
    "selection": "Indiana Pacers",
    "line": null,
-   "our_prob": 0.7121817580942358,
-   "odds": 1.36,
-   "odds_at": "2026-12-29T13:53:15.071610Z",
-   "implied_prob": 0.7004405286343612,
+   "our_prob": 0.7538881766051274,
+   "odds": 1.27,
+   "odds_at": "2026-12-29T20:43:28.193943Z",
+   "implied_prob": 0.7495069033530573,
    "reasons": [
     {
      "code": "form_last10",
