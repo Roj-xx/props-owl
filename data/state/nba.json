@@ -4222,6 +4222,17 @@
    "home_score": 110.0,
    "away_score": 107.0,
    "status": "final"
+  },
+  {
+   "event_id": "nba-21718379",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-29T03:30:00Z",
+   "home": "Denver Nuggets",
+   "away": "Minnesota Timberwolves",
+   "home_score": 101.0,
+   "away_score": 113.0,
+   "status": "final"
   }
  ],
  "games": [
@@ -138926,7 +138937,7 @@
    }
   }
  ],
- "fetched_at": "2026-12-29T04:52:10.757033Z",
+ "fetched_at": "2026-12-29T06:43:48.803878Z",
  "paid_at": "2026-12-28T22:54:39.317131Z",
  "blind_calls": 0,
  "resume_from": "2026-12-29",
