@@ -1,11 +1,11 @@
 {
  "matches_30d": {
-  "picks": 13,
-  "won": 9,
+  "picks": 14,
+  "won": 10,
   "lost": 4,
   "void": 0,
-  "hit_rate": 0.6923076923076923,
-  "profit_100": -131.0
+  "hit_rate": 0.7142857142857143,
+  "profit_100": -104.0
  },
  "players_30d": {
   "picks": 16,
@@ -24,6 +24,17 @@
   "profit_100": -353.0
  },
  "items": [
+  {
+   "pick_id": "nba-nba-df23cf6e2b3e81783be2f4e3a763b484-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Phoenix Suns to beat Golden State Warriors",
+   "starts_at": "2026-12-29T02:10:00Z",
+   "odds": 1.27,
+   "result": "won",
+   "profit_100": 27.0,
+   "best": true
+  },
   {
    "pick_id": "nba-nba-905903cb978f25e3d19378be9f4d166a-winner",
    "kind": "pick",
