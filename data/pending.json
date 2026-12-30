@@ -12,10 +12,10 @@
    "market": "winner",
    "selection": "Detroit Pistons",
    "line": null,
-   "our_prob": 0.7761311150057855,
-   "odds": 1.25,
-   "odds_at": "2026-12-30T17:56:39.695091Z",
-   "implied_prob": 0.7663551401869159,
+   "our_prob": 0.7868669270063273,
+   "odds": 1.22,
+   "odds_at": "2026-12-30T23:56:54.042467Z",
+   "implied_prob": 0.7789855072463768,
    "reasons": [
     {
      "code": "form_last10",
@@ -53,10 +53,10 @@
    "market": "winner",
    "selection": "Toronto Raptors",
    "line": null,
-   "our_prob": 0.7091157462856433,
-   "odds": 1.31,
-   "odds_at": "2026-12-30T17:56:39.695091Z",
-   "implied_prob": 0.7307297019527235,
+   "our_prob": 0.6964356705659993,
+   "odds": 1.33,
+   "odds_at": "2026-12-30T23:56:54.042467Z",
+   "implied_prob": 0.7158119658119658,
    "reasons": [
     {
      "code": "form_last10",
@@ -77,6 +77,41 @@
      "code": "home_advantage",
      "params": {
       "team": "Toronto Raptors"
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-387a0bb14c3c956ac5d8064d804c8442-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-387a0bb14c3c956ac5d8064d804c8442",
+   "starts_at": "2026-12-31T18:10:00Z",
+   "home": "Charlotte Hornets",
+   "away": "San Antonio Spurs",
+   "best_of": null,
+   "market": "winner",
+   "selection": "San Antonio Spurs",
+   "line": null,
+   "our_prob": 0.73522749532143,
+   "odds": 1.28,
+   "odds_at": "2026-12-30T23:56:54.042467Z",
+   "implied_prob": 0.7377049180327869,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "San Antonio Spurs",
+      "wins": 9,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "San Antonio Spurs",
+      "diff": 210
      }
     }
    ],
