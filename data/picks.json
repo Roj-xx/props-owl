@@ -1,47 +1,6 @@
 {
  "picks": [
   {
-   "id": "nba-nba-0282962cfa784857a9b7ca32edb5a172-winner",
-   "sport": "nba",
-   "league": "NBA",
-   "event_id": "nba-0282962cfa784857a9b7ca32edb5a172",
-   "starts_at": "2026-12-30T00:10:00Z",
-   "home": "Indiana Pacers",
-   "away": "Los Angeles Clippers",
-   "best_of": null,
-   "market": "winner",
-   "selection": "Indiana Pacers",
-   "line": null,
-   "our_prob": 0.7538881766051274,
-   "odds": 1.27,
-   "odds_at": "2026-12-29T20:43:28.193943Z",
-   "implied_prob": 0.7495069033530573,
-   "reasons": [
-    {
-     "code": "form_last10",
-     "params": {
-      "team": "Indiana Pacers",
-      "wins": 6,
-      "n": 10
-     }
-    },
-    {
-     "code": "rating_edge",
-     "params": {
-      "team": "Indiana Pacers",
-      "diff": 174
-     }
-    },
-    {
-     "code": "home_advantage",
-     "params": {
-      "team": "Indiana Pacers"
-     }
-    }
-   ],
-   "best": true
-  },
-  {
    "id": "nba-nba-c8bd3a929fd86a39fe412323fdc811af-winner",
    "sport": "nba",
    "league": "NBA",
