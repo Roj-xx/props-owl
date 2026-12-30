@@ -1,26 +1,67 @@
 {
  "picks": [
   {
-   "id": "nba-nba-c8bd3a929fd86a39fe412323fdc811af-winner",
+   "id": "nba-nba-9a72878e17a23550f37b45ef493181a6-winner",
    "sport": "nba",
    "league": "NBA",
-   "event_id": "nba-c8bd3a929fd86a39fe412323fdc811af",
-   "starts_at": "2026-12-30T03:10:00Z",
-   "home": "Sacramento Kings",
-   "away": "Philadelphia 76ers",
+   "event_id": "nba-9a72878e17a23550f37b45ef493181a6",
+   "starts_at": "2026-12-31T00:10:00Z",
+   "home": "Detroit Pistons",
+   "away": "New Orleans Pelicans",
    "best_of": null,
    "market": "winner",
-   "selection": "Philadelphia 76ers",
+   "selection": "Detroit Pistons",
    "line": null,
-   "our_prob": 0.7643025308171598,
+   "our_prob": 0.7684185662352565,
    "odds": 1.25,
-   "odds_at": "2026-12-29T20:43:28.193943Z",
-   "implied_prob": 0.7619047619047619,
+   "odds_at": "2026-12-30T03:27:12.298000Z",
+   "implied_prob": 0.7572815533980582,
    "reasons": [
     {
      "code": "form_last10",
      "params": {
-      "team": "Philadelphia 76ers",
+      "team": "Detroit Pistons",
+      "wins": 5,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Detroit Pistons",
+      "diff": 232
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Detroit Pistons"
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-4e10de9a396f152d6bb6b718c7a30d2f-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-4e10de9a396f152d6bb6b718c7a30d2f",
+   "starts_at": "2026-12-31T00:40:00Z",
+   "home": "Toronto Raptors",
+   "away": "Washington Wizards",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Toronto Raptors",
+   "line": null,
+   "our_prob": 0.7077871662924952,
+   "odds": 1.3,
+   "odds_at": "2026-12-30T03:27:12.298000Z",
+   "implied_prob": 0.7291666666666667,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Toronto Raptors",
       "wins": 4,
       "n": 10
      }
@@ -28,13 +69,77 @@
     {
      "code": "rating_edge",
      "params": {
-      "team": "Philadelphia 76ers",
-      "diff": 263
+      "team": "Toronto Raptors",
+      "diff": 16
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Toronto Raptors"
      }
     }
    ],
    "best": true
   }
  ],
- "props": []
+ "props": [
+  {
+   "id": "nba-nba-79a6bc9f88e9fe5c3bd2da5b741ff0b6-nic-claxton-rebounds",
+   "sport": "nba",
+   "event_id": "nba-79a6bc9f88e9fe5c3bd2da5b741ff0b6",
+   "starts_at": "2026-12-31T01:10:00Z",
+   "player": "Nic Claxton",
+   "team": "Chicago Bulls",
+   "opponent": "Boston Celtics",
+   "stat": "rebounds",
+   "projection": 6.27552318876324,
+   "line": 4.5,
+   "side": "over",
+   "p_side": 0.7216978548065217,
+   "dist": {
+    "kind": "poisson",
+    "lam": 6.27552318876324
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    3.0,
+    6.0,
+    5.0,
+    6.0,
+    5.0,
+    4.0,
+    4.0,
+    9.0,
+    9.0,
+    15.0
+   ],
+   "sample": 21,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 6.6
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Boston Celtics",
+      "rank": 7
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 25.8
+     }
+    }
+   ],
+   "best": true
+  }
+ ]
 }

@@ -1,11 +1,11 @@
 {
  "matches_30d": {
-  "picks": 14,
-  "won": 10,
+  "picks": 15,
+  "won": 11,
   "lost": 4,
   "void": 0,
-  "hit_rate": 0.7142857142857143,
-  "profit_100": -104.0
+  "hit_rate": 0.7333333333333333,
+  "profit_100": -77.0
  },
  "players_30d": {
   "picks": 16,
@@ -25,6 +25,17 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-c8bd3a929fd86a39fe412323fdc811af-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Philadelphia 76ers to beat Sacramento Kings",
+   "starts_at": "2026-12-30T03:10:00Z",
+   "odds": 1.25,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-b219621a6cfcc507d0aaf8290c2600e0-cooper-flagg-pra",
    "kind": "prop",
    "sport": "nba",
@@ -42,8 +53,8 @@
    "label": "Indiana Pacers to beat Los Angeles Clippers",
    "starts_at": "2026-12-30T00:10:00Z",
    "odds": 1.27,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 27.0,
    "best": true
   },
   {

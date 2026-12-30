@@ -1,3 +1,61 @@
 {
- "props": []
+ "props": [
+  {
+   "id": "nba-nba-79a6bc9f88e9fe5c3bd2da5b741ff0b6-nic-claxton-rebounds",
+   "sport": "nba",
+   "event_id": "nba-79a6bc9f88e9fe5c3bd2da5b741ff0b6",
+   "starts_at": "2026-12-31T01:10:00Z",
+   "player": "Nic Claxton",
+   "team": "Chicago Bulls",
+   "opponent": "Boston Celtics",
+   "stat": "rebounds",
+   "projection": 6.27552318876324,
+   "line": 4.5,
+   "side": "over",
+   "p_side": 0.7216978548065217,
+   "dist": {
+    "kind": "poisson",
+    "lam": 6.27552318876324
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    3.0,
+    6.0,
+    5.0,
+    6.0,
+    5.0,
+    4.0,
+    4.0,
+    9.0,
+    9.0,
+    15.0
+   ],
+   "sample": 21,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 6.6
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Boston Celtics",
+      "rank": 7
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 25.8
+     }
+    }
+   ],
+   "best": true
+  }
+ ]
 }
