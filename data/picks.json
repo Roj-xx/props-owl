@@ -12,10 +12,10 @@
    "market": "winner",
    "selection": "Detroit Pistons",
    "line": null,
-   "our_prob": 0.7651288559833592,
-   "odds": 1.265,
-   "odds_at": "2026-12-30T09:47:36.721985Z",
-   "implied_prob": 0.753411306042885,
+   "our_prob": 0.7761311150057855,
+   "odds": 1.25,
+   "odds_at": "2026-12-30T17:56:39.695091Z",
+   "implied_prob": 0.7663551401869159,
    "reasons": [
     {
      "code": "form_last10",
@@ -53,10 +53,10 @@
    "market": "winner",
    "selection": "Toronto Raptors",
    "line": null,
-   "our_prob": 0.6964356705659993,
-   "odds": 1.33,
-   "odds_at": "2026-12-30T09:47:36.721985Z",
-   "implied_prob": 0.7158119658119658,
+   "our_prob": 0.7091157462856433,
+   "odds": 1.31,
+   "odds_at": "2026-12-30T17:56:39.695091Z",
+   "implied_prob": 0.7307297019527235,
    "reasons": [
     {
      "code": "form_last10",

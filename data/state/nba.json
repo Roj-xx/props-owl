@@ -60,61 +60,61 @@
    "event_id": "nba-2067f17f6f4960ab53cebd83111bac60",
    "market": "h2h",
    "outcomes": {
-    "away": 2.275,
-    "home": 1.635
+    "away": 2.25,
+    "home": 1.675
    },
    "line": null,
-   "fetched_at": "2026-12-30T09:47:36.721985Z"
+   "fetched_at": "2026-12-30T17:56:39.695091Z"
   },
   {
    "event_id": "nba-3a1916abebfd93832e2e4509c09135a8",
    "market": "h2h",
    "outcomes": {
-    "away": 1.46,
-    "home": 2.75
+    "away": 1.5,
+    "home": 2.7
    },
    "line": null,
-   "fetched_at": "2026-12-30T09:47:36.721985Z"
+   "fetched_at": "2026-12-30T17:56:39.695091Z"
   },
   {
    "event_id": "nba-4e10de9a396f152d6bb6b718c7a30d2f",
    "market": "h2h",
    "outcomes": {
-    "home": 1.33,
-    "away": 3.35
+    "away": 3.555,
+    "home": 1.31
    },
    "line": null,
-   "fetched_at": "2026-12-30T09:47:36.721985Z"
+   "fetched_at": "2026-12-30T17:56:39.695091Z"
   },
   {
    "event_id": "nba-79a6bc9f88e9fe5c3bd2da5b741ff0b6",
    "market": "h2h",
    "outcomes": {
-    "away": 1.16,
-    "home": 5.1
+    "away": 1.17,
+    "home": 5.275
    },
    "line": null,
-   "fetched_at": "2026-12-30T09:47:36.721985Z"
+   "fetched_at": "2026-12-30T17:56:39.695091Z"
   },
   {
    "event_id": "nba-9391e1cfef8d16e9f36568a37301f825",
    "market": "h2h",
    "outcomes": {
-    "home": 3.3,
-    "away": 1.33
+    "away": 1.3,
+    "home": 3.585
    },
    "line": null,
-   "fetched_at": "2026-12-30T09:47:36.721985Z"
+   "fetched_at": "2026-12-30T17:56:39.695091Z"
   },
   {
    "event_id": "nba-9a72878e17a23550f37b45ef493181a6",
    "market": "h2h",
    "outcomes": {
-    "home": 1.265,
-    "away": 3.865
+    "away": 4.1,
+    "home": 1.25
    },
    "line": null,
-   "fetched_at": "2026-12-30T09:47:36.721985Z"
+   "fetched_at": "2026-12-30T17:56:39.695091Z"
   }
  ],
  "results": [
@@ -143953,7 +143953,7 @@
   }
  ],
  "fetched_at": "2026-12-30T15:56:32.995559Z",
- "paid_at": "2026-12-30T09:47:36.299211Z",
+ "paid_at": "2026-12-30T17:56:39.413317Z",
  "blind_calls": 0,
  "resume_from": null,
  "odds_tried_at": null,
