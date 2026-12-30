@@ -8,11 +8,11 @@
   "profit_100": -52.0
  },
  "players_30d": {
-  "picks": 16,
-  "won": 11,
+  "picks": 19,
+  "won": 14,
   "lost": 5,
   "void": 0,
-  "hit_rate": 0.6875,
+  "hit_rate": 0.7368421052631579,
   "profit_100": 0.0
  },
  "before_30d": {
@@ -42,7 +42,7 @@
    "label": "Cooper Flagg over 42.5 points+rebounds+assists",
    "starts_at": "2026-12-30T01:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": true
   },
@@ -64,7 +64,7 @@
    "label": "Nic Claxton over 4.5 rebounds",
    "starts_at": "2026-12-30T00:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": true
   },
@@ -75,7 +75,7 @@
    "label": "Nikola Vucevic over 4.5 rebounds",
    "starts_at": "2026-12-30T00:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": true
   },

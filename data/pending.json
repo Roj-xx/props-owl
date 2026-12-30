@@ -93,20 +93,19 @@
    "team": "Chicago Bulls",
    "opponent": "Boston Celtics",
    "stat": "rebounds",
-   "projection": 6.27552318876324,
+   "projection": 6.252721760259959,
    "line": 4.5,
    "side": "over",
-   "p_side": 0.7216978548065217,
+   "p_side": 0.7190594581626224,
    "dist": {
     "kind": "poisson",
-    "lam": 6.27552318876324
+    "lam": 6.252721760259959
    },
    "cal": {
     "a": -0.02,
     "b": 0.885
    },
    "last10": [
-    3.0,
     6.0,
     5.0,
     6.0,
@@ -115,14 +114,15 @@
     4.0,
     9.0,
     9.0,
-    15.0
+    15.0,
+    10.0
    ],
-   "sample": 21,
+   "sample": 22,
    "reasons": [
     {
      "code": "recent_avg",
      "params": {
-      "avg": 6.6
+      "avg": 7.3
      }
     },
     {
@@ -135,7 +135,7 @@
     {
      "code": "minutes",
      "params": {
-      "avg": 25.8
+      "avg": 27.2
      }
     }
    ],
@@ -150,13 +150,13 @@
    "team": "Phoenix Suns",
    "opponent": "Philadelphia 76ers",
    "stat": "threes",
-   "projection": 2.62813157000392,
+   "projection": 2.672363845953353,
    "line": 1.5,
    "side": "over",
-   "p_side": 0.710231571873193,
+   "p_side": 0.71804903305038,
    "dist": {
     "kind": "poisson",
-    "lam": 2.62813157000392
+    "lam": 2.672363845953353
    },
    "cal": {
     "a": -0.02,
@@ -177,6 +177,13 @@
    "sample": 25,
    "reasons": [
     {
+     "code": "teammates_out",
+     "params": {
+      "players": "Dillon Brooks",
+      "shift": 0.1
+     }
+    },
+    {
      "code": "recent_avg",
      "params": {
       "avg": 2.9
@@ -186,13 +193,7 @@
      "code": "opp_defense",
      "params": {
       "opp": "Philadelphia 76ers",
-      "rank": 20
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 36.2
+      "rank": 18
      }
     }
    ],
