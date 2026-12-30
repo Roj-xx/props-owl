@@ -1,15 +1,6 @@
 {
  "events": [
   {
-   "id": "nba-d71e6cdb6fb61191229763c7fbf314cb",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-30T03:40:00Z",
-   "home": "Los Angeles Lakers",
-   "away": "Houston Rockets",
-   "best_of": null
-  },
-  {
    "id": "nba-9a72878e17a23550f37b45ef493181a6",
    "sport": "nba",
    "league": "NBA",
@@ -83,16 +74,6 @@
    "outcomes": {
     "away": 3.9,
     "home": 1.25
-   },
-   "line": null,
-   "fetched_at": "2026-12-30T03:27:12.298000Z"
-  },
-  {
-   "event_id": "nba-d71e6cdb6fb61191229763c7fbf314cb",
-   "market": "h2h",
-   "outcomes": {
-    "away": 1.85,
-    "home": 2.0
    },
    "line": null,
    "fetched_at": "2026-12-30T03:27:12.298000Z"
@@ -4335,6 +4316,17 @@
    "status": "final"
   },
   {
+   "event_id": "nba-21718384",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-30T01:00:00Z",
+   "home": "Dallas Mavericks",
+   "away": "Miami Heat",
+   "home_score": 115.0,
+   "away_score": 99.0,
+   "status": "final"
+  },
+  {
    "event_id": "nba-21718385",
    "sport": "nba",
    "league": "NBA",
@@ -4354,6 +4346,28 @@
    "away": "Milwaukee Bucks",
    "home_score": 116.0,
    "away_score": 104.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718387",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-30T03:00:00Z",
+   "home": "Portland Trail Blazers",
+   "away": "Brooklyn Nets",
+   "home_score": 132.0,
+   "away_score": 118.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718388",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-30T03:00:00Z",
+   "home": "Sacramento Kings",
+   "away": "Philadelphia 76ers",
+   "home_score": 85.0,
+   "away_score": 128.0,
    "status": "final"
   }
  ],
@@ -140569,17 +140583,10 @@
    }
   }
  ],
- "fetched_at": "2026-12-30T03:27:10.695855Z",
+ "fetched_at": "2026-12-30T05:48:30.447675Z",
  "paid_at": "2026-12-30T03:27:10.695855Z",
  "blind_calls": 0,
  "resume_from": "2026-12-30",
  "odds_tried_at": null,
- "out": {
-  "2026-12-30": [
-   "Bruce Thornton",
-   "Cameron Carr",
-   "Julian Phillips",
-   "Quadir Copeland"
-  ]
- }
+ "out": {}
 }

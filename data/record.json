@@ -1,11 +1,11 @@
 {
  "matches_30d": {
-  "picks": 15,
-  "won": 11,
+  "picks": 16,
+  "won": 12,
   "lost": 4,
   "void": 0,
-  "hit_rate": 0.7333333333333333,
-  "profit_100": -77.0
+  "hit_rate": 0.75,
+  "profit_100": -52.0
  },
  "players_30d": {
   "picks": 16,
@@ -31,8 +31,8 @@
    "label": "Philadelphia 76ers to beat Sacramento Kings",
    "starts_at": "2026-12-30T03:10:00Z",
    "odds": 1.25,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 25.0,
    "best": true
   },
   {
