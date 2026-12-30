@@ -4407,6 +4407,17 @@
    "home_score": 85.0,
    "away_score": 128.0,
    "status": "final"
+  },
+  {
+   "event_id": "nba-21718389",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-30T03:30:00Z",
+   "home": "Los Angeles Lakers",
+   "away": "Houston Rockets",
+   "home_score": 131.0,
+   "away_score": 113.0,
+   "status": "final"
   }
  ],
  "games": [
@@ -140621,7 +140632,7 @@
    }
   }
  ],
- "fetched_at": "2026-12-30T05:48:30.447675Z",
+ "fetched_at": "2026-12-30T10:36:31.949246Z",
  "paid_at": "2026-12-30T09:47:36.299211Z",
  "blind_calls": 0,
  "resume_from": "2026-12-30",
