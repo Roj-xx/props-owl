@@ -12,10 +12,10 @@
    "market": "winner",
    "selection": "Detroit Pistons",
    "line": null,
-   "our_prob": 0.7684185662352565,
-   "odds": 1.25,
-   "odds_at": "2026-12-30T03:27:12.298000Z",
-   "implied_prob": 0.7572815533980582,
+   "our_prob": 0.7651288559833592,
+   "odds": 1.265,
+   "odds_at": "2026-12-30T09:47:36.721985Z",
+   "implied_prob": 0.753411306042885,
    "reasons": [
     {
      "code": "form_last10",
@@ -53,10 +53,10 @@
    "market": "winner",
    "selection": "Toronto Raptors",
    "line": null,
-   "our_prob": 0.7077871662924952,
-   "odds": 1.3,
-   "odds_at": "2026-12-30T03:27:12.298000Z",
-   "implied_prob": 0.7291666666666667,
+   "our_prob": 0.6964356705659993,
+   "odds": 1.33,
+   "odds_at": "2026-12-30T09:47:36.721985Z",
+   "implied_prob": 0.7158119658119658,
    "reasons": [
     {
      "code": "form_last10",
@@ -136,6 +136,63 @@
      "code": "minutes",
      "params": {
       "avg": 25.8
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-2067f17f6f4960ab53cebd83111bac60-devin-booker-threes",
+   "sport": "nba",
+   "event_id": "nba-2067f17f6f4960ab53cebd83111bac60",
+   "starts_at": "2026-12-31T02:10:00Z",
+   "player": "Devin Booker",
+   "team": "Phoenix Suns",
+   "opponent": "Philadelphia 76ers",
+   "stat": "threes",
+   "projection": 2.62813157000392,
+   "line": 1.5,
+   "side": "over",
+   "p_side": 0.710231571873193,
+   "dist": {
+    "kind": "poisson",
+    "lam": 2.62813157000392
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    1.0,
+    1.0,
+    4.0,
+    2.0,
+    6.0,
+    1.0,
+    3.0,
+    2.0,
+    4.0,
+    5.0
+   ],
+   "sample": 25,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 2.9
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Philadelphia 76ers",
+      "rank": 20
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 36.2
      }
     }
    ],
