@@ -1,33 +1,6 @@
 {
  "events": [
   {
-   "id": "nba-1cb16ad5e5d0dd34d9655220b5be52a7",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-31T20:10:00Z",
-   "home": "Atlanta Hawks",
-   "away": "Milwaukee Bucks",
-   "best_of": null
-  },
-  {
-   "id": "nba-66abf40b523ff6a4121e1f6b3576635e",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-31T20:10:00Z",
-   "home": "Cleveland Cavaliers",
-   "away": "Los Angeles Clippers",
-   "best_of": null
-  },
-  {
-   "id": "nba-d1a909f847c9085dbe2bc5f154f47fe5",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-31T20:10:00Z",
-   "home": "Indiana Pacers",
-   "away": "Orlando Magic",
-   "best_of": null
-  },
-  {
    "id": "nba-ca33b55d99e905c3ed048ef900ce25c4",
    "sport": "nba",
    "league": "NBA",
@@ -67,7 +40,7 @@
    "id": "nba-3d321437ea99e86cb237f71333fad8fc",
    "sport": "nba",
    "league": "NBA",
-   "starts_at": "2027-01-01T02:10:00Z",
+   "starts_at": "2027-01-01T02:11:00Z",
    "home": "Phoenix Suns",
    "away": "New York Knicks",
    "best_of": null
@@ -75,84 +48,54 @@
  ],
  "quotes": [
   {
-   "event_id": "nba-1cb16ad5e5d0dd34d9655220b5be52a7",
-   "market": "h2h",
-   "outcomes": {
-    "away": 4.4,
-    "home": 1.22
-   },
-   "line": null,
-   "fetched_at": "2026-12-31T15:40:12.363951Z"
-  },
-  {
    "event_id": "nba-3d321437ea99e86cb237f71333fad8fc",
    "market": "h2h",
    "outcomes": {
-    "away": 1.72,
-    "home": 2.15
+    "home": 1.82,
+    "away": 2.0
    },
    "line": null,
-   "fetched_at": "2026-12-31T15:40:12.363951Z"
-  },
-  {
-   "event_id": "nba-66abf40b523ff6a4121e1f6b3576635e",
-   "market": "h2h",
-   "outcomes": {
-    "away": 4.9,
-    "home": 1.18
-   },
-   "line": null,
-   "fetched_at": "2026-12-31T15:40:12.363951Z"
+   "fetched_at": "2026-12-31T20:29:17.849232Z"
   },
   {
    "event_id": "nba-676fea61db81a60da331758e3f6c434b",
    "market": "h2h",
    "outcomes": {
-    "away": 1.18,
-    "home": 5.0
+    "home": 5.2,
+    "away": 1.18
    },
    "line": null,
-   "fetched_at": "2026-12-31T15:40:12.363951Z"
+   "fetched_at": "2026-12-31T20:29:17.849232Z"
   },
   {
    "event_id": "nba-8d621fd7ab8d2863f8d1423ea8953741",
    "market": "h2h",
    "outcomes": {
-    "away": 2.1,
-    "home": 1.74
+    "home": 1.755,
+    "away": 2.1
    },
    "line": null,
-   "fetched_at": "2026-12-31T15:40:12.363951Z"
+   "fetched_at": "2026-12-31T20:29:17.849232Z"
   },
   {
    "event_id": "nba-b7ccf8b2dade04b0ca055b43a1591b9b",
    "market": "h2h",
    "outcomes": {
-    "away": 1.5,
-    "home": 2.63
+    "home": 2.65,
+    "away": 1.5
    },
    "line": null,
-   "fetched_at": "2026-12-31T15:40:12.363951Z"
+   "fetched_at": "2026-12-31T20:29:17.849232Z"
   },
   {
    "event_id": "nba-ca33b55d99e905c3ed048ef900ce25c4",
    "market": "h2h",
    "outcomes": {
-    "away": 1.77,
-    "home": 2.08
+    "home": 2.065,
+    "away": 1.775
    },
    "line": null,
-   "fetched_at": "2026-12-31T15:40:12.363951Z"
-  },
-  {
-   "event_id": "nba-d1a909f847c9085dbe2bc5f154f47fe5",
-   "market": "h2h",
-   "outcomes": {
-    "away": 2.1,
-    "home": 1.75
-   },
-   "line": null,
-   "fetched_at": "2026-12-31T15:40:12.363951Z"
+   "fetched_at": "2026-12-31T20:29:17.849232Z"
   }
  ],
  "results": [
@@ -4521,6 +4464,17 @@
    "away": "Houston Rockets",
    "home_score": 106.0,
    "away_score": 105.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718397",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2026-12-31T18:00:00Z",
+   "home": "Charlotte Hornets",
+   "away": "San Antonio Spurs",
+   "home_score": 93.0,
+   "away_score": 115.0,
    "status": "final"
   }
  ],
@@ -146231,66 +146185,39 @@
    "stats": {}
   }
  ],
- "fetched_at": "2026-12-31T19:47:20.799293Z",
- "paid_at": "2026-12-31T15:40:11.620294Z",
+ "fetched_at": "2026-12-31T20:29:16.899544Z",
+ "paid_at": "2026-12-31T20:29:16.899544Z",
  "blind_calls": 0,
- "resume_from": null,
+ "resume_from": "2026-12-31",
  "odds_tried_at": null,
  "out": {
   "2027-01-01": [
-   "Aaron Wiggins",
    "Ajay Mitchell",
    "Anthony Edwards",
-   "Asa Newell",
    "Ben Saraf",
-   "Ben Sheppard",
    "Ben Simmons",
    "Bones Hyland",
-   "Bradley Beal",
    "Cason Wallace",
    "Chaney Johnson",
    "Chet Holmgren",
    "Derrick Jones Jr.",
    "Drake Powell",
-   "Ernest Udeh Jr.",
-   "Franz Wagner",
    "Gabe Vincent",
-   "Goga Bitadze",
-   "Henri Veesaar",
-   "Izaiyah Nelson",
-   "Jaime Jaquez Jr.",
-   "Jalen Johnson",
    "Jalen Williams",
    "Jaylen Clark",
-   "Jaylon Tyson",
    "Joan Beringer",
-   "Jonathan Isaac",
    "Jonathan Kuminga",
    "Jonathan Mogbo",
-   "Jordan Miller",
-   "Kam Jones",
-   "Kyle Kuzma",
    "Leaky Black",
-   "Mouhamed Gueye",
-   "Myles Turner",
-   "Nae'Qwan Tomlin",
-   "Nick Martinelli",
-   "Noah Penda",
    "Nolan Traore",
-   "Norchad Omier",
-   "Paolo Banchero",
-   "Quenton Jackson",
    "Rui Hachimura",
-   "Ryan Rollins",
    "Sean Pedulla",
    "Spencer Jones",
    "Terrence Shannon Jr",
    "Thomas Sorber",
    "Tre Donaldson",
    "Trevon Brazile",
-   "Tyrese Haliburton",
-   "Vladislav Goldin",
-   "Zack Austin"
+   "Vladislav Goldin"
   ]
  }
 }

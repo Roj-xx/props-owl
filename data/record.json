@@ -1,11 +1,11 @@
 {
  "matches_30d": {
-  "picks": 18,
-  "won": 14,
+  "picks": 19,
+  "won": 15,
   "lost": 4,
   "void": 0,
-  "hit_rate": 0.7777777777777778,
-  "profit_100": 3.0
+  "hit_rate": 0.7894736842105263,
+  "profit_100": 30.0
  },
  "players_30d": {
   "picks": 21,
@@ -25,14 +25,36 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-d1a909f847c9085dbe2bc5f154f47fe5-nikola-vucevic-rebounds",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Nikola Vucevic over 4.5 rebounds",
+   "starts_at": "2026-12-31T20:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-1cb16ad5e5d0dd34d9655220b5be52a7-kel-el-ware-rebounds",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Kel'el Ware over 7.5 rebounds",
+   "starts_at": "2026-12-31T20:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-387a0bb14c3c956ac5d8064d804c8442-winner",
    "kind": "pick",
    "sport": "nba",
    "label": "San Antonio Spurs to beat Charlotte Hornets",
    "starts_at": "2026-12-31T18:10:00Z",
    "odds": 1.27,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 27.0,
    "best": true
   },
   {
