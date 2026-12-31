@@ -25,6 +25,17 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-387a0bb14c3c956ac5d8064d804c8442-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "San Antonio Spurs to beat Charlotte Hornets",
+   "starts_at": "2026-12-31T18:10:00Z",
+   "odds": 1.27,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-2067f17f6f4960ab53cebd83111bac60-devin-booker-threes",
    "kind": "prop",
    "sport": "nba",

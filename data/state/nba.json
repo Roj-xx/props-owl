@@ -1,15 +1,6 @@
 {
  "events": [
   {
-   "id": "nba-387a0bb14c3c956ac5d8064d804c8442",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-31T18:10:00Z",
-   "home": "Charlotte Hornets",
-   "away": "San Antonio Spurs",
-   "best_of": null
-  },
-  {
    "id": "nba-1cb16ad5e5d0dd34d9655220b5be52a7",
    "sport": "nba",
    "league": "NBA",
@@ -89,16 +80,6 @@
    "outcomes": {
     "away": 4.4,
     "home": 1.22
-   },
-   "line": null,
-   "fetched_at": "2026-12-31T15:40:12.363951Z"
-  },
-  {
-   "event_id": "nba-387a0bb14c3c956ac5d8064d804c8442",
-   "market": "h2h",
-   "outcomes": {
-    "away": 1.27,
-    "home": 3.9
    },
    "line": null,
    "fetched_at": "2026-12-31T15:40:12.363951Z"
@@ -146250,7 +146231,7 @@
    "stats": {}
   }
  ],
- "fetched_at": "2026-12-31T16:11:17.389327Z",
+ "fetched_at": "2026-12-31T19:47:20.799293Z",
  "paid_at": "2026-12-31T15:40:11.620294Z",
  "blind_calls": 0,
  "resume_from": null,
@@ -146269,8 +146250,6 @@
    "Cason Wallace",
    "Chaney Johnson",
    "Chet Holmgren",
-   "Coby White",
-   "De'Aaron Fox",
    "Derrick Jones Jr.",
    "Drake Powell",
    "Ernest Udeh Jr.",
@@ -146282,7 +146261,6 @@
    "Jaime Jaquez Jr.",
    "Jalen Johnson",
    "Jalen Williams",
-   "Jayden Quaintance",
    "Jaylen Clark",
    "Jaylon Tyson",
    "Joan Beringer",
@@ -146291,11 +146269,8 @@
    "Jonathan Mogbo",
    "Jordan Miller",
    "Kam Jones",
-   "Keldon Johnson",
-   "Kon Knueppel",
    "Kyle Kuzma",
    "Leaky Black",
-   "Michael Ajayi",
    "Mouhamed Gueye",
    "Myles Turner",
    "Nae'Qwan Tomlin",
@@ -146303,7 +146278,6 @@
    "Noah Penda",
    "Nolan Traore",
    "Norchad Omier",
-   "PJ Hall",
    "Paolo Banchero",
    "Quenton Jackson",
    "Rui Hachimura",
