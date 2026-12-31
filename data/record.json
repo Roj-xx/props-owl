@@ -8,11 +8,11 @@
   "profit_100": 3.0
  },
  "players_30d": {
-  "picks": 19,
-  "won": 14,
+  "picks": 21,
+  "won": 16,
   "lost": 5,
   "void": 0,
-  "hit_rate": 0.7368421052631579,
+  "hit_rate": 0.7619047619047619,
   "profit_100": 0.0
  },
  "before_30d": {
@@ -31,7 +31,7 @@
    "label": "Devin Booker over 1.5 threes",
    "starts_at": "2026-12-31T02:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": true
   },
@@ -42,7 +42,7 @@
    "label": "Nic Claxton over 4.5 rebounds",
    "starts_at": "2026-12-31T01:10:00Z",
    "odds": null,
-   "result": "pending",
+   "result": "won",
    "profit_100": null,
    "best": true
   },

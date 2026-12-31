@@ -12,10 +12,10 @@
    "market": "winner",
    "selection": "San Antonio Spurs",
    "line": null,
-   "our_prob": 0.7492165128388109,
-   "odds": 1.255,
-   "odds_at": "2026-12-31T03:38:01.706675Z",
-   "implied_prob": 0.7541625857002938,
+   "our_prob": 0.7493775412991703,
+   "odds": 1.27,
+   "odds_at": "2026-12-31T15:40:12.363951Z",
+   "implied_prob": 0.7543520309477756,
    "reasons": [
     {
      "code": "form_last10",

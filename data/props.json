@@ -1,6 +1,64 @@
 {
  "props": [
   {
+   "id": "nba-nba-1cb16ad5e5d0dd34d9655220b5be52a7-kel-el-ware-rebounds",
+   "sport": "nba",
+   "event_id": "nba-1cb16ad5e5d0dd34d9655220b5be52a7",
+   "starts_at": "2026-12-31T20:10:00Z",
+   "player": "Kel'el Ware",
+   "team": "Milwaukee Bucks",
+   "opponent": "Atlanta Hawks",
+   "stat": "rebounds",
+   "projection": 9.758291377508526,
+   "line": 7.5,
+   "side": "over",
+   "p_side": 0.7284265789207054,
+   "dist": {
+    "kind": "poisson",
+    "lam": 9.758291377508526
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    10.0,
+    9.0,
+    8.0,
+    9.0,
+    8.0,
+    6.0,
+    10.0,
+    19.0,
+    11.0,
+    10.0
+   ],
+   "sample": 25,
+   "reasons": [
+    {
+     "code": "teammates_out",
+     "params": {
+      "players": "Kyle Kuzma, Ryan Rollins",
+      "shift": 0.3
+     }
+    },
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 10.0
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Atlanta Hawks",
+      "rank": 22
+     }
+    }
+   ],
+   "best": true
+  },
+  {
    "id": "nba-nba-d1a909f847c9085dbe2bc5f154f47fe5-nikola-vucevic-rebounds",
    "sport": "nba",
    "event_id": "nba-d1a909f847c9085dbe2bc5f154f47fe5",
@@ -9,13 +67,13 @@
    "team": "Orlando Magic",
    "opponent": "Indiana Pacers",
    "stat": "rebounds",
-   "projection": 6.672645490381026,
+   "projection": 6.90528404163976,
    "line": 4.5,
    "side": "over",
-   "p_side": 0.7648505930287498,
+   "p_side": 0.7877078641586388,
    "dist": {
     "kind": "poisson",
-    "lam": 6.672645490381026
+    "lam": 6.90528404163976
    },
    "cal": {
     "a": -0.02,
@@ -36,6 +94,13 @@
    "sample": 23,
    "reasons": [
     {
+     "code": "teammates_out",
+     "params": {
+      "players": "Goga Bitadze",
+      "shift": 0.2
+     }
+    },
+    {
      "code": "recent_avg",
      "params": {
       "avg": 7.6
@@ -47,11 +112,63 @@
       "opp": "Indiana Pacers",
       "rank": 17
      }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-ca33b55d99e905c3ed048ef900ce25c4-ayo-dosunmu-assists",
+   "sport": "nba",
+   "event_id": "nba-ca33b55d99e905c3ed048ef900ce25c4",
+   "starts_at": "2026-12-31T21:10:00Z",
+   "player": "Ayo Dosunmu",
+   "team": "Minnesota Timberwolves",
+   "opponent": "Denver Nuggets",
+   "stat": "assists",
+   "projection": 4.0023783559034385,
+   "line": 2.5,
+   "side": "over",
+   "p_side": 0.7332253977151747,
+   "dist": {
+    "kind": "poisson",
+    "lam": 4.0023783559034385
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    2.0,
+    8.0,
+    2.0,
+    3.0,
+    4.0,
+    1.0,
+    6.0,
+    4.0,
+    6.0,
+    4.0
+   ],
+   "sample": 25,
+   "reasons": [
+    {
+     "code": "teammates_out",
+     "params": {
+      "players": "Jonathan Kuminga, Bones Hyland +1",
+      "shift": 0.2
+     }
     },
     {
-     "code": "minutes",
+     "code": "recent_avg",
      "params": {
-      "avg": 26.0
+      "avg": 4.0
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Denver Nuggets",
+      "rank": 27
      }
     }
    ],
