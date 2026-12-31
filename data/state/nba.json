@@ -1,33 +1,6 @@
 {
  "events": [
   {
-   "id": "nba-9a72878e17a23550f37b45ef493181a6",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-31T00:10:00Z",
-   "home": "Detroit Pistons",
-   "away": "New Orleans Pelicans",
-   "best_of": null
-  },
-  {
-   "id": "nba-4e10de9a396f152d6bb6b718c7a30d2f",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-31T00:40:00Z",
-   "home": "Toronto Raptors",
-   "away": "Washington Wizards",
-   "best_of": null
-  },
-  {
-   "id": "nba-79a6bc9f88e9fe5c3bd2da5b741ff0b6",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2026-12-31T01:10:00Z",
-   "home": "Chicago Bulls",
-   "away": "Boston Celtics",
-   "best_of": null
-  },
-  {
    "id": "nba-2067f17f6f4960ab53cebd83111bac60",
    "sport": "nba",
    "league": "NBA",
@@ -124,16 +97,6 @@
    "fetched_at": "2026-12-30T23:56:54.042467Z"
   },
   {
-   "event_id": "nba-4e10de9a396f152d6bb6b718c7a30d2f",
-   "market": "h2h",
-   "outcomes": {
-    "home": 1.33,
-    "away": 3.35
-   },
-   "line": null,
-   "fetched_at": "2026-12-30T23:56:54.042467Z"
-  },
-  {
    "event_id": "nba-66abf40b523ff6a4121e1f6b3576635e",
    "market": "h2h",
    "outcomes": {
@@ -144,31 +107,11 @@
    "fetched_at": "2026-12-30T23:56:54.042467Z"
   },
   {
-   "event_id": "nba-79a6bc9f88e9fe5c3bd2da5b741ff0b6",
-   "market": "h2h",
-   "outcomes": {
-    "home": 5.3,
-    "away": 1.17
-   },
-   "line": null,
-   "fetched_at": "2026-12-30T23:56:54.042467Z"
-  },
-  {
    "event_id": "nba-9391e1cfef8d16e9f36568a37301f825",
    "market": "h2h",
    "outcomes": {
     "home": 2.5,
     "away": 1.54
-   },
-   "line": null,
-   "fetched_at": "2026-12-30T23:56:54.042467Z"
-  },
-  {
-   "event_id": "nba-9a72878e17a23550f37b45ef493181a6",
-   "market": "h2h",
-   "outcomes": {
-    "home": 1.22,
-    "away": 4.3
    },
    "line": null,
    "fetched_at": "2026-12-30T23:56:54.042467Z"
@@ -144009,45 +143952,30 @@
    }
   }
  ],
- "fetched_at": "2026-12-30T20:11:10.607325Z",
+ "fetched_at": "2026-12-31T01:40:54.229154Z",
  "paid_at": "2026-12-30T23:56:53.828539Z",
  "blind_calls": 0,
  "resume_from": null,
  "odds_tried_at": null,
  "out": {
   "2026-12-31": [
-   "AJ Johnson",
-   "Anthony Davis",
-   "Cade Cunningham",
    "Chucky Hepburn",
    "Darryn Peterson",
    "De'Anthony Melton",
    "Dillon Brooks",
    "Draymond Green",
    "Harrison Ingram",
-   "Jamir Watkins",
-   "Jaron Pierre Jr.",
    "Jimmy Butler III",
-   "John Collins",
    "Jonas Aidoo",
    "Josh Green",
-   "Julian Reese",
-   "Justin Champagnie",
    "Jusuf Nurkic",
-   "Kawhi Leonard",
    "Koa Peat",
    "Kristaps Porzingis",
-   "Malik Dia",
    "Mark Williams",
    "Miles McBride",
    "Mohamed Diawara",
    "Moses Moody",
-   "Scottie Barnes",
-   "Stephen Curry",
-   "Taurean Prince",
-   "Trayce Jackson-Davis",
-   "Tristan Vukcevic",
-   "Ugonna Onyenso"
+   "Stephen Curry"
   ]
  }
 }

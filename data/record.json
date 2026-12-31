@@ -25,6 +25,39 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-79a6bc9f88e9fe5c3bd2da5b741ff0b6-nic-claxton-rebounds",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Nic Claxton over 4.5 rebounds",
+   "starts_at": "2026-12-31T01:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-4e10de9a396f152d6bb6b718c7a30d2f-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Toronto Raptors to beat Washington Wizards",
+   "starts_at": "2026-12-31T00:40:00Z",
+   "odds": 1.33,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
+   "pick_id": "nba-nba-9a72878e17a23550f37b45ef493181a6-winner",
+   "kind": "pick",
+   "sport": "nba",
+   "label": "Detroit Pistons to beat New Orleans Pelicans",
+   "starts_at": "2026-12-31T00:10:00Z",
+   "odds": 1.22,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-c8bd3a929fd86a39fe412323fdc811af-winner",
    "kind": "pick",
    "sport": "nba",

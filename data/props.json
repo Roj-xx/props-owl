@@ -1,63 +1,6 @@
 {
  "props": [
   {
-   "id": "nba-nba-79a6bc9f88e9fe5c3bd2da5b741ff0b6-nic-claxton-rebounds",
-   "sport": "nba",
-   "event_id": "nba-79a6bc9f88e9fe5c3bd2da5b741ff0b6",
-   "starts_at": "2026-12-31T01:10:00Z",
-   "player": "Nic Claxton",
-   "team": "Chicago Bulls",
-   "opponent": "Boston Celtics",
-   "stat": "rebounds",
-   "projection": 6.252721760259959,
-   "line": 4.5,
-   "side": "over",
-   "p_side": 0.7190594581626224,
-   "dist": {
-    "kind": "poisson",
-    "lam": 6.252721760259959
-   },
-   "cal": {
-    "a": -0.02,
-    "b": 0.885
-   },
-   "last10": [
-    6.0,
-    5.0,
-    6.0,
-    5.0,
-    4.0,
-    4.0,
-    9.0,
-    9.0,
-    15.0,
-    10.0
-   ],
-   "sample": 22,
-   "reasons": [
-    {
-     "code": "recent_avg",
-     "params": {
-      "avg": 7.3
-     }
-    },
-    {
-     "code": "opp_defense",
-     "params": {
-      "opp": "Boston Celtics",
-      "rank": 7
-     }
-    },
-    {
-     "code": "minutes",
-     "params": {
-      "avg": 27.2
-     }
-    }
-   ],
-   "best": true
-  },
-  {
    "id": "nba-nba-2067f17f6f4960ab53cebd83111bac60-devin-booker-threes",
    "sport": "nba",
    "event_id": "nba-2067f17f6f4960ab53cebd83111bac60",
