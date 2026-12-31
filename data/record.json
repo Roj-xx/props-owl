@@ -1,11 +1,11 @@
 {
  "matches_30d": {
-  "picks": 16,
-  "won": 12,
+  "picks": 18,
+  "won": 14,
   "lost": 4,
   "void": 0,
-  "hit_rate": 0.75,
-  "profit_100": -52.0
+  "hit_rate": 0.7777777777777778,
+  "profit_100": 3.0
  },
  "players_30d": {
   "picks": 19,
@@ -25,6 +25,17 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-2067f17f6f4960ab53cebd83111bac60-devin-booker-threes",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Devin Booker over 1.5 threes",
+   "starts_at": "2026-12-31T02:10:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-79a6bc9f88e9fe5c3bd2da5b741ff0b6-nic-claxton-rebounds",
    "kind": "prop",
    "sport": "nba",
@@ -42,8 +53,8 @@
    "label": "Toronto Raptors to beat Washington Wizards",
    "starts_at": "2026-12-31T00:40:00Z",
    "odds": 1.33,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 33.0,
    "best": true
   },
   {
@@ -53,8 +64,8 @@
    "label": "Detroit Pistons to beat New Orleans Pelicans",
    "starts_at": "2026-12-31T00:10:00Z",
    "odds": 1.22,
-   "result": "pending",
-   "profit_100": null,
+   "result": "won",
+   "profit_100": 22.0,
    "best": true
   },
   {

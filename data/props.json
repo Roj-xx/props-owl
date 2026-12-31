@@ -1,58 +1,57 @@
 {
  "props": [
   {
-   "id": "nba-nba-2067f17f6f4960ab53cebd83111bac60-devin-booker-threes",
+   "id": "nba-nba-d1a909f847c9085dbe2bc5f154f47fe5-nikola-vucevic-rebounds",
    "sport": "nba",
-   "event_id": "nba-2067f17f6f4960ab53cebd83111bac60",
-   "starts_at": "2026-12-31T02:10:00Z",
-   "player": "Devin Booker",
-   "team": "Phoenix Suns",
-   "opponent": "Philadelphia 76ers",
-   "stat": "threes",
-   "projection": 2.672363845953353,
-   "line": 1.5,
+   "event_id": "nba-d1a909f847c9085dbe2bc5f154f47fe5",
+   "starts_at": "2026-12-31T20:10:00Z",
+   "player": "Nikola Vucevic",
+   "team": "Orlando Magic",
+   "opponent": "Indiana Pacers",
+   "stat": "rebounds",
+   "projection": 6.672645490381026,
+   "line": 4.5,
    "side": "over",
-   "p_side": 0.71804903305038,
+   "p_side": 0.7648505930287498,
    "dist": {
     "kind": "poisson",
-    "lam": 2.672363845953353
+    "lam": 6.672645490381026
    },
    "cal": {
     "a": -0.02,
     "b": 0.885
    },
    "last10": [
-    1.0,
-    1.0,
     4.0,
-    2.0,
+    5.0,
     6.0,
-    1.0,
-    3.0,
-    2.0,
-    4.0,
-    5.0
+    11.0,
+    9.0,
+    7.0,
+    8.0,
+    12.0,
+    7.0,
+    7.0
    ],
-   "sample": 25,
+   "sample": 23,
    "reasons": [
-    {
-     "code": "teammates_out",
-     "params": {
-      "players": "Dillon Brooks",
-      "shift": 0.1
-     }
-    },
     {
      "code": "recent_avg",
      "params": {
-      "avg": 2.9
+      "avg": 7.6
      }
     },
     {
      "code": "opp_defense",
      "params": {
-      "opp": "Philadelphia 76ers",
-      "rank": 18
+      "opp": "Indiana Pacers",
+      "rank": 17
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 26.0
      }
     }
    ],
