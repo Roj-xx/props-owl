@@ -1,25 +1,63 @@
 {
  "events": [
   {
-   "id": "nba-3d321437ea99e86cb237f71333fad8fc",
+   "id": "nba-8e77ce35933c6111ecd32e5cfd7bf93f",
    "sport": "nba",
    "league": "NBA",
-   "starts_at": "2027-01-01T02:11:00Z",
-   "home": "Phoenix Suns",
-   "away": "New York Knicks",
+   "starts_at": "2027-01-02T01:10:00Z",
+   "home": "Milwaukee Bucks",
+   "away": "Philadelphia 76ers",
+   "best_of": null
+  },
+  {
+   "id": "nba-73848306120bddb1683f27c1ce84357a",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2027-01-02T01:40:00Z",
+   "home": "Houston Rockets",
+   "away": "Dallas Mavericks",
+   "best_of": null
+  },
+  {
+   "id": "nba-1ab2241c43e97bc22420e000a1521e9e",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2027-01-02T02:40:00Z",
+   "home": "Utah Jazz",
+   "away": "Boston Celtics",
    "best_of": null
   }
  ],
  "quotes": [
   {
-   "event_id": "nba-3d321437ea99e86cb237f71333fad8fc",
+   "event_id": "nba-1ab2241c43e97bc22420e000a1521e9e",
    "market": "h2h",
    "outcomes": {
-    "home": 1.82,
-    "away": 2.0
+    "away": 1.32,
+    "home": 3.325
    },
    "line": null,
-   "fetched_at": "2026-12-31T20:29:17.849232Z"
+   "fetched_at": "2027-01-01T03:08:21.149637Z"
+  },
+  {
+   "event_id": "nba-73848306120bddb1683f27c1ce84357a",
+   "market": "h2h",
+   "outcomes": {
+    "away": 7.5,
+    "home": 1.09
+   },
+   "line": null,
+   "fetched_at": "2027-01-01T03:08:21.149637Z"
+  },
+  {
+   "event_id": "nba-8e77ce35933c6111ecd32e5cfd7bf93f",
+   "market": "h2h",
+   "outcomes": {
+    "away": 1.16,
+    "home": 5.0
+   },
+   "line": null,
+   "fetched_at": "2027-01-01T03:08:21.149637Z"
   }
  ],
  "results": [
@@ -146165,7 +146203,7 @@
   }
  ],
  "fetched_at": "2027-01-01T01:53:02.766794Z",
- "paid_at": "2026-12-31T20:29:16.899544Z",
+ "paid_at": "2027-01-01T03:08:20.968703Z",
  "blind_calls": 0,
  "resume_from": "2026-12-31",
  "odds_tried_at": null,

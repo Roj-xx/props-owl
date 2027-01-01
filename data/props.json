@@ -1,3 +1,61 @@
 {
- "props": []
+ "props": [
+  {
+   "id": "nba-nba-8e77ce35933c6111ecd32e5cfd7bf93f-kel-el-ware-rebounds",
+   "sport": "nba",
+   "event_id": "nba-8e77ce35933c6111ecd32e5cfd7bf93f",
+   "starts_at": "2027-01-02T01:10:00Z",
+   "player": "Kel'el Ware",
+   "team": "Milwaukee Bucks",
+   "opponent": "Philadelphia 76ers",
+   "stat": "rebounds",
+   "projection": 9.563773366176832,
+   "line": 7.5,
+   "side": "over",
+   "p_side": 0.7101323714095699,
+   "dist": {
+    "kind": "poisson",
+    "lam": 9.563773366176832
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    10.0,
+    9.0,
+    8.0,
+    9.0,
+    8.0,
+    6.0,
+    10.0,
+    19.0,
+    11.0,
+    10.0
+   ],
+   "sample": 25,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 10.0
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Philadelphia 76ers",
+      "rank": 25
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 31.4
+     }
+    }
+   ],
+   "best": true
+  }
+ ]
 }

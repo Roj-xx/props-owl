@@ -1,3 +1,39 @@
 {
- "picks": []
+ "picks": [
+  {
+   "id": "nba-nba-1ab2241c43e97bc22420e000a1521e9e-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-1ab2241c43e97bc22420e000a1521e9e",
+   "starts_at": "2027-01-02T02:40:00Z",
+   "home": "Utah Jazz",
+   "away": "Boston Celtics",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Boston Celtics",
+   "line": null,
+   "our_prob": 0.7209628037535425,
+   "odds": 1.32,
+   "odds_at": "2027-01-01T03:08:21.149637Z",
+   "implied_prob": 0.7158234660925726,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Boston Celtics",
+      "wins": 10,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Boston Celtics",
+      "diff": 236
+     }
+    }
+   ],
+   "best": true
+  }
+ ]
 }
