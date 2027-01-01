@@ -12,10 +12,10 @@
    "market": "winner",
    "selection": "Boston Celtics",
    "line": null,
-   "our_prob": 0.7209628037535425,
-   "odds": 1.32,
-   "odds_at": "2027-01-01T03:08:21.149637Z",
-   "implied_prob": 0.7158234660925726,
+   "our_prob": 0.7440389619925264,
+   "odds": 1.28,
+   "odds_at": "2027-01-01T11:45:11.532616Z",
+   "implied_prob": 0.7429718875502008,
    "reasons": [
     {
      "code": "form_last10",
@@ -30,6 +30,47 @@
      "params": {
       "team": "Boston Celtics",
       "diff": 236
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-4bf3ad85e25b0ca7e0a5a6931312fc6c-winner",
+   "sport": "nba",
+   "league": "NBA",
+   "event_id": "nba-4bf3ad85e25b0ca7e0a5a6931312fc6c",
+   "starts_at": "2027-01-02T00:40:00Z",
+   "home": "Toronto Raptors",
+   "away": "Los Angeles Clippers",
+   "best_of": null,
+   "market": "winner",
+   "selection": "Toronto Raptors",
+   "line": null,
+   "our_prob": 0.7320308836501074,
+   "odds": 1.29,
+   "odds_at": "2027-01-01T11:45:11.532616Z",
+   "implied_prob": 0.7361963190184049,
+   "reasons": [
+    {
+     "code": "form_last10",
+     "params": {
+      "team": "Toronto Raptors",
+      "wins": 4,
+      "n": 10
+     }
+    },
+    {
+     "code": "rating_edge",
+     "params": {
+      "team": "Toronto Raptors",
+      "diff": 109
+     }
+    },
+    {
+     "code": "home_advantage",
+     "params": {
+      "team": "Toronto Raptors"
      }
     }
    ],
