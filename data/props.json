@@ -9,20 +9,19 @@
    "team": "Orlando Magic",
    "opponent": "Detroit Pistons",
    "stat": "rebounds",
-   "projection": 6.828279767112713,
+   "projection": 7.081142899313501,
    "line": 4.5,
    "side": "over",
-   "p_side": 0.7803367135544407,
+   "p_side": 0.8038316887288368,
    "dist": {
     "kind": "poisson",
-    "lam": 6.828279767112713
+    "lam": 7.081142899313501
    },
    "cal": {
     "a": -0.02,
     "b": 0.885
    },
    "last10": [
-    4.0,
     5.0,
     6.0,
     11.0,
@@ -31,27 +30,28 @@
     8.0,
     12.0,
     7.0,
-    7.0
+    7.0,
+    9.0
    ],
-   "sample": 23,
+   "sample": 24,
    "reasons": [
     {
      "code": "recent_avg",
      "params": {
-      "avg": 7.6
+      "avg": 8.1
      }
     },
     {
      "code": "opp_defense",
      "params": {
       "opp": "Detroit Pistons",
-      "rank": 27
+      "rank": 26
      }
     },
     {
      "code": "minutes",
      "params": {
-      "avg": 26.0
+      "avg": 26.4
      }
     }
    ],
@@ -66,20 +66,19 @@
    "team": "Milwaukee Bucks",
    "opponent": "Philadelphia 76ers",
    "stat": "rebounds",
-   "projection": 9.563773366176832,
+   "projection": 9.729986385454465,
    "line": 7.5,
    "side": "over",
-   "p_side": 0.7101323714095699,
+   "p_side": 0.7258130391511075,
    "dist": {
     "kind": "poisson",
-    "lam": 9.563773366176832
+    "lam": 9.729986385454465
    },
    "cal": {
     "a": -0.02,
     "b": 0.885
    },
    "last10": [
-    10.0,
     9.0,
     8.0,
     9.0,
@@ -88,14 +87,15 @@
     10.0,
     19.0,
     11.0,
-    10.0
+    10.0,
+    13.0
    ],
-   "sample": 25,
+   "sample": 26,
    "reasons": [
     {
      "code": "recent_avg",
      "params": {
-      "avg": 10.0
+      "avg": 10.3
      }
     },
     {
@@ -108,7 +108,66 @@
     {
      "code": "minutes",
      "params": {
-      "avg": 31.4
+      "avg": 32.2
+     }
+    }
+   ],
+   "best": true
+  },
+  {
+   "id": "nba-nba-73848306120bddb1683f27c1ce84357a-morez-johnson-jr-pra",
+   "sport": "nba",
+   "event_id": "nba-73848306120bddb1683f27c1ce84357a",
+   "starts_at": "2027-01-02T01:40:00Z",
+   "player": "Morez Johnson Jr.",
+   "team": "Dallas Mavericks",
+   "opponent": "Houston Rockets",
+   "stat": "pra",
+   "projection": 20.75452483896503,
+   "line": 14.5,
+   "side": "over",
+   "p_side": 0.7667879810762892,
+   "dist": {
+    "kind": "normal",
+    "mean": 20.75452483896503,
+    "sd": 8.365893395450971
+   },
+   "cal": {
+    "a": -0.038,
+    "b": 1.004
+   },
+   "last10": [
+    7.0,
+    13.0,
+    11.0,
+    22.0,
+    6.0,
+    28.0,
+    31.0,
+    21.0,
+    20.0,
+    15.0
+   ],
+   "sample": 24,
+   "reasons": [
+    {
+     "code": "teammates_out",
+     "params": {
+      "players": "Cooper Flagg, P.J. Washington +3",
+      "shift": 3.1
+     }
+    },
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 17.4
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Houston Rockets",
+      "rank": 7
      }
     }
    ],
