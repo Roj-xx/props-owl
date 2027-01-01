@@ -1,6 +1,33 @@
 {
  "events": [
   {
+   "id": "nba-6aaf2faa33b42f9639075b084d480ddb",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2027-01-01T22:10:00Z",
+   "home": "Washington Wizards",
+   "away": "San Antonio Spurs",
+   "best_of": null
+  },
+  {
+   "id": "nba-4bf3ad85e25b0ca7e0a5a6931312fc6c",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2027-01-02T00:40:00Z",
+   "home": "Toronto Raptors",
+   "away": "Los Angeles Clippers",
+   "best_of": null
+  },
+  {
+   "id": "nba-fd7f1e2627194d4c3aac56e52b2313f2",
+   "sport": "nba",
+   "league": "NBA",
+   "starts_at": "2027-01-02T00:40:00Z",
+   "home": "Detroit Pistons",
+   "away": "Orlando Magic",
+   "best_of": null
+  },
+  {
    "id": "nba-8e77ce35933c6111ecd32e5cfd7bf93f",
    "sport": "nba",
    "league": "NBA",
@@ -4492,6 +4519,28 @@
    "away": "Brooklyn Nets",
    "home_score": 105.0,
    "away_score": 129.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718403",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2027-01-01T01:00:00Z",
+   "home": "New Orleans Pelicans",
+   "away": "Los Angeles Lakers",
+   "home_score": 111.0,
+   "away_score": 116.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718404",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2027-01-01T01:00:00Z",
+   "home": "Oklahoma City Thunder",
+   "away": "Miami Heat",
+   "home_score": 114.0,
+   "away_score": 109.0,
    "status": "final"
   }
  ],
@@ -146202,7 +146251,7 @@
    "stats": {}
   }
  ],
- "fetched_at": "2027-01-01T01:53:02.766794Z",
+ "fetched_at": "2027-01-01T03:44:18.170392Z",
  "paid_at": "2027-01-01T03:08:20.968703Z",
  "blind_calls": 0,
  "resume_from": "2026-12-31",

@@ -93,6 +93,63 @@
     }
    ],
    "best": true
+  },
+  {
+   "id": "nba-nba-fd7f1e2627194d4c3aac56e52b2313f2-nikola-vucevic-rebounds",
+   "sport": "nba",
+   "event_id": "nba-fd7f1e2627194d4c3aac56e52b2313f2",
+   "starts_at": "2027-01-02T00:40:00Z",
+   "player": "Nikola Vucevic",
+   "team": "Orlando Magic",
+   "opponent": "Detroit Pistons",
+   "stat": "rebounds",
+   "projection": 6.828279767112713,
+   "line": 4.5,
+   "side": "over",
+   "p_side": 0.7803367135544407,
+   "dist": {
+    "kind": "poisson",
+    "lam": 6.828279767112713
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    4.0,
+    5.0,
+    6.0,
+    11.0,
+    9.0,
+    7.0,
+    8.0,
+    12.0,
+    7.0,
+    7.0
+   ],
+   "sample": 23,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 7.6
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Detroit Pistons",
+      "rank": 27
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 26.0
+     }
+    }
+   ],
+   "best": true
   }
  ]
 }
