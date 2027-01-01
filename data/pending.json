@@ -12,10 +12,10 @@
    "market": "winner",
    "selection": "Boston Celtics",
    "line": null,
-   "our_prob": 0.7440389619925264,
-   "odds": 1.28,
-   "odds_at": "2027-01-01T11:45:11.532616Z",
-   "implied_prob": 0.7429718875502008,
+   "our_prob": 0.7222174989250666,
+   "odds": 1.34,
+   "odds_at": "2027-01-01T20:22:48.154025Z",
+   "implied_prob": 0.7172995780590716,
    "reasons": [
     {
      "code": "form_last10",
@@ -47,10 +47,10 @@
    "market": "winner",
    "selection": "Toronto Raptors",
    "line": null,
-   "our_prob": 0.7320308836501074,
-   "odds": 1.29,
-   "odds_at": "2027-01-01T11:45:11.532616Z",
-   "implied_prob": 0.7361963190184049,
+   "our_prob": 0.7526518451840831,
+   "odds": 1.26,
+   "odds_at": "2027-01-01T20:22:48.154025Z",
+   "implied_prob": 0.7604562737642586,
    "reasons": [
     {
      "code": "form_last10",
