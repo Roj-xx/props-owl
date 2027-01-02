@@ -4635,6 +4635,39 @@
    "home_score": 130.0,
    "away_score": 95.0,
    "status": "final"
+  },
+  {
+   "event_id": "nba-21718410",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2027-01-02T01:00:00Z",
+   "home": "Milwaukee Bucks",
+   "away": "Philadelphia 76ers",
+   "home_score": 101.0,
+   "away_score": 113.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718411",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2027-01-02T01:30:00Z",
+   "home": "Houston Rockets",
+   "away": "Dallas Mavericks",
+   "home_score": 104.0,
+   "away_score": 114.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718412",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2027-01-02T02:30:00Z",
+   "home": "Utah Jazz",
+   "away": "Boston Celtics",
+   "home_score": 107.0,
+   "away_score": 121.0,
+   "status": "final"
   }
  ],
  "games": [
@@ -149654,7 +149687,7 @@
    }
   }
  ],
- "fetched_at": "2027-01-02T03:19:36.087296Z",
+ "fetched_at": "2027-01-02T05:39:59.346702Z",
  "paid_at": "2027-01-02T03:19:36.087296Z",
  "blind_calls": 0,
  "resume_from": "2027-01-01",
