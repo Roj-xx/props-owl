@@ -1,42 +1,6 @@
 {
  "events": [
   {
-   "id": "nba-6aaf2faa33b42f9639075b084d480ddb",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2027-01-01T22:10:00Z",
-   "home": "Washington Wizards",
-   "away": "San Antonio Spurs",
-   "best_of": null
-  },
-  {
-   "id": "nba-4bf3ad85e25b0ca7e0a5a6931312fc6c",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2027-01-02T00:40:00Z",
-   "home": "Toronto Raptors",
-   "away": "Los Angeles Clippers",
-   "best_of": null
-  },
-  {
-   "id": "nba-fd7f1e2627194d4c3aac56e52b2313f2",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2027-01-02T00:40:00Z",
-   "home": "Detroit Pistons",
-   "away": "Orlando Magic",
-   "best_of": null
-  },
-  {
-   "id": "nba-8e77ce35933c6111ecd32e5cfd7bf93f",
-   "sport": "nba",
-   "league": "NBA",
-   "starts_at": "2027-01-02T01:10:00Z",
-   "home": "Milwaukee Bucks",
-   "away": "Philadelphia 76ers",
-   "best_of": null
-  },
-  {
    "id": "nba-73848306120bddb1683f27c1ce84357a",
    "sport": "nba",
    "league": "NBA",
@@ -67,51 +31,11 @@
    "fetched_at": "2027-01-01T20:22:48.154025Z"
   },
   {
-   "event_id": "nba-4bf3ad85e25b0ca7e0a5a6931312fc6c",
-   "market": "h2h",
-   "outcomes": {
-    "home": 1.26,
-    "away": 4.0
-   },
-   "line": null,
-   "fetched_at": "2027-01-01T20:22:48.154025Z"
-  },
-  {
-   "event_id": "nba-6aaf2faa33b42f9639075b084d480ddb",
-   "market": "h2h",
-   "outcomes": {
-    "home": 5.1,
-    "away": 1.18
-   },
-   "line": null,
-   "fetched_at": "2027-01-01T20:22:48.154025Z"
-  },
-  {
    "event_id": "nba-73848306120bddb1683f27c1ce84357a",
    "market": "h2h",
    "outcomes": {
     "home": 1.14,
     "away": 6.0
-   },
-   "line": null,
-   "fetched_at": "2027-01-01T20:22:48.154025Z"
-  },
-  {
-   "event_id": "nba-8e77ce35933c6111ecd32e5cfd7bf93f",
-   "market": "h2h",
-   "outcomes": {
-    "home": 5.15,
-    "away": 1.17
-   },
-   "line": null,
-   "fetched_at": "2027-01-01T20:22:48.154025Z"
-  },
-  {
-   "event_id": "nba-fd7f1e2627194d4c3aac56e52b2313f2",
-   "market": "h2h",
-   "outcomes": {
-    "home": 1.38,
-    "away": 3.05
    },
    "line": null,
    "fetched_at": "2027-01-01T20:22:48.154025Z"
@@ -4582,6 +4506,17 @@
    "away": "New York Knicks",
    "home_score": 121.0,
    "away_score": 102.0,
+   "status": "final"
+  },
+  {
+   "event_id": "nba-21718407",
+   "sport": "nba",
+   "league": "NBA",
+   "played_at": "2027-01-01T22:00:00Z",
+   "home": "Washington Wizards",
+   "away": "San Antonio Spurs",
+   "home_score": 101.0,
+   "away_score": 120.0,
    "status": "final"
   }
  ],
@@ -149602,41 +149537,28 @@
    }
   }
  ],
- "fetched_at": "2027-01-01T20:48:29.225818Z",
+ "fetched_at": "2027-01-02T01:31:50.234072Z",
  "paid_at": "2027-01-01T20:22:47.971532Z",
  "blind_calls": 0,
- "resume_from": null,
+ "resume_from": "2027-01-01",
  "odds_tried_at": null,
  "out": {
   "2027-01-02": [
    "Ace Bailey",
-   "Anthony Davis",
-   "Ariel Hukporti",
-   "Cade Cunningham",
    "Caleb Martin",
    "Cooper Flagg",
    "Daniel Gafford",
    "Darryn Peterson",
    "Dereck Lively II",
    "Devin Carter",
-   "Jamir Watkins",
    "Jaxson Hayes",
    "Jett Howard",
-   "John Collins",
    "Josh Green",
    "Julian Phillips",
-   "Justin Champagnie",
    "Jusuf Nurkic",
-   "Kawhi Leonard",
    "Kyrie Irving",
-   "Kyshawn George",
    "P.J. Washington",
-   "Scottie Barnes",
-   "Taurean Prince",
-   "Tobi Lawal",
-   "Trayce Jackson-Davis",
-   "Tristan Vukcevic",
-   "Ugonna Onyenso"
+   "Tobi Lawal"
   ]
  }
 }

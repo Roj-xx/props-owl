@@ -1,47 +1,6 @@
 {
  "picks": [
   {
-   "id": "nba-nba-4bf3ad85e25b0ca7e0a5a6931312fc6c-winner",
-   "sport": "nba",
-   "league": "NBA",
-   "event_id": "nba-4bf3ad85e25b0ca7e0a5a6931312fc6c",
-   "starts_at": "2027-01-02T00:40:00Z",
-   "home": "Toronto Raptors",
-   "away": "Los Angeles Clippers",
-   "best_of": null,
-   "market": "winner",
-   "selection": "Toronto Raptors",
-   "line": null,
-   "our_prob": 0.7526518451840831,
-   "odds": 1.26,
-   "odds_at": "2027-01-01T20:22:48.154025Z",
-   "implied_prob": 0.7604562737642586,
-   "reasons": [
-    {
-     "code": "form_last10",
-     "params": {
-      "team": "Toronto Raptors",
-      "wins": 4,
-      "n": 10
-     }
-    },
-    {
-     "code": "rating_edge",
-     "params": {
-      "team": "Toronto Raptors",
-      "diff": 109
-     }
-    },
-    {
-     "code": "home_advantage",
-     "params": {
-      "team": "Toronto Raptors"
-     }
-    }
-   ],
-   "best": true
-  },
-  {
    "id": "nba-nba-1ab2241c43e97bc22420e000a1521e9e-winner",
    "sport": "nba",
    "league": "NBA",
