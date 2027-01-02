@@ -1,3 +1,61 @@
 {
- "props": []
+ "props": [
+  {
+   "id": "nba-nba-52c3d3c0342683f1f7798a376a252ea6-brandon-miller-assists",
+   "sport": "nba",
+   "event_id": "nba-52c3d3c0342683f1f7798a376a252ea6",
+   "starts_at": "2027-01-02T18:10:00Z",
+   "player": "Brandon Miller",
+   "team": "Charlotte Hornets",
+   "opponent": "Cleveland Cavaliers",
+   "stat": "assists",
+   "projection": 3.8876652823618545,
+   "line": 2.5,
+   "side": "over",
+   "p_side": 0.7168092027354843,
+   "dist": {
+    "kind": "poisson",
+    "lam": 3.8876652823618545
+   },
+   "cal": {
+    "a": -0.02,
+    "b": 0.885
+   },
+   "last10": [
+    4.0,
+    6.0,
+    4.0,
+    4.0,
+    3.0,
+    3.0,
+    7.0,
+    4.0,
+    4.0,
+    2.0
+   ],
+   "sample": 25,
+   "reasons": [
+    {
+     "code": "recent_avg",
+     "params": {
+      "avg": 4.1
+     }
+    },
+    {
+     "code": "opp_defense",
+     "params": {
+      "opp": "Cleveland Cavaliers",
+      "rank": 26
+     }
+    },
+    {
+     "code": "minutes",
+     "params": {
+      "avg": 34.8
+     }
+    }
+   ],
+   "best": true
+  }
+ ]
 }
