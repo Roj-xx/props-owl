@@ -25,6 +25,17 @@
  },
  "items": [
   {
+   "pick_id": "nba-nba-73848306120bddb1683f27c1ce84357a-morez-johnson-jr-pra",
+   "kind": "prop",
+   "sport": "nba",
+   "label": "Morez Johnson Jr. over 14.5 points+rebounds+assists",
+   "starts_at": "2027-01-02T01:40:00Z",
+   "odds": null,
+   "result": "pending",
+   "profit_100": null,
+   "best": true
+  },
+  {
    "pick_id": "nba-nba-8e77ce35933c6111ecd32e5cfd7bf93f-kel-el-ware-rebounds",
    "kind": "prop",
    "sport": "nba",
